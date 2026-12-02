@@ -2,9 +2,9 @@ metric,value,unit,notes
 iterations,20,count,synthetic fixture apply plus restore
 package_size,899,bytes,valid fixture ZIP
 expanded_resource_bytes,55,bytes,synthetic fixture resources only
-apply_median,13,milliseconds,includes validation staging backup replacement and verification
-apply_p95,66,milliseconds,includes validation staging backup replacement and verification
-restore_median,5,milliseconds,backup restore on synthetic target
-restore_p95,9,milliseconds,backup restore on synthetic target
+apply_median,12,milliseconds,includes validation staging backup replacement and verification
+apply_p95,59,milliseconds,includes validation staging backup replacement and verification
+restore_median,6,milliseconds,backup restore on synthetic target
+restore_p95,15,milliseconds,backup restore on synthetic target
 last_operation_backup_size,746,bytes,backup file bytes including restore metadata
 peak_memory,NOT_MEASURED,bytes,requires a profiler and was not inferred from heap snapshots

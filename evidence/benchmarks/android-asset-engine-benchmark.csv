@@ -1,0 +1,4 @@
+expanded_mib,zip_bytes,apply_ms,restore_ms,sampled_peak_pss_kb,pss_delta_kb,extra_storage_peak_bytes,retained_backup_bytes,device,api,notes
+10,10489638,293,164,33823,4090,21004288,10486294,Pixel_8_API_34_emulator,34,"one synthetic run; sampled every 20 ms; not a physical device"
+50,52445472,1060,2698,34902,523,104894464,52429334,Pixel_8_API_34_emulator,34,"one synthetic run; sampled every 20 ms; not a physical device"
+100,104890466,4082,262,32691,1152,209764352,104858281,Pixel_8_API_34_emulator,34,"two 50 MiB resources due 64 MiB per-resource cap; one run; sampled every 20 ms"

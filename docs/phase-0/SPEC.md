@@ -8,7 +8,7 @@ Ngày kiểm tra môi trường: 2026-12-02 (Asia/Bangkok). Đây là phạm vi 
 2. P0-B: lập ma trận Android, ranh giới quyền lưu trữ; tạo PoC storage trên sandbox.
 3. P0-C: nghiên cứu loại tài nguyên; đặc tả gói JSON versioned và fixtures synthetic.
 4. P0-D: engine Kotlin/JVM tối giản: parse/validate/integrity, staging, backup, thay thế, verify, restore, rollback, recovery.
-5. P0-E: kiểm thử tự động tối thiểu T01–T20; báo cáo chỉ dựa trên lần chạy thật.
+5. P0-E: kiểm thử tự động tối thiểu T01–T20; Phase 0.1 bổ sung T21 để xác minh recovery retry còn giữ backup; báo cáo chỉ dựa trên lần chạy thật.
 6. P0-F: đánh giá yêu cầu Play, sở hữu trí tuệ, nhà phát hành, quảng cáo, nội dung từ xa và quyền riêng tư.
 7. Kiểm toán G01–G10 và lập báo cáo cuối.
 

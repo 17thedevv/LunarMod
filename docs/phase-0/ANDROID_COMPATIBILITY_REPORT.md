@@ -27,7 +27,7 @@ Tra cứu: 2026-12-02. Ma trận nói về API và đường lưu trữ tổng q
 | Android 16 | 36 | Stable current release theo Android docs; Google Play từ 31-08-2026 yêu cầu API 36+ cho app mới/cập nhật. | Baseline target dự kiến cho kế hoạch Play, vẫn cần test device. |
 | SDK API 37 cài trên máy | 37 | Máy nghiên cứu có platform 37 nhưng nguồn Android xác nhận API36 stable tại lúc tra cứu. Không xem 37 là stable target từ bằng chứng hiện có. | Không dùng để kết luận sản phẩm. |
 
-**Min SDK:** chưa chốt. Tính tương thích API cũ của engine generic không đồng nghĩa support thương mại. Quyết định cần dựa trên tập thiết bị Việt Nam, policy và QA ở Phase 1.
+**Min SDK của Android PoC hiện tại: 26 (Android 8.0).** Shared Asset Engine sử dụng `java.nio.file` APIs; API 23–25 chưa được kiểm chứng và PoC không còn khai báo minSdk 23. Đây không phải quyết định minSdk sản phẩm. Hỗ trợ thương mại cần dựa trên tập thiết bị mục tiêu, policy và QA.
 
 ## OS permission khác publisher authorization
 
@@ -36,9 +36,10 @@ OS chỉ cho process quyền đối với tệp theo UID, URI grant hoặc speci
 ## PoC và lệnh tái lập
 
 - JVM package/storage tests: `experiments/asset-engine-poc/`.
-- Android proof target: `experiments/storage-poc/`, chỉ dùng `context.filesDir` của app riêng.
+- Android proof target: `experiments/storage-poc/`, source set biên dịch trực tiếp `AssetEngine.kt` từ `experiments/asset-engine-poc/src/main/kotlin`; instrumentation gọi engine trên `context.filesDir` của app riêng.
 - Host sandbox synthetic: `experiments/sandbox-target/`.
-- Lệnh Android dự kiến: `cd experiments/storage-poc; .\gradlew connectedDebugAndroidTest` sau khi Gradle project được cấu hình và device/emulator online. Nếu không có thiết bị tương thích, kết quả là **NOT RUN**, không phải PASS.
+- Lệnh Android: `experiments/asset-engine-poc/gradlew.bat -p experiments/storage-poc connectedDebugAndroidTest --no-daemon`.
+- Kết quả Phase 0.1: **3/3 instrumentation tests PASS** trên Pixel 8 API34 emulator (Android 14): storage smoke, engine apply/verify/restore/recovery, và synthetic package benchmark 10/50/100 MiB. Không có Android phone vật lý trong môi trường này.
 
 ## Nguồn chính thức
 
@@ -50,4 +51,4 @@ OS chỉ cho process quyền đối với tệp theo UID, URI grant hoặc speci
 
 ## Kết luận
 
-Synthetic operations trong app-owned storage khả thi. Truy cập dữ liệu app khác không phát sinh chỉ từ storage permission và bị giới hạn đáng kể trên Android hiện đại. Báo cáo này không xác lập đường tích hợp hợp lệ với Liên Quân Mobile.
+Shared Asset Engine thực thi được trong app-owned storage trên API34 emulator. Truy cập dữ liệu app khác không phát sinh chỉ từ storage permission và bị giới hạn đáng kể trên Android hiện đại. Kết quả không xác lập đường tích hợp hợp lệ với Liên Quân Mobile. API 23–25 và thiết bị thật chưa được kiểm thử.

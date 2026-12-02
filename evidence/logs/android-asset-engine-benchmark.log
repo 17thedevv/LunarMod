@@ -1,0 +1,5 @@
+--------- beginning of main
+12-03 00:48:49.781  6679  6700 I AndroidAssetEngine: ANDROID_ASSET_ENGINE_BENCH sizeMiB=10 zipBytes=10489638 expandedBytes=10485760 applyMs=293 restoreMs=164 peakPssKb=33823 pssDeltaKb=4090 extraStoragePeakBytes=21004288 retainedBackupBytes=10486294 api=34 device=emulator
+12-03 00:49:11.628  6679  6700 I AndroidAssetEngine: ANDROID_ASSET_ENGINE_BENCH sizeMiB=50 zipBytes=52445472 expandedBytes=52428800 applyMs=1060 restoreMs=2698 peakPssKb=34902 pssDeltaKb=523 extraStoragePeakBytes=104894464 retainedBackupBytes=52429334 api=34 device=emulator
+12-03 00:49:50.825  6679  6700 I AndroidAssetEngine: ANDROID_ASSET_ENGINE_BENCH sizeMiB=100 zipBytes=104890466 expandedBytes=104857600 applyMs=4082 restoreMs=262 peakPssKb=32691 pssDeltaKb=1152 extraStoragePeakBytes=209764352 retainedBackupBytes=104858281 api=34 device=emulator
+12-03 00:49:50.941  6679  6700 I AndroidAssetEngine: ASSET_ENGINE_ANDROID_PASS api=34 apply=true verify=true restore=true journalRecovery=true
