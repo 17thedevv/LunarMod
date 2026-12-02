@@ -215,6 +215,24 @@ class AssetEngineTest {
         assertEquals("pre-restart", Files.readString(original))
     }
 
+    @Test fun T21_partialRollbackKeepsConsumedBackupsForRetry() {
+        val target = freshTarget(); Files.createDirectories(target.resolve("resources"))
+        val texture = target.resolve("resources/blue.texture")
+        val material = target.resolve("resources/blue.material")
+        Files.writeString(texture, "old-texture")
+        Files.writeString(material, "old-material")
+        val failed = AssetEngine().applyPackage(packageFile(), target, context, FailurePoint.FAIL_ROLLBACK_AFTER_FIRST)
+        assertEquals(OperationState.RECOVERY_REQUIRED, failed.state)
+        assertEquals("old-texture", Files.readString(texture))
+        val backupTexture = target.resolve(".lunarmod/backups/${failed.operationId}/resources/blue.texture")
+        assertTrue(Files.exists(backupTexture))
+        assertEquals("old-texture", Files.readString(backupTexture))
+        assertEquals(OperationState.ROLLED_BACK, AssetEngine().recover(target).state)
+        assertEquals("old-texture", Files.readString(texture))
+        assertEquals("old-material", Files.readString(material))
+        assertTrue(Files.exists(backupTexture), "backup remains available after recovery")
+    }
+
     private fun readZip(path: Path): MutableMap<String, ByteArray> {
         val result = linkedMapOf<String, ByteArray>()
         java.util.zip.ZipFile(path.toFile()).use { zip -> zip.entries().asSequence().forEach { entry -> result[entry.name] = zip.getInputStream(entry).use { it.readBytes() } } }

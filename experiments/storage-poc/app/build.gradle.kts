@@ -9,7 +9,7 @@ android {
 
     defaultConfig {
         applicationId = "com.lunarmod.storagepoc"
-        minSdk = 23
+        minSdk = 26
         targetSdk = 36
         versionCode = 1
         versionName = "0.1"
@@ -22,9 +22,12 @@ android {
     }
 
     kotlinOptions { jvmTarget = "17" }
+
+    sourceSets.getByName("main").java.srcDir(file("../../asset-engine-poc/src/main/kotlin"))
 }
 
 dependencies {
+    implementation("com.google.code.gson:gson:2.13.2")
     androidTestImplementation("androidx.test:runner:1.7.0")
     androidTestImplementation("androidx.test.ext:junit:1.3.0")
 }

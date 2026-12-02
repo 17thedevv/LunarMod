@@ -29,7 +29,7 @@ enum class EngineError {
 }
 
 enum class FailurePoint { NONE, INSUFFICIENT_STORAGE, DENY_PERMISSION, REVOKE_AFTER_BACKUP,
-    REPLACE_AFTER_FIRST, INTERRUPT_AFTER_FIRST_REPLACE, FAIL_ROLLBACK }
+    REPLACE_AFTER_FIRST, INTERRUPT_AFTER_FIRST_REPLACE, FAIL_ROLLBACK, FAIL_ROLLBACK_AFTER_FIRST }
 
 data class EngineResult(
     val state: OperationState,
@@ -160,7 +160,7 @@ class AssetEngine(
                 val relative = resource.path!!
                 val destination = destinations.getValue(relative)
                 Files.createDirectories(destination.parent)
-                if ((fault == FailurePoint.REPLACE_AFTER_FIRST || fault == FailurePoint.FAIL_ROLLBACK) && index == 1) throw EngineException(EngineError.REPLACEMENT_FAILED, "Injected replacement failure")
+                if ((fault == FailurePoint.REPLACE_AFTER_FIRST || fault == FailurePoint.FAIL_ROLLBACK || fault == FailurePoint.FAIL_ROLLBACK_AFTER_FIRST) && index == 1) throw EngineException(EngineError.REPLACEMENT_FAILED, "Injected replacement failure")
                 moveReplace(staging.resolve(relative), destination)
                 if (fault == FailurePoint.INTERRUPT_AFTER_FIRST_REPLACE && index == 0) {
                     writeJournal(journalFile, recoverableJournal)
@@ -187,8 +187,8 @@ class AssetEngine(
                 deleteTree(backup)
                 return result(OperationState.FAILED, failure.code, failure.message, started, id)
             }
-            val activeJournal = runCatching { if (Files.exists(journalFile)) gson.fromJson(Files.readString(journalFile), RecoveryJournal::class.java) else journal }.getOrDefault(journal)
-            return rollback(target, journalFile, activeJournal, destinations, staging, failure, fault == FailurePoint.FAIL_ROLLBACK, started, id)
+            val activeJournal = runCatching { if (Files.exists(journalFile)) gson.fromJson(readUtf8(journalFile), RecoveryJournal::class.java) else journal }.getOrDefault(journal)
+            return rollback(target, journalFile, activeJournal, destinations, staging, failure, fault, started, id)
         } catch (e: Exception) {
             if (!Files.exists(journalFile)) {
                 transition(OperationState.FAILED)
@@ -196,8 +196,8 @@ class AssetEngine(
                 deleteTree(backup)
                 return result(OperationState.FAILED, EngineError.IO_FAILURE, e.message ?: "I/O failure", started, id)
             }
-            val activeJournal = runCatching { if (Files.exists(journalFile)) gson.fromJson(Files.readString(journalFile), RecoveryJournal::class.java) else journal }.getOrDefault(journal)
-            return rollback(target, journalFile, activeJournal, destinations, staging, EngineException(EngineError.IO_FAILURE, e.message ?: "I/O failure"), fault == FailurePoint.FAIL_ROLLBACK, started, id)
+            val activeJournal = runCatching { if (Files.exists(journalFile)) gson.fromJson(readUtf8(journalFile), RecoveryJournal::class.java) else journal }.getOrDefault(journal)
+            return rollback(target, journalFile, activeJournal, destinations, staging, EngineException(EngineError.IO_FAILURE, e.message ?: "I/O failure"), fault, started, id)
         }
     }
 
@@ -214,13 +214,13 @@ class AssetEngine(
             if (!backupRoot.startsWith(control.resolve("backups")) || !Files.isRegularFile(backupRoot.resolve("restore.json"))) {
                 return result(OperationState.FAILED, EngineError.MISSING_RESOURCE, "Restore backup not found", started, operationId)
             }
-            val journal = gson.fromJson(Files.readString(backupRoot.resolve("restore.json")), RecoveryJournal::class.java)
+            val journal = gson.fromJson(readUtf8(backupRoot.resolve("restore.json")), RecoveryJournal::class.java)
             if (journal.operationId != operationId || Path.of(journal.targetRoot).toAbsolutePath().normalize() != target) {
                 return result(OperationState.FAILED, EngineError.RECOVERY_REQUIRED, "Restore metadata mismatch", started, operationId)
             }
             writeJournal(journalFile, journal.copy(phase = "RESTORING"))
             val destinations = journal.touchedPaths.associateWith { safeResourceDestination(target, it) }
-            return rollback(target, journalFile, journal, destinations, control.resolve("staging").resolve(operationId), EngineException(EngineError.RECOVERY_REQUIRED, "User requested restore"), false, started, operationId)
+            return rollback(target, journalFile, journal, destinations, control.resolve("staging").resolve(operationId), EngineException(EngineError.RECOVERY_REQUIRED, "User requested restore"), FailurePoint.NONE, started, operationId)
         } catch (e: Exception) {
             return result(OperationState.RECOVERY_REQUIRED, EngineError.RECOVERY_REQUIRED, e.message ?: "Restore failed", started, operationId)
         } finally { lock.unlock() }
@@ -234,13 +234,13 @@ class AssetEngine(
         try {
             val journalFile = target.resolve(".lunarmod/operation.json")
             if (!Files.exists(journalFile)) return result(OperationState.IDLE, null, "No recovery is needed", started)
-            val journal = gson.fromJson(Files.readString(journalFile), RecoveryJournal::class.java)
+            val journal = gson.fromJson(readUtf8(journalFile), RecoveryJournal::class.java)
             if (Path.of(journal.targetRoot).toAbsolutePath().normalize() != target) return result(OperationState.RECOVERY_REQUIRED, EngineError.RECOVERY_REQUIRED, "Journal target mismatch", started, journal.operationId)
             val backup = Path.of(journal.backupRoot).toAbsolutePath().normalize()
             val expectedBackupRoot = target.resolve(".lunarmod/backups").normalize()
             if (!backup.startsWith(expectedBackupRoot)) return result(OperationState.RECOVERY_REQUIRED, EngineError.RECOVERY_REQUIRED, "Journal backup path is unsafe", started, journal.operationId)
             val destinations = journal.touchedPaths.associateWith { relative -> safeResourceDestination(target, relative) }
-            val failure = rollback(target, journalFile, journal, destinations, target.resolve(".lunarmod/staging/${journal.operationId}"), EngineException(EngineError.RECOVERY_REQUIRED, "Restart recovery"), failRollback, started, journal.operationId)
+            val failure = rollback(target, journalFile, journal, destinations, target.resolve(".lunarmod/staging/${journal.operationId}"), EngineException(EngineError.RECOVERY_REQUIRED, "Restart recovery"), if (failRollback) FailurePoint.FAIL_ROLLBACK else FailurePoint.NONE, started, journal.operationId)
             return failure
         } catch (e: Exception) {
             return result(OperationState.RECOVERY_REQUIRED, EngineError.RECOVERY_REQUIRED, e.message ?: "Recovery failed", started)
@@ -249,24 +249,31 @@ class AssetEngine(
 
     private fun rollback(
         target: Path, journalFile: Path, journal: RecoveryJournal, destinations: Map<String, Path>, staging: Path,
-        cause: EngineException, failRollback: Boolean, started: Long, id: String,
+        cause: EngineException, failurePoint: FailurePoint, started: Long, id: String,
     ): EngineResult {
         transition(OperationState.ROLLING_BACK)
         return try {
             val backup = Path.of(journal.backupRoot).toAbsolutePath().normalize()
             val expectedBackupRoot = target.resolve(".lunarmod/backups").normalize()
             if (!backup.startsWith(expectedBackupRoot)) throw IllegalStateException("Unsafe backup path")
+            var restoredCount = 0
             journal.touchedPaths.forEach { relative ->
                 val destination = destinations[relative] ?: safeResourceDestination(target, relative)
-                if (failRollback) throw IllegalStateException("Injected rollback failure")
+                if (failurePoint == FailurePoint.FAIL_ROLLBACK) throw IllegalStateException("Injected rollback failure")
                 if (relative in journal.originallyPresent) {
                     val saved = backup.resolve(relative).normalize()
                     if (!saved.startsWith(backup) || !Files.isRegularFile(saved)) throw IllegalStateException("Recovery backup missing: $relative")
                     Files.createDirectories(destination.parent)
-                    moveReplace(saved, destination)
+                    val restoreTemp = destination.resolveSibling(".${destination.fileName}.${UUID.randomUUID()}.restore")
+                    try {
+                        Files.copy(saved, restoreTemp, REPLACE_EXISTING)
+                        moveReplace(restoreTemp, destination)
+                    } finally { Files.deleteIfExists(restoreTemp) }
                     val expectedHash = journal.backupHashes[relative] ?: throw IllegalStateException("Recovery checksum missing: $relative")
                     if (sha256(destination) != expectedHash) throw IllegalStateException("Restored data failed checksum: $relative")
                 } else Files.deleteIfExists(destination)
+                restoredCount++
+                if (failurePoint == FailurePoint.FAIL_ROLLBACK_AFTER_FIRST && restoredCount == 1) throw IllegalStateException("Injected partial rollback failure")
             }
             Files.deleteIfExists(journalFile)
             deleteTree(staging)
@@ -423,8 +430,14 @@ class AssetEngine(
     private fun writeJournal(path: Path, journal: RecoveryJournal) {
         Files.createDirectories(path.parent)
         val temp = path.resolveSibling("${path.fileName}.tmp")
-        Files.writeString(temp, gsonPretty.toJson(journal))
+        writeUtf8(temp, gsonPretty.toJson(journal))
         moveReplace(temp, path)
+    }
+
+    private fun readUtf8(path: Path): String = Files.newBufferedReader(path, Charsets.UTF_8).use { it.readText() }
+
+    private fun writeUtf8(path: Path, value: String) {
+        Files.newOutputStream(path).use { it.write(value.toByteArray(Charsets.UTF_8)) }
     }
 
     private fun moveReplace(source: Path, destination: Path) {
