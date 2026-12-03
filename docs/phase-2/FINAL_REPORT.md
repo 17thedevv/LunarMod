@@ -1,8 +1,8 @@
 # LunarMod Phase 2 — báo cáo hoàn tất
 
-Ngày: 03/12/2026  
-Branch: `phase-2/core-product-experience`  
-Baseline: `c2614767a862639b580f821170ce072abb47a888`  
+Ngày: 03/12/2026
+Branch: `phase-2/core-product-experience`
+Baseline: `c2614767a862639b580f821170ce072abb47a888`
 PR: sẽ được tạo sau khi commit và push branch.
 
 ## Kết quả triển khai

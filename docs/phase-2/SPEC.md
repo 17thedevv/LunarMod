@@ -1,7 +1,7 @@
 # Phase 2 — phạm vi và tiêu chí nghiệm thu
 
-Ngày: 03/12/2026  
-Branch: `phase-2/core-product-experience`  
+Ngày: 03/12/2026
+Branch: `phase-2/core-product-experience`
 Baseline: `c2614767a862639b580f821170ce072abb47a888`
 
 ## Mục tiêu
