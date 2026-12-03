@@ -11,6 +11,7 @@ Chạy các lệnh từ thư mục gốc với JDK 21, SDK Platform 36, Build To
 | Android và Compose UI | [XML ứng dụng](../../evidence/phase-1/tests/phase1-android.xml) và [log](../../evidence/phase-1/phase1-android.log), `gradlew :app:connectedDebugAndroidTest`. |
 | Regression Android và JVM | [XML PoC Android](../../evidence/phase-1/tests/phase0-android.xml), [log Android](../../evidence/phase-1/phase0-android.log) và [log JVM](../../evidence/phase-1/phase0-jvm.log). |
 | Sửa chữa review Phase 1 | [Log xác minh cuối](../../evidence/phase-1/review-repairs-checks.log), gồm build, lint, unit, engine JVM, 19 bài Android app/Compose và 3 bài Android Phase 0.1. XML kết quả và báo cáo lint trong cùng thư mục đã được cập nhật. |
+| GitHub Actions sau sửa | [Run push](https://github.com/17thedevv/LunarMod/actions/runs/47062748123) và [run pull request](https://github.com/17thedevv/LunarMod/actions/runs/47062754772), cả hai PASS trên `13b333361a44cd456d9037c28341490931e04723`. |
 | Luồng ngoại tuyến và tiến trình mới | [offline-restart.log](../../evidence/phase-1/offline-restart.log) và [ảnh màn hình](../../evidence/phase-1/screens/). Chạy `python -X utf8 tools/verify_phase1_offline.py` trên `emulator-5554` dành cho kiểm thử, với Thư viện trống. |
 | Phiên bản, quyền và dấu xác minh APK | [apk.txt](../../evidence/phase-1/apk.txt), dùng `aapt dump badging`, `aapt dump permissions` và SHA-256 của APK debug. |
 | Cấu hình GitHub Actions | [android.yml](../../.github/workflows/android.yml). Kết quả chạy từ xa **NOT RUN**. |

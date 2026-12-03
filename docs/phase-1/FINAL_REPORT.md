@@ -46,7 +46,7 @@ Phase 1 đạt 14/14 mục nghiệm thu trong phạm vi ứng dụng độc lậ
 | G09 Regression Phase 0.1 | PASS | [XML JVM và Android PoC](../../evidence/phase-1/tests/). |
 | G10 Kiểm thử ứng dụng mới | PASS | [5 bài JVM và 9 bài Android](../../evidence/phase-1/tests/). |
 | G11 Lint và build cục bộ | PASS | [Log Gradle](../../evidence/phase-1/local-checks.log) và [XML lint](../../evidence/phase-1/lint-results-debug.xml). |
-| G12 Workflow GitHub Actions đã cấu hình | PASS | [Workflow](../../.github/workflows/android.yml) có bước Gradle, phụ thuộc, lint, test và debug APK. Chạy trên GitHub **NOT RUN**. |
+| G12 Workflow GitHub Actions | PASS | [Workflow](../../.github/workflows/android.yml); [push run](https://github.com/17thedevv/LunarMod/actions/runs/47062748123) và [pull-request run](https://github.com/17thedevv/LunarMod/actions/runs/47062754772) đều PASS trên commit `13b333361a44cd456d9037c28341490931e04723`. |
 | G13 Phạm vi ứng dụng độc lập | PASS | [Manifest APK](../../evidence/phase-1/apk.txt) và danh mục đóng gói nội bộ. |
 | G14 Báo cáo và bằng chứng | PASS | Báo cáo này và [chỉ mục tái lập](EVIDENCE_INDEX.md). |
 
@@ -73,6 +73,7 @@ Ngày xác minh 03/12/2026 trên Pixel 8 API 34. Các sửa chữa chỉ tác đ
 - **32/32 JVM:** 6 bài unit test ứng dụng; 26 bài engine, fixture và benchmark Phase 0.
 - **19/19 Android ứng dụng** trên Pixel 8 API 34, gồm kiểm thử repository và Compose UI; **3/3 Android Phase 0.1** trên cùng emulator.
 - `lintDebug`: **0 lỗi, 18 cảnh báo** còn lại về phiên bản dependency/AGP và target API. `assembleDebug`: PASS.
+- GitHub Actions `push` và `pull_request`: PASS trên commit sửa test `13b333361a44cd456d9037c28341490931e04723`; hai lượt chạy đã kiểm tra Gradle, lint, JVM unit và APK.
 - Lệnh, log Gradle và kết quả cuối nằm trong [review-repairs-checks.log](../../evidence/phase-1/review-repairs-checks.log); XML test và lint đã cập nhật trong [evidence/phase-1](../../evidence/phase-1/).
 
 ### Giới hạn còn lại
