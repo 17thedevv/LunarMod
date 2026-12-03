@@ -58,6 +58,7 @@ class LunarViewModelTest {
             model.setCategory("terrain")
             assertEquals("ngoc", saved.get<String>("query"))
             assertEquals("terrain", model.category.value)
+            assertTrue(model.library.first { it != LoadState.Loading } is LoadState.Ready)
         } finally { Dispatchers.resetMain() }
     }
 
