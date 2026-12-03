@@ -7,10 +7,15 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.room.Dao
 import androidx.room.Database
 import androidx.room.Entity
+import androidx.room.Insert
+import androidx.room.Index
 import androidx.room.PrimaryKey
 import androidx.room.Query
 import androidx.room.RoomDatabase
+import androidx.room.Transaction
 import androidx.room.Upsert
+import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
@@ -47,9 +52,86 @@ interface LibraryDao {
     suspend fun delete(id: String)
 }
 
-@Database(entities = [LibraryEntry::class], version = 1, exportSchema = true)
+@Entity(tableName = "skin_selections", indices = [Index("skinId")])
+data class SkinSelectionEntity(
+    @PrimaryKey val heroId: String,
+    val skinId: String,
+    val selectedAtMillis: Long,
+)
+
+@Entity(tableName = "hero_favorites")
+data class HeroFavoriteEntity(
+    @PrimaryKey val heroId: String,
+    val favoritedAtMillis: Long,
+)
+
+@Dao
+interface SkinDao {
+    @Query("SELECT heroId FROM hero_favorites ORDER BY favoritedAtMillis DESC")
+    fun observeFavoriteIds(): Flow<List<String>>
+
+    @Query("SELECT * FROM hero_favorites")
+    suspend fun favorites(): List<HeroFavoriteEntity>
+
+    @Insert(onConflict = androidx.room.OnConflictStrategy.REPLACE)
+    suspend fun saveFavorite(favorite: HeroFavoriteEntity)
+
+    @Query("DELETE FROM hero_favorites WHERE heroId = :heroId")
+    suspend fun deleteFavorite(heroId: String)
+
+    @Query("SELECT * FROM skin_selections ORDER BY selectedAtMillis DESC")
+    fun observeSelections(): Flow<List<SkinSelectionEntity>>
+
+    @Query("SELECT * FROM skin_selections ORDER BY selectedAtMillis DESC")
+    suspend fun selections(): List<SkinSelectionEntity>
+
+    @Query("SELECT * FROM skin_selections WHERE heroId = :heroId")
+    suspend fun selectionForHero(heroId: String): SkinSelectionEntity?
+
+    @Query("SELECT * FROM skin_selections WHERE skinId = :skinId")
+    suspend fun selectionForSkin(skinId: String): SkinSelectionEntity?
+
+    @Upsert suspend fun saveSelection(selection: SkinSelectionEntity)
+
+    @Query("DELETE FROM skin_selections WHERE heroId = :heroId")
+    suspend fun deleteSelectionForHero(heroId: String)
+
+    @Query("DELETE FROM skin_selections WHERE skinId = :skinId")
+    suspend fun deleteSelectionForSkin(skinId: String)
+
+    @Query("DELETE FROM skin_selections")
+    suspend fun clearSelections()
+
+    @Transaction
+    suspend fun applyPack(selections: List<SkinSelectionEntity>) {
+        val heroIds = selections.map { it.heroId }.distinct()
+        heroIds.forEach { deleteSelectionForHero(it) }
+        selections.forEach { saveSelection(it) }
+    }
+
+    @Transaction
+    suspend fun undoIfHeroEmpty(selection: SkinSelectionEntity): Boolean {
+        if (selectionForHero(selection.heroId) != null) return false
+        saveSelection(selection)
+        return true
+    }
+}
+
+@Database(entities = [LibraryEntry::class, SkinSelectionEntity::class, HeroFavoriteEntity::class], version = 2, exportSchema = true)
 abstract class LunarDatabase : RoomDatabase() {
     abstract fun library(): LibraryDao
+    abstract fun skins(): SkinDao
+
+    companion object {
+        /** Adds independent Phase 2 tables and leaves every Phase 1 library row untouched. */
+        val MIGRATION_1_2 = object : Migration(1, 2) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("CREATE TABLE IF NOT EXISTS `skin_selections` (`heroId` TEXT NOT NULL, `skinId` TEXT NOT NULL, `selectedAtMillis` INTEGER NOT NULL, PRIMARY KEY(`heroId`))")
+                db.execSQL("CREATE INDEX IF NOT EXISTS `index_skin_selections_skinId` ON `skin_selections` (`skinId`)")
+                db.execSQL("CREATE TABLE IF NOT EXISTS `hero_favorites` (`heroId` TEXT NOT NULL, `favoritedAtMillis` INTEGER NOT NULL, PRIMARY KEY(`heroId`))")
+            }
+        }
+    }
 }
 
 class SettingsRepository(private val store: DataStore<Preferences>) {

@@ -97,6 +97,31 @@ class RepositoryTest {
         }
     }
 
+    @Test fun everyBundledPhase2SkinPackageIsVerifiedInLunarModStorageAndRestorable() = runBlocking {
+        val catalog = HeroCatalogRepository { app.assets.open("phase2/heroes.json").reader() }.load()
+        val packagedSkins = catalog.skins.filter { it.hasLocalPackage }
+        assertEquals(9, packagedSkins.size)
+        val repo = repository()
+        for (skin in packagedSkins) {
+            val hero = catalog.hero(skin.heroId)!!
+            val resource = skin.asResourceItem(hero)
+            assertNull("${skin.id} install", repo.install(resource))
+            val targetPng = File(files, "${skin.id}/target/resources/preview.png")
+            assertTrue("${skin.id} is installed in the app-owned target", targetPng.isFile)
+            val installed = database.library().find(skin.id)!!
+            assertEquals(InstallStatus.INSTALLED, installed.status)
+            assertNull("${skin.id} verification", repo.check())
+            assertEquals(InstallStatus.INSTALLED, database.library().find(skin.id)?.status)
+            val operationId = installed.operationId!!
+            assertTrue(File(files, "${skin.id}/target/.lunarmod/backups/$operationId/restore.json").isFile)
+            assertNull("${skin.id} restore", repo.restore(skin.id))
+            assertFalse(targetPng.exists())
+            assertEquals(InstallStatus.IMPORTED, database.library().find(skin.id)?.status)
+            assertTrue(File(files, "${skin.id}/target/.lunarmod/backups").listFiles().orEmpty().isEmpty())
+            assertNull(repo.remove(skin.id))
+        }
+    }
+
     @Test fun startupReconcilesAnEngineCommitBeforeTheRoomCommit() = runBlocking {
         val stages = mutableListOf<OperationState>()
         val repo = repository(engineFactory = { publish ->
@@ -303,6 +328,20 @@ class RepositoryTest {
         assertFalse(File(files, item.id).exists())
 
         assertNull(repository().check())
+        assertNull(database.library().find(item.id))
+    }
+
+    @Test fun interruptedRemovalRecoveryReturnsAnExplicitRemovalReconciledOutcome() = runBlocking {
+        val repo = repository()
+        assertNull(repo.install(item))
+        assertNull(repo.restore(item.id))
+        val interrupted = repository(afterRemovalDelete = { throw IOException("Simulated interruption after file removal") })
+        assertEquals(EngineError.IO_FAILURE, interrupted.remove(item.id))
+        assertEquals(InstallStatus.REMOVING, database.library().find(item.id)?.status)
+
+        val recovered = repository().recoverDetailed(item.id)
+        assertNull(recovered.error)
+        assertEquals(AssetRecoveryOutcome.REMOVAL_RECONCILED, recovered.outcome)
         assertNull(database.library().find(item.id))
     }
 

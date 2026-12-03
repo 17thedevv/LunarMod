@@ -1,0 +1,457 @@
+{
+  "roles": [
+    {
+      "id": "fighter",
+      "name": "Đấu sĩ"
+    },
+    {
+      "id": "jungle",
+      "name": "Đi rừng"
+    },
+    {
+      "id": "mage",
+      "name": "Pháp sư"
+    },
+    {
+      "id": "marksman",
+      "name": "Xạ thủ"
+    },
+    {
+      "id": "support",
+      "name": "Trợ thủ"
+    },
+    {
+      "id": "tank",
+      "name": "Đỡ đòn"
+    }
+  ],
+  "heroes": [
+    {
+      "id": "hao-lam",
+      "displayName": "Hạo Lam",
+      "roleId": "marksman",
+      "portraitReference": "phase2/hero-portraits.png",
+      "portraitCell": 0,
+      "searchAliases": [
+        "Hao Lam",
+        "HaoLam",
+        "Phong tiễn"
+      ]
+    },
+    {
+      "id": "ky-son",
+      "displayName": "Kỳ Sơn",
+      "roleId": "tank",
+      "portraitReference": "phase2/hero-portraits.png",
+      "portraitCell": 1,
+      "searchAliases": [
+        "Ky Son",
+        "Cu son"
+      ]
+    },
+    {
+      "id": "tich-duong",
+      "displayName": "Tịch Dương",
+      "roleId": "jungle",
+      "portraitReference": "phase2/hero-portraits.png",
+      "portraitCell": 2,
+      "searchAliases": [
+        "Tich Duong",
+        "Bong kiem"
+      ]
+    },
+    {
+      "id": "lam-thu",
+      "displayName": "Lam Thư",
+      "roleId": "mage",
+      "portraitReference": "phase2/hero-portraits.png",
+      "portraitCell": 3,
+      "searchAliases": [
+        "Lam Thu",
+        "Tinh van"
+      ]
+    },
+    {
+      "id": "moc-chi",
+      "displayName": "Mộc Chi",
+      "roleId": "support",
+      "portraitReference": "phase2/hero-portraits.png",
+      "portraitCell": 4,
+      "searchAliases": [
+        "Moc Chi",
+        "Vuon suong"
+      ]
+    },
+    {
+      "id": "van-hao",
+      "displayName": "Vân Hạo",
+      "roleId": "fighter",
+      "portraitReference": "phase2/hero-portraits.png",
+      "portraitCell": 5,
+      "searchAliases": [
+        "Van Hao",
+        "Thiet trieu"
+      ]
+    }
+  ],
+  "skins": [
+    {
+      "id": "hao-lam-gio-rang",
+      "heroId": "hao-lam",
+      "displayName": "Gió Rạng",
+      "tier": "Mẫu thường",
+      "previewReference": "phase2/hero-skin-variants.png",
+      "previewCell": 0,
+      "packageReference": "packages/phase2/hao-lam-gio-rang.lmpkg",
+      "version": "1.0.0",
+      "packageSize": 856827,
+      "addedOn": "2026-11-18",
+      "provenance": "LunarMod project via OpenAI ImageGen",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "hao-lam-vet-lam",
+      "heroId": "hao-lam",
+      "displayName": "Vệt Lam",
+      "tier": "Mẫu đặc biệt",
+      "previewReference": "phase2/hero-skin-variants.png",
+      "previewCell": 1,
+      "packageReference": "packages/phase2/hao-lam-vet-lam.lmpkg",
+      "version": "1.0.0",
+      "packageSize": 819097,
+      "addedOn": "2026-11-21",
+      "provenance": "LunarMod project via OpenAI ImageGen",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "hao-lam-binh-minh",
+      "heroId": "hao-lam",
+      "displayName": "Bình Minh",
+      "tier": "Mẫu đặc biệt",
+      "previewReference": "phase2/hero-skin-variants.png",
+      "previewCell": 2,
+      "packageReference": "packages/phase2/hao-lam-binh-minh.lmpkg",
+      "version": "1.0.0",
+      "packageSize": 860985,
+      "addedOn": "2026-11-24",
+      "provenance": "LunarMod project via OpenAI ImageGen",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "hao-lam-dem-rung",
+      "heroId": "hao-lam",
+      "displayName": "Đêm Rừng",
+      "tier": "Mẫu giới hạn",
+      "previewReference": "phase2/hero-skin-variants.png",
+      "previewCell": 3,
+      "packageReference": "packages/phase2/hao-lam-dem-rung.lmpkg",
+      "version": "1.0.0",
+      "packageSize": 810844,
+      "addedOn": "2026-11-29",
+      "provenance": "LunarMod project via OpenAI ImageGen",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ky-son-cu-thach",
+      "heroId": "ky-son",
+      "displayName": "Cự Thạch",
+      "tier": "Mẫu thường",
+      "previewReference": "phase2/hero-portraits.png",
+      "previewCell": 1,
+      "packageReference": "packages/phase2/ky-son-cu-thach.lmpkg",
+      "version": "1.0.0",
+      "packageSize": 581733,
+      "addedOn": "2026-11-10",
+      "provenance": "LunarMod project via OpenAI ImageGen",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ky-son-thanh-dong",
+      "heroId": "ky-son",
+      "displayName": "Thành Đồng",
+      "tier": "Mẫu đặc biệt",
+      "previewReference": "phase2/hero-portraits.png",
+      "previewCell": 1,
+      "packageReference": null,
+      "version": null,
+      "packageSize": null,
+      "addedOn": "2026-11-11",
+      "provenance": "LunarMod project via OpenAI ImageGen",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ky-son-tram-son",
+      "heroId": "ky-son",
+      "displayName": "Trầm Sơn",
+      "tier": "Mẫu giới hạn",
+      "previewReference": "phase2/hero-portraits.png",
+      "previewCell": 1,
+      "packageReference": null,
+      "version": null,
+      "packageSize": null,
+      "addedOn": "2026-11-12",
+      "provenance": "LunarMod project via OpenAI ImageGen",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ky-son-son-khoi",
+      "heroId": "ky-son",
+      "displayName": "Sơn Khôi",
+      "tier": "Mẫu đặc biệt",
+      "previewReference": "phase2/hero-portraits.png",
+      "previewCell": 1,
+      "packageReference": null,
+      "version": null,
+      "packageSize": null,
+      "addedOn": "2026-11-13",
+      "provenance": "LunarMod project via OpenAI ImageGen",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "tich-duong-ho-phach",
+      "heroId": "tich-duong",
+      "displayName": "Hổ Phách",
+      "tier": "Mẫu thường",
+      "previewReference": "phase2/hero-portraits.png",
+      "previewCell": 2,
+      "packageReference": "packages/phase2/tich-duong-ho-phach.lmpkg",
+      "version": "1.0.0",
+      "packageSize": 553807,
+      "addedOn": "2026-11-15",
+      "provenance": "LunarMod project via OpenAI ImageGen",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "tich-duong-bach-nguyet",
+      "heroId": "tich-duong",
+      "displayName": "Bạch Nguyệt",
+      "tier": "Mẫu đặc biệt",
+      "previewReference": "phase2/hero-portraits.png",
+      "previewCell": 2,
+      "packageReference": null,
+      "version": null,
+      "packageSize": null,
+      "addedOn": "2026-11-16",
+      "provenance": "LunarMod project via OpenAI ImageGen",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "tich-duong-hac-dieu",
+      "heroId": "tich-duong",
+      "displayName": "Hắc Điểu",
+      "tier": "Mẫu giới hạn",
+      "previewReference": "phase2/hero-portraits.png",
+      "previewCell": 2,
+      "packageReference": null,
+      "version": null,
+      "packageSize": null,
+      "addedOn": "2026-11-17",
+      "provenance": "LunarMod project via OpenAI ImageGen",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "tich-duong-thanh-phong",
+      "heroId": "tich-duong",
+      "displayName": "Thanh Phong",
+      "tier": "Mẫu đặc biệt",
+      "previewReference": "phase2/hero-portraits.png",
+      "previewCell": 2,
+      "packageReference": null,
+      "version": null,
+      "packageSize": null,
+      "addedOn": "2026-11-18",
+      "provenance": "LunarMod project via OpenAI ImageGen",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "lam-thu-nguyet-minh",
+      "heroId": "lam-thu",
+      "displayName": "Nguyệt Minh",
+      "tier": "Mẫu thường",
+      "previewReference": "phase2/hero-portraits.png",
+      "previewCell": 3,
+      "packageReference": "packages/phase2/lam-thu-nguyet-minh.lmpkg",
+      "version": "1.0.0",
+      "packageSize": 622988,
+      "addedOn": "2026-11-20",
+      "provenance": "LunarMod project via OpenAI ImageGen",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "lam-thu-tinh-ha",
+      "heroId": "lam-thu",
+      "displayName": "Tinh Hà",
+      "tier": "Mẫu đặc biệt",
+      "previewReference": "phase2/hero-portraits.png",
+      "previewCell": 3,
+      "packageReference": null,
+      "version": null,
+      "packageSize": null,
+      "addedOn": "2026-11-21",
+      "provenance": "LunarMod project via OpenAI ImageGen",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "lam-thu-hai-dang",
+      "heroId": "lam-thu",
+      "displayName": "Hải Đăng",
+      "tier": "Mẫu giới hạn",
+      "previewReference": "phase2/hero-portraits.png",
+      "previewCell": 3,
+      "packageReference": null,
+      "version": null,
+      "packageSize": null,
+      "addedOn": "2026-11-22",
+      "provenance": "LunarMod project via OpenAI ImageGen",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "lam-thu-luu-quang",
+      "heroId": "lam-thu",
+      "displayName": "Lưu Quang",
+      "tier": "Mẫu đặc biệt",
+      "previewReference": "phase2/hero-portraits.png",
+      "previewCell": 3,
+      "packageReference": null,
+      "version": null,
+      "packageSize": null,
+      "addedOn": "2026-11-23",
+      "provenance": "LunarMod project via OpenAI ImageGen",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "moc-chi-vuon-suong",
+      "heroId": "moc-chi",
+      "displayName": "Vườn Sương",
+      "tier": "Mẫu thường",
+      "previewReference": "phase2/hero-portraits.png",
+      "previewCell": 4,
+      "packageReference": "packages/phase2/moc-chi-vuon-suong.lmpkg",
+      "version": "1.0.0",
+      "packageSize": 592885,
+      "addedOn": "2026-11-25",
+      "provenance": "LunarMod project via OpenAI ImageGen",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "moc-chi-thao-moc",
+      "heroId": "moc-chi",
+      "displayName": "Thảo Mộc",
+      "tier": "Mẫu đặc biệt",
+      "previewReference": "phase2/hero-portraits.png",
+      "previewCell": 4,
+      "packageReference": null,
+      "version": null,
+      "packageSize": null,
+      "addedOn": "2026-11-26",
+      "provenance": "LunarMod project via OpenAI ImageGen",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "moc-chi-truc-xanh",
+      "heroId": "moc-chi",
+      "displayName": "Trúc Xanh",
+      "tier": "Mẫu giới hạn",
+      "previewReference": "phase2/hero-portraits.png",
+      "previewCell": 4,
+      "packageReference": null,
+      "version": null,
+      "packageSize": null,
+      "addedOn": "2026-11-27",
+      "provenance": "LunarMod project via OpenAI ImageGen",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "moc-chi-moc-vu",
+      "heroId": "moc-chi",
+      "displayName": "Mộc Vũ",
+      "tier": "Mẫu đặc biệt",
+      "previewReference": "phase2/hero-portraits.png",
+      "previewCell": 4,
+      "packageReference": null,
+      "version": null,
+      "packageSize": null,
+      "addedOn": "2026-11-28",
+      "provenance": "LunarMod project via OpenAI ImageGen",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "van-hao-thiet-trieu",
+      "heroId": "van-hao",
+      "displayName": "Thiết Triều",
+      "tier": "Mẫu thường",
+      "previewReference": "phase2/hero-portraits.png",
+      "previewCell": 5,
+      "packageReference": "packages/phase2/van-hao-thiet-trieu.lmpkg",
+      "version": "1.0.0",
+      "packageSize": 571304,
+      "addedOn": "2026-11-27",
+      "provenance": "LunarMod project via OpenAI ImageGen",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "van-hao-bao-sa",
+      "heroId": "van-hao",
+      "displayName": "Bão Sa",
+      "tier": "Mẫu đặc biệt",
+      "previewReference": "phase2/hero-portraits.png",
+      "previewCell": 5,
+      "packageReference": null,
+      "version": null,
+      "packageSize": null,
+      "addedOn": "2026-11-28",
+      "provenance": "LunarMod project via OpenAI ImageGen",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "van-hao-hac-thep",
+      "heroId": "van-hao",
+      "displayName": "Hắc Thép",
+      "tier": "Mẫu giới hạn",
+      "previewReference": "phase2/hero-portraits.png",
+      "previewCell": 5,
+      "packageReference": null,
+      "version": null,
+      "packageSize": null,
+      "addedOn": "2026-11-29",
+      "provenance": "LunarMod project via OpenAI ImageGen",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "van-hao-thien-thach",
+      "heroId": "van-hao",
+      "displayName": "Thiên Thạch",
+      "tier": "Mẫu đặc biệt",
+      "previewReference": "phase2/hero-portraits.png",
+      "previewCell": 5,
+      "packageReference": null,
+      "version": null,
+      "packageSize": null,
+      "addedOn": "2026-11-30",
+      "provenance": "LunarMod project via OpenAI ImageGen",
+      "license": "CC0-1.0"
+    }
+  ],
+  "packs": [
+    {
+      "id": "winds-and-stone",
+      "name": "Gió và đá",
+      "description": "Ba lựa chọn mẫu cho tướng ở ba vai trò khác nhau.",
+      "skinIds": [
+        "hao-lam-gio-rang",
+        "ky-son-cu-thach",
+        "lam-thu-nguyet-minh"
+      ]
+    },
+    {
+      "id": "forest-and-tide",
+      "name": "Rừng và triều",
+      "description": "Ba lựa chọn mẫu do LunarMod tạo, có thể chọn cùng lúc.",
+      "skinIds": [
+        "tich-duong-ho-phach",
+        "moc-chi-vuon-suong",
+        "van-hao-thiet-trieu"
+      ]
+    }
+  ]
+}

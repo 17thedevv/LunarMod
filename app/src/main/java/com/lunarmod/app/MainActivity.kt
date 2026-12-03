@@ -24,7 +24,10 @@ class MainActivity : ComponentActivity() {
         val app = application as LunarModApplication
         val factory = viewModelFactory {
             initializer {
-                LunarViewModel(app.catalogRepository, app.assetRepository, app.settingsRepository, createSavedStateHandle())
+                LunarViewModel(
+                    app.catalogRepository, app.heroCatalogRepository, app.assetRepository,
+                    app.skinRepository, app.settingsRepository, createSavedStateHandle(),
+                )
             }
         }
         setContent {
