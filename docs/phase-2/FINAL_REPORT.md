@@ -41,7 +41,7 @@ Build cuối được xác nhận bằng `:app:testDebugUnitTest :app:lintDebug 
 | P2-R1 — Xóa lựa chọn nguyên tử | **FIXED** | `SkinDao.removeSelectionForSkin()` đọc và xóa trong Room transaction; câu lệnh xóa còn kiểm tra đồng thời `heroId` và `skinId`. Regression test chạy 60 lượt remove/replace cạnh tranh trên Room in-memory và luôn giữ lựa chọn mới. |
 | P2-R2 — Trạng thái persistent tường minh | **FIXED** | Favorites và selections phát `Loading`/`Ready`/`Error`, có retry; ViewModel chặn thay/xóa khi chưa `Ready`. UI hiển thị lỗi và không cho Skin Pack bỏ qua xác nhận thay thế. Có JVM và Compose regression tests cho lỗi đọc, retry, nút bị khóa và danh sách lỗi không hiện như rỗng. |
 | P2-R3 — Toggle yêu thích nguyên tử | **FIXED** | `SkinDao.toggleFavorite()` chạy trong Room transaction. Regression instrumentation kiểm tra 30 cặp toggle đồng thời và một nhóm 20 toggle nhanh trên Room in-memory. |
-| P2-R4 — Android API 26 | **BLOCKED** | Không có API 26 AVD hoặc system image để chạy instrumentation. API 34 tests chạy đầy đủ: 32 app/Compose và 3 Storage PoC. Chi tiết môi trường trong `evidence/phase-2/tests/verification-summary.txt`. |
+| P2-R4 — Android API 26 | **BLOCKED** | Không có API 26 AVD hoặc system image để chạy instrumentation. API 34 tests chạy đầy đủ: 33 app/Compose và 3 Storage PoC. Chi tiết môi trường trong `evidence/phase-2/tests/verification-summary.txt`. |
 | P2-R5 — Phân loại lint | **BLOCKED** đối với target API; **FIXED** với cảnh báo có thể xử lý | Đã sửa plural và dọn resource mồ côi (10 cảnh báo). Còn 17 cảnh báo: targetSdk 36 so với mức lint gợi ý 37; AGP 1; dependency 8; phiên bản thư viện 7. Không nâng dependency hàng loạt. Target 37 cần quyết định và kiểm thử tương thích có chủ đích; không đổi target chỉ để làm sạch lint. XML/TXT lint là báo cáo đầy đủ. |
 
 Storage PoC instrumentation chạy cả gói synthetic 10/50/100 MiB trên emulator API 34; kết quả mới nằm trong `evidence/phase-2/tests/android-storage-benchmark-api34.log`. Mọi test suite được tổng hợp trong `evidence/phase-2/tests/verification-summary.txt`.
@@ -55,6 +55,7 @@ Storage PoC instrumentation chạy cả gói synthetic 10/50/100 MiB trên emula
 - CI GitHub Actions được theo dõi trên [PR #2](https://github.com/17thedevv/LunarMod/pull/2); trạng thái của HEAD mới nhất được báo riêng sau lần kiểm tra cuối.
 
 ## Tài liệu và bằng chứng
+
 
 - Phạm vi/acceptance: [SPEC.md](SPEC.md)
 - Bằng chứng: [EVIDENCE_INDEX.md](EVIDENCE_INDEX.md)
