@@ -37,6 +37,7 @@ Kích thước logic 393dp được tạo bằng 1032 px ở 420 dpi; 320dp bằ
 ## Build và lint
 
 - `evidence/phase-2/tests/phase2-review-app-verification.log` — `testDebugUnitTest`, `lintDebug`, `assembleDebug`, `assembleRelease`.
+- `evidence/phase-2/tests/phase2-review-app-unit-verification.log` — JVM unit test rerun after fixing the CI load-state assertion.
 - `evidence/phase-2/tests/lint-results-debug.xml` và `.txt` — 0 lỗi, 17 cảnh báo còn lại.
 - `app/build/outputs/apk/debug/app-debug.apk` và `app/build/outputs/apk/release/app-release-unsigned.apk` là artifact build cục bộ (không commit APK).
 

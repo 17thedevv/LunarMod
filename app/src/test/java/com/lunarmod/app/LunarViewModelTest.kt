@@ -72,7 +72,8 @@ class LunarViewModelTest {
             assertEquals("ngoc", saved.get<String>("query"))
             assertEquals("terrain", model.category.value)
             assertTrue(model.library.first { it != LoadState.Loading } is LoadState.Ready)
-            assertEquals(24, (model.heroCatalog.value as LoadState.Ready).data.skins.size)
+            val loadedHeroCatalog = model.heroCatalog.first { it is LoadState.Ready } as LoadState.Ready
+            assertEquals(24, loadedHeroCatalog.data.skins.size)
         } finally { viewModel?.let(::clearViewModel); Dispatchers.resetMain() }
     }
 

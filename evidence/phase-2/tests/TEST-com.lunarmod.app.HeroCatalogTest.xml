@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.lunarmod.app.HeroCatalogTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-03T18:20:58.105Z" hostname="LAPTOP-A0OPEDNL" time="0.057">
+<testsuite name="com.lunarmod.app.HeroCatalogTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-03T18:36:19.079Z" hostname="LAPTOP-A0OPEDNL" time="0.067">
   <properties/>
-  <testcase name="catalogHasSixRolesSixHeroesTwentyFourSkinsAndValidPackComposition" classname="com.lunarmod.app.HeroCatalogTest" time="0.018"/>
+  <testcase name="catalogHasSixRolesSixHeroesTwentyFourSkinsAndValidPackComposition" classname="com.lunarmod.app.HeroCatalogTest" time="0.026"/>
   <testcase name="malformedUnknownArtworkAndPackReferencesFailClosed" classname="com.lunarmod.app.HeroCatalogTest" time="0.005"/>
   <testcase name="recentSkinsUseBundledCatalogDatesAndAllPackagesHaveProvenanceAndCorrectSizes" classname="com.lunarmod.app.HeroCatalogTest" time="0.009"/>
-  <testcase name="roleAndFavoriteFiltersComposeWithSearch" classname="com.lunarmod.app.HeroCatalogTest" time="0.014"/>
-  <testcase name="searchIgnoresVietnameseAccentsAndMatchesAliasesAndSkinNames" classname="com.lunarmod.app.HeroCatalogTest" time="0.01"/>
+  <testcase name="roleAndFavoriteFiltersComposeWithSearch" classname="com.lunarmod.app.HeroCatalogTest" time="0.017"/>
+  <testcase name="searchIgnoresVietnameseAccentsAndMatchesAliasesAndSkinNames" classname="com.lunarmod.app.HeroCatalogTest" time="0.009"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

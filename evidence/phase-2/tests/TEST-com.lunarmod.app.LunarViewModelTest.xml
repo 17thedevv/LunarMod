@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.lunarmod.app.LunarViewModelTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-03T18:20:58.172Z" hostname="LAPTOP-A0OPEDNL" time="0.246">
+<testsuite name="com.lunarmod.app.LunarViewModelTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-03T18:36:19.155Z" hostname="LAPTOP-A0OPEDNL" time="0.261">
   <properties/>
   <testcase name="recoveryNoticesDistinguishReconciliationRestorationFailureAndRequiredRecovery" classname="com.lunarmod.app.LunarViewModelTest" time="0.016"/>
-  <testcase name="skinPersistenceErrorsRemainExplicitBlockMutationsAndCanBeRetried" classname="com.lunarmod.app.LunarViewModelTest" time="0.159"/>
-  <testcase name="stateStartsLoadingThenSupportsRetryAndSavedSearch" classname="com.lunarmod.app.LunarViewModelTest" time="0.039"/>
-  <testcase name="roomFlowCanBeRetriedAfterAnUpstreamException" classname="com.lunarmod.app.LunarViewModelTest" time="0.032"/>
+  <testcase name="skinPersistenceErrorsRemainExplicitBlockMutationsAndCanBeRetried" classname="com.lunarmod.app.LunarViewModelTest" time="0.162"/>
+  <testcase name="stateStartsLoadingThenSupportsRetryAndSavedSearch" classname="com.lunarmod.app.LunarViewModelTest" time="0.055"/>
+  <testcase name="roomFlowCanBeRetriedAfterAnUpstreamException" classname="com.lunarmod.app.LunarViewModelTest" time="0.028"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>
