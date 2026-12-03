@@ -1,0 +1,147 @@
+{
+  "categories": [
+    {
+      "id": "orbit",
+      "name": "Quỹ đạo"
+    },
+    {
+      "id": "terrain",
+      "name": "Địa hình"
+    },
+    {
+      "id": "signal",
+      "name": "Tín hiệu"
+    }
+  ],
+  "items": [
+    {
+      "id": "violet-orbit",
+      "name": "Quỹ đạo Tím",
+      "categoryId": "orbit",
+      "description": "Một vành sáng tím bao quanh mặt trăng tối.",
+      "previewReference": "art/violet-orbit.webp",
+      "license": "CC0-1.0",
+      "provenance": "LunarMod",
+      "featured": true,
+      "packageReference": "packages/violet-orbit.lmpkg",
+      "packageSize": 13646,
+      "packageVersion": "1.0.0"
+    },
+    {
+      "id": "jade-ridge",
+      "name": "Sườn Ngọc",
+      "categoryId": "terrain",
+      "description": "Các lớp núi xanh ngọc chìm trong màn đêm.",
+      "previewReference": "art/jade-ridge.webp",
+      "license": "CC0-1.0",
+      "provenance": "LunarMod",
+      "featured": true,
+      "packageReference": "packages/jade-ridge.lmpkg",
+      "packageSize": 17164,
+      "packageVersion": "1.0.0"
+    },
+    {
+      "id": "ember-signal",
+      "name": "Tín hiệu Hổ Phách",
+      "categoryId": "signal",
+      "description": "Các đường sóng màu hổ phách đi qua vùng tối.",
+      "previewReference": "art/ember-signal.webp",
+      "license": "CC0-1.0",
+      "provenance": "LunarMod",
+      "featured": true,
+      "packageReference": "packages/ember-signal.lmpkg",
+      "packageSize": 41989,
+      "packageVersion": "1.0.0"
+    },
+    {
+      "id": "blue-eclipse",
+      "name": "Nhật thực Lam",
+      "categoryId": "orbit",
+      "description": "Vệt sáng lam lộ ra quanh đường chân trời.",
+      "previewReference": "art/blue-eclipse.webp",
+      "license": "CC0-1.0",
+      "provenance": "LunarMod",
+      "featured": false
+    },
+    {
+      "id": "salt-dunes",
+      "name": "Đồi Muối",
+      "categoryId": "terrain",
+      "description": "Đường đồi sáng bạc nối nhau dưới bầu trời tím.",
+      "previewReference": "art/salt-dunes.webp",
+      "license": "CC0-1.0",
+      "provenance": "LunarMod",
+      "featured": false
+    },
+    {
+      "id": "rose-pulse",
+      "name": "Nhịp Hồng",
+      "categoryId": "signal",
+      "description": "Xung sáng màu hồng lan trên những lớp sóng mảnh.",
+      "previewReference": "art/rose-pulse.webp",
+      "license": "CC0-1.0",
+      "provenance": "LunarMod",
+      "featured": false
+    },
+    {
+      "id": "copper-moon",
+      "name": "Trăng Đồng",
+      "categoryId": "orbit",
+      "description": "Ánh đồng ấm làm nổi đường viền của một vệ tinh.",
+      "previewReference": "art/copper-moon.webp",
+      "license": "CC0-1.0",
+      "provenance": "LunarMod",
+      "featured": false
+    },
+    {
+      "id": "indigo-basin",
+      "name": "Lòng Chảo Chàm",
+      "categoryId": "terrain",
+      "description": "Các đỉnh núi chàm bao quanh một thung lũng sâu.",
+      "previewReference": "art/indigo-basin.webp",
+      "license": "CC0-1.0",
+      "provenance": "LunarMod",
+      "featured": false
+    },
+    {
+      "id": "silver-wave",
+      "name": "Sóng Bạc",
+      "categoryId": "signal",
+      "description": "Các dải sáng bạc cắt qua nền xanh đen.",
+      "previewReference": "art/silver-wave.webp",
+      "license": "CC0-1.0",
+      "provenance": "LunarMod",
+      "featured": false
+    },
+    {
+      "id": "mint-transit",
+      "name": "Vệt Sao Bạc Hà",
+      "categoryId": "orbit",
+      "description": "Quỹ đạo xanh nhạt cắt qua một trường sao thưa.",
+      "previewReference": "art/mint-transit.webp",
+      "license": "CC0-1.0",
+      "provenance": "LunarMod",
+      "featured": false
+    },
+    {
+      "id": "crimson-ravine",
+      "name": "Khe Đỏ",
+      "categoryId": "terrain",
+      "description": "Các sườn núi đỏ trầm xếp tầng về phía xa.",
+      "previewReference": "art/crimson-ravine.webp",
+      "license": "CC0-1.0",
+      "provenance": "LunarMod",
+      "featured": false
+    },
+    {
+      "id": "lilac-echo",
+      "name": "Vọng Tử Đinh Hương",
+      "categoryId": "signal",
+      "description": "Các đường cong tím nhạt lặp lại như tiếng vọng.",
+      "previewReference": "art/lilac-echo.webp",
+      "license": "CC0-1.0",
+      "provenance": "LunarMod",
+      "featured": false
+    }
+  ]
+}
