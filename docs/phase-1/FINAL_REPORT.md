@@ -57,3 +57,24 @@ API 26 chỉ là cấu hình minSdk. Thiết bị vật lý, API khác, độ b�
 Quyền truy cập và tích hợp Liên Quân Mobile, quyền phân phối tài nguyên trò chơi, phê duyệt Google Play và điều kiện quảng cáo vẫn đang mở. Các giới hạn đã được ghi trong [báo cáo Phase 0.1](../phase-0/PHASE_0_1_REVIEW.md). Bước đề xuất sau duyệt là kiểm thử nền tảng độc lập trên thiết bị thật và API 26, rồi đo phục hồi khi hệ điều hành kết thúc ứng dụng giữa giao dịch.
 
 Commit nền tảng `b820490`. Commit ứng dụng và kiểm thử `ed69423`. Commit workflow `bb764a7`. Hồ sơ nghiệm thu được lưu trong commit tài liệu trên nhánh cục bộ.
+
+## Sửa chữa theo review Phase 1
+
+Ngày xác minh 03/12/2026 trên Pixel 8 API 34. Các sửa chữa chỉ tác động đến thư viện cục bộ của LunarMod và tài nguyên tổng hợp.
+
+- **R1-01 — Vòng đời backup:** sau khi Room đã lưu trạng thái cuối, repository dọn backup không còn được tham chiếu. Backup của thao tác đang cài hoặc cần phục hồi vẫn được giữ. Sáu vòng cài/khôi phục liên tiếp xác nhận mỗi lần cài chỉ giữ một backup đang hoạt động và sau khôi phục không còn backup cũ.
+- **R1-02 — Tệp mồ côi:** Room ghi ý định `INSTALLING` trước khi `prepare()` tạo tệp. Khi khởi động, gói tạm trong cache và thư mục không có Room record/journal/restore marker được dọn; journal hoặc restore marker không được xóa mà được đưa thành mục cần phục hồi. Trạng thái `REMOVING` được lưu trước khi xóa tệp, để lần mở kế tiếp tiếp tục hoàn tất xóa. Đã chèn lỗi tại các ranh giới sau prepare và trước/sau xóa tệp.
+- **R1-03 — Toàn vẹn trạng thái:** trước khi hiện thư viện, app kiểm tra từng gói đã cài trên dispatcher I/O. Tài nguyên thiếu hoặc sai hash chuyển sang trạng thái cần phục hồi, ảnh cài không còn được hiển thị như đã xác minh và backup vẫn được giữ để khôi phục bản gốc. Kiểm thử xác nhận cả trường hợp thiếu và hỏng; việc kiểm tra không chạy trên main thread.
+- **R1-04 — Phản hồi phục hồi:** thông báo riêng cho đối soát cài đặt đã hoàn tất, khôi phục tài nguyên gốc, phục hồi thất bại và phục hồi vẫn cần xử lý. Marker `recovery.json` được ghi sau khi xác minh bản gốc và trước khi xóa journal, giúp Room hoàn tất đối soát nếu tiến trình dừng ở ranh giới này.
+- **Backup API cũ:** thêm `fullBackupContent` loại trừ `files` và `database`, đồng nhất với chính sách `dataExtractionRules`. Cảnh báo `DataExtractionRules` đã hết mà không nâng phiên bản dependency.
+
+### Xác minh sau sửa
+
+- **32/32 JVM:** 6 bài unit test ứng dụng; 26 bài engine, fixture và benchmark Phase 0.
+- **19/19 Android ứng dụng** trên Pixel 8 API 34, gồm kiểm thử repository và Compose UI; **3/3 Android Phase 0.1** trên cùng emulator.
+- `lintDebug`: **0 lỗi, 18 cảnh báo** còn lại về phiên bản dependency/AGP và target API. `assembleDebug`: PASS.
+- Lệnh, log Gradle và kết quả cuối nằm trong [review-repairs-checks.log](../../evidence/phase-1/review-repairs-checks.log); XML test và lint đã cập nhật trong [evidence/phase-1](../../evidence/phase-1/).
+
+### Giới hạn còn lại
+
+Kiểm tra toàn vẹn đọc và hash toàn bộ tài nguyên đã cài trên luồng I/O khi app khởi động; thư viện lớn có thể mất thời gian trước khi hiện. Nếu backup hoặc marker phục hồi cũng hỏng, app giữ nguyên dữ liệu cùng trạng thái cần phục hồi và không tự xóa; chưa có công cụ sửa backup hỏng. Kiểm thử gián đoạn mô phỏng bằng lỗi tại ranh giới persistence, không mô phỏng mất điện hay thiết bị vật lý. Tích hợp trò chơi, quyền tài nguyên và phân phối vẫn ngoài phạm vi.

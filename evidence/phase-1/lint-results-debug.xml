@@ -291,22 +291,4 @@
             column="8"/>
     </issue>
 
-    <issue
-        id="DataExtractionRules"
-        severity="Warning"
-        message="The attribute `android:dataExtractionRules` only applies for Android 12 and higher; since `minSdkVersion` is API 26 you should also set `android:fullBackupContent`"
-        category="Security"
-        priority="3"
-        summary="Missing data extraction rules"
-        explanation="Before Android 12, the attributes `android:allowBackup` and `android:fullBackupContent` were used to configure all forms of backup, including cloud backups, device-to-device transfers and adb backup.&#xA;&#xA;In Android 12 and higher, these attributes have been deprecated and will only apply to cloud backups. You should instead use the attribute `android:dataExtractionRules`, specifying an `@xml` resource that configures which files to back up, for cloud backups and for device-to-device transfers, separately. If your `minSdkVersion` supports older versions, you&apos;ll still want to specify an `android:fullBackupContent` resource if the default behavior is not right for your app."
-        url="https://developer.android.com/about/versions/12/backup-restore#xml-changes"
-        urls="https://developer.android.com/about/versions/12/backup-restore#xml-changes,https://goo.gle/DataExtractionRules"
-        errorLine1="        android:dataExtractionRules=&quot;@xml/data_extraction_rules&quot;"
-        errorLine2="                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="D:\Games\LunarMod\app\src\main\AndroidManifest.xml"
-            line="5"
-            column="38"/>
-    </issue>
-
 </issues>
