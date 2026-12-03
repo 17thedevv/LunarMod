@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.lunarmod.asset.AssetEngineTest" tests="23" skipped="0" failures="0" errors="0" timestamp="2026-12-03T07:41:59.872Z" hostname="LAPTOP-A0OPEDNL" time="0.944">
+  <properties/>
+  <testcase name="T02_invalidManifestIsRejected()" classname="com.lunarmod.asset.AssetEngineTest" time="0.031"/>
+  <testcase name="T23_completedRecoveryHasAReproducibleMarkerForRoomReconciliation()" classname="com.lunarmod.asset.AssetEngineTest" time="0.083"/>
+  <testcase name="T14_repeatedApplyAndExplicitRestoreWork()" classname="com.lunarmod.asset.AssetEngineTest" time="0.091"/>
+  <testcase name="T04_incorrectChecksumIsRejected()" classname="com.lunarmod.asset.AssetEngineTest" time="0.022"/>
+  <testcase name="T06_missingResourceIsRejected()" classname="com.lunarmod.asset.AssetEngineTest" time="0.026"/>
+  <testcase name="T20_newEngineRecoversJournalAfterRestart()" classname="com.lunarmod.asset.AssetEngineTest" time="0.081"/>
+  <testcase name="T03_unsupportedSchemaIsRejected()" classname="com.lunarmod.asset.AssetEngineTest" time="0.016"/>
+  <testcase name="T15_concurrentTargetOperationIsRejected()" classname="com.lunarmod.asset.AssetEngineTest" time="0.045"/>
+  <testcase name="T17_archivePathTraversalIsRejected()" classname="com.lunarmod.asset.AssetEngineTest" time="0.019"/>
+  <testcase name="T12_successfulRollbackRestoresEveryPriorResource()" classname="com.lunarmod.asset.AssetEngineTest" time="0.07"/>
+  <testcase name="T11_failedReplacementIsReported()" classname="com.lunarmod.asset.AssetEngineTest" time="0.049"/>
+  <testcase name="T22_corruptBackupIsRejectedBeforeReplacingInstalledFile()" classname="com.lunarmod.asset.AssetEngineTest" time="0.078"/>
+  <testcase name="T10_interruptedOperationIsRecoverable()" classname="com.lunarmod.asset.AssetEngineTest" time="0.048"/>
+  <testcase name="T09_permissionRevocationAfterBackupLeavesTargetUntouched()" classname="com.lunarmod.asset.AssetEngineTest" time="0.032"/>
+  <testcase name="T05_incompatibleTargetVersionIsRejected()" classname="com.lunarmod.asset.AssetEngineTest" time="0.011"/>
+  <testcase name="T13_failedRollbackRetainsRecoveryData()" classname="com.lunarmod.asset.AssetEngineTest" time="0.047"/>
+  <testcase name="T19_missingDependencyIsRejected()" classname="com.lunarmod.asset.AssetEngineTest" time="0.014"/>
+  <testcase name="T01_validPackageIsAppliedAndVerified()" classname="com.lunarmod.asset.AssetEngineTest" time="0.038"/>
+  <testcase name="T18_excessiveExpandedSizeIsRejected()" classname="com.lunarmod.asset.AssetEngineTest" time="0.015"/>
+  <testcase name="T07_insufficientStorageIsReported()" classname="com.lunarmod.asset.AssetEngineTest" time="0.009"/>
+  <testcase name="T21_partialRollbackKeepsConsumedBackupsForRetry()" classname="com.lunarmod.asset.AssetEngineTest" time="0.074"/>
+  <testcase name="T08_permissionDeniedIsReported()" classname="com.lunarmod.asset.AssetEngineTest" time="0.009"/>
+  <testcase name="T16_malformedZipIsRejected()" classname="com.lunarmod.asset.AssetEngineTest" time="0.008"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

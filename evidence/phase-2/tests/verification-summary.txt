@@ -1,0 +1,18 @@
+Phase 2 verification summary
+
+Emulator: Pixel_8_API_34, Android API 34, 1080x2400 physical display, 420 dpi.
+Layout captures: 393 dp (1032 px override), 320 dp (840 px override); font scaling capture at 1.3x. Device settings restored to defaults afterward.
+
+Results:
+- App JVM unit tests: 15 passed, 0 failed.
+- Asset Engine JVM regression tests: 26 passed, 0 failed.
+- App Android instrumentation and Compose UI: 27 passed, 0 failed, API 34.
+- Storage PoC Android instrumentation: 3 passed, 0 failed, API 34.
+- Total test cases: 71 passed, 0 failed, 0 skipped.
+- :app:lintDebug: BUILD SUCCESSFUL, 0 errors, 27 warnings.
+- :app:assembleDebug: BUILD SUCCESSFUL.
+- :app:assembleRelease: BUILD SUCCESSFUL (unsigned APK).
+- experiments/asset-engine-poc test: BUILD SUCCESSFUL.
+- experiments/storage-poc connectedDebugAndroidTest: BUILD SUCCESSFUL.
+
+Lint warnings are recorded in lint-results-debug.txt and lint-results-debug.xml. No dependency upgrades were made. DataExtractionRules did not appear in the final lint report.

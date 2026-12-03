@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.lunarmod.app.HeroCatalogTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-03T16:35:15.304Z" hostname="LAPTOP-A0OPEDNL" time="0.066">
+  <properties/>
+  <testcase name="catalogHasSixRolesSixHeroesTwentyFourSkinsAndValidPackComposition" classname="com.lunarmod.app.HeroCatalogTest" time="0.022"/>
+  <testcase name="malformedUnknownArtworkAndPackReferencesFailClosed" classname="com.lunarmod.app.HeroCatalogTest" time="0.004"/>
+  <testcase name="recentSkinsUseBundledCatalogDatesAndAllPackagesHaveProvenanceAndCorrectSizes" classname="com.lunarmod.app.HeroCatalogTest" time="0.009"/>
+  <testcase name="roleAndFavoriteFiltersComposeWithSearch" classname="com.lunarmod.app.HeroCatalogTest" time="0.018"/>
+  <testcase name="searchIgnoresVietnameseAccentsAndMatchesAliasesAndSkinNames" classname="com.lunarmod.app.HeroCatalogTest" time="0.012"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -5,6 +5,8 @@ Branch: `phase-2/core-product-experience`
 Baseline: `c2614767a862639b580f821170ce072abb47a888` (merge commit trên `main`)
 Reviewed Phase 1 commit: `c015808fa0ed7398cc5fb5c1d9f04e9bb66f4ca7` (đã nằm trong baseline)
 
+> **Trạng thái lịch sử:** Prototype ở checkpoint đã được thay bằng các màn hình Compose sản phẩm và luồng cục bộ trong source chính. Activity, mã và asset trùng lặp của prototype trong source set `debug` đã được gỡ. Ảnh checkpoint bên dưới được giữ nguyên làm bằng chứng review thiết kế; kết quả build/test hiện tại được ghi trong [FINAL_REPORT.md](FINAL_REPORT.md).
+
 ## Phạm vi
 
 Checkpoint này bổ sung prototype Compose chạy trong debug build với năm màn hình: dashboard tiện ích, danh mục tướng, danh sách skin của tướng, chi tiết skin và quản lý skin đã chọn. Điều hướng ưu tiên tướng trước skin; danh mục tướng dùng bốn cột trên emulator portrait đã kiểm tra và lưới thích ứng, danh sách skin dùng hai cột. Giao diện dùng nền navy tối, mật độ gọn và chân dung nhân vật MOBA hư cấu do dự án tạo. Nghiên cứu đối chiếu đã ghi trong [UI_RESEARCH.md](UI_RESEARCH.md); không lặp lại việc khảo sát trong checkpoint này.
@@ -28,7 +30,7 @@ Các PNG dưới đây là ảnh chụp màn hình thật từ emulator, lưu tr
 4. `04-skin-detail.png` — chi tiết skin và trạng thái mẫu.
 5. `05-selected-skins.png` — nhóm skin đã chọn, nêu rõ chưa áp dụng cục bộ.
 
-Asset minh họa và thông tin nguồn/licence được đặt cạnh nhau trong `app/src/debug/assets/phase2/`.
+Tại thời điểm checkpoint, asset minh họa và thông tin nguồn/licence được đặt cạnh nhau trong `app/src/debug/assets/phase2/`; các asset được tái sử dụng trong bản sản phẩm nằm trong `app/src/main/assets/phase2/` và có provenance kèm theo.
 
 ## Tiêu chí review thiết kế
 
