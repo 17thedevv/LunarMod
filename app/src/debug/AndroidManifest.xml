@@ -1,0 +1,8 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <activity
+            android:name=".phase2design.DesignCheckpointActivity"
+            android:exported="true"
+            android:label="LunarMod design checkpoint" />
+    </application>
+</manifest>
