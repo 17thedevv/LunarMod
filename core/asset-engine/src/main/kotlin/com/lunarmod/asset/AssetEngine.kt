@@ -277,6 +277,7 @@ class AssetEngine(
                 restoredCount++
                 if (failurePoint == FailurePoint.FAIL_ROLLBACK_AFTER_FIRST && restoredCount == 1) throw IllegalStateException("Injected partial rollback failure")
             }
+            writeJournal(backup.resolve("recovery.json"), journal.copy(phase = "RESTORED"))
             Files.deleteIfExists(journalFile)
             deleteTree(staging)
             transition(OperationState.ROLLED_BACK)
@@ -304,8 +305,41 @@ class AssetEngine(
         }
     }
 
+    fun verifyRestored(targetRoot: Path, recoveryMarker: Path): EngineResult = inspect {
+        val target = targetRoot.toAbsolutePath().normalize()
+        if (!Files.isRegularFile(recoveryMarker)) throw EngineException(EngineError.MISSING_RESOURCE, "Recovery marker is missing")
+        val journal = gson.fromJson(readUtf8(recoveryMarker), RecoveryJournal::class.java)
+            ?: throw EngineException(EngineError.RECOVERY_REQUIRED, "Recovery marker is malformed")
+        if (journal.phase != "RESTORED" || Paths.get(journal.targetRoot).toAbsolutePath().normalize() != target) {
+            throw EngineException(EngineError.RECOVERY_REQUIRED, "Recovery marker target or phase mismatch")
+        }
+        val backup = Paths.get(journal.backupRoot).toAbsolutePath().normalize()
+        val expectedBackupRoot = target.resolve(".lunarmod/backups").resolve(journal.operationId).normalize()
+        if (journal.operationId.isBlank() || backup != expectedBackupRoot || !backup.startsWith(target.resolve(".lunarmod/backups"))) {
+            throw EngineException(EngineError.RECOVERY_REQUIRED, "Recovery marker backup path is unsafe")
+        }
+        for (relative in journal.touchedPaths) {
+            val destination = safeResourceDestination(target, relative)
+            if (relative in journal.originallyPresent) {
+                val expectedHash = journal.backupHashes[relative]
+                    ?: throw EngineException(EngineError.RECOVERY_REQUIRED, "Recovery checksum is missing: $relative")
+                val saved = backup.resolve(relative).normalize()
+                if (!saved.startsWith(backup) || !Files.isRegularFile(saved) || sha256(saved) != expectedHash) {
+                    throw EngineException(EngineError.RECOVERY_REQUIRED, "Recovery backup failed verification: $relative")
+                }
+                if (!matchesHash(destination, expectedHash)) {
+                    throw EngineException(EngineError.VERIFICATION_FAILED, "Restored resource failed verification: $relative")
+                }
+            } else if (Files.exists(destination)) {
+                throw EngineException(EngineError.VERIFICATION_FAILED, "Unexpected resource remains after recovery: $relative")
+            }
+        }
+    }
+
     private fun matchesResource(path: Path, resource: AssetResource): Boolean =
         Files.isRegularFile(path) && Files.size(path) == resource.sizeBytes && sha256(path) == resource.sha256
+
+    private fun matchesHash(path: Path, hash: String): Boolean = Files.isRegularFile(path) && sha256(path) == hash
 
     private inline fun inspect(check: () -> Unit): EngineResult {
         val started = System.nanoTime()

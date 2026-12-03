@@ -17,8 +17,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.catch
-import kotlinx.coroutines.flow.flatMapLatest
-import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -29,7 +28,13 @@ sealed interface LoadState<out T> {
     data class Ready<T>(val data: T) : LoadState<T>
 }
 
-data class ActionNotice(val action: AssetAction?, val error: EngineError?)
+enum class RecoveryOutcome { INSTALLATION_RECONCILED, ORIGINALS_RESTORED }
+
+data class ActionNotice(
+    val action: AssetAction?,
+    val error: EngineError?,
+    val recoveryOutcome: RecoveryOutcome? = null,
+)
 
 class LunarViewModel(
     private val catalogRepository: CatalogRepository,
@@ -43,12 +48,17 @@ class LunarViewModel(
     val category = savedState.getStateFlow<String?>("category", null)
 
     private val libraryAttempt = MutableStateFlow(0)
+    private val libraryCheck = MutableStateFlow<LoadState<Unit>>(LoadState.Loading)
     @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
-    val library = libraryAttempt.flatMapLatest {
-        assets.entries.map<List<LibraryEntry>, LoadState<List<LibraryEntry>>> { LoadState.Ready(it) }
-            .onStart { emit(LoadState.Loading) }
-            .catch { emit(LoadState.Error) }
-    }.stateIn(viewModelScope, SharingStarted.Eagerly, LoadState.Loading)
+    val library = combine(libraryAttempt, assets.entries, libraryCheck) { _, entries, checked ->
+        when (checked) {
+            LoadState.Loading -> LoadState.Loading
+            LoadState.Error -> LoadState.Error
+            is LoadState.Ready -> LoadState.Ready(entries)
+        }
+    }.onStart { emit(LoadState.Loading) }
+        .catch { emit(LoadState.Error) }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, LoadState.Loading)
 
     val progress = assets.progress
     val usage = assets.usage
@@ -59,7 +69,7 @@ class LunarViewModel(
 
     init {
         loadCatalog()
-        run(AssetAction.CHECK) { assets.check() }
+        retryLibrary()
     }
 
     fun loadCatalog() = viewModelScope.launch {
@@ -73,12 +83,28 @@ class LunarViewModel(
         }
     }
 
-    fun retryLibrary() { libraryAttempt.value++ }
+    fun retryLibrary() {
+        libraryAttempt.value++
+        viewModelScope.launch {
+            libraryCheck.value = LoadState.Loading
+            val error = assets.check()
+            libraryCheck.value = if (error == null) LoadState.Ready(Unit) else LoadState.Error
+            if (error != null) _notice.value = ActionNotice(AssetAction.CHECK, error)
+        }
+    }
     fun setQuery(value: String) { savedState["query"] = value }
     fun setCategory(value: String?) { savedState["category"] = value }
     fun install(item: ResourceItem) = run(AssetAction.INSTALL) { assets.install(item) }
     fun restore(id: String) = run(AssetAction.RESTORE) { assets.restore(id) }
-    fun recover(id: String) = run(AssetAction.RECOVER) { assets.recover(id) }
+    fun recover(id: String) = viewModelScope.launch {
+        val error = assets.recover(id)
+        val outcome = if (error == null) when (assets.find(id)?.status) {
+            com.lunarmod.app.data.InstallStatus.INSTALLED -> RecoveryOutcome.INSTALLATION_RECONCILED
+            com.lunarmod.app.data.InstallStatus.IMPORTED -> RecoveryOutcome.ORIGINALS_RESTORED
+            else -> null
+        } else null
+        _notice.value = ActionNotice(AssetAction.RECOVER, error, outcome)
+    }
     fun remove(id: String) = run(AssetAction.REMOVE) { assets.remove(id) }
     fun clearCache() = run(AssetAction.CLEAR_CACHE) { assets.clearCache() }
     fun localPreview(entry: LibraryEntry) = assets.localPreview(entry)

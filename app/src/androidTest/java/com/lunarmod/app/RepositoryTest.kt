@@ -8,6 +8,7 @@ import androidx.test.platform.app.InstrumentationRegistry
 import com.lunarmod.app.data.*
 import com.lunarmod.asset.*
 import java.io.File
+import java.io.IOException
 import java.util.UUID
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.first
@@ -46,13 +47,22 @@ class RepositoryTest {
         openAsset: (String) -> java.io.InputStream = { app.assets.open(it) },
         engineFactory: ((OperationState) -> Unit) -> AssetEngine = { AssetEngine(stateListener = it) },
         fault: FailurePoint = FailurePoint.NONE,
-    ) = AssetRepository(database.library(), files, cache, openAsset, engineContext, engineFactory) {
+        afterPrepare: (String) -> Unit = {},
+        beforeRemovalDelete: (String) -> Unit = {},
+        afterRemovalDelete: (String) -> Unit = {},
+        afterRecoveryEngine: (String) -> Unit = {},
+    ) = AssetRepository(database.library(), files, cache, openAsset, engineContext, engineFactory,
+        afterPrepare, beforeRemovalDelete, afterRemovalDelete, afterRecoveryEngine) {
             engine, archive, target, context, operationId ->
         engine.applyPackage(archive.toPath(), target.toPath(), context, fault, operationId)
     }
 
     private fun preview() = File(files, "${item.id}/target/resources/preview.webp")
     private fun original() = app.assets.open("art/baseline.webp").use { it.readBytes() }
+    private fun backups(resourceId: String = item.id) = File(files, "$resourceId/target/.lunarmod/backups")
+        .listFiles().orEmpty().filter(File::isDirectory)
+    private fun backup(operationId: String, resourceId: String = item.id) =
+        File(files, "$resourceId/target/.lunarmod/backups/$operationId")
 
     @Test fun installVerifiesBytesPersistsAcrossDatabaseReopenAndRestores() = runBlocking {
         val repo = repository()
@@ -67,6 +77,7 @@ class RepositoryTest {
         assertNull(reopened.restore(item.id))
         assertArrayEquals(original(), preview().readBytes())
         assertEquals(InstallStatus.IMPORTED, reopened.entries.first().single().status)
+        assertTrue(backups().isEmpty())
         assertNull(reopened.remove(item.id))
         assertTrue(reopened.entries.first().isEmpty())
     }
@@ -82,6 +93,7 @@ class RepositoryTest {
             assertArrayEquals(app.assets.open(resource.previewReference).use { it.readBytes() }, image.readBytes())
             assertNull(repo.restore(resource.id))
             assertArrayEquals(original(), image.readBytes())
+            assertTrue(backups(resource.id).isEmpty())
         }
     }
 
@@ -113,10 +125,185 @@ class RepositoryTest {
         val reopened = repository()
         assertNull(reopened.check())
         assertTrue(reopened.entries.first().single().needsRecovery)
+        val operationId = reopened.entries.first().single().operationId!!
+        assertTrue(File(backups().first { it.name == operationId }, "resources/preview.webp").isFile)
         assertEquals(EngineError.RECOVERY_REQUIRED, reopened.install(item))
         assertNull(reopened.recover(item.id))
         assertArrayEquals(original(), preview().readBytes())
         assertEquals(InstallStatus.IMPORTED, reopened.entries.first().single().status)
+        assertTrue(backups().isEmpty())
+    }
+
+    @Test fun repeatedInstallRestoreCyclesDoNotAccumulateObsoleteBackups() = runBlocking {
+        val repo = repository()
+        repeat(6) {
+            assertNull(repo.install(item))
+            assertEquals(1, backups().size)
+            assertNull(repo.restore(item.id))
+            assertTrue(backups().isEmpty())
+            assertEquals(InstallStatus.IMPORTED, database.library().find(item.id)?.status)
+        }
+    }
+
+    @Test fun recoveryInterruptionKeepsBackupUntilRoomReconciliationCompletes() = runBlocking {
+        assertEquals(EngineError.RECOVERY_REQUIRED,
+            repository(fault = FailurePoint.INTERRUPT_AFTER_FIRST_REPLACE).install(item))
+        assertNull(repository().check())
+        val operationId = database.library().find(item.id)!!.operationId!!
+        assertTrue(backup(operationId).resolve("resources/preview.webp").isFile)
+
+        var interrupt = true
+        val interruptedRecovery = repository(afterRecoveryEngine = {
+            if (interrupt) {
+                interrupt = false
+                throw IOException("Simulated process interruption before Room reconciliation")
+            }
+        })
+        assertEquals(EngineError.IO_FAILURE, interruptedRecovery.recover(item.id))
+        assertEquals(InstallStatus.RESTORING, database.library().find(item.id)?.status)
+        assertTrue(backup(operationId).exists())
+
+        assertNull(repository().recover(item.id))
+        assertEquals(InstallStatus.IMPORTED, database.library().find(item.id)?.status)
+        assertTrue(backups().isEmpty())
+        assertArrayEquals(original(), preview().readBytes())
+    }
+
+    @Test fun interruptedAfterPrepareIsReconciledFromRoomIntent() = runBlocking {
+        val interrupted = repository(afterPrepare = { throw IOException("Simulated interruption after prepare") })
+        assertEquals(EngineError.IO_FAILURE, interrupted.install(item))
+        assertEquals(InstallStatus.INSTALLING, database.library().find(item.id)?.status)
+        assertTrue(File(files, "${item.id}/selected.lmpkg").isFile)
+
+        val interruptedSeed = File(files, "${item.id}/target/resources/preview.seed")
+        interruptedSeed.parentFile!!.mkdirs()
+        interruptedSeed.writeText("partial seed")
+        assertNull(repository().check())
+        val reconciled = database.library().find(item.id)!!
+        assertEquals(InstallStatus.IMPORTED, reconciled.status)
+        assertNull(reconciled.operationId)
+        assertFalse(interruptedSeed.exists())
+        assertTrue(backups().isEmpty())
+    }
+
+    @Test fun startupRemovesLegacyOrphanCreatedBeforeRoomPersistence() = runBlocking {
+        val orphan = File(files, item.id)
+        File(orphan, "target/resources").mkdirs()
+        File(orphan, "target/resources/preview.webp").writeBytes(original())
+        File(orphan, "selected.lmpkg").writeText("prepared package")
+        val abandonedCandidate = File(cache, "interrupted-download.lmpkg")
+        cache.mkdirs()
+        abandonedCandidate.writeText("incomplete cache candidate")
+        assertNull(database.library().find(item.id))
+
+        assertNull(repository().check())
+        assertFalse(orphan.exists())
+        assertFalse(cache.exists())
+        assertNull(database.library().find(item.id))
+    }
+
+    @Test fun startupPromotesOrphanedJournalToActionableRecoveryEntry() = runBlocking {
+        assertEquals(EngineError.RECOVERY_REQUIRED,
+            repository(fault = FailurePoint.INTERRUPT_AFTER_FIRST_REPLACE).install(item))
+        val operationId = database.library().find(item.id)!!.operationId!!
+        database.library().delete(item.id)
+
+        assertNull(repository().check())
+        val orphaned = database.library().find(item.id)!!
+        assertEquals(InstallStatus.RESTORING, orphaned.status)
+        assertEquals(operationId, orphaned.operationId)
+        assertEquals(EngineError.RECOVERY_REQUIRED.name, orphaned.errorCode)
+        assertTrue(backup(operationId).resolve("resources/preview.webp").isFile)
+
+        assertNull(repository().recover(item.id))
+        assertEquals(InstallStatus.IMPORTED, database.library().find(item.id)?.status)
+        assertTrue(backups().isEmpty())
+    }
+
+    @Test fun startupPromotesOrphanedCompletedInstallBackupToRecoverableEntry() = runBlocking {
+        assertNull(repository().install(item))
+        val operationId = database.library().find(item.id)!!.operationId!!
+        database.library().delete(item.id)
+
+        assertNull(repository().check())
+        val orphaned = database.library().find(item.id)!!
+        assertEquals(InstallStatus.RESTORING, orphaned.status)
+        assertEquals(operationId, orphaned.operationId)
+        assertTrue(backup(operationId).resolve("restore.json").isFile)
+
+        assertNull(repository().recover(item.id))
+        assertArrayEquals(original(), preview().readBytes())
+        assertEquals(InstallStatus.IMPORTED, database.library().find(item.id)?.status)
+        assertTrue(backups().isEmpty())
+    }
+
+    @Test fun missingInstalledResourceIsNeverReportedVerifiedAndCanRestoreFromBackup() = runBlocking {
+        assertNull(repository().install(item))
+        val operationId = database.library().find(item.id)!!.operationId!!
+        assertTrue(preview().delete())
+
+        val caller = Thread.currentThread()
+        var verificationThread: Thread? = null
+        val checking = repository(engineFactory = { publish ->
+            verificationThread = Thread.currentThread()
+            AssetEngine(stateListener = publish)
+        })
+        assertNull(checking.check())
+        val invalid = database.library().find(item.id)!!
+        assertEquals(InstallStatus.RESTORING, invalid.status)
+        assertEquals(EngineError.VERIFICATION_FAILED.name, invalid.errorCode)
+        assertNotSame(caller, verificationThread)
+        assertTrue(backup(operationId).resolve("resources/preview.webp").isFile)
+
+        assertNull(checking.recover(item.id))
+        assertArrayEquals(original(), preview().readBytes())
+        assertEquals(InstallStatus.IMPORTED, database.library().find(item.id)?.status)
+        assertTrue(backups().isEmpty())
+    }
+
+    @Test fun corruptedInstalledResourceIsNeverReportedVerifiedAndCanRestoreFromBackup() = runBlocking {
+        assertNull(repository().install(item))
+        val operationId = database.library().find(item.id)!!.operationId!!
+        preview().writeText("corrupted synthetic resource")
+
+        val checking = repository()
+        assertNull(checking.check())
+        val invalid = database.library().find(item.id)!!
+        assertEquals(InstallStatus.RESTORING, invalid.status)
+        assertEquals(EngineError.VERIFICATION_FAILED.name, invalid.errorCode)
+        assertTrue(backup(operationId).resolve("resources/preview.webp").isFile)
+
+        assertNull(checking.recover(item.id))
+        assertArrayEquals(original(), preview().readBytes())
+        assertEquals(InstallStatus.IMPORTED, database.library().find(item.id)?.status)
+        assertTrue(backups().isEmpty())
+    }
+
+    @Test fun removalIntentIsReconciledAfterInterruptionBeforeFilesAreDeleted() = runBlocking {
+        val repo = repository()
+        assertNull(repo.install(item))
+        assertNull(repo.restore(item.id))
+        val interrupted = repository(beforeRemovalDelete = { throw IOException("Simulated interruption before delete") })
+        assertEquals(EngineError.IO_FAILURE, interrupted.remove(item.id))
+        assertEquals(InstallStatus.REMOVING, database.library().find(item.id)?.status)
+        assertFalse(File(files, "${item.id}/target/.lunarmod/operation.json").exists())
+
+        assertNull(repository().check())
+        assertNull(database.library().find(item.id))
+        assertFalse(File(files, item.id).exists())
+    }
+
+    @Test fun removalIntentIsReconciledAfterFilesAreDeletedBeforeRoomCommit() = runBlocking {
+        val repo = repository()
+        assertNull(repo.install(item))
+        assertNull(repo.restore(item.id))
+        val interrupted = repository(afterRemovalDelete = { throw IOException("Simulated interruption before Room delete") })
+        assertEquals(EngineError.IO_FAILURE, interrupted.remove(item.id))
+        assertEquals(InstallStatus.REMOVING, database.library().find(item.id)?.status)
+        assertFalse(File(files, item.id).exists())
+
+        assertNull(repository().check())
+        assertNull(database.library().find(item.id))
     }
 
     @Test fun concurrentAndDuplicateOperationsAreRejected() = runBlocking {

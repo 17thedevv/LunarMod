@@ -5,7 +5,9 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.lifecycle.SavedStateHandle
 import com.lunarmod.app.data.*
+import com.lunarmod.app.navigation.actionNoticeMessageId
 import com.lunarmod.asset.TargetContext
+import com.lunarmod.asset.EngineError
 import java.io.File
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -57,5 +59,16 @@ class LunarViewModelTest {
             assertEquals("ngoc", saved.get<String>("query"))
             assertEquals("terrain", model.category.value)
         } finally { Dispatchers.resetMain() }
+    }
+
+    @Test fun recoveryNoticesDistinguishReconciliationRestorationFailureAndRequiredRecovery() {
+        assertEquals(R.string.message_reconciled_install, actionNoticeMessageId(
+            ActionNotice(AssetAction.RECOVER, null, RecoveryOutcome.INSTALLATION_RECONCILED)))
+        assertEquals(R.string.message_recovered_originals, actionNoticeMessageId(
+            ActionNotice(AssetAction.RECOVER, null, RecoveryOutcome.ORIGINALS_RESTORED)))
+        assertEquals(R.string.error_recovery_failed, actionNoticeMessageId(
+            ActionNotice(AssetAction.RECOVER, EngineError.IO_FAILURE)))
+        assertEquals(R.string.error_recovery, actionNoticeMessageId(
+            ActionNotice(AssetAction.RECOVER, EngineError.RECOVERY_REQUIRED)))
     }
 }

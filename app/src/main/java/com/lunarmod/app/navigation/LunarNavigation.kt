@@ -19,6 +19,7 @@ import androidx.navigation.compose.rememberNavController
 import com.lunarmod.app.ActionNotice
 import com.lunarmod.app.LoadState
 import com.lunarmod.app.LunarViewModel
+import com.lunarmod.app.RecoveryOutcome
 import com.lunarmod.app.R
 import com.lunarmod.app.data.AssetAction
 import com.lunarmod.app.data.InstallStatus
@@ -57,7 +58,7 @@ fun LunarNavigation(model: LunarViewModel) {
     val snackbar = remember { SnackbarHostState() }
     val context = LocalContext.current
     LaunchedEffect(notice) {
-        val message = notice?.let(::messageId) ?: return@LaunchedEffect
+        val message = notice?.let(::actionNoticeMessageId) ?: return@LaunchedEffect
         snackbar.showSnackbar(context.getString(message))
         model.clearNotice()
     }
@@ -128,21 +129,33 @@ private fun NavController.openTab(tab: Tab) = navigate(tab.route) {
     restoreState = true
 }
 
-private fun messageId(notice: ActionNotice): Int? {
-    return when (notice.error) {
-        EngineError.INSUFFICIENT_STORAGE -> R.string.error_space
-        EngineError.OPERATION_CONFLICT -> R.string.error_busy
-        EngineError.RECOVERY_REQUIRED, EngineError.ROLLBACK_FAILED -> R.string.error_recovery
-        EngineError.INVALID_MANIFEST, EngineError.UNSUPPORTED_SCHEMA, EngineError.INCOMPATIBLE_TARGET,
-        EngineError.INTEGRITY_FAILURE, EngineError.SIZE_LIMIT_EXCEEDED, EngineError.UNSAFE_ARCHIVE,
-        EngineError.UNSUPPORTED_RESOURCE_TYPE, EngineError.DEPENDENCY_FAILURE -> R.string.error_package
-        null -> when (notice.action) {
-            AssetAction.INSTALL -> R.string.message_installed
-            AssetAction.RESTORE, AssetAction.RECOVER -> R.string.message_restored
-            AssetAction.REMOVE -> R.string.message_removed
-            AssetAction.CLEAR_CACHE -> R.string.message_cache
-            else -> null
+internal fun actionNoticeMessageId(notice: ActionNotice): Int? {
+    if (notice.error != null) {
+        if (notice.action == AssetAction.RECOVER) {
+            return if (notice.error == EngineError.RECOVERY_REQUIRED) R.string.error_recovery
+            else R.string.error_recovery_failed
         }
-        else -> R.string.error_io
+        return when (notice.error) {
+            EngineError.INSUFFICIENT_STORAGE -> R.string.error_space
+            EngineError.OPERATION_CONFLICT -> R.string.error_busy
+            EngineError.RECOVERY_REQUIRED -> R.string.error_recovery
+            EngineError.ROLLBACK_FAILED -> R.string.error_recovery_failed
+            EngineError.INVALID_MANIFEST, EngineError.UNSUPPORTED_SCHEMA, EngineError.INCOMPATIBLE_TARGET,
+            EngineError.INTEGRITY_FAILURE, EngineError.SIZE_LIMIT_EXCEEDED, EngineError.UNSAFE_ARCHIVE,
+            EngineError.UNSUPPORTED_RESOURCE_TYPE, EngineError.DEPENDENCY_FAILURE -> R.string.error_package
+            else -> R.string.error_io
+        }
+    }
+    return when (notice.action) {
+        AssetAction.INSTALL -> R.string.message_installed
+        AssetAction.RESTORE -> R.string.message_restored
+        AssetAction.RECOVER -> when (notice.recoveryOutcome) {
+            RecoveryOutcome.INSTALLATION_RECONCILED -> R.string.message_reconciled_install
+            RecoveryOutcome.ORIGINALS_RESTORED -> R.string.message_recovered_originals
+            null -> R.string.error_recovery
+        }
+        AssetAction.REMOVE -> R.string.message_removed
+        AssetAction.CLEAR_CACHE -> R.string.message_cache
+        else -> null
     }
 }

@@ -15,7 +15,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
 enum class ThemeMode { DARK, SYSTEM, LIGHT }
-enum class InstallStatus { IMPORTED, INSTALLING, INSTALLED, RESTORING }
+enum class InstallStatus { IMPORTED, INSTALLING, INSTALLED, RESTORING, REMOVING }
 
 @Entity(tableName = "library")
 data class LibraryEntry(
@@ -27,7 +27,7 @@ data class LibraryEntry(
     val errorCode: String? = null,
 ) {
     val needsRecovery: Boolean get() =
-        status == InstallStatus.INSTALLING || status == InstallStatus.RESTORING
+        status == InstallStatus.INSTALLING || status == InstallStatus.RESTORING || status == InstallStatus.REMOVING
 }
 
 @Dao
