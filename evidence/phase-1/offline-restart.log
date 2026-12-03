@@ -1,0 +1,47 @@
+Performing Streamed Install
+Success
+APK SHA-256 0300edbadcb0538b11f9442d91adb2061d91f8c9b51e866e77729f93f354d442
+Android API 34
+Previous wifi=1 mobile_data=1
+OFFLINE wifi=0 mobile_data=0
+Starting: Intent { cmp=com.lunarmod.app/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.lunarmod.app/.MainActivity
+TotalTime: 1741
+WaitTime: 1743
+Complete
+LunarMod PID 4877
+VISIBLE Một góc nhìn khác.
+SCREEN 01-home.png
+TAP Mở danh mục
+VISIBLE Quỹ đạo Tím
+SCREEN 02-catalog.png
+TAP Quỹ đạo Tím
+TAP Cài vào LunarMod
+VISIBLE Đã cài và xác minh
+INSTALL sha256=9bed0981505ad613fcbcb03a3a1cbf0ecd83663e7d1c30ef222c88af9ef72b26
+SCREEN 03-installed-detail.png
+FORCE STOP no running PID
+Starting: Intent { cmp=com.lunarmod.app/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.lunarmod.app/.MainActivity
+TotalTime: 1855
+WaitTime: 1860
+Complete
+LunarMod PID 5117
+TAP Thư viện
+VISIBLE Đã cài và xác minh
+SCREEN 04-library-after-restart.png
+TAP Khôi phục bản gốc
+VISIBLE Đã nhập
+RESTORE sha256=b9d95de92a8ff4470cab49f3354354dd39bf0459edc78e5ea50cd72c3918d0bf
+TAP Xóa khỏi thư viện
+TAP Xác nhận
+VISIBLE Thư viện đang trống
+SCREEN 05-library-after-remove.png
+TAP Cài đặt
+VISIBLE Giao diện
+SCREEN 06-settings.png
+OFFLINE RESTART SMOKE PASS

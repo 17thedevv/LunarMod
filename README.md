@@ -1,31 +1,25 @@
-# LunarMod — Phase 0 feasibility research
+# LunarMod
 
-This repository contains technical feasibility research and isolated proof-of-concept experiments for an Android resource customization concept. It does not implement a consumer product and does not modify any third-party game.
+LunarMod là ứng dụng Android xem trước và quản lý gói tài nguyên mẫu trong bộ nhớ riêng. Bản Phase 1 có danh mục ngoại tuyến với 12 hình tự tạo, ba gói có thể cài, thư viện và tùy chọn giao diện. Quyền tích hợp trò chơi, quyền phân phối tài nguyên trò chơi và xét duyệt phát hành vẫn đang mở.
 
-## Scope
+## Chạy ứng dụng
 
-- Review Android storage and permission boundaries.
-- Specify a signed-off, versioned package format for authorized assets.
-- Exercise package validation, staging, backup, replacement, rollback, and recovery against a project-controlled sandbox.
-- Assess distribution and authorization blockers.
-
-The current feasibility outcome is **CONDITIONAL GO for the generic sandbox technology only; NO authorization or game compatibility has been established**. See `docs/phase-0/FINAL_REPORT.md`.
-
-## Run the JVM experiment
-
-Prerequisites: JDK 21+, network access for the pinned Gradle distribution and Maven artifacts on first use.
+Dùng JDK 21, Android SDK Platform 36 và Build Tools 35.0.0. Lần cấu hình đầu cần tải các phụ thuộc. Cấu hình biên dịch ứng dụng dùng Java/Kotlin 17.
 
 ```powershell
-cd experiments/asset-engine-poc
-./gradlew test
+.\gradlew.bat :app:assembleDebug
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+adb shell am start -n com.lunarmod.app/.MainActivity
 ```
 
-The Android storage PoC instructions and device evidence state are in `experiments/storage-poc/README.md`. The project-owned fixture target is `experiments/sandbox-target/`.
+Mở Danh mục, chọn **Quỹ đạo Tím**, **Sườn Ngọc** hoặc **Tín hiệu Hổ Phách** và cài gói. Trong Thư viện, mở mục đã cài để xem kết quả, khôi phục bản gốc hoặc xóa mục sau khi khôi phục.
 
-## Safety boundary
+## Kiểm thử và bằng chứng
 
-Only synthetic fixtures are included. Do not point the PoC at a game installation. `AGENTS.md` defines project engineering constraints.
+```powershell
+.\gradlew.bat :app:lintDebug :app:testDebugUnitTest :app:connectedDebugAndroidTest
+.\gradlew.bat -p experiments/asset-engine-poc test
+.\gradlew.bat -p experiments/storage-poc connectedDebugAndroidTest
+```
 
-## Project status
-
-Phase 0 research and isolated experiments are complete. The recorded decision is **CONDITIONAL GO** for generic sandbox technology; publisher authorization and content rights remain blocking conditions for any game integration. The JVM suite and Android API 34 emulator test results are in `evidence/`. No physical device was attached; the emulator was started for the test. See `docs/phase-0/FINAL_REPORT.md` for the gate audit and limitations.
+Xem [báo cáo Phase 1](docs/phase-1/FINAL_REPORT.md) và [kết quả Phase 0.1](docs/phase-0/PHASE_0_1_REVIEW.md).

@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuite name="com.lunarmod.app.CatalogUiTest" tests="9" failures="0" errors="0" skipped="0" time="14.793" timestamp="2026-12-03T06:53:37" hostname="localhost">
+  <properties>
+    <property name="device" value="Pixel_8_API_34(AVD) - 14" />
+    <property name="flavor" value="" />
+    <property name="project" value=":app" />
+  </properties>
+  <testcase name="loadingErrorRetryAndEmptyStatesAreRendered" classname="com.lunarmod.app.CatalogUiTest" time="2.665" />
+  <testcase name="browseFilterInstallRecreateRestoreAndRemoveThroughNavigation" classname="com.lunarmod.app.NavigationTest" time="9.859" />
+  <testcase name="malformedPackageIsRejectedWithoutLibraryEntry" classname="com.lunarmod.app.RepositoryTest" time="0.112" />
+  <testcase name="startupReconcilesAnEngineCommitBeforeTheRoomCommit" classname="com.lunarmod.app.RepositoryTest" time="0.313" />
+  <testcase name="interruptedApplyIsVisibleAfterReopenAndRecoverRestoresBackup" classname="com.lunarmod.app.RepositoryTest" time="0.228" />
+  <testcase name="editedThemeSurvivesSettingsStoreReopen" classname="com.lunarmod.app.RepositoryTest" time="0.066" />
+  <testcase name="everyInstallablePackageCanBeAppliedAndRestored" classname="com.lunarmod.app.RepositoryTest" time="0.418" />
+  <testcase name="installVerifiesBytesPersistsAcrossDatabaseReopenAndRestores" classname="com.lunarmod.app.RepositoryTest" time="0.18" />
+  <testcase name="concurrentAndDuplicateOperationsAreRejected" classname="com.lunarmod.app.RepositoryTest" time="0.078" />
+</testsuite>
