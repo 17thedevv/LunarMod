@@ -16,7 +16,11 @@ class NavigationTest {
     }
 
     @Test fun browseFilterInstallRecreateRestoreAndRemoveThroughNavigation() {
-        compose.onNodeWithText(label(R.string.browse)).performClick()
+        compose.onNodeWithContentDescription(label(R.string.nav_settings)).performClick()
+        compose.onNodeWithText(label(R.string.phase1_catalog)).performScrollTo().performClick()
+        compose.waitUntil(8_000) {
+            compose.onAllNodesWithTag("catalog-search").fetchSemanticsNodes().isNotEmpty()
+        }
         compose.onNodeWithTag("catalog-search").performTextInput("suon")
         compose.onNodeWithTag("resource-jade-ridge").performClick()
         compose.onNodeWithText(label(R.string.package_metadata)).assertExists()
@@ -29,14 +33,16 @@ class NavigationTest {
         waitFor(R.string.status_installed)
         compose.onNodeWithContentDescription(label(R.string.back)).performClick()
         compose.onNodeWithTag("catalog-search").assertTextContains("suon")
-        compose.onNodeWithText(label(R.string.nav_library)).performClick()
+        compose.onNodeWithContentDescription(label(R.string.back)).performClick()
+        compose.onNodeWithText(label(R.string.phase1_library)).performScrollTo().performClick()
         waitFor(R.string.restore)
         compose.onNodeWithText(label(R.string.restore)).performClick()
+        compose.onNodeWithText(label(R.string.confirm)).performClick()
         waitFor(R.string.status_imported)
         compose.onNodeWithText(label(R.string.remove)).performClick()
         compose.onNodeWithText(label(R.string.confirm)).performClick()
         waitFor(R.string.library_empty)
-        compose.onNodeWithText(label(R.string.nav_settings)).performClick()
+        compose.onNodeWithContentDescription(label(R.string.back)).performClick()
         compose.onNodeWithText(label(R.string.appearance)).assertExists()
     }
 }
