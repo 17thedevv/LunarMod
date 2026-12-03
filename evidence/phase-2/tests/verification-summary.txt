@@ -1,18 +1,35 @@
-Phase 2 verification summary
+Phase 2 review repair verification — 04/12/2026
 
-Emulator: Pixel_8_API_34, Android API 34, 1080x2400 physical display, 420 dpi.
-Layout captures: 393 dp (1032 px override), 320 dp (840 px override); font scaling capture at 1.3x. Device settings restored to defaults afterward.
+Device
+- Pixel_8_API_34 AVD, Android API 34, 1080x2400, 420 dpi.
+- API 26: NOT RUN. No API 26 AVD or system image is installed; available AVD is API 34 and installed system images are API 30, 34 and 37.2.
 
-Results:
-- App JVM unit tests: 15 passed, 0 failed.
+Results
+- App JVM unit tests: 16 passed, 0 failed.
 - Asset Engine JVM regression tests: 26 passed, 0 failed.
-- App Android instrumentation and Compose UI: 27 passed, 0 failed, API 34.
-- Storage PoC Android instrumentation: 3 passed, 0 failed, API 34.
-- Total test cases: 71 passed, 0 failed, 0 skipped.
-- :app:lintDebug: BUILD SUCCESSFUL, 0 errors, 27 warnings.
-- :app:assembleDebug: BUILD SUCCESSFUL.
-- :app:assembleRelease: BUILD SUCCESSFUL (unsigned APK).
-- experiments/asset-engine-poc test: BUILD SUCCESSFUL.
-- experiments/storage-poc connectedDebugAndroidTest: BUILD SUCCESSFUL.
+- App Android/Compose instrumentation: 33 passed, 0 failed, 0 skipped (API 34).
+- Storage PoC Android instrumentation: 3 passed, 0 failed, 0 skipped (API 34).
+- Total: 78 passed, 0 failed, 0 skipped.
+- :app:lintDebug: BUILD SUCCESSFUL, 0 errors, 17 warnings.
+- :app:assembleDebug and :app:assembleRelease: BUILD SUCCESSFUL; release APK unsigned.
+- experiments/asset-engine-poc test --rerun-tasks: BUILD SUCCESSFUL.
+- :app:connectedDebugAndroidTest: BUILD SUCCESSFUL on Pixel_8_API_34.
+- `experiments/storage-poc connectedDebugAndroidTest`: BUILD SUCCESSFUL on Pixel_8_API_34.
 
-Lint warnings are recorded in lint-results-debug.txt and lint-results-debug.xml. No dependency upgrades were made. DataExtractionRules did not appear in the final lint report.
+Review regression coverage
+- Room transactions: concurrent remove/replace preserves the new hero selection; simultaneous and rapid favorite toggles preserve parity.
+- ViewModel: favorite and selection read errors remain Error, block writes until Ready, and recover through retry.
+- Compose: unavailable favorite state disables favorite mutation; unavailable pack selection disables choosing; selected-list error does not masquerade as an empty list or expose removal/clear actions.
+
+Lint classification
+- Fixed 4 PluralsCandidate warnings with plural resources and 6 UnusedResources by removing obsolete resources.
+- Remaining 17 warnings are 1 OldTargetApi (targetSdk 36 vs lint's latest 37), 1 AndroidGradlePluginVersion, 8 GradleDependency, and 7 NewerVersionAvailable. Toolchain/dependencies remain pinned; no broad upgrades were made. Target 37 was not adopted without a matching validated app target/API test.
+- Full warning details: lint-results-debug.txt and lint-results-debug.xml.
+
+Commands/logs
+- App: phase2-review-app-verification.log (:app:testDebugUnitTest :app:lintDebug :app:assembleDebug :app:assembleRelease).
+- App instrumentation: phase2-review-app-instrumentation-api34.log.
+- Asset Engine: phase2-review-asset-engine-jvm.log.
+- Storage PoC: phase2-review-storage-poc-api34.log.
+- Storage performance observations: android-storage-benchmark-api34.log; synthetic 10/50/100 MiB packages only, one emulator run.
+- JUnit XML files in this directory are the latest run outputs for app, Asset Engine, and Storage PoC suites.

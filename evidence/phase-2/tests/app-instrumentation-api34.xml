@@ -1,35 +1,41 @@
 <?xml version='1.0' encoding='UTF-8' ?>
-<testsuite name="com.lunarmod.app.CatalogUiTest" tests="27" failures="0" errors="0" skipped="0" time="37.029" timestamp="2026-12-03T16:36:09" hostname="localhost">
+<testsuite name="com.lunarmod.app.CatalogUiTest" tests="33" failures="0" errors="0" skipped="0" time="64.762" timestamp="2026-12-03T18:20:34" hostname="localhost">
   <properties>
     <property name="device" value="Pixel_8_API_34(AVD) - 14" />
     <property name="flavor" value="" />
     <property name="project" value=":app" />
   </properties>
-  <testcase name="loadingErrorRetryAndEmptyStatesAreRendered" classname="com.lunarmod.app.CatalogUiTest" time="4.824" />
-  <testcase name="browseFilterInstallRecreateRestoreAndRemoveThroughNavigation" classname="com.lunarmod.app.NavigationTest" time="12.382" />
-  <testcase name="v1MigrationPreservesPhase1RowsAndPersistsFavoritesAndSkinSelections" classname="com.lunarmod.app.Phase2RoomMigrationTest" time="0.387" />
-  <testcase name="packSelectionConfirmsReplacingAnExistingHeroChoice" classname="com.lunarmod.app.Phase2SkinUiTest" time="2.765" />
-  <testcase name="heroSearchIsAccentInsensitiveAndFavoriteButtonHasAnAccessibleTouchTarget" classname="com.lunarmod.app.Phase2SkinUiTest" time="3.562" />
-  <testcase name="skinGridSupportsDirectSelectionSeparatelyFromSkinDetails" classname="com.lunarmod.app.Phase2SkinUiTest" time="2.44" />
-  <testcase name="selectedSkinRemovalOffersUndoAndClearAllRequiresConfirmation" classname="com.lunarmod.app.Phase2SkinUiTest" time="3.11" />
-  <testcase name="packPreviewSelectsItsComposition" classname="com.lunarmod.app.Phase2SkinUiTest" time="2.391" />
-  <testcase name="malformedPackageIsRejectedWithoutLibraryEntry" classname="com.lunarmod.app.RepositoryTest" time="0.509" />
-  <testcase name="startupReconcilesAnEngineCommitBeforeTheRoomCommit" classname="com.lunarmod.app.RepositoryTest" time="0.188" />
-  <testcase name="removalIntentIsReconciledAfterFilesAreDeletedBeforeRoomCommit" classname="com.lunarmod.app.RepositoryTest" time="0.207" />
-  <testcase name="startupRemovesLegacyOrphanCreatedBeforeRoomPersistence" classname="com.lunarmod.app.RepositoryTest" time="0.001" />
-  <testcase name="recoveryInterruptionKeepsBackupUntilRoomReconciliationCompletes" classname="com.lunarmod.app.RepositoryTest" time="0.175" />
-  <testcase name="interruptedApplyIsVisibleAfterReopenAndRecoverRestoresBackup" classname="com.lunarmod.app.RepositoryTest" time="0.4" />
-  <testcase name="editedThemeSurvivesSettingsStoreReopen" classname="com.lunarmod.app.RepositoryTest" time="0.028" />
-  <testcase name="everyInstallablePackageCanBeAppliedAndRestored" classname="com.lunarmod.app.RepositoryTest" time="0.367" />
-  <testcase name="interruptedAfterPrepareIsReconciledFromRoomIntent" classname="com.lunarmod.app.RepositoryTest" time="0.053" />
-  <testcase name="interruptedRemovalRecoveryReturnsAnExplicitRemovalReconciledOutcome" classname="com.lunarmod.app.RepositoryTest" time="0.106" />
-  <testcase name="missingInstalledResourceIsNeverReportedVerifiedAndCanRestoreFromBackup" classname="com.lunarmod.app.RepositoryTest" time="0.132" />
-  <testcase name="startupPromotesOrphanedCompletedInstallBackupToRecoverableEntry" classname="com.lunarmod.app.RepositoryTest" time="0.13" />
-  <testcase name="everyBundledPhase2SkinPackageIsVerifiedInLunarModStorageAndRestorable" classname="com.lunarmod.app.RepositoryTest" time="0.849" />
-  <testcase name="removalIntentIsReconciledAfterInterruptionBeforeFilesAreDeleted" classname="com.lunarmod.app.RepositoryTest" time="0.105" />
-  <testcase name="repeatedInstallRestoreCyclesDoNotAccumulateObsoleteBackups" classname="com.lunarmod.app.RepositoryTest" time="0.363" />
-  <testcase name="startupPromotesOrphanedJournalToActionableRecoveryEntry" classname="com.lunarmod.app.RepositoryTest" time="0.105" />
-  <testcase name="installVerifiesBytesPersistsAcrossDatabaseReopenAndRestores" classname="com.lunarmod.app.RepositoryTest" time="0.133" />
-  <testcase name="concurrentAndDuplicateOperationsAreRejected" classname="com.lunarmod.app.RepositoryTest" time="0.081" />
-  <testcase name="corruptedInstalledResourceIsNeverReportedVerifiedAndCanRestoreFromBackup" classname="com.lunarmod.app.RepositoryTest" time="0.104" />
+  <testcase name="loadingErrorRetryAndEmptyStatesAreRendered" classname="com.lunarmod.app.CatalogUiTest" time="6.541" />
+  <testcase name="browseFilterInstallRecreateRestoreAndRemoveThroughNavigation" classname="com.lunarmod.app.NavigationTest" time="16.419" />
+  <testcase name="v1MigrationPreservesPhase1RowsAndPersistsFavoritesAndSkinSelections" classname="com.lunarmod.app.Phase2RoomMigrationTest" time="0.806" />
+  <testcase name="rapidAndConcurrentFavoriteTogglesPreserveAtomicParity" classname="com.lunarmod.app.Phase2SkinDaoConcurrencyTest" time="0.611" />
+  <testcase name="concurrentRemovalAndReplacementNeverDeleteTheNewHeroSelection" classname="com.lunarmod.app.Phase2SkinDaoConcurrencyTest" time="1.532" />
+  <testcase name="packSelectionConfirmsReplacingAnExistingHeroChoice" classname="com.lunarmod.app.Phase2SkinUiTest" time="3.529" />
+  <testcase name="heroSearchIsAccentInsensitiveAndFavoriteButtonHasAnAccessibleTouchTarget" classname="com.lunarmod.app.Phase2SkinUiTest" time="5.084" />
+  <testcase name="packSelectionWaitsForPersistentStateBeforeDecidingWhetherConfirmationIsNeeded" classname="com.lunarmod.app.Phase2SkinUiTest" time="2.711" />
+  <testcase name="skinGridSupportsDirectSelectionSeparatelyFromSkinDetails" classname="com.lunarmod.app.Phase2SkinUiTest" time="3.046" />
+  <testcase name="selectedSkinsErrorDoesNotRenderEmptyStateOrMutationActions" classname="com.lunarmod.app.Phase2SkinUiTest" time="2.34" />
+  <testcase name="unresolvedPackSelectionDisablesMutationAndOffersRetry" classname="com.lunarmod.app.Phase2SkinUiTest" time="2.98" />
+  <testcase name="selectedSkinRemovalOffersUndoAndClearAllRequiresConfirmation" classname="com.lunarmod.app.Phase2SkinUiTest" time="3.476" />
+  <testcase name="packPreviewSelectsItsComposition" classname="com.lunarmod.app.Phase2SkinUiTest" time="2.921" />
+  <testcase name="favoriteReadErrorShowsRetryAndDisablesFavoriteMutation" classname="com.lunarmod.app.Phase2SkinUiTest" time="2.92" />
+  <testcase name="malformedPackageIsRejectedWithoutLibraryEntry" classname="com.lunarmod.app.RepositoryTest" time="0.303" />
+  <testcase name="startupReconcilesAnEngineCommitBeforeTheRoomCommit" classname="com.lunarmod.app.RepositoryTest" time="0.277" />
+  <testcase name="removalIntentIsReconciledAfterFilesAreDeletedBeforeRoomCommit" classname="com.lunarmod.app.RepositoryTest" time="0.003" />
+  <testcase name="startupRemovesLegacyOrphanCreatedBeforeRoomPersistence" classname="com.lunarmod.app.RepositoryTest" time="0.002" />
+  <testcase name="recoveryInterruptionKeepsBackupUntilRoomReconciliationCompletes" classname="com.lunarmod.app.RepositoryTest" time="0.002" />
+  <testcase name="interruptedApplyIsVisibleAfterReopenAndRecoverRestoresBackup" classname="com.lunarmod.app.RepositoryTest" time="0.236" />
+  <testcase name="editedThemeSurvivesSettingsStoreReopen" classname="com.lunarmod.app.RepositoryTest" time="0.262" />
+  <testcase name="everyInstallablePackageCanBeAppliedAndRestored" classname="com.lunarmod.app.RepositoryTest" time="0.706" />
+  <testcase name="interruptedAfterPrepareIsReconciledFromRoomIntent" classname="com.lunarmod.app.RepositoryTest" time="0.132" />
+  <testcase name="interruptedRemovalRecoveryReturnsAnExplicitRemovalReconciledOutcome" classname="com.lunarmod.app.RepositoryTest" time="0.261" />
+  <testcase name="missingInstalledResourceIsNeverReportedVerifiedAndCanRestoreFromBackup" classname="com.lunarmod.app.RepositoryTest" time="0.235" />
+  <testcase name="startupPromotesOrphanedCompletedInstallBackupToRecoverableEntry" classname="com.lunarmod.app.RepositoryTest" time="0.266" />
+  <testcase name="everyBundledPhase2SkinPackageIsVerifiedInLunarModStorageAndRestorable" classname="com.lunarmod.app.RepositoryTest" time="2.002" />
+  <testcase name="removalIntentIsReconciledAfterInterruptionBeforeFilesAreDeleted" classname="com.lunarmod.app.RepositoryTest" time="0.263" />
+  <testcase name="repeatedInstallRestoreCyclesDoNotAccumulateObsoleteBackups" classname="com.lunarmod.app.RepositoryTest" time="0.667" />
+  <testcase name="startupPromotesOrphanedJournalToActionableRecoveryEntry" classname="com.lunarmod.app.RepositoryTest" time="0.16" />
+  <testcase name="installVerifiesBytesPersistsAcrossDatabaseReopenAndRestores" classname="com.lunarmod.app.RepositoryTest" time="0.308" />
+  <testcase name="concurrentAndDuplicateOperationsAreRejected" classname="com.lunarmod.app.RepositoryTest" time="0.183" />
+  <testcase name="corruptedInstalledResourceIsNeverReportedVerifiedAndCanRestoreFromBackup" classname="com.lunarmod.app.RepositoryTest" time="0.263" />
 </testsuite>

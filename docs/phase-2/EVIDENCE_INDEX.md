@@ -1,6 +1,6 @@
 # Phase 2 — chỉ mục bằng chứng
 
-Ngày: 03/12/2026. Bằng chứng được tạo từ build source chính trên Pixel 8 API 34, trừ khi ghi chú khác. Ảnh PNG là screencap emulator, không phải mockup.
+Ngày: 04/12/2026. Bằng chứng được tạo từ build source chính trên Pixel 8 API 34, trừ khi ghi chú khác. Ảnh PNG là screencap emulator, không phải mockup.
 
 ## Ảnh giao diện
 
@@ -26,17 +26,18 @@ Kích thước logic 393dp được tạo bằng 1032 px ở 420 dpi; 320dp bằ
 - `evidence/phase-2/tests/TEST-com.lunarmod.app.HeroCatalogTest.xml` — catalog synthetic Phase 2.
 - `evidence/phase-2/tests/TEST-com.lunarmod.app.LunarViewModelTest.xml` — ViewModel/state/recovery.
 - `evidence/phase-2/tests/TEST-com.lunarmod.app.SkinRepositoryTest.xml` — yêu thích, chọn, undo, pack.
-- `evidence/phase-2/tests/app-instrumentation-api34.xml` — 27 app/navigation/Room/migration/Compose/asset tests.
+- `evidence/phase-2/tests/app-instrumentation-api34.xml` — 33 app/navigation/Room/migration/Compose/asset tests; có kiểm tra cạnh tranh Room và persistent-state UI.
 - `evidence/phase-2/tests/TEST-com.lunarmod.asset.AssetEngineTest.xml` và `FixturePackageTest.xml` — JVM engine và package fixture.
 - `evidence/phase-2/tests/TEST-com.lunarmod.asset.AssetEngineBenchmarkTest.xml` — JVM benchmark regression.
-- `evidence/phase-2/tests/storage-poc-instrumentation-api34.xml` — 3 instrumentation tests, bao gồm 10/50/100 MiB.
+- `evidence/phase-2/tests/storage-poc-instrumentation-api34.xml` — 3 instrumentation tests, bao gồm benchmark 10/50/100 MiB.
 - `evidence/phase-2/tests/android-storage-benchmark-api34.log` — thời gian, PSS, storage và backup bytes thực đo trên emulator.
-- `evidence/phase-2/tests/verification-summary.txt` — tổng số test và lệnh chạy.
+- `evidence/phase-2/tests/verification-summary.txt` — tổng 78 test, môi trường API 26 và phân loại lint.
+- `evidence/phase-2/tests/phase2-review-*.log` — log lệnh xác minh mới cho app, Asset Engine JVM và Storage PoC.
 
 ## Build và lint
 
-- `evidence/phase-2/tests/app-build-lint-unit.log` — `testDebugUnitTest`, `lintDebug`, `assembleDebug`, `assembleRelease`.
-- `evidence/phase-2/tests/lint-results-debug.xml` và `.txt` — 0 lỗi, 27 cảnh báo.
+- `evidence/phase-2/tests/phase2-review-app-verification.log` — `testDebugUnitTest`, `lintDebug`, `assembleDebug`, `assembleRelease`.
+- `evidence/phase-2/tests/lint-results-debug.xml` và `.txt` — 0 lỗi, 17 cảnh báo còn lại.
 - `app/build/outputs/apk/debug/app-debug.apk` và `app/build/outputs/apk/release/app-release-unsigned.apk` là artifact build cục bộ (không commit APK).
 
 ## Provenance asset
