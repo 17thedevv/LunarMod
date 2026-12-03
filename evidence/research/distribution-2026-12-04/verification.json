@@ -1,0 +1,26 @@
+{
+  "checked_at": "2026-12-04T02:27:53.435400+07:00",
+  "sources": [
+    {
+      "id": "S1",
+      "hash_matches": true,
+      "size_matches": true,
+      "headings_present": true
+    },
+    {
+      "id": "S2",
+      "hash_matches": true,
+      "size_matches": true,
+      "headings_present": true
+    },
+    {
+      "id": "S3",
+      "hash_matches": true,
+      "size_matches": true,
+      "headings_present": true
+    }
+  ],
+  "broken_local_links": [],
+  "scope": "Kiem tra ho so tai lieu cong khai; khong kiem tra game hoac Android",
+  "result": "PASS"
+}

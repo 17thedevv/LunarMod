@@ -1,0 +1,35 @@
+[
+  {
+    "id": "S1",
+    "url": "https://lienquan.garena.vn/chi-tiet-ban-cap-nhat-ngay-hoi-lien-quan-08-07-2026/",
+    "final_url": "https://lienquan.garena.vn/chi-tiet-ban-cap-nhat-ngay-hoi-lien-quan-08-07-2026/",
+    "accessed_at": "2026-12-04T02:26:07.570517+07:00",
+    "status": 200,
+    "content_type": "text/html; charset=UTF-8",
+    "file": "july-update.html",
+    "bytes": 121025,
+    "sha256": "d6de5f2419be866d624625e8a7fc99ccb0acd311b18f5ec513600ca4fe0a9186"
+  },
+  {
+    "id": "S2",
+    "url": "https://lienquan.garena.vn/chi-tiet-ban-cap-nhat-vet-nut-thoi-khong-29-09-2026/",
+    "final_url": "https://lienquan.garena.vn/chi-tiet-ban-cap-nhat-vet-nut-thoi-khong-29-09-2026/",
+    "accessed_at": "2026-12-04T02:26:07.570608+07:00",
+    "status": 200,
+    "content_type": "text/html; charset=UTF-8",
+    "file": "september-update.html",
+    "bytes": 92618,
+    "sha256": "a9494ad0770c727ca9b16925a417a479c02fd0c87129e33f3788b242f822227d"
+  },
+  {
+    "id": "S3",
+    "url": "https://lienquan.garena.vn/quy-trinh-cap-nhat-phien-ban-ngay-hoi-lien-quan-08-07-2026/",
+    "final_url": "https://lienquan.garena.vn/quy-trinh-cap-nhat-phien-ban-ngay-hoi-lien-quan-08-07-2026/",
+    "accessed_at": "2026-12-04T02:26:07.570680+07:00",
+    "status": 200,
+    "content_type": "text/html; charset=UTF-8",
+    "file": "july-rollout.html",
+    "bytes": 48131,
+    "sha256": "28dd3ee4468cdba31cf7ec25544295a3ec16dceeb721b20f968edc1f8f4ca3fc"
+  }
+]

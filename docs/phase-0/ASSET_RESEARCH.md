@@ -24,3 +24,7 @@ Resource có thể phụ thuộc nhau: material → texture; animation → skele
 Yêu cầu này là đặc tả kỹ thuật tự xây dựng cho PoC, không dựa trên reverse engineering hay proprietary game format. SHA-256 dùng API [JDK MessageDigest](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/security/MessageDigest.html), Java 21 docs truy cập 2026-12-02. Quyền asset phải đến từ owner; Google Play [IP policy](https://support.google.com/googleplay/android-developer/answer/9888072) cấm nội dung bản quyền trái phép.
 
 Chi tiết: [ASSET_PACKAGE_SPEC.md](ASSET_PACKAGE_SPEC.md). Fixtures là text tổng hợp, không phải game assets.
+
+## Nghiên cứu bổ sung về phân phối
+
+Đợt 04/12/2026: [phân phối tài nguyên từ nguồn công khai](ASSET_DISTRIBUTION_RESEARCH.md), với thứ tự Distribution → Discovery → Format → Compatibility. Báo cáo phân biệt công bố tính năng với bằng chứng nội bộ và giữ giả thuyết DN Turbo/Sinon ở mức chưa xác minh.
