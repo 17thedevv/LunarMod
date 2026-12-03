@@ -157,6 +157,7 @@ fun LunarNavigation(model: LunarViewModel) {
                     openRestore = openLibrary,
                     openSkin = openSkin,
                     retry = model::loadHeroCatalog,
+                    retrySelections = model::retrySkinState,
                 )
             }
             composable(Tab.HEROES.route) {
@@ -165,7 +166,7 @@ fun LunarNavigation(model: LunarViewModel) {
                     favoriteIds = favoriteIds, favoritesOnly = favoritesOnly,
                     onQuery = model::setHeroQuery, onRole = model::setHeroRole,
                     onFavoritesOnly = model::setFavoritesOnly, onFavorite = { model.toggleFavorite(it) },
-                    openHero = openHero, retry = model::loadHeroCatalog,
+                    openHero = openHero, retry = model::retrySkinState,
                 )
             }
             composable(HERO_SKINS) { destination ->
@@ -174,8 +175,9 @@ fun LunarNavigation(model: LunarViewModel) {
                     LoadState.Loading -> StatePanel(R.string.loading)
                     LoadState.Error -> StatePanel(R.string.catalog_error, retry = model::loadHeroCatalog)
                     is LoadState.Ready -> readyHeroCatalog?.let { loaded -> HeroSkinsScreen(
-                        loaded, heroId, selections[heroId], library,
+                        loaded, heroId, selections, library,
                         onSelect = { model.selectSkin(heroId, it) }, openSkin = openSkin,
+                        retrySelections = model::retrySkinState,
                     ) } ?: StatePanel(R.string.catalog_error, retry = { model.loadHeroCatalog() })
                 }
             }
@@ -190,24 +192,25 @@ fun LunarNavigation(model: LunarViewModel) {
                     val entryState = (library as? LoadState.Ready)?.data?.associateBy { it.resourceId }
                     val installed = entryState?.get(skin.id)?.takeIf { it.status == InstallStatus.INSTALLED && !it.needsRecovery }
                     SkinDetailScreen(
-                        skin = skin, hero = hero, selection = selections[hero.id],
+                        skin = skin, hero = hero, selections = selections,
                         entry = entryState?.get(skin.id), localImage = installed?.let(model::localPreview),
                         libraryReady = library is LoadState.Ready, job = job,
                         onSelect = { model.selectSkin(hero.id, skin.id) }, onApply = { model.installSkin(skin.id) },
                         onRestore = { model.restoreSkin(skin.id) }, onRecover = { model.recover(skin.id) },
+                        retrySelections = model::retrySkinState,
                     )
                 }
             }
             composable(Tab.COLLECTION.route) {
                 if (heroCatalog == null) LoadPanel(heroCatalogState, R.string.catalog_error, model::loadHeroCatalog) {}
-                else SkinPackListScreen(heroCatalog, selections, openPack)
+                else SkinPackListScreen(heroCatalog, selections, openPack, model::retrySkinState)
             }
             composable(PACK_DETAIL) { destination ->
                 val packId = destination.arguments?.getString("packId").orEmpty()
                 if (heroCatalog == null) {
                     if (heroCatalogState is LoadState.Loading) StatePanel(R.string.loading)
                     else StatePanel(R.string.resource_missing)
-                } else SkinPackDetailScreen(heroCatalog, packId, selections, openSkin, model::selectSkinPack)
+                } else SkinPackDetailScreen(heroCatalog, packId, selections, openSkin, model::selectSkinPack, model::retrySkinState)
             }
             composable(Tab.SELECTED.route) {
                 if (heroCatalog == null) LoadPanel(heroCatalogState, R.string.catalog_error, model::loadHeroCatalog) {}
@@ -215,6 +218,7 @@ fun LunarNavigation(model: LunarViewModel) {
                     catalog = heroCatalog, selections = selections, library = library,
                     openSkin = openSkin, changeHero = openHero, removeSelection = model::removeSelection,
                     undoSelection = model::undoSelection, clearAll = model::clearSelections,
+                    retrySelections = model::retrySkinState,
                 )
             }
             composable(SETTINGS) {

@@ -73,11 +73,20 @@ interface SkinDao {
     @Query("SELECT * FROM hero_favorites")
     suspend fun favorites(): List<HeroFavoriteEntity>
 
+    @Query("SELECT * FROM hero_favorites WHERE heroId = :heroId")
+    suspend fun favoriteForHero(heroId: String): HeroFavoriteEntity?
+
     @Insert(onConflict = androidx.room.OnConflictStrategy.REPLACE)
     suspend fun saveFavorite(favorite: HeroFavoriteEntity)
 
     @Query("DELETE FROM hero_favorites WHERE heroId = :heroId")
     suspend fun deleteFavorite(heroId: String)
+
+    @Transaction
+    suspend fun toggleFavorite(heroId: String, timestamp: Long) {
+        if (favoriteForHero(heroId) != null) deleteFavorite(heroId)
+        else saveFavorite(HeroFavoriteEntity(heroId, timestamp))
+    }
 
     @Query("SELECT * FROM skin_selections ORDER BY selectedAtMillis DESC")
     fun observeSelections(): Flow<List<SkinSelectionEntity>>
@@ -95,6 +104,9 @@ interface SkinDao {
 
     @Query("DELETE FROM skin_selections WHERE heroId = :heroId")
     suspend fun deleteSelectionForHero(heroId: String)
+
+    @Query("DELETE FROM skin_selections WHERE heroId = :heroId AND skinId = :skinId")
+    suspend fun deleteSelectionIfMatches(heroId: String, skinId: String): Int
 
     @Query("DELETE FROM skin_selections WHERE skinId = :skinId")
     suspend fun deleteSelectionForSkin(skinId: String)
@@ -114,6 +126,12 @@ interface SkinDao {
         if (selectionForHero(selection.heroId) != null) return false
         saveSelection(selection)
         return true
+    }
+
+    @Transaction
+    suspend fun removeSelectionForSkin(skinId: String): SkinSelectionEntity? {
+        val current = selectionForSkin(skinId) ?: return null
+        return current.takeIf { deleteSelectionIfMatches(current.heroId, current.skinId) == 1 }
     }
 }
 

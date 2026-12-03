@@ -10,8 +10,7 @@ class SkinRepository(private val dao: SkinDao, private val clock: () -> Long = S
     }
 
     suspend fun toggleFavorite(heroId: String) {
-        if (dao.favorites().any { it.heroId == heroId }) dao.deleteFavorite(heroId)
-        else dao.saveFavorite(HeroFavoriteEntity(heroId, clock()))
+        dao.toggleFavorite(heroId, clock())
     }
 
     suspend fun select(heroId: String, skinId: String) {
@@ -27,9 +26,7 @@ class SkinRepository(private val dao: SkinDao, private val clock: () -> Long = S
     }
 
     suspend fun removeSelection(skinId: String): SkinSelectionEntity? {
-        val current = dao.selectionForSkin(skinId) ?: return null
-        dao.deleteSelectionForHero(current.heroId)
-        return current
+        return dao.removeSelectionForSkin(skinId)
     }
 
     suspend fun undoRemoval(selection: SkinSelectionEntity): Boolean = dao.undoIfHeroEmpty(selection)

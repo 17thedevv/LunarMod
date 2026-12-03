@@ -15,6 +15,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.lunarmod.app.R
+import com.lunarmod.app.LoadState
 import com.lunarmod.app.data.AssetJob
 import com.lunarmod.app.data.InstallStatus
 import com.lunarmod.app.data.LibraryEntry
@@ -31,7 +32,7 @@ import com.lunarmod.app.designsystem.ConfirmAction
 fun SkinDetailScreen(
     skin: Skin,
     hero: Hero,
-    selection: SkinSelectionEntity?,
+    selections: LoadState<Map<String, SkinSelectionEntity>>,
     entry: LibraryEntry?,
     localImage: String?,
     libraryReady: Boolean,
@@ -40,10 +41,12 @@ fun SkinDetailScreen(
     onApply: () -> Unit,
     onRestore: () -> Unit,
     onRecover: () -> Unit,
+    retrySelections: () -> Unit,
 ) {
     var showFullScreen by rememberSaveable { mutableStateOf(false) }
     var confirmRestore by rememberSaveable { mutableStateOf(false) }
     val ownJob = job?.takeIf { it.itemId == skin.id }
+    val selection = (selections as? LoadState.Ready)?.data?.get(hero.id)
     val appliedAndVerified = libraryReady && entry?.status == InstallStatus.INSTALLED && !entry.needsRecovery
     val needsRecovery = entry?.needsRecovery == true
     val displayState = when {
@@ -70,9 +73,19 @@ fun SkinDetailScreen(
         Text(hero.displayName, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
         Text(skin.displayName, style = MaterialTheme.typography.headlineSmall)
         Text(stringResource(R.string.skin_tier, skin.tier), color = MaterialTheme.colorScheme.onSurfaceVariant)
+        when (selections) {
+            LoadState.Loading -> Text(stringResource(R.string.skin_state_loading), color = MaterialTheme.colorScheme.onSurfaceVariant)
+            LoadState.Error -> Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                Text(stringResource(R.string.skin_state_error), modifier = Modifier.weight(1f), color = MaterialTheme.colorScheme.error)
+                TextButton(onClick = retrySelections, modifier = Modifier.heightIn(min = 48.dp)) {
+                    Text(stringResource(R.string.catalog_retry))
+                }
+            }
+            is LoadState.Ready -> Unit
+        }
         OutlinedButton(
             onClick = onSelect,
-            enabled = selection?.skinId != skin.id,
+            enabled = selections is LoadState.Ready && selection?.skinId != skin.id,
             modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
         ) {
             Text(stringResource(if (selection?.skinId == skin.id) R.string.skin_selected_action else R.string.skin_select))

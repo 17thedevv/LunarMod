@@ -9,6 +9,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.lunarmod.app.LoadState
@@ -24,10 +25,11 @@ import com.lunarmod.app.designsystem.StatePanel
 fun HeroSkinsScreen(
     catalog: HeroCatalog,
     heroId: String,
-    selected: SkinSelectionEntity?,
+    selections: LoadState<Map<String, SkinSelectionEntity>>,
     libraryState: LoadState<List<LibraryEntry>>,
     onSelect: (String) -> Unit,
     openSkin: (String) -> Unit,
+    retrySelections: () -> Unit,
 ) {
     val hero = catalog.hero(heroId)
     if (hero == null) {
@@ -36,6 +38,7 @@ fun HeroSkinsScreen(
     }
     val gridState = rememberSaveable(saver = LazyGridState.Saver) { LazyGridState() }
     val library = (libraryState as? LoadState.Ready)?.data.orEmpty().associateBy { it.resourceId }
+    val selected = (selections as? LoadState.Ready)?.data?.get(heroId)
     val skins = catalog.skinsForHero(heroId)
     LazyVerticalGrid(
         state = gridState,
@@ -47,8 +50,15 @@ fun HeroSkinsScreen(
         item(span = { GridItemSpan(maxLineSpan) }) {
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(stringResource(R.string.hero_skin_title, hero.displayName), style = MaterialTheme.typography.headlineSmall)
-                Text("${catalog.roleName(hero.roleId)} · ${stringResource(R.string.hero_skin_count, skins.size)}",
+                Text("${catalog.roleName(hero.roleId)} · ${pluralStringResource(R.plurals.hero_skin_count, skins.size, skins.size)}",
                     color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+        }
+        if (selections !is LoadState.Ready) item(span = { GridItemSpan(maxLineSpan) }) {
+            when (selections) {
+                LoadState.Loading -> StatePanel(R.string.skin_state_loading)
+                LoadState.Error -> StatePanel(R.string.skin_state_error, retry = retrySelections)
+                is LoadState.Ready -> Unit
             }
         }
         items(skins, key = { it.id }) { skin ->
@@ -56,6 +66,7 @@ fun HeroSkinsScreen(
                 skin = skin,
                 heroName = hero.displayName,
                 isSelected = selected?.skinId == skin.id,
+                selectionEnabled = selections is LoadState.Ready,
                 isApplied = library[skin.id]?.status == InstallStatus.INSTALLED && !library.getValue(skin.id).needsRecovery,
                 onSelect = { onSelect(skin.id) },
                 openSkin = { openSkin(skin.id) },
@@ -69,6 +80,7 @@ private fun SkinChoiceCard(
     skin: com.lunarmod.app.data.Skin,
     heroName: String,
     isSelected: Boolean,
+    selectionEnabled: Boolean,
     isApplied: Boolean,
     onSelect: () -> Unit,
     openSkin: () -> Unit,
@@ -104,7 +116,7 @@ private fun SkinChoiceCard(
                 onClick = onSelect,
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp).heightIn(min = 48.dp)
                     .testTag("select-${skin.id}"),
-                enabled = !isSelected,
+                enabled = selectionEnabled && !isSelected,
                 shape = RoundedCornerShape(12.dp),
             ) {
                 Text(stringResource(if (isSelected) R.string.skin_selected_action else R.string.skin_select), maxLines = 1)

@@ -23,13 +23,14 @@ import com.lunarmod.app.designsystem.StatePanel
 @Composable
 fun HomeDashboardScreen(
     state: LoadState<HeroCatalog>,
-    selections: Map<String, SkinSelectionEntity>,
+    selections: LoadState<Map<String, SkinSelectionEntity>>,
     openHeroes: () -> Unit,
     openPacks: () -> Unit,
     openSelected: () -> Unit,
     openRestore: () -> Unit,
     openSkin: (String) -> Unit,
     retry: () -> Unit,
+    retrySelections: () -> Unit,
 ) {
     LazyColumn(
         contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 6.dp, bottom = 18.dp),
@@ -53,10 +54,12 @@ fun HomeDashboardScreen(
         item {
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 UtilityCard(R.string.utility_selected, R.drawable.ic_selected, openSelected, Modifier.weight(1f), "utility-selected",
-                    selections.size.takeIf { it > 0 }?.toString())
+                    (selections as? LoadState.Ready)?.data?.size?.takeIf { it > 0 }?.toString())
                 UtilityCard(R.string.utility_restore, R.drawable.ic_restore, openRestore, Modifier.weight(1f), "utility-restore")
             }
         }
+        if (selections is LoadState.Loading) item { StatePanel(R.string.skin_state_loading) }
+        if (selections is LoadState.Error) item { StatePanel(R.string.skin_state_error, retry = retrySelections) }
         item { Text(stringResource(R.string.home_recent_heading), style = MaterialTheme.typography.titleMedium) }
         when (state) {
             is LoadState.Ready -> {

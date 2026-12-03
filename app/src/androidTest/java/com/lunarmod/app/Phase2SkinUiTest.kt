@@ -30,7 +30,7 @@ class Phase2SkinUiTest {
             var query by remember { mutableStateOf("") }
             var favorites by remember { mutableStateOf(emptySet<String>()) }
             LunarModTheme {
-                HeroCatalogScreen(LoadState.Ready(catalog), query, null, favorites, false,
+                HeroCatalogScreen(LoadState.Ready(catalog), query, null, LoadState.Ready(favorites), false,
                     { query = it }, {}, {}, { id -> favorites = favorites + id }, {}, {})
             }
         }
@@ -48,8 +48,9 @@ class Phase2SkinUiTest {
             var choice by remember { mutableStateOf<String?>(null) }
             selected = choice
             LunarModTheme {
-                HeroSkinsScreen(catalog, "hao-lam", choice?.let { SkinSelectionEntity("hao-lam", it, 1) },
-                    LoadState.Ready(emptyList()), { choice = it }, {})
+                HeroSkinsScreen(catalog, "hao-lam", LoadState.Ready(choice?.let {
+                    mapOf("hao-lam" to SkinSelectionEntity("hao-lam", it, 1))
+                }.orEmpty()), LoadState.Ready(emptyList()), { choice = it }, {}, {})
             }
         }
         compose.onNodeWithTag("select-hao-lam-vet-lam").performClick()
@@ -64,7 +65,7 @@ class Phase2SkinUiTest {
             var selected by remember { mutableStateOf<String?>(null) }
             selectedPack = selected
             LunarModTheme {
-                SkinPackDetailScreen(catalog, "winds-and-stone", emptyMap(), {}, { selected = it })
+                SkinPackDetailScreen(catalog, "winds-and-stone", LoadState.Ready(emptyMap()), {}, { selected = it }, {})
             }
         }
         compose.onNodeWithTag("choose-pack-winds-and-stone").performClick()
@@ -76,7 +77,7 @@ class Phase2SkinUiTest {
         compose.setContent {
             LunarModTheme {
                 SkinPackDetailScreen(catalog, "winds-and-stone",
-                    mapOf("hao-lam" to SkinSelectionEntity("hao-lam", "hao-lam-vet-lam", 1)), {}, { selectedPack = it })
+                    LoadState.Ready(mapOf("hao-lam" to SkinSelectionEntity("hao-lam", "hao-lam-vet-lam", 1))), {}, { selectedPack = it }, {})
             }
         }
         compose.onNodeWithTag("choose-pack-winds-and-stone").performClick()
@@ -92,9 +93,9 @@ class Phase2SkinUiTest {
         var cleared = false
         compose.setContent {
             LunarModTheme {
-                SelectedSkinsScreen(catalog, mapOf(selection.heroId to selection), LoadState.Ready(emptyList()),
+                SelectedSkinsScreen(catalog, LoadState.Ready(mapOf(selection.heroId to selection)), LoadState.Ready(emptyList()),
                     {}, {}, { _, onRemoved -> removed = true; onRemoved(selection) },
-                    { _, onRestored -> undone = true; onRestored(true) }, { cleared = true })
+                    { _, onRestored -> undone = true; onRestored(true) }, { cleared = true }, {})
             }
         }
         compose.onNodeWithText(label(R.string.selected_remove)).performClick()
@@ -106,5 +107,58 @@ class Phase2SkinUiTest {
         compose.onNodeWithText(label(R.string.selected_clear_title)).assertIsDisplayed()
         compose.onNodeWithText(label(R.string.confirm)).performClick()
         compose.runOnIdle { assertTrue(cleared) }
+    }
+
+    @Test fun favoriteReadErrorShowsRetryAndDisablesFavoriteMutation() {
+        compose.setContent {
+            LunarModTheme {
+                HeroCatalogScreen(LoadState.Ready(catalog), "", null, LoadState.Error, false,
+                    {}, {}, {}, {}, {}, {})
+            }
+        }
+        compose.onNodeWithContentDescription(label(R.string.favorite_add, "Hạo Lam")).assertIsNotEnabled()
+        compose.onNodeWithText(label(R.string.skin_state_error)).assertIsDisplayed()
+    }
+
+    @Test fun unresolvedPackSelectionDisablesMutationAndOffersRetry() {
+        var retryCount = 0
+        var selectedPack: String? = null
+        compose.setContent {
+            LunarModTheme {
+                SkinPackDetailScreen(catalog, "winds-and-stone", LoadState.Error, {}, { selectedPack = it }, { retryCount++ })
+            }
+        }
+        compose.onNodeWithTag("choose-pack-winds-and-stone").assertIsNotEnabled().performClick()
+        compose.onNodeWithText(label(R.string.catalog_retry)).performClick()
+        compose.runOnIdle { assertNull(selectedPack); assertEquals(1, retryCount) }
+    }
+
+    @Test fun packSelectionWaitsForPersistentStateBeforeDecidingWhetherConfirmationIsNeeded() {
+        var selectedPack: String? = null
+        compose.setContent {
+            LunarModTheme {
+                SkinPackDetailScreen(catalog, "winds-and-stone", LoadState.Loading, {}, { selectedPack = it }, {})
+            }
+        }
+        compose.onNodeWithTag("choose-pack-winds-and-stone").assertIsNotEnabled()
+        compose.onNodeWithText(label(R.string.skin_pack_replace_title)).assertDoesNotExist()
+        compose.runOnIdle { assertNull(selectedPack) }
+    }
+
+    @Test fun selectedSkinsErrorDoesNotRenderEmptyStateOrMutationActions() {
+        var retryCount = 0
+        compose.setContent {
+            LunarModTheme {
+                SelectedSkinsScreen(catalog, LoadState.Error, LoadState.Ready(emptyList()),
+                    {}, {}, { _, _ -> fail("remove must be unavailable while persistent state is unknown") },
+                    { _, _ -> fail("undo must be unavailable while persistent state is unknown") },
+                    { fail("clear must be unavailable while persistent state is unknown") }, { retryCount++ })
+            }
+        }
+        compose.onNodeWithText(label(R.string.skin_state_error)).assertIsDisplayed()
+        compose.onNodeWithText(label(R.string.selected_empty_title)).assertDoesNotExist()
+        compose.onNodeWithText(label(R.string.selected_clear_all)).assertDoesNotExist()
+        compose.onNodeWithText(label(R.string.catalog_retry)).performClick()
+        compose.runOnIdle { assertEquals(1, retryCount) }
     }
 }

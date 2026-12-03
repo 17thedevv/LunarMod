@@ -22,6 +22,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.lunarmod.app.LoadState
@@ -38,7 +39,7 @@ fun HeroCatalogScreen(
     state: LoadState<HeroCatalog>,
     query: String,
     roleId: String?,
-    favoriteIds: Set<String>,
+    favoriteIds: LoadState<Set<String>>,
     favoritesOnly: Boolean,
     onQuery: (String) -> Unit,
     onRole: (String?) -> Unit,
@@ -69,6 +70,14 @@ fun HeroCatalogScreen(
         when (state) {
             is LoadState.Ready -> {
                 val catalog = state.data
+                val favorites = (favoriteIds as? LoadState.Ready)?.data.orEmpty()
+                if (favoriteIds !is LoadState.Ready) item(span = { GridItemSpan(maxLineSpan) }) {
+                    when (favoriteIds) {
+                        LoadState.Loading -> StatePanel(R.string.skin_state_loading)
+                        LoadState.Error -> StatePanel(R.string.skin_state_error, retry = retry)
+                        is LoadState.Ready -> Unit
+                    }
+                }
                 item(span = { GridItemSpan(maxLineSpan) }) {
                     Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
                         Text(stringResource(R.string.role_filter), style = MaterialTheme.typography.labelLarge)
@@ -97,15 +106,18 @@ fun HeroCatalogScreen(
                         modifier = Modifier.heightIn(min = 48.dp).testTag("favorites-filter"),
                     )
                 }
-                val heroes = catalog.filterHeroes(query, roleId, favoriteIds, favoritesOnly)
-                if (heroes.isEmpty()) item(span = { GridItemSpan(maxLineSpan) }) {
+                val favoritesUnknown = favoriteIds !is LoadState.Ready
+                val heroes = if (favoritesOnly && favoritesUnknown) emptyList()
+                    else catalog.filterHeroes(query, roleId, favorites, favoritesOnly)
+                if (heroes.isEmpty() && !(favoritesOnly && favoritesUnknown)) item(span = { GridItemSpan(maxLineSpan) }) {
                     StatePanel(if (favoritesOnly) R.string.favorites_empty else R.string.heroes_empty)
                 }
                 items(heroes, key = { it.id }) { hero ->
                     HeroCard(
                         hero = hero,
                         skinCount = catalog.skinsForHero(hero.id).size,
-                        favorite = hero.id in favoriteIds,
+                        favorite = hero.id in favorites,
+                        favoriteEnabled = favoriteIds is LoadState.Ready,
                         onOpen = { openHero(hero.id) },
                         onFavorite = { onFavorite(hero.id) },
                     )
@@ -119,7 +131,7 @@ fun HeroCatalogScreen(
 }
 
 @Composable
-private fun HeroCard(hero: Hero, skinCount: Int, favorite: Boolean, onOpen: () -> Unit, onFavorite: () -> Unit) {
+private fun HeroCard(hero: Hero, skinCount: Int, favorite: Boolean, favoriteEnabled: Boolean, onOpen: () -> Unit, onFavorite: () -> Unit) {
     Card(
         onClick = onOpen,
         modifier = Modifier.fillMaxWidth().testTag("hero-card-${hero.id}"),
@@ -131,6 +143,7 @@ private fun HeroCard(hero: Hero, skinCount: Int, favorite: Boolean, onOpen: () -
                 HeroPortrait(hero.portraitReference, hero.portraitCell, hero.displayName, Modifier.fillMaxSize())
                 IconButton(
                     onClick = onFavorite,
+                    enabled = favoriteEnabled,
                     modifier = Modifier.align(Alignment.TopEnd).sizeIn(minWidth = 48.dp, minHeight = 48.dp)
                         .clip(CircleShape).background(MaterialTheme.colorScheme.surface.copy(alpha = .82f)),
                 ) {
@@ -143,7 +156,7 @@ private fun HeroCard(hero: Hero, skinCount: Int, favorite: Boolean, onOpen: () -
             }
             Column(Modifier.padding(horizontal = 7.dp, vertical = 6.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(hero.displayName, style = MaterialTheme.typography.labelLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                Text(stringResource(R.string.hero_skin_count, skinCount),
+                Text(pluralStringResource(R.plurals.hero_skin_count, skinCount, skinCount),
                     style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1, overflow = TextOverflow.Ellipsis)
             }

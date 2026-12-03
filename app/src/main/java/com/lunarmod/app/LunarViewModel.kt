@@ -26,7 +26,9 @@ import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.onStart
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 sealed interface LoadState<out T> {
@@ -60,10 +62,20 @@ class LunarViewModel(
     val heroQuery = savedState.getStateFlow("heroQuery", "")
     val heroRole = savedState.getStateFlow<String?>("heroRole", null)
     val favoritesOnly = savedState.getStateFlow("favoritesOnly", false)
-    val favoriteIds = skins.favoriteIds.catch { emit(emptySet()) }
-        .stateIn(viewModelScope, SharingStarted.Eagerly, emptySet())
-    val skinSelections = skins.selections.catch { emit(emptyMap()) }
-        .stateIn(viewModelScope, SharingStarted.Eagerly, emptyMap())
+    private val favoriteAttempt = MutableStateFlow(0)
+    private val selectionAttempt = MutableStateFlow(0)
+    @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
+    val favoriteIds = favoriteAttempt.flatMapLatest {
+        skins.favoriteIds.map<Set<String>, LoadState<Set<String>>> { LoadState.Ready(it) }
+            .onStart { emit(LoadState.Loading) }
+            .catch { emit(LoadState.Error) }
+    }.stateIn(viewModelScope, SharingStarted.Eagerly, LoadState.Loading)
+    @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
+    val skinSelections = selectionAttempt.flatMapLatest {
+        skins.selections.map<Map<String, SkinSelectionEntity>, LoadState<Map<String, SkinSelectionEntity>>> { LoadState.Ready(it) }
+            .onStart { emit(LoadState.Loading) }
+            .catch { emit(LoadState.Error) }
+    }.stateIn(viewModelScope, SharingStarted.Eagerly, LoadState.Loading)
 
     private val libraryAttempt = MutableStateFlow(0)
     private val libraryCheck = MutableStateFlow<LoadState<Unit>>(LoadState.Loading)
@@ -129,31 +141,41 @@ class LunarViewModel(
     fun setHeroQuery(value: String) { savedState["heroQuery"] = value }
     fun setHeroRole(value: String?) { savedState["heroRole"] = value }
     fun setFavoritesOnly(value: Boolean) { savedState["favoritesOnly"] = value }
+    fun retrySkinState() {
+        favoriteAttempt.update { it + 1 }
+        selectionAttempt.update { it + 1 }
+    }
     fun toggleFavorite(heroId: String) = viewModelScope.launch {
+        if (favoriteIds.value !is LoadState.Ready) return@launch
         try { skins.toggleFavorite(heroId) } catch (e: CancellationException) { throw e }
         catch (_: Exception) { _notice.value = ActionNotice(null, EngineError.IO_FAILURE) }
     }
     fun selectSkin(heroId: String, skinId: String) = viewModelScope.launch {
+        if (skinSelections.value !is LoadState.Ready) return@launch
         val catalog = (_heroCatalog.value as? LoadState.Ready)?.data ?: return@launch
         if (catalog.skin(skinId)?.heroId != heroId) return@launch
         try { skins.select(heroId, skinId) } catch (e: CancellationException) { throw e }
         catch (_: Exception) { _notice.value = ActionNotice(null, EngineError.IO_FAILURE) }
     }
     fun selectSkinPack(packId: String) = viewModelScope.launch {
+        if (skinSelections.value !is LoadState.Ready) return@launch
         val catalog = (_heroCatalog.value as? LoadState.Ready)?.data ?: return@launch
         val pack = catalog.pack(packId) ?: return@launch
         try { skins.selectPack(pack, catalog) } catch (e: CancellationException) { throw e }
         catch (_: Exception) { _notice.value = ActionNotice(null, EngineError.IO_FAILURE) }
     }
     fun removeSelection(skinId: String, onRemoved: (SkinSelectionEntity?) -> Unit = {}) = viewModelScope.launch {
+        if (skinSelections.value !is LoadState.Ready) return@launch
         try { onRemoved(skins.removeSelection(skinId)) } catch (e: CancellationException) { throw e }
         catch (_: Exception) { _notice.value = ActionNotice(null, EngineError.IO_FAILURE) }
     }
     fun undoSelection(selection: SkinSelectionEntity, onRestored: (Boolean) -> Unit = {}) = viewModelScope.launch {
+        if (skinSelections.value !is LoadState.Ready) return@launch
         try { onRestored(skins.undoRemoval(selection)) } catch (e: CancellationException) { throw e }
         catch (_: Exception) { _notice.value = ActionNotice(null, EngineError.IO_FAILURE) }
     }
     fun clearSelections() = viewModelScope.launch {
+        if (skinSelections.value !is LoadState.Ready) return@launch
         try { skins.clearSelections() } catch (e: CancellationException) { throw e }
         catch (_: Exception) { _notice.value = ActionNotice(null, EngineError.IO_FAILURE) }
     }

@@ -58,6 +58,7 @@ class SkinRepositoryTest {
 
         override fun observeFavoriteIds(): Flow<List<String>> = favoriteState
         override suspend fun favorites() = favoriteRows.values.toList()
+        override suspend fun favoriteForHero(heroId: String) = favoriteRows[heroId]
         override suspend fun saveFavorite(favorite: HeroFavoriteEntity) {
             favoriteRows[favorite.heroId] = favorite
             favoriteState.value = favoriteRows.keys.toList()
@@ -77,6 +78,13 @@ class SkinRepositoryTest {
         override suspend fun deleteSelectionForHero(heroId: String) {
             selectionRows.remove(heroId)
             selectionState.value = selectionRows.values.toList()
+        }
+        override suspend fun deleteSelectionIfMatches(heroId: String, skinId: String): Int {
+            val current = selectionRows[heroId]
+            if (current?.skinId != skinId) return 0
+            selectionRows.remove(heroId)
+            selectionState.value = selectionRows.values.toList()
+            return 1
         }
         override suspend fun deleteSelectionForSkin(skinId: String) {
             selectionRows.entries.removeAll { it.value.skinId == skinId }

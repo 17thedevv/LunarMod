@@ -12,6 +12,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.lunarmod.app.LoadState
@@ -24,8 +25,16 @@ import kotlinx.coroutines.launch
 import androidx.compose.material3.SnackbarResult
 
 @Composable
-fun SkinPackListScreen(catalog: HeroCatalog, selections: Map<String, SkinSelectionEntity>, openPack: (String) -> Unit) {
+fun SkinPackListScreen(
+    catalog: HeroCatalog,
+    selections: LoadState<Map<String, SkinSelectionEntity>>,
+    openPack: (String) -> Unit,
+    retrySelections: () -> Unit,
+) {
+    val selectionMap = (selections as? LoadState.Ready)?.data.orEmpty()
     LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        if (selections is LoadState.Loading) item { StatePanel(R.string.skin_state_loading) }
+        if (selections is LoadState.Error) item { StatePanel(R.string.skin_state_error, retry = retrySelections) }
         items(catalog.packs, key = { it.id }) { pack ->
             val skins = catalog.skinsForPack(pack)
             val packages = skins.count { it.hasLocalPackage }
@@ -46,10 +55,10 @@ fun SkinPackListScreen(catalog: HeroCatalog, selections: Map<String, SkinSelecti
                                 Modifier.size(width = 76.dp, height = 96.dp))
                         }
                     }
-                    Text(stringResource(R.string.skin_pack_count, skins.size, packages),
+                    Text(pluralStringResource(R.plurals.skin_pack_count, skins.size, skins.size, packages),
                         color = MaterialTheme.colorScheme.primary)
-                    val selectedCount = skins.count { selections[it.heroId]?.skinId == it.id }
-                    if (selectedCount > 0) Text(stringResource(R.string.skin_pack_selected_count, selectedCount),
+                    val selectedCount = skins.count { selectionMap[it.heroId]?.skinId == it.id }
+                    if (selectedCount > 0) Text(pluralStringResource(R.plurals.skin_pack_selected_count, selectedCount, selectedCount),
                         color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
@@ -61,9 +70,10 @@ fun SkinPackListScreen(catalog: HeroCatalog, selections: Map<String, SkinSelecti
 fun SkinPackDetailScreen(
     catalog: HeroCatalog,
     packId: String,
-    selections: Map<String, SkinSelectionEntity>,
+    selections: LoadState<Map<String, SkinSelectionEntity>>,
     openSkin: (String) -> Unit,
     onChoose: (String) -> Unit,
+    retrySelections: () -> Unit,
 ) {
     val pack = catalog.pack(packId)
     if (pack == null) {
@@ -71,11 +81,14 @@ fun SkinPackDetailScreen(
         return
     }
     val skins = catalog.skinsForPack(pack)
+    val selectionMap = (selections as? LoadState.Ready)?.data
     val replacesExisting = skins.any { skin ->
-        selections[skin.heroId]?.skinId?.let { it != skin.id } == true
+        selectionMap?.get(skin.heroId)?.skinId?.let { it != skin.id } == true
     }
     var confirmChoice by rememberSaveable { mutableStateOf(false) }
     LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        if (selections is LoadState.Loading) item { StatePanel(R.string.skin_state_loading) }
+        if (selections is LoadState.Error) item { StatePanel(R.string.skin_state_error, retry = retrySelections) }
         item {
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(pack.name, style = MaterialTheme.typography.headlineSmall)
@@ -99,7 +112,7 @@ fun SkinPackDetailScreen(
                         Text(skin.displayName, style = MaterialTheme.typography.titleMedium)
                         Text(stringResource(if (skin.hasLocalPackage) R.string.skin_package_available else R.string.skin_package_unavailable),
                             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        if (selections[hero.id]?.skinId == skin.id) Text(stringResource(R.string.skin_selected_badge),
+                        if (selectionMap?.get(hero.id)?.skinId == skin.id) Text(stringResource(R.string.skin_selected_badge),
                             style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
                     }
                     TextButton(onClick = { openSkin(skin.id) }, modifier = Modifier.heightIn(min = 48.dp)) {
@@ -109,14 +122,17 @@ fun SkinPackDetailScreen(
             }
         }
         item {
-            Button(onClick = { if (replacesExisting) confirmChoice = true else onChoose(pack.id) },
+            Button(onClick = {
+                if (selectionMap == null) return@Button
+                if (replacesExisting) confirmChoice = true else onChoose(pack.id)
+            }, enabled = selectionMap != null,
                 modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).testTag("choose-pack-$packId")) {
                 Text(stringResource(R.string.skin_pack_choose))
             }
         }
         item { Text(stringResource(R.string.skin_pack_selection_note), color = MaterialTheme.colorScheme.onSurfaceVariant) }
     }
-    if (confirmChoice) ConfirmAction(
+    if (confirmChoice && selectionMap != null) ConfirmAction(
         stringResource(R.string.skin_pack_replace_title), stringResource(R.string.skin_pack_replace_body),
         onDismiss = { confirmChoice = false }, onConfirm = { confirmChoice = false; onChoose(pack.id) },
     )
@@ -125,13 +141,14 @@ fun SkinPackDetailScreen(
 @Composable
 fun SelectedSkinsScreen(
     catalog: HeroCatalog,
-    selections: Map<String, SkinSelectionEntity>,
+    selections: LoadState<Map<String, SkinSelectionEntity>>,
     library: LoadState<List<LibraryEntry>>,
     openSkin: (String) -> Unit,
     changeHero: (String) -> Unit,
     removeSelection: (String, (SkinSelectionEntity?) -> Unit) -> Unit,
     undoSelection: (SkinSelectionEntity, (Boolean) -> Unit) -> Unit,
     clearAll: () -> Unit,
+    retrySelections: () -> Unit,
 ) {
     var confirmClear by rememberSaveable { mutableStateOf(false) }
     val snackbar = remember { SnackbarHostState() }
@@ -139,21 +156,24 @@ fun SelectedSkinsScreen(
     val undoLabel = stringResource(R.string.selected_undo)
     val undoConflictMessage = stringResource(R.string.selected_undo_conflict)
     val libraryEntries = (library as? LoadState.Ready)?.data.orEmpty().associateBy { it.resourceId }
-    val ordered = selections.values.sortedByDescending { it.selectedAtMillis }
+    val selectionMap = (selections as? LoadState.Ready)?.data
+    val ordered = selectionMap?.values?.sortedByDescending { it.selectedAtMillis }.orEmpty()
     Box(Modifier.fillMaxSize()) {
         LazyColumn(contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 76.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)) {
             item {
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                    Text(stringResource(R.string.selected_skin_count, ordered.size), style = MaterialTheme.typography.headlineSmall)
-                    if (ordered.isNotEmpty()) TextButton(onClick = { confirmClear = true }, modifier = Modifier.heightIn(min = 48.dp)) {
+                    if (selectionMap != null) Text(pluralStringResource(R.plurals.selected_skin_count, ordered.size, ordered.size), style = MaterialTheme.typography.headlineSmall)
+                    if (selectionMap != null && ordered.isNotEmpty()) TextButton(onClick = { confirmClear = true }, modifier = Modifier.heightIn(min = 48.dp)) {
                         Text(stringResource(R.string.selected_clear_all))
                     }
                 }
                 Text(stringResource(R.string.selected_scope_note), color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
-            if (ordered.isEmpty()) item { StatePanel(R.string.selected_empty_title, R.string.selected_empty_hint) }
-            items(ordered, key = { it.heroId }) { selection ->
+            if (selections is LoadState.Loading) item { StatePanel(R.string.skin_state_loading) }
+            if (selections is LoadState.Error) item { StatePanel(R.string.skin_state_error, retry = retrySelections) }
+            if (selectionMap != null && ordered.isEmpty()) item { StatePanel(R.string.selected_empty_title, R.string.selected_empty_hint) }
+            items(if (selectionMap == null) emptyList() else ordered, key = { it.heroId }) { selection ->
                 val skin = catalog.skin(selection.skinId) ?: return@items
                 val hero = catalog.hero(selection.heroId) ?: return@items
                 val entry = libraryEntries[skin.id]
@@ -192,7 +212,7 @@ fun SelectedSkinsScreen(
         }
         SnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter))
     }
-    if (confirmClear) ConfirmAction(
+    if (confirmClear && selectionMap != null) ConfirmAction(
         stringResource(R.string.selected_clear_title), stringResource(R.string.selected_clear_body),
         onDismiss = { confirmClear = false }, onConfirm = { confirmClear = false; clearAll() },
     )
