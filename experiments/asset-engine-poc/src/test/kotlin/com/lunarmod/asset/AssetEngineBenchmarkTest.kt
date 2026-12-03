@@ -4,13 +4,15 @@ import java.nio.file.Files
 import java.nio.file.Path
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import org.junit.jupiter.api.io.TempDir
 
 class AssetEngineBenchmarkTest {
+    @TempDir lateinit var target: Path
+
     @Test fun writeReproducibleSyntheticWorkloadMeasurements() {
         val root = Path.of(System.getProperty("user.dir")).resolve("../..").normalize()
         val pkg = root.resolve("fixtures/valid/synthetic-valid.lmpkg")
         val baseline = root.resolve("experiments/sandbox-target/resources")
-        val target = Files.createTempDirectory("lunarmod-asset-engine-benchmark-")
         val resources = target.resolve("resources")
         Files.createDirectories(resources)
         val applyMillis = mutableListOf<Long>()
@@ -30,7 +32,7 @@ class AssetEngineBenchmarkTest {
             assertEquals(OperationState.ROLLED_BACK, restore.state)
             restoreMillis += (System.nanoTime() - restoreStart) / 1_000_000
         }
-        val out = root.resolve("evidence/benchmarks/asset-engine-benchmark.csv")
+        val out = Path.of(System.getProperty("user.dir")).resolve("build/benchmarks/asset-engine-benchmark.csv")
         Files.createDirectories(out.parent)
         val content = buildString {
             appendLine("metric,value,unit,notes")

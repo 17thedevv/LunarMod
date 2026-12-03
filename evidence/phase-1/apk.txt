@@ -1,0 +1,8 @@
+package: name='com.lunarmod.app' versionCode='1' versionName='0.1.0-alpha.1' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+sdkVersion:'26'
+targetSdkVersion:'36'
+launchable-activity: name='com.lunarmod.app.MainActivity'  label='' icon=''
+package: com.lunarmod.app
+permission: com.lunarmod.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+uses-permission: name='com.lunarmod.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
+SHA-256 0300edbadcb0538b11f9442d91adb2061d91f8c9b51e866e77729f93f354d442

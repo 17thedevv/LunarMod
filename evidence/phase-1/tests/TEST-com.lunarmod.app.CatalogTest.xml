@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.lunarmod.app.CatalogTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-03T07:51:33.629Z" hostname="LAPTOP-A0OPEDNL" time="0.378">
+  <properties/>
+  <testcase name="searchIgnoresVietnameseAccentsAndCase" classname="com.lunarmod.app.CatalogTest" time="0.343"/>
+  <testcase name="loadsEntireBundledCatalogAndReferences" classname="com.lunarmod.app.CatalogTest" time="0.017"/>
+  <testcase name="categoryAndSearchCombineAndReturnEmptyWhenDifferent" classname="com.lunarmod.app.CatalogTest" time="0.008"/>
+  <testcase name="repositorySurfacesReadFailure" classname="com.lunarmod.app.CatalogTest" time="0.008"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

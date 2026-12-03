@@ -1,0 +1,36 @@
+name: Android checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Install Android SDK
+        uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
+        with:
+          packages: 'platforms;android-36 build-tools;35.0.0'
+      - name: Resolve application dependencies
+        run: bash ./gradlew :app:dependencies --configuration debugRuntimeClasspath
+      - name: Check application
+        run: bash ./gradlew :app:lintDebug :app:testDebugUnitTest :app:assembleDebug
+      - name: Run Phase 0 JVM regressions
+        run: bash ./gradlew -p experiments/asset-engine-poc test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: android-checks
+          path: |
+            app/build/reports/
+            app/build/test-results/
+            app/build/outputs/apk/debug/
+            experiments/asset-engine-poc/build/test-results/

@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuite name="com.lunarmod.app.CatalogUiTest" tests="19" failures="0" errors="0" skipped="0" time="11.889" timestamp="2026-12-03T07:54:21" hostname="localhost">
+  <properties>
+    <property name="device" value="Pixel_8_API_34(AVD) - 14" />
+    <property name="flavor" value="" />
+    <property name="project" value=":app" />
+  </properties>
+  <testcase name="loadingErrorRetryAndEmptyStatesAreRendered" classname="com.lunarmod.app.CatalogUiTest" time="2.326" />
+  <testcase name="browseFilterInstallRecreateRestoreAndRemoveThroughNavigation" classname="com.lunarmod.app.NavigationTest" time="6.664" />
+  <testcase name="malformedPackageIsRejectedWithoutLibraryEntry" classname="com.lunarmod.app.RepositoryTest" time="0.055" />
+  <testcase name="startupReconcilesAnEngineCommitBeforeTheRoomCommit" classname="com.lunarmod.app.RepositoryTest" time="0.109" />
+  <testcase name="removalIntentIsReconciledAfterFilesAreDeletedBeforeRoomCommit" classname="com.lunarmod.app.RepositoryTest" time="0.154" />
+  <testcase name="startupRemovesLegacyOrphanCreatedBeforeRoomPersistence" classname="com.lunarmod.app.RepositoryTest" time="0.028" />
+  <testcase name="recoveryInterruptionKeepsBackupUntilRoomReconciliationCompletes" classname="com.lunarmod.app.RepositoryTest" time="0.106" />
+  <testcase name="interruptedApplyIsVisibleAfterReopenAndRecoverRestoresBackup" classname="com.lunarmod.app.RepositoryTest" time="0.131" />
+  <testcase name="editedThemeSurvivesSettingsStoreReopen" classname="com.lunarmod.app.RepositoryTest" time="0.026" />
+  <testcase name="everyInstallablePackageCanBeAppliedAndRestored" classname="com.lunarmod.app.RepositoryTest" time="0.234" />
+  <testcase name="interruptedAfterPrepareIsReconciledFromRoomIntent" classname="com.lunarmod.app.RepositoryTest" time="0.056" />
+  <testcase name="missingInstalledResourceIsNeverReportedVerifiedAndCanRestoreFromBackup" classname="com.lunarmod.app.RepositoryTest" time="0.08" />
+  <testcase name="startupPromotesOrphanedCompletedInstallBackupToRecoverableEntry" classname="com.lunarmod.app.RepositoryTest" time="0.109" />
+  <testcase name="removalIntentIsReconciledAfterInterruptionBeforeFilesAreDeleted" classname="com.lunarmod.app.RepositoryTest" time="0.078" />
+  <testcase name="repeatedInstallRestoreCyclesDoNotAccumulateObsoleteBackups" classname="com.lunarmod.app.RepositoryTest" time="0.385" />
+  <testcase name="startupPromotesOrphanedJournalToActionableRecoveryEntry" classname="com.lunarmod.app.RepositoryTest" time="0.105" />
+  <testcase name="installVerifiesBytesPersistsAcrossDatabaseReopenAndRestores" classname="com.lunarmod.app.RepositoryTest" time="0.13" />
+  <testcase name="concurrentAndDuplicateOperationsAreRejected" classname="com.lunarmod.app.RepositoryTest" time="0.054" />
+  <testcase name="corruptedInstalledResourceIsNeverReportedVerifiedAndCanRestoreFromBackup" classname="com.lunarmod.app.RepositoryTest" time="0.105" />
+</testsuite>

@@ -1,6 +1,6 @@
 # Engineering rules for LunarMod
 
-- This repository is Phase 0 feasibility research only. Do not build the production app or begin Phase 1 without an explicit new request.
+- Phase 1 authorizes a standalone Android application foundation for synthetic or properly licensed content. Further phases, production distribution, and game integration require explicit authorization.
 - Target only synthetic resources and the project-owned sandbox under `experiments/sandbox-target/` or the isolated Android app sandbox. Never read, change, or write to Liên Quân Mobile/Arena of Valor data.
 - Do not bypass anti-cheat, access controls, integrity protections, Android permission boundaries, or platform review.
 - Treat publisher authorization, asset rights, and Play distribution approval as open requirements until written evidence is recorded.

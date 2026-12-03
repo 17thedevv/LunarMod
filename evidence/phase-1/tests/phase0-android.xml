@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuite name="com.lunarmod.storagepoc.AssetEngineAndroidTest" tests="3" failures="0" errors="0" skipped="0" time="57.716" timestamp="2026-12-03T07:47:01" hostname="localhost">
+  <properties>
+    <property name="device" value="Pixel_8_API_34(AVD) - 14" />
+    <property name="flavor" value="" />
+    <property name="project" value=":app" />
+  </properties>
+  <testcase name="benchmarkSyntheticPackagesAt10_50_100MiBOnEmulator" classname="com.lunarmod.storagepoc.AssetEngineAndroidTest" time="56.907" />
+  <testcase name="sharedAssetEngineAppliesVerifiesRestoresAndRecoversInAndroidPrivateStorage" classname="com.lunarmod.storagepoc.AssetEngineAndroidTest" time="0.017" />
+  <testcase name="appCanReadWriteCreateAndReplaceWithinItsOwnSandbox" classname="com.lunarmod.storagepoc.StoragePocInstrumentedTest" time="0.003" />
+</testsuite>
