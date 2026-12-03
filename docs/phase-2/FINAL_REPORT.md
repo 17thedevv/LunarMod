@@ -3,7 +3,7 @@
 Ngày: 03/12/2026
 Branch: `phase-2/core-product-experience`
 Baseline: `c2614767a862639b580f821170ce072abb47a888`
-PR: sẽ được tạo sau khi commit và push branch.
+PR: [#2](https://github.com/17thedevv/LunarMod/pull/2), đang mở vào `main`, chưa merge.
 
 ## Kết quả triển khai
 
@@ -40,7 +40,7 @@ Build cuối được xác nhận bằng `:app:testDebugUnitTest :app:lintDebug 
 - APK release hiện là unsigned. Không có hạ tầng phân phối, quảng cáo, dịch vụ mạng hay tích hợp game trong phạm vi này.
 - Assets là artwork synthetic tạo cho dự án, không phải asset game. Quyền publisher, quyền phát hành và phê duyệt Play vẫn cần bằng chứng bằng văn bản trước một hoạt động phát hành.
 - Các cảnh báo lint nêu trên còn lại; không có lỗi lint.
-- CI GitHub sẽ được kiểm tra sau khi push; kết quả được cập nhật cùng PR và báo cáo cuối.
+- CI GitHub Actions được theo dõi trên [PR #2](https://github.com/17thedevv/LunarMod/pull/2); trạng thái của HEAD mới nhất được báo riêng sau lần kiểm tra cuối.
 
 ## Tài liệu và bằng chứng
 
