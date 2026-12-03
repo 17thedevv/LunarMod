@@ -11,5 +11,6 @@ dependencies {
 }
 
 kotlin { jvmToolchain(21) }
+kotlin.sourceSets.getByName("main").kotlin.srcDir("../../core/asset-engine/src/main/kotlin")
 
 tasks.test { useJUnitPlatform() }

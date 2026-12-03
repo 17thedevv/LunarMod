@@ -23,7 +23,7 @@ android {
 
     kotlinOptions { jvmTarget = "17" }
 
-    sourceSets.getByName("main").java.srcDir(file("../../asset-engine-poc/src/main/kotlin"))
+    sourceSets.getByName("main").java.srcDir(file("../../../core/asset-engine/src/main/kotlin"))
 }
 
 dependencies {

@@ -233,6 +233,26 @@ class AssetEngineTest {
         assertTrue(Files.exists(backupTexture), "backup remains available after recovery")
     }
 
+    @Test fun T22_corruptBackupIsRejectedBeforeReplacingInstalledFile() {
+        val target = freshTarget()
+        val texture = target.resolve("resources/blue.texture")
+        Files.createDirectories(texture.parent)
+        Files.writeString(texture, "old-texture")
+        val engine = AssetEngine()
+        val installed = engine.applyPackage(packageFile(), target, context)
+        assertEquals(OperationState.COMPLETED, installed.state)
+        val operationId = checkNotNull(installed.operationId)
+        val appliedText = Files.readString(texture)
+        val backup = target.resolve(".lunarmod/backups/$operationId/resources/blue.texture")
+        Files.writeString(backup, "bad-backup")
+        val restore = engine.restore(target, operationId)
+        assertEquals(OperationState.RECOVERY_REQUIRED, restore.state)
+        assertEquals(appliedText, Files.readString(texture))
+        Files.writeString(backup, "old-texture")
+        assertEquals(OperationState.ROLLED_BACK, engine.recover(target).state)
+        assertEquals("old-texture", Files.readString(texture))
+    }
+
     private fun readZip(path: Path): MutableMap<String, ByteArray> {
         val result = linkedMapOf<String, ByteArray>()
         java.util.zip.ZipFile(path.toFile()).use { zip -> zip.entries().asSequence().forEach { entry -> result[entry.name] = zip.getInputStream(entry).use { it.readBytes() } } }
