@@ -26,12 +26,22 @@ import com.lunarmod.asset.OperationState
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun LunarTopBar(@StringRes title: Int, onBack: (() -> Unit)? = null) {
+fun LunarTopBar(
+    @StringRes title: Int,
+    onBack: (() -> Unit)? = null,
+    onSettings: (() -> Unit)? = null,
+    titleText: String? = null,
+) {
     TopAppBar(
-        title = { Text(stringResource(title), style = MaterialTheme.typography.titleLarge) },
+        title = { Text(titleText ?: stringResource(title), style = MaterialTheme.typography.titleLarge) },
         navigationIcon = {
             if (onBack != null) IconButton(onClick = onBack) {
                 Icon(painterResource(R.drawable.ic_back), stringResource(R.string.back))
+            }
+        },
+        actions = {
+            if (onSettings != null) IconButton(onClick = onSettings, modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp)) {
+                Icon(painterResource(R.drawable.ic_settings), stringResource(R.string.nav_settings))
             }
         },
         colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background),
@@ -40,7 +50,7 @@ fun LunarTopBar(@StringRes title: Int, onBack: (() -> Unit)? = null) {
 
 @Composable
 fun Artwork(reference: String, description: String, modifier: Modifier = Modifier) {
-    val model = if (reference.startsWith("art/")) "file:///android_asset/$reference" else reference
+    val model = if (reference.startsWith("art/") || reference.startsWith("phase2/")) "file:///android_asset/$reference" else reference
     Surface(
         modifier = modifier.clip(RoundedCornerShape(16.dp)),
         color = MaterialTheme.colorScheme.surfaceVariant,

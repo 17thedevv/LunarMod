@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.lunarmod.asset.FixturePackageTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-03T18:09:26.373Z" hostname="LAPTOP-A0OPEDNL" time="0.184">
+  <properties/>
+  <testcase name="invalidFixturesAreRejectedWithExpectedErrors()" classname="com.lunarmod.asset.FixturePackageTest" time="0.08"/>
+  <testcase name="validSyntheticFixtureIsAccepted()" classname="com.lunarmod.asset.FixturePackageTest" time="0.101"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

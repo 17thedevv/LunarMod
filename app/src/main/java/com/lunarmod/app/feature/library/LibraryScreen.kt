@@ -24,6 +24,7 @@ fun LibraryScreen(
     remove: (String) -> Unit, browse: () -> Unit, retry: () -> Unit,
 ) {
     var removing by rememberSaveable { mutableStateOf<String?>(null) }
+    var restoring by rememberSaveable { mutableStateOf<String?>(null) }
     val catalogById = catalog.associateBy { it.id }
     LazyColumn(contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         item {
@@ -57,7 +58,7 @@ fun LibraryScreen(
                                 PrimaryAction(R.string.recover, job == null) { recover(id) }
                             }
                             entry.status == InstallStatus.INSTALLED -> {
-                                PrimaryAction(R.string.restore, job == null) { restore(id) }
+                                PrimaryAction(R.string.restore, job == null) { restoring = id }
                             }
                             else -> OutlinedButton(onClick = { removing = id }, enabled = job == null,
                                 modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.remove)) }
@@ -72,5 +73,10 @@ fun LibraryScreen(
         val label = catalogById[id]?.name ?: id
         ConfirmAction(stringResource(R.string.remove), stringResource(R.string.confirm_remove, label),
             onDismiss = { removing = null }, onConfirm = { removing = null; remove(id) })
+    }
+    restoring?.let { id ->
+        val label = catalogById[id]?.name ?: id
+        ConfirmAction(stringResource(R.string.restore), stringResource(R.string.confirm_restore, label),
+            onDismiss = { restoring = null }, onConfirm = { restoring = null; restore(id) })
     }
 }

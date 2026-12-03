@@ -8,14 +8,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 
 private val Night = darkColorScheme(
-    primary = Color(0xFFBDB0FF), onPrimary = Color(0xFF21144B),
-    primaryContainer = Color(0xFF33285B), onPrimaryContainer = Color(0xFFE8DEFF),
-    background = Color(0xFF0B0D12), onBackground = Color(0xFFF5F7FA),
-    surface = Color(0xFF141821), onSurface = Color(0xFFF5F7FA),
-    surfaceVariant = Color(0xFF252A39), onSurfaceVariant = Color(0xFFB1B9CB),
-    surfaceContainer = Color(0xFF191E2A), outline = Color(0xFF7D8599),
-    tertiary = Color(0xFF71DEAD), onTertiaryContainer = Color(0xFFA8F6D1),
-    tertiaryContainer = Color(0xFF103929),
+    primary = Color(0xFF45D7B6), onPrimary = Color(0xFF00382D),
+    primaryContainer = Color(0xFF0D4037), onPrimaryContainer = Color(0xFFB2F3E2),
+    background = Color(0xFF07111E), onBackground = Color(0xFFF2F6FB),
+    surface = Color(0xFF0D1B2A), onSurface = Color(0xFFF2F6FB),
+    surfaceVariant = Color(0xFF243548), onSurfaceVariant = Color(0xFFA6B7C9),
+    surfaceContainer = Color(0xFF102030), outline = Color(0xFF52677C),
+    tertiary = Color(0xFF45D7B6), onTertiaryContainer = Color(0xFFB2F3E2),
+    tertiaryContainer = Color(0xFF10483C),
     error = Color(0xFFFFB4AB), errorContainer = Color(0xFF5C2123), onErrorContainer = Color(0xFFFFDAD6),
 )
 

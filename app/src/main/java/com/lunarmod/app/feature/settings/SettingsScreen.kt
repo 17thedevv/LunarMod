@@ -25,6 +25,7 @@ import com.lunarmod.app.designsystem.*
 fun SettingsScreen(
     theme: ThemeMode, usage: StorageUsage?, busy: Boolean,
     onTheme: (ThemeMode) -> Unit, onClear: () -> Unit,
+    openLibrary: () -> Unit, openLegacyCatalog: () -> Unit,
 ) {
     val context = LocalContext.current
     var confirm by rememberSaveable { mutableStateOf(false) }
@@ -63,6 +64,12 @@ fun SettingsScreen(
         Text(stringResource(R.string.about_version, BuildConfig.VERSION_NAME), style = MaterialTheme.typography.titleMedium)
         Text(stringResource(R.string.offline_hint))
         Text(stringResource(R.string.about_license), color = MaterialTheme.colorScheme.onSurfaceVariant)
+        OutlinedButton(onClick = openLibrary, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+            Text(stringResource(R.string.phase1_library))
+        }
+        OutlinedButton(onClick = openLegacyCatalog, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+            Text(stringResource(R.string.phase1_catalog))
+        }
     }
     if (confirm) ConfirmAction(stringResource(R.string.clear_cache), stringResource(R.string.clear_cache_hint),
         onDismiss = { confirm = false }, onConfirm = { confirm = false; onClear() })

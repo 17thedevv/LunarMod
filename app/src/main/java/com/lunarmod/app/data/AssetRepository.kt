@@ -21,6 +21,8 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.withContext
 
 enum class AssetAction { INSTALL, RESTORE, RECOVER, REMOVE, CLEAR_CACHE, CHECK }
+enum class AssetRecoveryOutcome { INSTALLATION_RECONCILED, ORIGINALS_RESTORED, REMOVAL_RECONCILED }
+data class AssetRecoveryResult(val error: EngineError?, val outcome: AssetRecoveryOutcome?)
 
 data class AssetJob(val itemId: String?, val action: AssetAction, val stage: OperationState? = null)
 data class StorageUsage(val libraryBytes: Long, val cacheBytes: Long)
@@ -201,31 +203,64 @@ class AssetRepository(
         restoreSaved(entry)
     }
 
-    suspend fun recover(id: String): EngineError? = exclusive(id, AssetAction.RECOVER) {
-        val entry = dao.find(id) ?: return@exclusive EngineError.MISSING_RESOURCE
-        if (hasJournal(id)) {
-            val result = engine().recover(target(id).toPath())
-            afterRecoveryEngine(id)
-            finishRestore(entry, result)
-        } else when (entry.status) {
-            InstallStatus.RESTORING -> {
-                val marker = recoveryMarker(id, entry.operationId)
-                if (marker?.isFile == true) {
-                    val verified = engine().verifyRestored(target(id).toPath(), marker.toPath())
-                    if (verified.state == OperationState.COMPLETED) {
-                        dao.save(entry.change(InstallStatus.IMPORTED, operationId = null))
-                        cleanupObsoleteBackups(id)
-                        null
-                    } else restoreSaved(entry)
-                } else restoreSaved(entry)
+    suspend fun recover(id: String): EngineError? = recoverDetailed(id).error
+
+    suspend fun recoverDetailed(id: String): AssetRecoveryResult {
+        var outcome: AssetRecoveryOutcome? = null
+        val error = exclusive(id, AssetAction.RECOVER) {
+            val entry = dao.find(id) ?: return@exclusive EngineError.MISSING_RESOURCE
+            if (hasJournal(id)) {
+                val result = engine().recover(target(id).toPath())
+                afterRecoveryEngine(id)
+                val failure = finishRestore(entry, result)
+                if (failure == null) outcome = AssetRecoveryOutcome.ORIGINALS_RESTORED
+                failure
+            } else when (entry.status) {
+                InstallStatus.RESTORING -> {
+                    val marker = recoveryMarker(id, entry.operationId)
+                    if (marker?.isFile == true) {
+                        val verified = engine().verifyRestored(target(id).toPath(), marker.toPath())
+                        if (verified.state == OperationState.COMPLETED) {
+                            dao.save(entry.change(InstallStatus.IMPORTED, operationId = null))
+                            cleanupObsoleteBackups(id)
+                            outcome = AssetRecoveryOutcome.ORIGINALS_RESTORED
+                            null
+                        } else {
+                            val failure = restoreSaved(entry)
+                            if (failure == null) outcome = AssetRecoveryOutcome.ORIGINALS_RESTORED
+                            failure
+                        }
+                    } else {
+                        val failure = restoreSaved(entry)
+                        if (failure == null) outcome = AssetRecoveryOutcome.ORIGINALS_RESTORED
+                        failure
+                    }
+                }
+                InstallStatus.INSTALLING -> {
+                    reconcileInstall(entry)
+                    val reconciled = dao.find(id)
+                    when {
+                        reconciled?.status == InstallStatus.INSTALLED -> {
+                            outcome = AssetRecoveryOutcome.INSTALLATION_RECONCILED
+                            null
+                        }
+                        reconciled?.status == InstallStatus.IMPORTED && reconciled.errorCode == null -> {
+                            outcome = AssetRecoveryOutcome.ORIGINALS_RESTORED
+                            null
+                        }
+                        else -> reconciled?.errorCode?.let { runCatching { EngineError.valueOf(it) }.getOrNull() }
+                            ?: EngineError.RECOVERY_REQUIRED
+                    }
+                }
+                InstallStatus.REMOVING -> {
+                    val failure = reconcileRemoval(entry)
+                    if (failure == null) outcome = AssetRecoveryOutcome.REMOVAL_RECONCILED
+                    failure
+                }
+                else -> EngineError.OPERATION_CONFLICT
             }
-            InstallStatus.INSTALLING -> {
-                reconcileInstall(entry)
-                dao.find(id)?.errorCode?.let(EngineError::valueOf)
-            }
-            InstallStatus.REMOVING -> reconcileRemoval(entry)
-            else -> EngineError.OPERATION_CONFLICT
         }
+        return AssetRecoveryResult(error, if (error == null) outcome else null)
     }
 
     suspend fun remove(id: String): EngineError? = exclusive(id, AssetAction.REMOVE) {
@@ -305,7 +340,11 @@ class AssetRepository(
         return File(files, id)
     }
     private fun target(id: String) = File(itemRoot(id), "target")
-    private fun preview(id: String) = File(target(id), "resources/preview.webp")
+    private fun preview(id: String): File {
+        val resources = File(target(id), "resources")
+        val png = File(resources, "preview.png")
+        return if (png.isFile) png else File(resources, "preview.webp")
+    }
     private fun archive(id: String) = File(itemRoot(id), "selected.lmpkg")
     private fun hasJournal(id: String) = File(target(id), ".lunarmod/operation.json").exists()
 
