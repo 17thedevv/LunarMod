@@ -1,0 +1,24 @@
+{
+  "checked_at": "2026-12-04T14:15:20.298518+07:00",
+  "result": "PASS",
+  "documents": 17,
+  "video_records": 34,
+  "missing_documents": [],
+  "broken_local_links": [],
+  "unexpected_changed_paths": [],
+  "evidence_sha256": {
+    "evidence/engine-check-initial.log": "665011da75ccf92e8be72e990695f0d6354e8a0d5cf7a6f62e6098cf46991164",
+    "evidence/engine-check.json": "69237e868e5d33c2ee0553a6cad4a23008de3e8df7553b018006b6aa6a7552b7",
+    "evidence/engine-check.log": "d98ef8373be67b736d939a6ccc04ef557a367f3780ab9c771713ddfdb93e0cd6",
+    "evidence/execution.json": "4e1ad1dd33a1c0747761a1b0b195952fd2bb2313a20d0f547ef667568c06db8f",
+    "evidence/extra-repositories.json": "0dbb8f18ab86a9df85041276a0a36503d8e979c4bead0742c81a50e2f5f9ccdc",
+    "evidence/public-sources.json": "7ffbe5fb6f7e5e06886621e32086787065a9bf74cb6886e7f86fd92a648b8e65",
+    "evidence/public-videos.json": "3a0d766f5d96da7c02ba0a94427345c7659ca427ad23a8ca001405d612577765",
+    "evidence/python-tests.json": "b131dae12848e891bbf44fa6499e68231daca5534015d077fe9833be4f753f09",
+    "evidence/python-tests.log": "538c926ddbb2d99fe41c1a001893eff5e86bbe087fa156f9eae2722574956955",
+    "evidence/repositories.json": "5aee24343e12338e3912e9538720964d5f608f27727de646755ed17479fcd1ff",
+    "evidence/synthetic-package-analysis.json": "b20ffa467cf72921dcd671abd2de3f32fda1458752a6e8576d0a090f7083048c",
+    "evidence/visual-observations.json": "861bb886f869b78e39c0c1e64793b5de8f655dcbf9af6d559a825e0eec5a1fbc"
+  },
+  "limitations": "Chỉ kiểm tra hồ sơ, liên kết và phạm vi thay đổi; không xác thực độc lập mọi tuyên bố hoặc game compatibility."
+}

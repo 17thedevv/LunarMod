@@ -37,6 +37,8 @@ Ngày kết quả: 2026-12-03 Asia/Bangkok. Tất cả package fixtures là nộ
 
 URLs and access dates are embedded in each report: competitor [audit](COMPETITOR_TECHNICAL_AUDIT.md), Android [compatibility](ANDROID_COMPATIBILITY_REPORT.md), asset [research](ASSET_RESEARCH.md), and [distribution feasibility](DISTRIBUTION_FEASIBILITY.md).
 
+Đợt nghiên cứu bổ sung 04/12/2026: [phân phối tài nguyên](ASSET_DISTRIBUTION_RESEARCH.md); [bản lưu nguồn, hash và cách tái lập](../../evidence/research/distribution-2026-12-04/README.md). Đây là bằng chứng tài liệu công khai, không phải kết quả tương thích game.
+
 ## Scope boundary
 
 Evidence supports only generic synthetic package processing and app-owned private file storage on the Pixel 8 API34 emulator and host sandbox. The official Garena Vietnam sources reviewed for P0.1-D do not identify an authorized LunarMod integration path; no game compatibility, game access, publisher permission, Play approval, ad eligibility, or commercial rights are established. See [Phase 0.1 review](PHASE_0_1_REVIEW.md).

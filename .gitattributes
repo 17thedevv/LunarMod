@@ -1,0 +1,5 @@
+# Preserve captured public source bytes for reproducible SHA-256 evidence.
+evidence/research/distribution-2026-12-04/*.html binary
+# Keep research evidence hashes stable across Windows and Unix checkouts.
+docs/research/phase-2.5/evidence/* -text whitespace=cr-at-eol
+docs/research/phase-2.5/evidence/*.log whitespace=cr-at-eol,-blank-at-eol

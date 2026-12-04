@@ -1,0 +1,1 @@
+{"scope":"SYNTHETIC_ONLY","target":"experiments\\sandbox-target\\phase-2.5\\c974a459-7e1c-41d2-b93c-6b1be4c6f3fd","checks":["incompatible-target-rejected-without-mutation","package-applied-and-each-hash-verified","original-restored-and-new-resources-removed"],"result":"PASS","gameCompatibility":"NOT RUN"}

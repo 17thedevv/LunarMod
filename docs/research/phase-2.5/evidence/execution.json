@@ -1,0 +1,16 @@
+{
+  "accessed_date": "2026-12-04",
+  "branch": "research/phase-2.5-asset-intelligence",
+  "baseline": "5aa40186ddb6857f4efe674539e8a73d4606def9",
+  "phase2_pull_request": "https://github.com/17thedevv/LunarMod/pull/2",
+  "phase2_remote_head_observed": "82e9d43f7f5f9a2b0d7aed8e4a77a38aa6656cfb",
+  "phase2_local_head_observed": "5aa40186ddb6857f4efe674539e8a73d4606def9",
+  "phase2_status_observed": "open",
+  "research_only": true,
+  "third_party_code_executed": false,
+  "game_assets_downloaded": false,
+  "game_data_accessed": false,
+  "player_accounts_tested": false,
+  "production_code_changed": false,
+  "limitations": "Các trạng thái chỉ áp dụng đợt nghiên cứu này; quyền publisher, asset và Play còn mở."
+}

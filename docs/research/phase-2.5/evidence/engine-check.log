@@ -1,0 +1,13 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :processResources NO-SOURCE
+> Task :compileKotlin
+> Task :compileJava NO-SOURCE
+> Task :classes UP-TO-DATE
+
+> Task :run
+ASSET_LAB_ENGINE_PASS {"scope":"SYNTHETIC_ONLY","target":"experiments\\sandbox-target\\phase-2.5\\c974a459-7e1c-41d2-b93c-6b1be4c6f3fd","checks":["incompatible-target-rejected-without-mutation","package-applied-and-each-hash-verified","original-restored-and-new-resources-removed"],"result":"PASS","gameCompatibility":"NOT RUN"}
+
+BUILD SUCCESSFUL in 17s
+2 actionable tasks: 2 executed

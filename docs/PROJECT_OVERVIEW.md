@@ -18,3 +18,7 @@ Phase 0 gồm nghiên cứu, đặc tả định dạng gói độc lập, PoC t
 ## Kết luận sơ bộ
 
 Khả năng xử lý gói và giao dịch tệp trong sandbox tổng quát là khả thi để kiểm chứng bằng PoC. Khả năng tích hợp với trò chơi, quyền phân phối nội dung, chấp thuận Google Play và thương mại hóa vẫn chưa được chứng minh. Không được diễn giải kết quả sandbox thành khả năng tương thích với game.
+
+## Ưu tiên nghiên cứu bổ sung — 04/12/2026
+
+Theo định hướng trao đổi mới, ưu tiên giảm bất định về phân phối, định danh, định dạng và tương thích tài nguyên trước khi đầu tư thêm vào ứng dụng Android. Lượt này chỉ nghiên cứu nguồn công khai, không mở phase hoặc tích hợp mới. Xem [báo cáo phân phối tài nguyên](phase-0/ASSET_DISTRIBUTION_RESEARCH.md) và hồ sơ bằng chứng đi kèm; phân tích mẫu tài nguyên game vẫn ngoài phạm vi hiện tại.

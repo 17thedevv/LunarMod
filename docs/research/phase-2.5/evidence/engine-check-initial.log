@@ -1,0 +1,27 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :processResources NO-SOURCE
+> Task :compileKotlin
+> Task :compileJava NO-SOURCE
+> Task :classes UP-TO-DATE
+
+> Task :run FAILED
+Exception in thread "main" java.lang.IllegalStateException: EngineResult(state=ROLLED_BACK, error=RECOVERY_REQUIRED, detail=User requested restore; original target restored, operationId=a9cb1ca7-9667-4290-a67c-772253affe23, elapsedMillis=15)
+	at com.lunarmod.lab.EngineCheckKt.main(EngineCheck.kt:39)
+	at com.lunarmod.lab.EngineCheckKt.main(EngineCheck.kt)
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':run'.
+> Process 'command 'C:\Program Files\Java\jdk-21.0.11\bin\java.exe'' finished with non-zero exit value 1
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 39s
+2 actionable tasks: 2 executed
