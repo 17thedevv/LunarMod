@@ -1,0 +1,555 @@
+[
+  {
+    "id": "T01",
+    "repo": "Alanshown/AOV_UABE_2022",
+    "url": "https://github.com/Alanshown/AOV_UABE_2022",
+    "accessed_date": "2026-12-04",
+    "default_branch": "main",
+    "archived": false,
+    "commits": [
+      {
+        "sha": "912296a69679257fd28a2bd6b831100a527361b5",
+        "published_at": "2026-11-28T05:02:16Z",
+        "message": "Fix 2.5 texture and project rebuild regressions (#11)\n\n* Fix texture and full-project rebuild handling\n\n* Handle unavailable streamed texture data explicitly\n\n* Explain unreadable texture payloads\n\n* Add texture and export rebuild regression tests\n\n* Document final 2.5 Debian package revision\n\n* Build and validate Linux package revision 2.5-2"
+      },
+      {
+        "sha": "46dff8a84c6db307714acd52675787ecf9db5eba",
+        "published_at": "2026-11-27T10:37:41Z",
+        "message": "Release AOV_UABE_2022 2.5 (#10)\n\nFix Texture2D previews, CAB asset identity, safe rebuild writeback and crash recovery, streamed media verification, and versioned packaging. Native Windows and Debian 13 installers verified on https://github.com/Alanshown/AOV_UABE_2022/actions/runs/45982919915."
+      },
+      {
+        "sha": "0c545a8402cce460a26701fb2143923aa6c97203",
+        "published_at": "2026-11-27T07:01:03Z",
+        "message": "Merge pull request #9 from Alanshown/release/2.4\n\nMerge 2.4 packaging and asset rebuild fixes"
+      }
+    ],
+    "releases": [
+      {
+        "tag": "latest2.5",
+        "published_at": "2026-11-27T10:40:34Z",
+        "url": "https://github.com/Alanshown/AOV_UABE_2022/releases/tag/latest2.5",
+        "asset_names": [
+          "AOV_UABE_2022-2.5-Linux-x64.deb",
+          "AOV_UABE_2022-2.5-Setup-x64.exe",
+          "SHA256SUMS.txt"
+        ]
+      },
+      {
+        "tag": "latest2.4",
+        "published_at": "2026-11-27T04:01:56Z",
+        "url": "https://github.com/Alanshown/AOV_UABE_2022/releases/tag/latest2.4",
+        "asset_names": [
+          "AOV_UABE_2022-2.4-Linux-x64.deb",
+          "AOV_UABE_2022-2.4-Setup-x64.exe",
+          "SHA256SUMS.txt"
+        ]
+      },
+      {
+        "tag": "latest2.1",
+        "published_at": "2026-10-08T01:12:34Z",
+        "url": "https://github.com/Alanshown/AOV_UABE_2022/releases/tag/latest2.1",
+        "asset_names": [
+          "AOV_UABE_2022-2.3.6-Setup-x64.exe"
+        ]
+      }
+    ],
+    "inspected_files": [
+      {
+        "path": "LICENSE",
+        "url": "https://github.com/Alanshown/AOV_UABE_2022/blob/912296a69679257fd28a2bd6b831100a527361b5/LICENSE",
+        "blob_sha": "8c975aa770dcf55c9f26c2ddaac1d69f8367d1e5",
+        "read_success": true,
+        "line_count": 25
+      },
+      {
+        "path": "requirements.txt",
+        "url": "https://github.com/Alanshown/AOV_UABE_2022/blob/912296a69679257fd28a2bd6b831100a527361b5/requirements.txt",
+        "blob_sha": "0a08ca9a783fb69ca16934d650faf416fabf77fa",
+        "read_success": true,
+        "line_count": 21
+      },
+      {
+        "path": "AssetbundleUtils/ReferenceGraph.py",
+        "url": "https://github.com/Alanshown/AOV_UABE_2022/blob/912296a69679257fd28a2bd6b831100a527361b5/AssetbundleUtils/ReferenceGraph.py",
+        "blob_sha": "2c68e9f99ad6de4969e8910df2961713bde367e9",
+        "read_success": true,
+        "line_count": 214
+      },
+      {
+        "path": "AssetbundleUtils/BundleSaveTransaction.py",
+        "url": "https://github.com/Alanshown/AOV_UABE_2022/blob/912296a69679257fd28a2bd6b831100a527361b5/AssetbundleUtils/BundleSaveTransaction.py",
+        "blob_sha": "a93d9c284aab3228b78f353cc1674d82f3b01f55",
+        "read_success": true,
+        "line_count": 88
+      },
+      {
+        "path": "AssetbundleUtils/AssetOperations.py",
+        "url": "https://github.com/Alanshown/AOV_UABE_2022/blob/912296a69679257fd28a2bd6b831100a527361b5/AssetbundleUtils/AssetOperations.py",
+        "blob_sha": "4360688d21ccb319a0416ed6dcfffbf8f01a1a1c",
+        "read_success": true,
+        "line_count": 206
+      }
+    ],
+    "evidence_level": "VERIFIED",
+    "confidence": "Cao đối với trạng thái repository/mã đã đọc",
+    "limitations": "Chỉ kiểm tra tĩnh các file liệt kê; không chạy công cụ, không kiểm tra tài nguyên game hoặc tính đúng của tác giả.",
+    "source_name": "GitHub: Alanshown/AOV_UABE_2022",
+    "published_at": "2026-11-28T05:02:16Z",
+    "version": "912296a69679257fd28a2bd6b831100a527361b5",
+    "verified_content": "Trang thai repo, lich su commit/release va cac file ma/license da liet ke; chi doc tinh."
+  },
+  {
+    "id": "T02",
+    "repo": "Alanshown/HOK-BetaStudio",
+    "url": "https://github.com/Alanshown/HOK-BetaStudio",
+    "accessed_date": "2026-12-04",
+    "default_branch": "main",
+    "archived": false,
+    "commits": [
+      {
+        "sha": "69d9e5e919be12612069bdde1404766792439c82",
+        "published_at": "2026-12-01T07:54:11Z",
+        "message": "docs: streamline public docs and clarify DB import\n\ndocs: streamline public docs and clarify DB import"
+      },
+      {
+        "sha": "748bae2c12cbd1434b24a0402aa54e055baed422",
+        "published_at": "2026-12-01T07:51:49Z",
+        "message": "docs: streamline public docs and clarify DB import"
+      },
+      {
+        "sha": "f8301ca03704197afa793c85a3f99c7ad3daef24",
+        "published_at": "2026-10-09T14:01:19Z",
+        "message": "Merge pull request #11 from Alanshown/fix/hok-packed-quaternion-sign\n\nfix: correct HOK packed quaternion signs and validate animation exports"
+      }
+    ],
+    "releases": [
+      {
+        "tag": "1.4",
+        "published_at": "2026-10-09T01:56:41Z",
+        "url": "https://github.com/Alanshown/HOK-BetaStudio/releases/tag/1.4",
+        "asset_names": [
+          "HOK-BetaStudio-1.4-win-x64-portable.zip",
+          "HOK-BetaStudio-1.4-win-x64-setup.exe"
+        ]
+      },
+      {
+        "tag": "1.3",
+        "published_at": "2026-10-04T01:09:58Z",
+        "url": "https://github.com/Alanshown/HOK-BetaStudio/releases/tag/1.3",
+        "asset_names": [
+          "HOK-BetaStudio-1.3-win-x64-portable.zip",
+          "HOK-BetaStudio-1.3-win-x64-setup.exe",
+          "SHA256SUMS.txt"
+        ]
+      },
+      {
+        "tag": "1.2",
+        "published_at": "2026-10-03T12:08:33Z",
+        "url": "https://github.com/Alanshown/HOK-BetaStudio/releases/tag/1.2",
+        "asset_names": [
+          "HOK-BetaStudio-1.2-rebuild-beta-win-x64-Setup.exe",
+          "HOK-BetaStudio-1.2-rebuild-beta-win-x64.zip"
+        ]
+      }
+    ],
+    "inspected_files": [
+      {
+        "path": "LICENSE",
+        "url": "https://github.com/Alanshown/HOK-BetaStudio/blob/69d9e5e919be12612069bdde1404766792439c82/LICENSE",
+        "blob_sha": "d54a9cc1c9fddb01e1cda47215aaddddeb48fc32",
+        "read_success": true,
+        "line_count": 22
+      },
+      {
+        "path": "backend/Directory.Build.props",
+        "url": "https://github.com/Alanshown/HOK-BetaStudio/blob/69d9e5e919be12612069bdde1404766792439c82/backend/Directory.Build.props",
+        "blob_sha": "370126b5eb7a89f6856695694e753c7eea10308b",
+        "read_success": true,
+        "line_count": 2
+      },
+      {
+        "path": "backend/Hok.Worker/Program.cs",
+        "url": "https://github.com/Alanshown/HOK-BetaStudio/blob/69d9e5e919be12612069bdde1404766792439c82/backend/Hok.Worker/Program.cs",
+        "blob_sha": "681ef57362fd8cebef3a95fbb82aec58a3bf483a",
+        "read_success": true,
+        "line_count": 226
+      },
+      {
+        "path": "backend/Hok.Legacy/Hok.Legacy.csproj",
+        "url": "https://github.com/Alanshown/HOK-BetaStudio/blob/69d9e5e919be12612069bdde1404766792439c82/backend/Hok.Legacy/Hok.Legacy.csproj",
+        "blob_sha": "f7d8873912f614773c31b7738d0f178227ec57a4",
+        "read_success": true,
+        "line_count": 13
+      },
+      {
+        "path": "backend/Hok.Contracts/Identity.cs",
+        "url": "https://github.com/Alanshown/HOK-BetaStudio/blob/69d9e5e919be12612069bdde1404766792439c82/backend/Hok.Contracts/Identity.cs",
+        "blob_sha": "6e02985528246d2a24178793f833dedabd8577e3",
+        "read_success": true,
+        "line_count": 66
+      },
+      {
+        "path": "backend/Hok.Legacy/QtsResourceMetadata.cs",
+        "url": "https://github.com/Alanshown/HOK-BetaStudio/blob/69d9e5e919be12612069bdde1404766792439c82/backend/Hok.Legacy/QtsResourceMetadata.cs",
+        "blob_sha": "87ac39869b4413258b5756686ec82051e059f357",
+        "read_success": true,
+        "line_count": 91
+      },
+      {
+        "path": "backend/Hok.Rebuild/ExperimentalSlotWriter.cs",
+        "url": "https://github.com/Alanshown/HOK-BetaStudio/blob/69d9e5e919be12612069bdde1404766792439c82/backend/Hok.Rebuild/ExperimentalSlotWriter.cs",
+        "blob_sha": "97887ad825df782be940838c9c63c953e4e42440",
+        "read_success": true,
+        "line_count": 77
+      },
+      {
+        "path": "frontend/package.json",
+        "url": "https://github.com/Alanshown/HOK-BetaStudio/blob/69d9e5e919be12612069bdde1404766792439c82/frontend/package.json",
+        "blob_sha": "76a00c06e5bf915442b9f43fc14e85781681fbd2",
+        "read_success": true,
+        "line_count": 24
+      },
+      {
+        "path": "vendor/Studio-HoK/AssetStudio/BundleFile.cs",
+        "url": "https://github.com/Alanshown/HOK-BetaStudio/blob/69d9e5e919be12612069bdde1404766792439c82/vendor/Studio-HoK/AssetStudio/BundleFile.cs",
+        "blob_sha": "86c306fd37a4b9f26a359ef0da9bf93606242fae",
+        "read_success": true,
+        "line_count": 716
+      },
+      {
+        "path": "vendor/Studio-HoK/AssetStudio/Classes/AnimationClip.cs",
+        "url": "https://github.com/Alanshown/HOK-BetaStudio/blob/69d9e5e919be12612069bdde1404766792439c82/vendor/Studio-HoK/AssetStudio/Classes/AnimationClip.cs",
+        "blob_sha": "c4b21a0f4f1ec151a70fd6228ae03180d9ea552b",
+        "read_success": true,
+        "line_count": 2214
+      },
+      {
+        "path": "vendor/Studio-HoK/LICENSE",
+        "url": "https://github.com/Alanshown/HOK-BetaStudio/blob/69d9e5e919be12612069bdde1404766792439c82/vendor/Studio-HoK/LICENSE",
+        "blob_sha": "b5242558dde515f4f41d4d872d4d5ce92bd2a980",
+        "read_success": true,
+        "limitation": "Doc license"
+      }
+    ],
+    "evidence_level": "VERIFIED",
+    "confidence": "Cao đối với trạng thái repository/mã đã đọc",
+    "limitations": "Chỉ kiểm tra tĩnh các file liệt kê; không chạy công cụ, không kiểm tra tài nguyên game hoặc tính đúng của tác giả.",
+    "source_name": "GitHub: Alanshown/HOK-BetaStudio",
+    "published_at": "2026-12-01T07:54:11Z",
+    "version": "69d9e5e919be12612069bdde1404766792439c82",
+    "verified_content": "Trang thai repo, lich su commit/release va cac file ma/license da liet ke; chi doc tinh."
+  },
+  {
+    "id": "T03",
+    "repo": "fermsoftware/skins-diffusion.exe",
+    "url": "https://github.com/fermsoftware/skins-diffusion.exe",
+    "accessed_date": "2026-12-04",
+    "default_branch": "main",
+    "archived": true,
+    "commits": [
+      {
+        "sha": "235c3f585ee847737d64d30c11237dfab7e04b3c",
+        "published_at": "2025-05-07T06:47:33Z",
+        "message": "Add PREVIEW.md to showcase modding results"
+      },
+      {
+        "sha": "61b1b5ad663b3a8ef69318fe580bbacfba3d0e64",
+        "published_at": "2025-05-06T19:32:04Z",
+        "message": "Remove unsupported and modified AssetRefs, organSkin.bytes, and HeroSkinShop.bytes files from Resources/Databin"
+      },
+      {
+        "sha": "1b8803d8ce80d4ce58e7adffc90b7b57e7b5c49f",
+        "published_at": "2025-05-06T19:18:18Z",
+        "message": "Add End-User License Agreement (EULA)"
+      }
+    ],
+    "releases": [
+      {
+        "tag": "v1.0.1-legacy",
+        "published_at": "2025-05-07T06:56:55Z",
+        "url": "https://github.com/fermsoftware/skins-diffusion.exe/releases/tag/v1.0.1-legacy",
+        "asset_names": [
+          "skins-diffusion.exe"
+        ]
+      },
+      {
+        "tag": "v1.0.0-legacy",
+        "published_at": "2025-05-06T18:28:20Z",
+        "url": "https://github.com/fermsoftware/skins-diffusion.exe/releases/tag/v1.0.0-legacy",
+        "asset_names": [
+          "skins-diffusion.exe"
+        ]
+      }
+    ],
+    "inspected_files": [
+      {
+        "path": "LICENSE",
+        "url": "https://github.com/fermsoftware/skins-diffusion.exe/blob/235c3f585ee847737d64d30c11237dfab7e04b3c/LICENSE",
+        "blob_sha": "eba7772eb63dd65510647c54384959209bffcf15",
+        "read_success": true,
+        "line_count": 34
+      },
+      {
+        "path": "README.md",
+        "url": "https://github.com/fermsoftware/skins-diffusion.exe/blob/235c3f585ee847737d64d30c11237dfab7e04b3c/README.md",
+        "blob_sha": "65556415193cc81cb530679334e8dde24ace3b6d",
+        "read_success": true,
+        "line_count": 143
+      }
+    ],
+    "evidence_level": "VERIFIED",
+    "confidence": "Cao đối với trạng thái repository/mã đã đọc",
+    "limitations": "Chỉ kiểm tra tĩnh các file liệt kê; không chạy công cụ, không kiểm tra tài nguyên game hoặc tính đúng của tác giả.",
+    "source_name": "GitHub: fermsoftware/skins-diffusion.exe",
+    "published_at": "2025-05-07T06:47:33Z",
+    "version": "235c3f585ee847737d64d30c11237dfab7e04b3c",
+    "verified_content": "Trang thai repo, lich su commit/release va cac file ma/license da liet ke; chi doc tinh."
+  },
+  {
+    "id": "T04",
+    "repo": "binhmod/AoVSkins",
+    "url": "https://github.com/binhmod/AoVSkins",
+    "accessed_date": "2026-12-04",
+    "default_branch": "main",
+    "archived": false,
+    "commits": [
+      {
+        "sha": "1b672f71d26046a800e03a81f782e1f3b237ce0e",
+        "published_at": "2026-02-16T15:53:35Z",
+        "message": "Update README.md"
+      },
+      {
+        "sha": "5d531d8a1d020e4646ff4df84c77201c3d2d7f31",
+        "published_at": "2026-02-16T15:40:45Z",
+        "message": "Merge branch 'main' of https://github.com/binhmod/AoVSkins"
+      },
+      {
+        "sha": "e003d5efcc65b27058a993ba1a7673d36e5ac867",
+        "published_at": "2026-02-16T15:40:28Z",
+        "message": "Them"
+      }
+    ],
+    "releases": [
+      {
+        "tag": "1.0",
+        "published_at": "2026-02-16T15:48:39Z",
+        "url": "https://github.com/binhmod/AoVSkins/releases/tag/1.0",
+        "asset_names": [
+          "app-release.apk"
+        ]
+      }
+    ],
+    "inspected_files": [
+      {
+        "path": "LICENSE",
+        "url": "https://github.com/binhmod/AoVSkins/blob/1b672f71d26046a800e03a81f782e1f3b237ce0e/LICENSE",
+        "blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+        "read_success": true,
+        "line_count": 202
+      },
+      {
+        "path": "app/build.gradle",
+        "url": "https://github.com/binhmod/AoVSkins/blob/1b672f71d26046a800e03a81f782e1f3b237ce0e/app/build.gradle",
+        "blob_sha": "5099357b0d5f55cfa01afb8ab56d5420cec19b64",
+        "read_success": true,
+        "line_count": 41
+      },
+      {
+        "path": "app/src/main/java/me/binhmod/aovskins/MainActivity.java",
+        "url": "https://github.com/binhmod/AoVSkins/blob/1b672f71d26046a800e03a81f782e1f3b237ce0e/app/src/main/java/me/binhmod/aovskins/MainActivity.java",
+        "blob_sha": "e52fa6333cd8503c2b737c396b544fee898177c2",
+        "read_success": true,
+        "line_count": 305
+      }
+    ],
+    "evidence_level": "VERIFIED",
+    "confidence": "Cao đối với trạng thái repository/mã đã đọc",
+    "limitations": "Chỉ kiểm tra tĩnh các file liệt kê; không chạy công cụ, không kiểm tra tài nguyên game hoặc tính đúng của tác giả.",
+    "source_name": "GitHub: binhmod/AoVSkins",
+    "published_at": "2026-02-16T15:53:35Z",
+    "version": "1b672f71d26046a800e03a81f782e1f3b237ce0e",
+    "verified_content": "Trang thai repo, lich su commit/release va cac file ma/license da liet ke; chi doc tinh."
+  },
+  {
+    "id": "T05",
+    "repo": "dhagm/AOV-Mods",
+    "url": "https://github.com/dhagm/AOV-Mods",
+    "accessed_date": "2026-12-04",
+    "default_branch": "master",
+    "archived": false,
+    "commits": [
+      {
+        "sha": "c0d48165ff12e036bd91fe2d997bdf6179b065bf",
+        "published_at": "2022-04-01T12:35:05Z",
+        "message": "Update skinlist.js"
+      },
+      {
+        "sha": "d825fc029a8f8180bde9c3fab455aabbe6ec3936",
+        "published_at": "2022-04-01T12:33:37Z",
+        "message": "Merge branch 'master' of https://github.com/dhagm/AOV-Mods"
+      },
+      {
+        "sha": "513151466080c6fa5d430b478920014f31e47918",
+        "published_at": "2022-04-01T12:24:47Z",
+        "message": "fix some error"
+      }
+    ],
+    "releases": [],
+    "inspected_files": [
+      {
+        "path": "skinlist.js",
+        "url": "https://github.com/dhagm/AOV-Mods/blob/c0d48165ff12e036bd91fe2d997bdf6179b065bf/skinlist.js",
+        "blob_sha": "db2c00cca9fc23377a916031bef2f425ca6f70f4",
+        "read_success": true,
+        "line_count": 28
+      },
+      {
+        "path": "index.html",
+        "url": "https://github.com/dhagm/AOV-Mods/blob/c0d48165ff12e036bd91fe2d997bdf6179b065bf/index.html",
+        "blob_sha": "6a5305e990c0432a33a1a9a42e69675bd73fe4d3",
+        "read_success": true,
+        "limitation": "HTML chi doc doan dau 100/80 dong; license doc day du"
+      },
+      {
+        "path": "skinlist.html",
+        "url": "https://github.com/dhagm/AOV-Mods/blob/c0d48165ff12e036bd91fe2d997bdf6179b065bf/skinlist.html",
+        "blob_sha": "c7673e919309c90a7b46b0a9dcb4386510d2efc9",
+        "read_success": true,
+        "limitation": "HTML chi doc doan dau 100/80 dong; license doc day du"
+      }
+    ],
+    "evidence_level": "VERIFIED",
+    "confidence": "Cao đối với trạng thái repository/mã đã đọc",
+    "limitations": "Chỉ kiểm tra tĩnh các file liệt kê; không chạy công cụ, không kiểm tra tài nguyên game hoặc tính đúng của tác giả.",
+    "source_name": "GitHub: dhagm/AOV-Mods",
+    "published_at": "2022-04-01T12:35:05Z",
+    "version": "c0d48165ff12e036bd91fe2d997bdf6179b065bf",
+    "verified_content": "Trang thai repo, lich su commit/release va cac file ma/license da liet ke; chi doc tinh."
+  },
+  {
+    "id": "T06",
+    "repo": "Thien21112005/aov-scrapecore",
+    "url": "https://github.com/Thien21112005/aov-scrapecore",
+    "accessed_date": "2026-12-04",
+    "default_branch": "master",
+    "archived": false,
+    "commits": [
+      {
+        "sha": "7047530cf36c5f152a85ac9650a503d6d39b8cae",
+        "published_at": "2026-09-22T15:21:58Z",
+        "message": "docs: add comprehensive data refresh and balance tuning guide"
+      },
+      {
+        "sha": "5f42cce0b45d07f43fd8cc789519a9c0218b639f",
+        "published_at": "2026-09-22T15:17:31Z",
+        "message": "feat(sync): add sync_metaforge script and CLI flags for live hero skill updates"
+      },
+      {
+        "sha": "1e9a02e1f3a68f53f230bccc2376e388673f1969",
+        "published_at": "2026-09-22T14:41:11Z",
+        "message": "docs: merge bilingual guides with section anchors into readme"
+      }
+    ],
+    "releases": [],
+    "inspected_files": [
+      {
+        "path": "requirements.txt",
+        "url": "https://github.com/Thien21112005/aov-scrapecore/blob/7047530cf36c5f152a85ac9650a503d6d39b8cae/requirements.txt",
+        "blob_sha": "1f9f95ab59f9c3c0bfbefdcd81eba1388e59135c",
+        "read_success": true,
+        "line_count": 6
+      },
+      {
+        "path": "scrapecore/services/scraper_service.py",
+        "url": "https://github.com/Thien21112005/aov-scrapecore/blob/7047530cf36c5f152a85ac9650a503d6d39b8cae/scrapecore/services/scraper_service.py",
+        "blob_sha": "1d3d5b5abf25432f79e78559a4ce86d2b5cabf5f",
+        "read_success": true,
+        "line_count": 191
+      },
+      {
+        "path": "LICENSE",
+        "url": "https://github.com/Thien21112005/aov-scrapecore/blob/7047530cf36c5f152a85ac9650a503d6d39b8cae/LICENSE",
+        "blob_sha": "45553330ec10d487f6d828a490e0867710697c2a",
+        "read_success": true,
+        "line_count": 22
+      },
+      {
+        "path": "scrapecore/ui/cli/app.py",
+        "url": "https://github.com/Thien21112005/aov-scrapecore/blob/7047530cf36c5f152a85ac9650a503d6d39b8cae/scrapecore/ui/cli/app.py",
+        "blob_sha": "4644547ed8733336ecbc1f9320eecc39ae93925b",
+        "read_success": true,
+        "line_count": 362
+      }
+    ],
+    "evidence_level": "VERIFIED",
+    "confidence": "Cao đối với trạng thái repository/mã đã đọc",
+    "limitations": "Chỉ kiểm tra tĩnh các file liệt kê; không chạy công cụ, không kiểm tra tài nguyên game hoặc tính đúng của tác giả.",
+    "source_name": "GitHub: Thien21112005/aov-scrapecore",
+    "published_at": "2026-09-22T15:21:58Z",
+    "version": "7047530cf36c5f152a85ac9650a503d6d39b8cae",
+    "verified_content": "Trang thai repo, lich su commit/release va cac file ma/license da liet ke; chi doc tinh."
+  },
+  {
+    "id": "T07",
+    "repo": "MLuc24/lien-quan-data",
+    "url": "https://github.com/MLuc24/lien-quan-data",
+    "accessed_date": "2026-12-04",
+    "default_branch": "main",
+    "archived": false,
+    "commits": [
+      {
+        "sha": "60c6b82e86b62924bfb6c901271b162cfacbe051",
+        "published_at": "2026-11-30T10:42:10Z",
+        "message": "chore(data): weekly refresh from Garena and Fandom"
+      },
+      {
+        "sha": "a210fe47690de7cefd18f76b61694724e02fdb5e",
+        "published_at": "2026-11-23T09:54:27Z",
+        "message": "chore(data): weekly refresh from Garena and Fandom"
+      },
+      {
+        "sha": "d96232198d8a8551acafb3a81ff1d093b8294587",
+        "published_at": "2026-11-16T08:41:50Z",
+        "message": "chore(data): weekly refresh from Garena and Fandom"
+      }
+    ],
+    "releases": [],
+    "inspected_files": [
+      {
+        "path": "LICENSE",
+        "url": "https://github.com/MLuc24/lien-quan-data/blob/60c6b82e86b62924bfb6c901271b162cfacbe051/LICENSE",
+        "blob_sha": "724ba9a4a2fb6caa0ecf3274027c006d15db6855",
+        "read_success": true,
+        "line_count": 34
+      },
+      {
+        "path": "scripts/crawl-garena-heroes.mjs",
+        "url": "https://github.com/MLuc24/lien-quan-data/blob/60c6b82e86b62924bfb6c901271b162cfacbe051/scripts/crawl-garena-heroes.mjs",
+        "blob_sha": "fce24ccf236a07ae5ca1ea085f6757ec2ce3f069",
+        "read_success": true,
+        "line_count": 151
+      },
+      {
+        "path": "package.json",
+        "url": "https://github.com/MLuc24/lien-quan-data/blob/60c6b82e86b62924bfb6c901271b162cfacbe051/package.json",
+        "blob_sha": "6761c38df741d73e42dd73f6e144f010a13bf5eb",
+        "read_success": true,
+        "line_count": 18
+      },
+      {
+        "path": ".github/workflows/refresh.yml",
+        "url": "https://github.com/MLuc24/lien-quan-data/blob/60c6b82e86b62924bfb6c901271b162cfacbe051/.github/workflows/refresh.yml",
+        "blob_sha": "40c704f2d71800263e5011afce89cc844d7c212b",
+        "read_success": true,
+        "line_count": 37
+      }
+    ],
+    "evidence_level": "VERIFIED",
+    "confidence": "Cao đối với trạng thái repository/mã đã đọc",
+    "limitations": "Chỉ kiểm tra tĩnh các file liệt kê; không chạy công cụ, không kiểm tra tài nguyên game hoặc tính đúng của tác giả.",
+    "source_name": "GitHub: MLuc24/lien-quan-data",
+    "published_at": "2026-11-30T10:42:10Z",
+    "version": "60c6b82e86b62924bfb6c901271b162cfacbe051",
+    "verified_content": "Trang thai repo, lich su commit/release va cac file ma/license da liet ke; chi doc tinh."
+  }
+]

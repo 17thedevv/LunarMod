@@ -1,0 +1,105 @@
+[
+  {
+    "repo": "fermsoftware/skins-diffusion",
+    "url": "https://github.com/fermsoftware/skins-diffusion",
+    "accessed_date": "2026-12-04",
+    "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/repos#get-a-repository\",\"status\":\"404\"}",
+    "files": [],
+    "limitations": "404 chỉ là trạng thái truy cập; code được đọc tĩnh, không chạy.",
+    "source_name": "GitHub: fermsoftware/skins-diffusion",
+    "evidence_level": "BLOCKED",
+    "confidence": "Cao cho trang thai truy cap/code da doc, khong ket luan runtime",
+    "verified_content": "Metadata va source files da liet ke; 404 neu co khong cho biet repo private hay da xoa."
+  },
+  {
+    "repo": "K0lb3/UnityPy",
+    "url": "https://github.com/K0lb3/UnityPy",
+    "accessed_date": "2026-12-04",
+    "archived": false,
+    "files": [
+      {
+        "path": "LICENSE",
+        "ref": "21a3b6e90986db3ffa5e9c3a5f41f0669b9dc75f",
+        "blob_sha": "bf224f947cfa854312e17fc9927452f75a2b9c6d",
+        "url": "https://github.com/K0lb3/UnityPy/blob/21a3b6e90986db3ffa5e9c3a5f41f0669b9dc75f/LICENSE",
+        "read_success": true
+      },
+      {
+        "path": "UnityPy/environment.py",
+        "ref": "21a3b6e90986db3ffa5e9c3a5f41f0669b9dc75f",
+        "blob_sha": "8d9cf90ca1d68f544c9d030fa87c1e9d202db519",
+        "url": "https://github.com/K0lb3/UnityPy/blob/21a3b6e90986db3ffa5e9c3a5f41f0669b9dc75f/UnityPy/environment.py",
+        "read_success": true
+      },
+      {
+        "path": "pyproject.toml",
+        "ref": "21a3b6e90986db3ffa5e9c3a5f41f0669b9dc75f",
+        "blob_sha": "594e71131ea1aa67b7262817ffae9f079bc46fba",
+        "url": "https://github.com/K0lb3/UnityPy/blob/21a3b6e90986db3ffa5e9c3a5f41f0669b9dc75f/pyproject.toml",
+        "read_success": true
+      }
+    ],
+    "limitations": "404 chỉ là trạng thái truy cập; code được đọc tĩnh, không chạy.",
+    "id": "T08",
+    "version": "21a3b6e90986db3ffa5e9c3a5f41f0669b9dc75f",
+    "published_at": "2026-11-22T17:10:24Z",
+    "source_name": "GitHub: K0lb3/UnityPy",
+    "evidence_level": "VERIFIED",
+    "confidence": "Cao cho trang thai truy cap/code da doc, khong ket luan runtime",
+    "verified_content": "Metadata va source files da liet ke; 404 neu co khong cho biet repo private hay da xoa."
+  },
+  {
+    "repo": "Perfare/AssetStudio",
+    "url": "https://github.com/Perfare/AssetStudio",
+    "accessed_date": "2026-12-04",
+    "archived": true,
+    "files": [
+      {
+        "path": "LICENSE",
+        "ref": "d158e864b556b5970709c2a52e47944d53aa98a2",
+        "blob_sha": "dd7bf919de235d6d88c49134edc1f1e2e42c1ee0",
+        "url": "https://github.com/Perfare/AssetStudio/blob/d158e864b556b5970709c2a52e47944d53aa98a2/LICENSE",
+        "read_success": true
+      },
+      {
+        "path": "AssetStudio/AssetsManager.cs",
+        "ref": "d158e864b556b5970709c2a52e47944d53aa98a2",
+        "blob_sha": "eea5418d84215d3b6d142a7fc29f670c9e383bc1",
+        "url": "https://github.com/Perfare/AssetStudio/blob/d158e864b556b5970709c2a52e47944d53aa98a2/AssetStudio/AssetsManager.cs",
+        "read_success": true
+      }
+    ],
+    "limitations": "404 chỉ là trạng thái truy cập; code được đọc tĩnh, không chạy.",
+    "id": "T09",
+    "version": "d158e864b556b5970709c2a52e47944d53aa98a2",
+    "published_at": "2022-06-16T10:41:55Z",
+    "source_name": "GitHub: Perfare/AssetStudio",
+    "evidence_level": "VERIFIED",
+    "confidence": "Cao cho trang thai truy cap/code da doc, khong ket luan runtime",
+    "verified_content": "Metadata va source files da liet ke; 404 neu co khong cho biet repo private hay da xoa."
+  },
+  {
+    "repo": "RazTools/Studio",
+    "url": "https://github.com/RazTools/Studio",
+    "accessed_date": "2026-12-04",
+    "archived": true,
+    "files": [],
+    "limitations": "404 chỉ là trạng thái truy cập; code được đọc tĩnh, không chạy.",
+    "source_name": "GitHub: RazTools/Studio",
+    "evidence_level": "VERIFIED",
+    "confidence": "Cao cho trang thai truy cap/code da doc, khong ket luan runtime",
+    "verified_content": "Metadata va source files da liet ke; 404 neu co khong cho biet repo private hay da xoa."
+  },
+  {
+    "repo": "zhangjiequan/Studio-HoK",
+    "url": "https://github.com/zhangjiequan/Studio-HoK",
+    "accessed_date": "2026-12-04",
+    "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/repos#get-a-repository\",\"status\":\"404\"}",
+    "files": [],
+    "limitations": "404 chỉ là trạng thái truy cập; code được đọc tĩnh, không chạy.",
+    "source_name": "GitHub: zhangjiequan/Studio-HoK",
+    "evidence_level": "BLOCKED",
+    "confidence": "Cao cho trang thai truy cap/code da doc, khong ket luan runtime",
+    "verified_content": "Metadata va source files da liet ke; 404 neu co khong cho biet repo private hay da xoa."
+  }
+]

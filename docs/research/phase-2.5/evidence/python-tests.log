@@ -1,0 +1,15 @@
+test_duplicate_id_and_unknown_type (test_lab.AssetLabTest.test_duplicate_id_and_unknown_type) ... ok
+test_license_provenance_and_target_required (test_lab.AssetLabTest.test_license_provenance_and_target_required) ... ok
+test_malformed_and_unknown_formats (test_lab.AssetLabTest.test_malformed_and_unknown_formats) ... ok
+test_metadata_must_match_declared_graph (test_lab.AssetLabTest.test_metadata_must_match_declared_graph) ... ok
+test_missing_and_cyclic_dependencies (test_lab.AssetLabTest.test_missing_and_cyclic_dependencies) ... ok
+test_missing_input (test_lab.AssetLabTest.test_missing_input) ... ok
+test_package_integrity_and_metadata (test_lab.AssetLabTest.test_package_integrity_and_metadata) ... ok
+test_reproducible_package (test_lab.AssetLabTest.test_reproducible_package) ... ok
+test_resource_limits (test_lab.AssetLabTest.test_resource_limits) ... ok
+test_unsafe_paths_and_case_collision (test_lab.AssetLabTest.test_unsafe_paths_and_case_collision) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.084s
+
+OK

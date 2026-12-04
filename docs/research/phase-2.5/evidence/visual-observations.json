@@ -1,0 +1,39 @@
+{
+  "accessed_date": "2026-12-04",
+  "method": "Trình phát YouTube qua giao diện trình duyệt; không tải asset/video, không chạy game",
+  "observations": [
+    {
+      "url": "https://www.youtube.com/watch?v=bDwfr5vYs1w",
+      "timestamps": [
+        "00:01",
+        "00:51",
+        "01:40"
+      ],
+      "observed": "Trang chi tiết tiếng Việt ghi Edras, nhân vật cầm kiếm; sân tập, icon kỹ năng và hiệu ứng vàng/sáng được trình diễn.",
+      "level": "VERIFIED",
+      "limits": "Chỉ xác nhận hình ảnh trên video; không chứng minh đầy đủ pack hoặc nguồn byte."
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=zEvR1BOSTjY",
+      "timestamps": [
+        "00:58",
+        "02:32"
+      ],
+      "observed": "Khung chữ 问心剑/李信 và nhân vật kiếm sĩ tóc sáng, đen/đỏ trong chiến trường khác.",
+      "level": "VERIFIED",
+      "limits": "Video cộng đồng, không phải bằng chứng lịch Global; không khớp cùng dạng/góc với video DN."
+    }
+  ],
+  "comparison": {
+    "level": "SUPPORTED",
+    "conclusion": "Tên/chủ đề là đầu mối cho H4; chưa phân biệt port, tài nguyên chuyển sẵn, chỉnh sửa hay tái dựng."
+  },
+  "credit_ui": {
+    "url": "https://www.youtube.com/watch?v=bDwfr5vYs1w",
+    "declared_modder_channel": "UC_ic-vDS_1wtC7_aZ5kqaUw",
+    "declared_distributor_channel": "UCpyJh-E4Z8cI6MPlwUnyMPg",
+    "pinned_comment_app": "https://play.google.com/store/apps/details?id=com.modaov.turbogamebooster",
+    "pinned_comment_distribution": "https://shop.dnturbo.online/#collection",
+    "limits": "Chỉ quan sát link công bố, không tải pack hoặc kiểm tra giao dịch."
+  }
+}

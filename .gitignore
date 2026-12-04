@@ -5,3 +5,4 @@ local.properties
 *.iml
 .idea/
 evidence/benchmarks/workload-target/
+experiments/sandbox-target/phase-2.5/
