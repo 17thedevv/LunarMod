@@ -12,10 +12,11 @@
 - Create, edit, refactor, and delete project-owned files as needed. Select and install appropriate dependencies and research tools; run scripts, builds, and tests; use Internet, GitHub, MCP, ADB, and emulators within the access already granted.
 - Create branches and commits, push changes, and open pull requests when useful. Follow repository and hosting permissions; default new pull requests to Draft unless the user asks otherwise.
 
-## Access and third-party boundaries
+## Authorized analysis and third-party rights
 
-- Work only with project files, accounts, devices, and data that the user owns or is authorized to access. Use the permissions and access methods granted by the operating system, platform, publisher, and service.
-- Analyze user-provided software, binaries, archives, and game-client copies when authorized, using static or dynamic methods appropriate to an isolated research environment. Prefer copies and sandboxes for experiments.
+- Work with project files, accounts, devices, and data that the user owns or is authorized to access. Use the access methods granted by the operating system, platform, publisher, and service.
+- Proactively find and analyze publicly available third-party software, binaries, assets, documentation, and user-provided samples that are within the user's actual access rights. Static analysis, dynamic analysis, reverse engineering, and isolated experiments do not require separate approval for each routine research step.
+- Prefer local copies and sandboxes for experiments. Record provenance and distinguish what was technically accessible from what is licensed for modification or redistribution.
 - Do not bypass passwords, encryption, DRM, anti-cheat, integrity protections, access controls, Android permission boundaries, or platform review. Do not guess archive passwords, crack them, or extract another application's encryption keys. Use credentials or an access path supplied by the owner or publisher.
 - Do not use root, read private app data, probe private endpoints, or interfere with a running game. Do not write to or replace files in an installed Liên Quân Mobile/Arena of Valor or Honor of Kings client. Test game-related changes in a project-owned sandbox or isolated copy.
 - Keep third-party asset provenance and rights explicit. Permission to inspect a sample does not grant permission to modify, redistribute, publish, or include it in a product. Obtain and record the required rights before those uses.
