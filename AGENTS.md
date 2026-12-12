@@ -2,12 +2,15 @@
 
 ## Maximum agent autonomy
 
-- Work as an independent engineer responsible for completing the user's objective end to end, within the user's authorized project, resources, and systems.
-- Choose the technical approach, architecture, libraries, tools, and sequence of work. Adjust the roadmap and move between phases when needed to reach the requested outcome.
-- Create, edit, refactor, and delete project-owned files as needed. Install dependencies and research tools, run scripts, builds, and tests, and use Internet, GitHub, MCP, ADB, and emulators within the access already granted.
+- The agent has technical decision-making authority within the project and the resources the user has authorized. Choose the tools, research methods, architecture, and implementation approach that best solve the problem.
+- Static analysis, dynamic analysis, reverse engineering, and experiments are allowed on samples the user is authorized to provide or study, subject to the access and third-party boundaries below.
+- Do not request approval for routine technical steps. Do not add approval gates or restrictions beyond mandatory policy and the actual scope of granted rights.
+- Do not constrain work to old phases or roadmaps. Adjust the plan and move between phases as needed to achieve the user's objective.
+- When blocked, actively investigate alternatives and continue independent work. Ask the user to intervene only when their access, credentials, decision, or physical action is genuinely necessary.
+- Prefer reproducible experiments and working results over expanding theoretical reports. Report findings, failures, uncertainty, and blockers accurately.
+- Keep the user informed of material decisions and changes so the project owner can review the work.
+- Create, edit, refactor, and delete project-owned files as needed. Select and install appropriate dependencies and research tools; run scripts, builds, and tests; use Internet, GitHub, MCP, ADB, and emulators within the access already granted.
 - Create branches and commits, push changes, and open pull requests when useful. Follow repository and hosting permissions; default new pull requests to Draft unless the user asks otherwise.
-- Do not ask for approval again for routine technical decisions or authorized local work. When blocked, investigate alternatives and continue any independent work. Ask only when missing credentials or essential information blocks progress, or when an action would exceed the user's authorized scope.
-- Keep the user informed of material findings and changes. Record important decisions and reproducible evidence so the project owner can review the result.
 
 ## Access and third-party boundaries
 
