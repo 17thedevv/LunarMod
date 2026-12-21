@@ -27,6 +27,7 @@ class MainActivity : ComponentActivity() {
                 LunarViewModel(
                     app.catalogRepository, app.heroCatalogRepository, app.assetRepository,
                     app.skinRepository, app.settingsRepository, createSavedStateHandle(),
+                    app.modHubRepository, app.packageInstaller,
                 )
             }
         }

@@ -11,12 +11,15 @@ import com.lunarmod.app.data.CatalogRepository
 import com.lunarmod.app.data.HeroCatalog
 import com.lunarmod.app.data.HeroCatalogRepository
 import com.lunarmod.app.data.LibraryEntry
+import com.lunarmod.app.data.ModHubRepository
 import com.lunarmod.app.data.ResourceItem
 import com.lunarmod.app.data.SkinRepository
 import com.lunarmod.app.data.SkinSelectionEntity
 import com.lunarmod.app.data.asResourceItem
 import com.lunarmod.app.data.SettingsRepository
 import com.lunarmod.app.data.ThemeMode
+import com.lunarmod.app.feature.hub.ModHubController
+import com.lunarmod.app.feature.installer.UnifiedPackageInstaller
 import com.lunarmod.asset.EngineError
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -52,7 +55,10 @@ class LunarViewModel(
     private val skins: SkinRepository,
     private val settings: SettingsRepository,
     private val savedState: SavedStateHandle,
+    val modHub: ModHubRepository? = null,
+    val packageInstaller: UnifiedPackageInstaller? = null,
 ) : ViewModel() {
+    val hubController: ModHubController? = modHub?.let { ModHubController(it, viewModelScope, packageInstaller) }
     private val _catalog = MutableStateFlow<LoadState<Catalog>>(LoadState.Loading)
     val catalog = _catalog.asStateFlow()
     private val _heroCatalog = MutableStateFlow<LoadState<HeroCatalog>>(LoadState.Loading)
