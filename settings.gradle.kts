@@ -6,4 +6,4 @@ dependencyResolutionManagement {
     repositories { google(); mavenCentral() }
 }
 rootProject.name = "LunarMod"
-include(":app", ":core:asset-engine")
+include(":app", ":studio", ":core:asset-engine", ":core:resource-kit", ":core:visual-catalog")

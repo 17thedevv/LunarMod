@@ -11,9 +11,12 @@ datastore = "1.1.7"
 coil = "3.3.0"
 coroutines = "1.10.2"
 gson = "2.13.2"
+zstd-jni = "1.5.7-10"
+tukaani-xz = "1.10"
 junit = "4.13.2"
 runner = "1.7.0"
 android-junit = "1.3.0"
+shizuku = "13.1.5"
 
 [libraries]
 compose-bom = { module = "androidx.compose:compose-bom", version.ref = "compose" }
@@ -30,12 +33,17 @@ room-runtime = { module = "androidx.room:room-runtime", version.ref = "room" }
 room-compiler = { module = "androidx.room:room-compiler", version.ref = "room" }
 datastore = { module = "androidx.datastore:datastore-preferences", version.ref = "datastore" }
 coil = { module = "io.coil-kt.coil3:coil-compose", version.ref = "coil" }
+coil-network-okhttp = { module = "io.coil-kt.coil3:coil-network-okhttp", version.ref = "coil" }
 coroutines = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "coroutines" }
 coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "coroutines" }
 gson = { module = "com.google.code.gson:gson", version.ref = "gson" }
+zstd-jni = { module = "com.github.luben:zstd-jni", version.ref = "zstd-jni" }
+tukaani-xz = { module = "org.tukaani:xz", version.ref = "tukaani-xz" }
 junit = { module = "junit:junit", version.ref = "junit" }
 android-runner = { module = "androidx.test:runner", version.ref = "runner" }
 android-junit = { module = "androidx.test.ext:junit", version.ref = "android-junit" }
+shizuku-api = { module = "dev.rikka.shizuku:api", version.ref = "shizuku" }
+shizuku-provider = { module = "dev.rikka.shizuku:provider", version.ref = "shizuku" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

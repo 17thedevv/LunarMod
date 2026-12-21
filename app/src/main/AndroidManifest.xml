@@ -1,4 +1,15 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <queries>
+        <package android:name="moe.shizuku.privileged.api" />
+        <package android:name="com.garena.game.kgvn" />
+        <package android:name="com.garena.game.kgtw" />
+        <package android:name="com.garena.game.kgth" />
+        <package android:name="com.garena.game.kgid" />
+        <package android:name="com.ngame.allstar.eu" />
+    </queries>
+
     <application
         android:name=".LunarModApplication"
         android:allowBackup="false"
@@ -7,6 +18,12 @@
         android:icon="@drawable/ic_lunarmod"
         android:label="@string/app_name"
         android:theme="@style/Theme.LunarMod">
+        <provider
+            android:name="rikka.shizuku.ShizukuProvider"
+            android:authorities="${applicationId}.shizuku"
+            android:exported="true"
+            android:multiprocess="false"
+            android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
         <activity android:name=".MainActivity" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

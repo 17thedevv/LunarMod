@@ -20,9 +20,9 @@ jobs:
         with:
           packages: 'platforms;android-36 build-tools;35.0.0'
       - name: Resolve application dependencies
-        run: bash ./gradlew :app:dependencies --configuration debugRuntimeClasspath
-      - name: Check application
-        run: bash ./gradlew :app:lintDebug :app:testDebugUnitTest :app:assembleDebug
+        run: bash ./gradlew :app:dependencies :studio:dependencies --configuration debugRuntimeClasspath
+      - name: Check applications and shared modules
+        run: bash ./gradlew :core:resource-kit:test :core:visual-catalog:test :studio:lintDebug :studio:testDebugUnitTest :studio:assembleDebug :app:lintDebug :app:testDebugUnitTest :app:assembleDebug
       - name: Run Phase 0 JVM regressions
         run: bash ./gradlew -p experiments/asset-engine-poc test
       - uses: actions/upload-artifact@v4
@@ -30,6 +30,11 @@ jobs:
         with:
           name: android-checks
           path: |
+            core/resource-kit/build/test-results/
+            core/visual-catalog/build/test-results/
+            studio/build/reports/
+            studio/build/test-results/
+            studio/build/outputs/apk/debug/
             app/build/reports/
             app/build/test-results/
             app/build/outputs/apk/debug/

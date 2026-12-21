@@ -28,7 +28,7 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
-    buildFeatures { compose = true; buildConfig = true }
+    buildFeatures { compose = true; buildConfig = true; aidl = true }
 }
 
 kotlin {
@@ -39,6 +39,11 @@ ksp { arg("room.schemaLocation", "$projectDir/schemas") }
 
 dependencies {
     implementation(project(":core:asset-engine"))
+    implementation(project(":core:resource-kit"))
+    implementation(project(":core:visual-catalog"))
+    implementation(libs.zstd.jni) {
+        artifact { type = "aar" }
+    }
     implementation(platform(libs.compose.bom))
     implementation(libs.compose.material)
     implementation(libs.compose.preview)
@@ -50,12 +55,16 @@ dependencies {
     ksp(libs.room.compiler)
     implementation(libs.datastore)
     implementation(libs.coil)
+    implementation(libs.coil.network.okhttp)
     implementation(libs.coroutines)
     implementation(libs.gson)
+    implementation(libs.shizuku.api)
+    implementation(libs.shizuku.provider)
     debugImplementation(libs.compose.tooling)
     debugImplementation(libs.compose.test.manifest)
     testImplementation(libs.junit)
     testImplementation(libs.coroutines.test)
+    testImplementation(libs.zstd.jni)
     androidTestImplementation(platform(libs.compose.bom))
     androidTestImplementation(libs.compose.test)
     androidTestImplementation(libs.android.runner)

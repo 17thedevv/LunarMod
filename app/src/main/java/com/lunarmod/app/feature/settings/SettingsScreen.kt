@@ -20,12 +20,14 @@ import com.lunarmod.app.R
 import com.lunarmod.app.data.StorageUsage
 import com.lunarmod.app.data.ThemeMode
 import com.lunarmod.app.designsystem.*
+import com.lunarmod.app.feature.fileaccess.FileAccessCard
 
 @Composable
 fun SettingsScreen(
     theme: ThemeMode, usage: StorageUsage?, busy: Boolean,
     onTheme: (ThemeMode) -> Unit, onClear: () -> Unit,
     openLibrary: () -> Unit, openLegacyCatalog: () -> Unit,
+    openStudio: () -> Unit = {},
 ) {
     val context = LocalContext.current
     var confirm by rememberSaveable { mutableStateOf(false) }
@@ -60,10 +62,14 @@ fun SettingsScreen(
                     modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.clear_cache)) }
             }
         }
+        FileAccessCard()
         SectionHeader(R.string.about)
         Text(stringResource(R.string.about_version, BuildConfig.VERSION_NAME), style = MaterialTheme.typography.titleMedium)
-        Text(stringResource(R.string.offline_hint))
+        Text(stringResource(R.string.hub_about_companion))
         Text(stringResource(R.string.about_license), color = MaterialTheme.colorScheme.onSurfaceVariant)
+        OutlinedButton(onClick = openStudio, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+            Text(stringResource(R.string.hub_open_catalog))
+        }
         OutlinedButton(onClick = openLibrary, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
             Text(stringResource(R.string.phase1_library))
         }

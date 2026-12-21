@@ -31,6 +31,7 @@ fun HomeDashboardScreen(
     openSkin: (String) -> Unit,
     retry: () -> Unit,
     retrySelections: () -> Unit,
+    openStudio: () -> Unit = {},
 ) {
     LazyColumn(
         contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 6.dp, bottom = 18.dp),
@@ -57,6 +58,16 @@ fun HomeDashboardScreen(
                     (selections as? LoadState.Ready)?.data?.size?.takeIf { it > 0 }?.toString())
                 UtilityCard(R.string.utility_restore, R.drawable.ic_restore, openRestore, Modifier.weight(1f), "utility-restore")
             }
+        }
+        item {
+            UtilityCard(
+                R.string.utility_studio,
+                R.drawable.ic_packs,
+                openStudio,
+                Modifier.fillMaxWidth(),
+                "utility-studio",
+                stringResource(R.string.utility_studio_subtitle),
+            )
         }
         if (selections is LoadState.Loading) item { StatePanel(R.string.skin_state_loading) }
         if (selections is LoadState.Error) item { StatePanel(R.string.skin_state_error, retry = retrySelections) }

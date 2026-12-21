@@ -41,15 +41,23 @@ import com.lunarmod.app.feature.detail.SkinDetailScreen
 import com.lunarmod.app.feature.home.HomeDashboardScreen
 import com.lunarmod.app.feature.library.LibraryScreen
 import com.lunarmod.app.feature.settings.SettingsScreen
+import com.lunarmod.app.feature.hub.HubCatalogTab
+import com.lunarmod.app.feature.hub.HubFileTab
+import com.lunarmod.app.feature.hub.HubMixTab
+import com.lunarmod.app.feature.hub.HubRestoreTab
 import com.lunarmod.asset.EngineError
 
 private enum class Tab(val route: String, val label: Int, val icon: Int) {
-    HOME("home", R.string.nav_home, R.drawable.ic_home),
-    HEROES("heroes", R.string.nav_heroes, R.drawable.ic_catalog),
-    COLLECTION("collection", R.string.nav_collection, R.drawable.ic_packs),
-    SELECTED("selected", R.string.nav_selected, R.drawable.ic_selected),
+    HUB_CATALOG("hub-catalog", R.string.nav_hub_catalog, R.drawable.ic_catalog),
+    HUB_MIX("hub-mix", R.string.nav_hub_mix, R.drawable.ic_packs),
+    HUB_FILE("hub-file", R.string.nav_hub_file, R.drawable.ic_selected),
+    HUB_RESTORE("hub-restore", R.string.nav_hub_restore, R.drawable.ic_restore),
 }
 
+private const val LEGACY_HOME = "home"
+private const val LEGACY_HEROES = "heroes"
+private const val LEGACY_COLLECTION = "collection"
+private const val LEGACY_SELECTED = "selected"
 private const val HERO_SKINS = "hero/{heroId}"
 private const val SKIN_DETAIL = "skin/{skinId}"
 private const val PACK_DETAIL = "pack/{packId}"
@@ -77,7 +85,7 @@ fun LunarNavigation(model: LunarViewModel) {
 
     val nav = rememberNavController()
     val entry by nav.currentBackStackEntryAsState()
-    val route = entry?.destination?.route ?: Tab.HOME.route
+    val route = entry?.destination?.route ?: Tab.HUB_CATALOG.route
     val currentTab = Tab.entries.firstOrNull { it.route == route }
     val heroCatalog = (heroCatalogState as? LoadState.Ready)?.data
     val readyHeroCatalog = (heroCatalogState as? LoadState.Ready)?.data
@@ -107,10 +115,14 @@ fun LunarNavigation(model: LunarViewModel) {
     val openLibrary: () -> Unit = { nav.navigate(LEGACY_LIBRARY) }
 
     val titleRes = when (route) {
-        Tab.HOME.route -> R.string.app_name
-        Tab.HEROES.route -> R.string.hero_catalog_title
-        Tab.COLLECTION.route -> R.string.skin_pack_title
-        Tab.SELECTED.route -> R.string.utility_selected
+        Tab.HUB_CATALOG.route -> R.string.hub_catalog_title
+        Tab.HUB_MIX.route -> R.string.nav_hub_mix
+        Tab.HUB_FILE.route -> R.string.nav_hub_file
+        Tab.HUB_RESTORE.route -> R.string.nav_hub_restore
+        LEGACY_HOME -> R.string.app_name
+        LEGACY_HEROES -> R.string.hero_catalog_title
+        LEGACY_COLLECTION -> R.string.skin_pack_title
+        LEGACY_SELECTED -> R.string.utility_selected
         SETTINGS -> R.string.nav_settings
         LEGACY_LIBRARY -> R.string.nav_library
         LEGACY_CATALOG -> R.string.phase1_catalog
@@ -146,21 +158,50 @@ fun LunarNavigation(model: LunarViewModel) {
         snackbarHost = { SnackbarHost(snackbar) },
         containerColor = MaterialTheme.colorScheme.background,
     ) { insets ->
-        NavHost(navController = nav, startDestination = Tab.HOME.route, modifier = Modifier.padding(insets)) {
-            composable(Tab.HOME.route) {
+        NavHost(navController = nav, startDestination = Tab.HUB_CATALOG.route, modifier = Modifier.padding(insets)) {
+            composable(Tab.HUB_CATALOG.route) {
+                val controller = model.hubController
+                if (controller == null) StatePanel(R.string.resource_missing)
+                else HubCatalogTab(
+                    controller = controller,
+                    openMixTab = { openTab(Tab.HUB_MIX) },
+                    openFileTab = { openTab(Tab.HUB_FILE) },
+                )
+            }
+            composable(Tab.HUB_MIX.route) {
+                val controller = model.hubController
+                if (controller == null) StatePanel(R.string.resource_missing)
+                else HubMixTab(controller)
+            }
+            composable(Tab.HUB_FILE.route) {
+                val controller = model.hubController
+                if (controller == null) StatePanel(R.string.resource_missing)
+                else HubFileTab(
+                    controller = controller,
+                    openMixTab = { openTab(Tab.HUB_MIX) },
+                    openRestoreTab = { openTab(Tab.HUB_RESTORE) },
+                )
+            }
+            composable(Tab.HUB_RESTORE.route) {
+                val controller = model.hubController
+                if (controller == null) StatePanel(R.string.resource_missing)
+                else HubRestoreTab(controller)
+            }
+            composable(LEGACY_HOME) {
                 HomeDashboardScreen(
                     state = heroCatalogState,
                     selections = selections,
-                    openHeroes = { openTab(Tab.HEROES) },
-                    openPacks = { openTab(Tab.COLLECTION) },
-                    openSelected = { openTab(Tab.SELECTED) },
+                    openHeroes = { nav.navigate(LEGACY_HEROES) },
+                    openPacks = { nav.navigate(LEGACY_COLLECTION) },
+                    openSelected = { nav.navigate(LEGACY_SELECTED) },
                     openRestore = openLibrary,
                     openSkin = openSkin,
                     retry = model::loadHeroCatalog,
                     retrySelections = model::retrySkinState,
+                    openStudio = { openTab(Tab.HUB_CATALOG) },
                 )
             }
-            composable(Tab.HEROES.route) {
+            composable(LEGACY_HEROES) {
                 HeroCatalogScreen(
                     state = heroCatalogState, query = heroQuery, roleId = heroRole,
                     favoriteIds = favoriteIds, favoritesOnly = favoritesOnly,
@@ -201,7 +242,7 @@ fun LunarNavigation(model: LunarViewModel) {
                     )
                 }
             }
-            composable(Tab.COLLECTION.route) {
+            composable(LEGACY_COLLECTION) {
                 if (heroCatalog == null) LoadPanel(heroCatalogState, R.string.catalog_error, model::loadHeroCatalog) {}
                 else SkinPackListScreen(heroCatalog, selections, openPack, model::retrySkinState)
             }
@@ -212,7 +253,7 @@ fun LunarNavigation(model: LunarViewModel) {
                     else StatePanel(R.string.resource_missing)
                 } else SkinPackDetailScreen(heroCatalog, packId, selections, openSkin, model::selectSkinPack, model::retrySkinState)
             }
-            composable(Tab.SELECTED.route) {
+            composable(LEGACY_SELECTED) {
                 if (heroCatalog == null) LoadPanel(heroCatalogState, R.string.catalog_error, model::loadHeroCatalog) {}
                 else SelectedSkinsScreen(
                     catalog = heroCatalog, selections = selections, library = library,
@@ -223,7 +264,7 @@ fun LunarNavigation(model: LunarViewModel) {
             }
             composable(SETTINGS) {
                 SettingsScreen(theme, usage, job != null, model::setTheme, { model.clearCache() }, openLibrary,
-                    { nav.navigate(LEGACY_CATALOG) })
+                    { nav.navigate(LEGACY_CATALOG) }, { openTab(Tab.HUB_CATALOG) })
             }
             composable(LEGACY_LIBRARY) {
                 LibraryScreen(library, libraryCatalog.items, job, { id ->

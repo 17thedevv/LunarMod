@@ -1,0 +1,27 @@
+<resources>
+    <string name="app_name">LunarMod Studio</string>
+    <string name="nav_studio_build">Tạo gói</string>
+    <string name="nav_studio_catalog">Tướng &amp; Skin</string>
+    <string name="nav_studio_inspect">Kiểm tra ZIP</string>
+    <string name="studio_source_heading">1. Nguồn tài nguyên (APK / Resources)</string>
+    <string name="studio_builder_heading">2. Tạo &amp; xuất gói mod ZIP</string>
+    <string name="studio_inspect_heading">Kiểm tra gói mod ZIP</string>
+    <string name="studio_pick_resources_zip">Chọn Resources.zip (không cần giải nén)</string>
+    <string name="studio_pick_folder">Chọn thư mục</string>
+    <string name="studio_pick_dict">Từ điển Zstd</string>
+    <string name="studio_pick_zip">Chọn tệp ZIP để phân tích</string>
+    <string name="studio_pack_title_label">Tên gói mod</string>
+    <string name="studio_version_label">Phiên bản</string>
+    <string name="studio_extra_label">Thư mục DLC</string>
+    <string name="studio_queue_add">+ Thêm vào hàng đợi</string>
+    <string name="studio_queue_remove">Xóa</string>
+    <string name="studio_include_manifest">Kèm manifest.json &amp; SHA-256</string>
+    <string name="studio_build_zip">Biến đổi &amp; tạo gói ZIP</string>
+    <string name="studio_export_zip">Xuất tệp .zip</string>
+    <string name="studio_copy_catalog_json">Chép JSON cho kho LunarMod</string>
+    <string name="studio_go_load_source">Về tab Tạo gói để nạp nguồn</string>
+    <string name="studio_format_lunarmod">Gói LunarMod (có manifest.json)</string>
+    <string name="studio_format_external">Gói ZIP ngoài (không manifest.json)</string>
+    <string name="studio_encrypted_notice">Cảnh báo: %d tệp được mã hóa — không giải mã hoặc giải nén.</string>
+    <string name="studio_scope_footer">LunarMod Studio là công cụ riêng dành cho người tạo gói mod (.zip). Để quản lý &amp; trộn gói kiểu người dùng cuối, dùng app chính LunarMod.</string>
+</resources>
