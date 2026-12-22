@@ -35,7 +35,7 @@ class AdbPackageInstallerActivity : Activity() {
                         for ((backend, st) in states) {
                             Log.i(
                                 TAG,
-                                "BACKEND=${backend.name} readiness=${st.readiness} errorCategory=${st.errorCategory} uid=${st.executorUid} dest=${st.destinationLabel} adb=${st.discoveredAdbEndpoint} probeReadable=${st.probe?.readable} probeWritable=${st.probe?.writable} versions=${st.probe?.detectedResourceVersions} summary=${st.summary}",
+                                "BACKEND=${backend.name} readiness=${st.readiness} layer=${st.controlLayer} errorCategory=${st.errorCategory} uid=${st.executorUid} dest=${st.destinationLabel} adb=${st.discoveredAdbEndpoint} probeReadable=${st.probe?.readable} probeWritable=${st.probe?.writable} versions=${st.probe?.detectedResourceVersions} summary=${st.summary}",
                             )
                         }
                     }
@@ -46,12 +46,12 @@ class AdbPackageInstallerActivity : Activity() {
                         val probe = installer.probeDestination(targetBackend, customDest, createIfMissing)
                         Log.i(
                             TAG,
-                            "PROBE backend=${targetBackend.name} dest=${probe.destinationRelPath} reachable=${probe.reachable} readable=${probe.readable} writable=${probe.writable} uid=${probe.executorUid} files=${probe.existingFileCount} versions=${probe.detectedResourceVersions} freeMiB=${probe.usableSpaceBytes / (1024 * 1024)} errorCategory=${probe.errorCategory} errno=${probe.errno} msg=${probe.message}",
+                            "PROBE backend=${targetBackend.name} dest=${probe.destinationRelPath} reachable=${probe.reachable} readable=${probe.readable} writable=${probe.writable} uid=${probe.executorUid} files=${probe.existingFileCount} versions=${probe.detectedResourceVersions} freeMiB=${probe.usableSpaceBytes / (1024 * 1024)} layer=${probe.controlLayer} errorCategory=${probe.errorCategory} errno=${probe.errno} msg=${probe.message}",
                         )
                     }
                     "SET_DEST" -> {
                         val customDest = intent.getStringExtra("destination")
-                            ?: error("Thiếu extra --es destination <Download/...>")
+                            ?: error("Thiếu extra --es destination <relative-path>")
                         val probe = installer.setShizukuDestination(customDest, createIfMissing = true)
                         Log.i(
                             TAG,

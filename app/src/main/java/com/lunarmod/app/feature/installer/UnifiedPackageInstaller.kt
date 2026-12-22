@@ -59,7 +59,7 @@ private class SharedPrefsInstallerConfig(context: Context) : InstallerConfigStor
             val saved = prefs.getString("shizuku-dest-path", null)
             if (!saved.isNullOrBlank()) return saved
             val legacyId = prefs.getString("shizuku-workspace-id", null) ?: return null
-            return SharedDestinationPolicy.defaultShizukuPath(legacyId)
+            return DestinationPolicy.defaultShizukuPath(legacyId)
         }
         set(value) {
             val editor = prefs.edit()
@@ -72,7 +72,7 @@ private class SharedPrefsInstallerConfig(context: Context) : InstallerConfigStor
             val saved = prefs.getString("root-dest-path", null)
             if (!saved.isNullOrBlank()) return saved
             val legacyId = prefs.getString("root-workspace-id", null) ?: return null
-            return SharedDestinationPolicy.defaultRootPath(legacyId)
+            return DestinationPolicy.defaultRootPath(legacyId)
         }
         set(value) {
             val editor = prefs.edit()
@@ -207,12 +207,15 @@ class UnifiedPackageInstaller internal constructor(
         rawRelativePath: String,
         createIfMissing: Boolean = true,
     ): DestinationProbeResult = withContext(Dispatchers.IO) {
-        val normalized = SharedDestinationPolicy.normalizeAndValidate(rawRelativePath)
+        val normalized = DestinationPolicy.validateRelativeDestination(rawRelativePath)
         val probe = probeDestination(AccessBackend.SHIZUKU, normalized, createIfMissing)
         if (!probe.reachable || !probe.readable || !probe.writable) {
+            val category = probe.errorCategory.takeIf { it != AccessErrorCategory.NONE } ?: AccessErrorCategory.FILESYSTEM
+            val layer = probe.controlLayer.takeIf { it != ControlLayer.NONE } ?: category.defaultLayer
             throw AccessBackendException(
-                category = probe.errorCategory.takeIf { it != AccessErrorCategory.NONE } ?: AccessErrorCategory.FILESYSTEM,
+                category = category,
                 message = probe.message.ifBlank { "Không thể ghi vào $normalized qua Shizuku UID 2000." },
+                controlLayer = layer,
                 errno = probe.errno,
             )
         }
@@ -223,8 +226,9 @@ class UnifiedPackageInstaller internal constructor(
     suspend fun useSafFolderForShizuku(): DestinationProbeResult {
         val safRel = safSharedPathProvider?.invoke()
             ?: throw AccessBackendException(
-                AccessErrorCategory.SCOPED_STORAGE,
-                "Chưa có thư mục SAF hợp lệ nằm trong Download/ hoặc Documents/ để đồng bộ sang Shizuku.",
+                category = AccessErrorCategory.POLICY_DENIED,
+                message = "Chưa có thư mục SAF hợp lệ trên bộ nhớ chia sẻ để đồng bộ sang Shizuku.",
+                controlLayer = ControlLayer.INTERNAL_POLICY,
             )
         return setShizukuDestination(safRel, createIfMissing = false)
     }
@@ -625,19 +629,19 @@ class UnifiedPackageInstaller internal constructor(
         }
 
         private fun resolveShizukuPath(config: InstallerConfigStore): String =
-            config.shizukuDestinationPath ?: SharedDestinationPolicy.defaultShizukuPath(UUID.randomUUID().toString())
+            config.shizukuDestinationPath ?: DestinationPolicy.defaultShizukuPath(UUID.randomUUID().toString())
                 .also { config.shizukuDestinationPath = it }
 
         private fun resolveRootPath(config: InstallerConfigStore): String =
-            config.rootDestinationPath ?: SharedDestinationPolicy.defaultRootPath(UUID.randomUUID().toString())
+            config.rootDestinationPath ?: DestinationPolicy.defaultRootPath(UUID.randomUUID().toString())
                 .also { config.rootDestinationPath = it }
 
         private fun normalizeOverrideDestination(backend: AccessBackend, rawOverride: String): String {
             if ('/' !in rawOverride && LEGACY_UUID_REGEX.matches(rawOverride)) {
                 return if (backend == AccessBackend.ROOT) {
-                    SharedDestinationPolicy.defaultRootPath(rawOverride)
+                    DestinationPolicy.defaultRootPath(rawOverride)
                 } else {
-                    SharedDestinationPolicy.defaultShizukuPath(rawOverride)
+                    DestinationPolicy.defaultShizukuPath(rawOverride)
                 }
             }
             return rawOverride
@@ -747,7 +751,8 @@ class UnifiedPackageInstaller internal constructor(
                             backend = AccessBackend.SAF,
                             readiness = BackendReadiness.NEEDS_SETUP,
                             summary = "Chưa chọn thư mục đích",
-                            detail = "Chọn 1 thư mục chia sẻ trong Download hoặc Documents để cài 1 chạm.",
+                            detail = "Chọn 1 thư mục đích được Android SAF cho phép để cài 1 chạm.",
+                            controlLayer = ControlLayer.BACKEND_ACCESS,
                             errorCategory = AccessErrorCategory.PERMISSION,
                         )
                     } else {
@@ -761,6 +766,7 @@ class UnifiedPackageInstaller internal constructor(
                                 summary = "Sẵn sàng · ${probe.destinationRelPath}$verHint",
                                 detail = "Đã lưu quyền đọc/ghi lâu dài qua Android SAF (không cần chọn lại mỗi lần cài).",
                                 destinationLabel = probe.destinationRelPath,
+                                controlLayer = ControlLayer.NONE,
                                 errorCategory = AccessErrorCategory.NONE,
                                 probe = probe,
                             )
@@ -775,6 +781,7 @@ class UnifiedPackageInstaller internal constructor(
                                 summary = "SAF chưa sẵn sàng (${probe.errorCategory.label})",
                                 detail = probe.message,
                                 destinationLabel = probe.destinationRelPath,
+                                controlLayer = probe.controlLayer,
                                 errorCategory = probe.errorCategory,
                                 probe = probe,
                             )
@@ -800,6 +807,7 @@ class UnifiedPackageInstaller internal constructor(
                                     destinationLabel = probe.destinationRelPath,
                                     executorUid = probe.executorUid ?: SHIZUKU_SHELL_UID,
                                     shizukuInstalled = shizukuInstalled,
+                                    controlLayer = ControlLayer.NONE,
                                     errorCategory = AccessErrorCategory.NONE,
                                     probe = probe,
                                 )
@@ -816,6 +824,7 @@ class UnifiedPackageInstaller internal constructor(
                                     destinationLabel = destPath,
                                     executorUid = probe.executorUid ?: SHIZUKU_SHELL_UID,
                                     shizukuInstalled = shizukuInstalled,
+                                    controlLayer = probe.controlLayer,
                                     errorCategory = probe.errorCategory,
                                     probe = probe,
                                 )
@@ -828,6 +837,7 @@ class UnifiedPackageInstaller internal constructor(
                             detail = "Bấm \"Cấp quyền Shizuku\" để cho phép LunarMod dùng UserService UID 2000.",
                             destinationLabel = destPath,
                             shizukuInstalled = shizukuInstalled,
+                            controlLayer = ControlLayer.BACKEND_ACCESS,
                             errorCategory = AccessErrorCategory.PERMISSION,
                         )
                         ShizukuStatus.DENIED -> BackendStatus(
@@ -837,6 +847,7 @@ class UnifiedPackageInstaller internal constructor(
                             detail = "Mở ứng dụng Shizuku → Ứng dụng được cấp phép → bật LunarMod.",
                             destinationLabel = destPath,
                             shizukuInstalled = shizukuInstalled,
+                            controlLayer = ControlLayer.BACKEND_ACCESS,
                             errorCategory = AccessErrorCategory.PERMISSION,
                         )
                         ShizukuStatus.ROOT -> BackendStatus(
@@ -847,6 +858,7 @@ class UnifiedPackageInstaller internal constructor(
                             destinationLabel = destPath,
                             executorUid = ROOT_UID,
                             shizukuInstalled = shizukuInstalled,
+                            controlLayer = ControlLayer.BACKEND_ACCESS,
                             errorCategory = AccessErrorCategory.PERMISSION,
                         )
                         ShizukuStatus.UNSUPPORTED -> BackendStatus(
@@ -855,6 +867,7 @@ class UnifiedPackageInstaller internal constructor(
                             summary = "Shizuku quá cũ",
                             detail = "Cần Shizuku phiên bản 13 trở lên.",
                             shizukuInstalled = shizukuInstalled,
+                            controlLayer = ControlLayer.INTERNAL_POLICY,
                             errorCategory = AccessErrorCategory.IMPLEMENTATION,
                         )
                         ShizukuStatus.OFFLINE -> BackendStatus(
@@ -865,6 +878,7 @@ class UnifiedPackageInstaller internal constructor(
                             else "Cài Shizuku rồi khởi động bằng Gỡ lỗi không dây (Android 11+).",
                             destinationLabel = destPath,
                             shizukuInstalled = shizukuInstalled,
+                            controlLayer = ControlLayer.BACKEND_ACCESS,
                             errorCategory = AccessErrorCategory.PERMISSION,
                         )
                     }
@@ -907,6 +921,7 @@ class UnifiedPackageInstaller internal constructor(
                         detail = detail,
                         destinationLabel = destLabel,
                         discoveredAdbEndpoint = endpoint,
+                        controlLayer = if (readiness == BackendReadiness.READY) ControlLayer.NONE else ControlLayer.BACKEND_ACCESS,
                         errorCategory = if (readiness == BackendReadiness.READY) AccessErrorCategory.NONE else AccessErrorCategory.PERMISSION,
                     )
                 }
@@ -923,10 +938,11 @@ class UnifiedPackageInstaller internal constructor(
                                     backend = AccessBackend.ROOT,
                                     readiness = BackendReadiness.READY,
                                     summary = "Sẵn sàng · Dịch vụ Root được cấp quyền (UID 0) · ${probe.destinationRelPath}",
-                                    detail = "Chỉ thao tác trong ${probe.destinationRelPath} trên thiết bị thử nghiệm được phép. Không tự chiếm root.",
+                                    detail = "Chỉ thao tác trong ${probe.destinationRelPath} theo phạm vi đích người dùng cấp quyền. Không tự chiếm root.",
                                     destinationLabel = probe.destinationRelPath,
                                     executorUid = probe.executorUid ?: ROOT_UID,
                                     shizukuInstalled = shizukuInstalled,
+                                    controlLayer = ControlLayer.NONE,
                                     errorCategory = AccessErrorCategory.NONE,
                                     probe = probe,
                                 )
@@ -939,6 +955,7 @@ class UnifiedPackageInstaller internal constructor(
                                     destinationLabel = resolved,
                                     executorUid = probe.executorUid ?: ROOT_UID,
                                     shizukuInstalled = shizukuInstalled,
+                                    controlLayer = probe.controlLayer,
                                     errorCategory = probe.errorCategory,
                                     probe = probe,
                                 )
@@ -952,24 +969,27 @@ class UnifiedPackageInstaller internal constructor(
                             destinationLabel = destPath,
                             executorUid = SHIZUKU_SHELL_UID,
                             shizukuInstalled = shizukuInstalled,
+                            controlLayer = ControlLayer.BACKEND_ACCESS,
                             errorCategory = AccessErrorCategory.PERMISSION,
                         )
                         ShizukuStatus.NEEDS_PERMISSION -> BackendStatus(
                             backend = AccessBackend.ROOT,
                             readiness = BackendReadiness.NEEDS_PERMISSION,
                             summary = "Chưa cấp quyền dịch vụ Shizuku",
-                            detail = "Cấp quyền Shizuku (khi đang chạy bằng Root trên thiết bị thử nghiệm được phép).",
+                            detail = "Cấp quyền Shizuku (khi đang chạy bằng Root trên thiết bị được phép).",
                             destinationLabel = destPath,
                             shizukuInstalled = shizukuInstalled,
+                            controlLayer = ControlLayer.BACKEND_ACCESS,
                             errorCategory = AccessErrorCategory.PERMISSION,
                         )
                         else -> BackendStatus(
                             backend = AccessBackend.ROOT,
                             readiness = BackendReadiness.UNAVAILABLE,
                             summary = "Root chưa sẵn sàng",
-                            detail = "Chỉ dùng trên thiết bị thử nghiệm có Root được người dùng chủ động khởi động qua Shizuku (UID 0).",
+                            detail = "Chỉ dùng khi người dùng chủ động cấp quyền Root qua Shizuku (UID 0).",
                             destinationLabel = destPath,
                             shizukuInstalled = shizukuInstalled,
+                            controlLayer = ControlLayer.BACKEND_ACCESS,
                             errorCategory = AccessErrorCategory.PERMISSION,
                         )
                     }

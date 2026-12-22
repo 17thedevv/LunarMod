@@ -8,14 +8,16 @@ import com.lunarmod.app.feature.installer.AccessErrorCategory
 import com.lunarmod.app.feature.installer.BackendReadiness
 import com.lunarmod.app.feature.installer.BackendStatus
 import com.lunarmod.app.feature.installer.CompatibilitySeverity
+import com.lunarmod.app.feature.installer.ControlLayer
+import com.lunarmod.app.feature.installer.DestinationPolicy
 import com.lunarmod.app.feature.installer.InstallStage
 import com.lunarmod.app.feature.installer.InstallerConfigStore
 import com.lunarmod.app.feature.installer.PackageCompatibilityChecker
 import com.lunarmod.app.feature.installer.PackageConflictException
 import com.lunarmod.app.feature.installer.PackageFileSession
-import com.lunarmod.app.feature.installer.SharedDestinationPolicy
 import com.lunarmod.app.feature.installer.TransactionState
 import com.lunarmod.app.feature.installer.UnifiedPackageInstaller
+import com.lunarmod.app.feature.installer.classifyOsErrno
 import com.lunarmod.resourcekit.ModPackExportFormat
 import com.lunarmod.resourcekit.ModPackageBuilder
 import com.lunarmod.resourcekit.VersionedSkinMapping
@@ -90,7 +92,7 @@ class UnifiedPackageInstallerTest {
 
         override fun detectedResourceVersions(): List<String> =
             File(rootDir, "Resources").listFiles()
-                ?.filter { it.isDirectory && SharedDestinationPolicy.isVersionDirName(it.name) }
+                ?.filter { it.isDirectory && DestinationPolicy.isVersionDirName(it.name) }
                 ?.map { it.name }
                 ?.sorted()
                 .orEmpty()
@@ -275,27 +277,60 @@ class UnifiedPackageInstallerTest {
     }
 
     @Test
-    fun destinationPolicyClassifiesScopedStorageAndUnsafePaths() {
-        assertEquals("Download/LunarMod-Packs", SharedDestinationPolicy.normalizeAndValidate("download/LunarMod-Packs/"))
-        assertEquals("Documents/AoV/Trial", SharedDestinationPolicy.normalizeAndValidate("Documents\\AoV\\Trial"))
+    fun destinationPolicySeparatesInternalPolicyFromOsProtectionAndAllowsFlexiblePermittedTargets() {
+        // Flexible user-permitted directories outside Download/ and Documents/ are accepted by Layer 1 policy.
+        assertEquals("LunarMod-Packs", DestinationPolicy.validateRelativeDestination("LunarMod-Packs/"))
+        assertEquals("Games/LunarMod/Skins", DestinationPolicy.validateRelativeDestination("Games\\LunarMod\\Skins"))
+        assertEquals("Download/LunarMod-Packs", DestinationPolicy.validateRelativeDestination("/storage/emulated/0/Download/LunarMod-Packs/"))
+        assertEquals("Documents/AoV/Trial", DestinationPolicy.validateRelativeDestination("/sdcard/Documents/AoV/Trial"))
+        assertEquals("Pictures/LunarMod-Assets", DestinationPolicy.validateRelativeDestination("Pictures/LunarMod-Assets"))
+        assertEquals(
+            "Android/media/com.lunarmod.app/packs",
+            DestinationPolicy.validateRelativeDestination("Android/media/com.lunarmod.app/packs"),
+        )
+        assertEquals(
+            "Android/data/com.example.target/files/Resources",
+            DestinationPolicy.validateRelativeDestination("Android/data/com.example.target/files/Resources"),
+        )
 
-        val scoped = runCatching {
-            SharedDestinationPolicy.normalizeAndValidate("Android/data/com.garena.game.kgvn/files/Resources")
-        }.exceptionOrNull() as? AccessBackendException
-        assertNotNull(scoped)
-        assertEquals(AccessErrorCategory.SCOPED_STORAGE, scoped!!.category)
+        // Bare shared/system container roots are rejected by INTERNAL_POLICY as POLICY_DENIED (NOT SCOPED_STORAGE).
+        for (bareRoot in listOf("Download", "Documents", "Android", "Android/data", "Android/obb", "/storage/emulated/0", "/system/app")) {
+            val denied = runCatching {
+                DestinationPolicy.validateRelativeDestination(bareRoot)
+            }.exceptionOrNull() as? AccessBackendException
+            assertNotNull("Expected POLICY_DENIED for $bareRoot", denied)
+            assertEquals("Wrong category for $bareRoot", AccessErrorCategory.POLICY_DENIED, denied!!.category)
+            assertEquals("Wrong layer for $bareRoot", ControlLayer.INTERNAL_POLICY, denied.controlLayer)
+        }
 
-        val rootOnly = runCatching {
-            SharedDestinationPolicy.normalizeAndValidate("Download")
-        }.exceptionOrNull() as? AccessBackendException
-        assertNotNull(rootOnly)
-        assertEquals(AccessErrorCategory.SCOPED_STORAGE, rootOnly!!.category)
+        // Path traversal and unsafe segments fail closed as IMPLEMENTATION under INTERNAL_POLICY.
+        for (unsafe in listOf("", "Download/../Android/data", "./LunarMod", "Games/a:b", "Games/bad\u0000name")) {
+            val err = runCatching {
+                DestinationPolicy.validateRelativeDestination(unsafe)
+            }.exceptionOrNull() as? AccessBackendException
+            assertNotNull("Expected IMPLEMENTATION error for $unsafe", err)
+            assertEquals("Wrong category for $unsafe", AccessErrorCategory.IMPLEMENTATION, err!!.category)
+            assertEquals("Wrong layer for $unsafe", ControlLayer.INTERNAL_POLICY, err.controlLayer)
+        }
+    }
 
-        val traversal = runCatching {
-            SharedDestinationPolicy.normalizeAndValidate("Download/../Android/data")
-        }.exceptionOrNull() as? AccessBackendException
-        assertNotNull(traversal)
-        assertEquals(AccessErrorCategory.IMPLEMENTATION, traversal!!.category)
+    @Test
+    fun osErrnoClassificationReportsAccessDeniedInsteadOfGuessingSelinux() {
+        val eacces = classifyOsErrno(13, 2000, "Android/data/com.example.app/files")
+        assertEquals(ControlLayer.OS_PROTECTION, eacces.controlLayer)
+        assertEquals(AccessErrorCategory.ACCESS_DENIED, eacces.category)
+
+        val eperm = classifyOsErrno(1, 2000, "Games/Restricted")
+        assertEquals(ControlLayer.OS_PROTECTION, eperm.controlLayer)
+        assertEquals(AccessErrorCategory.ACCESS_DENIED, eperm.category)
+
+        val enoent = classifyOsErrno(2, 2000, "Games/Missing")
+        assertEquals(ControlLayer.OS_PROTECTION, enoent.controlLayer)
+        assertEquals(AccessErrorCategory.FILESYSTEM, enoent.category)
+
+        val eloop = classifyOsErrno(40, 2000, "Games/Symlink")
+        assertEquals(ControlLayer.OS_PROTECTION, eloop.controlLayer)
+        assertEquals(AccessErrorCategory.FILESYSTEM, eloop.category)
     }
 
     @Test

@@ -200,7 +200,7 @@ internal object PackageCompatibilityChecker {
                 summary = "Gói chứa lẫn nhiều thư mục phiên bản: ${resourceVersionsInPaths.joinToString(", ")}.",
                 details = resourceVersionsInPaths,
             )
-            !SharedDestinationPolicy.isVersionDirName(detectedVersion) -> CompatibilityCheckItem(
+            !DestinationPolicy.isVersionDirName(detectedVersion) -> CompatibilityCheckItem(
                 id = "VERSION",
                 title = "Phiên bản tài nguyên",
                 severity = CompatibilitySeverity.BLOCKING,
@@ -253,7 +253,7 @@ internal object PackageCompatibilityChecker {
                 if (manifest.schemaVersion != 1) {
                     manifestIssues.add("schemaVersion=${manifest.schemaVersion} không được hỗ trợ (chỉ hỗ trợ 1).")
                 }
-                if (manifest.resourceVersion.isBlank() || !SharedDestinationPolicy.isVersionDirName(manifest.resourceVersion)) {
+                if (manifest.resourceVersion.isBlank() || !DestinationPolicy.isVersionDirName(manifest.resourceVersion)) {
                     manifestIssues.add("resourceVersion trong manifest không hợp lệ: \"${manifest.resourceVersion}\".")
                 }
                 val specPaths = manifest.entries.map { it.path }

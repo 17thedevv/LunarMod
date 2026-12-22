@@ -147,7 +147,7 @@ internal fun InstallerBackendCard(
                             shape = RoundedCornerShape(6.dp),
                         ) {
                             Text(
-                                activeStatus.errorCategory.label,
+                                "${activeStatus.controlLayer.label} · ${activeStatus.errorCategory.label}",
                                 Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
                                 style = MaterialTheme.typography.labelSmall,
                             )
@@ -295,8 +295,8 @@ internal fun InstallerBackendCard(
                             OutlinedTextField(
                                 value = state.shizukuDestinationDraft,
                                 onValueChange = controller::setShizukuDestinationDraft,
-                                label = { Text("Thư mục đích trong Download/ hoặc Documents/") },
-                                placeholder = { Text("Download/LunarMod-Packages") },
+                                label = { Text("Thư mục đích trên bộ nhớ chia sẻ (VD: LunarMod/Packs)") },
+                                placeholder = { Text("LunarMod/Packages") },
                                 singleLine = true,
                                 modifier = Modifier.fillMaxWidth(),
                             )
@@ -307,7 +307,7 @@ internal fun InstallerBackendCard(
                                     modifier = Modifier.weight(1f).heightIn(min = 42.dp),
                                 ) { Text("Kiểm tra & Lưu đích") }
                                 OutlinedButton(
-                                    onClick = { controller.applyShizukuDestination("Download/LunarMod-Packages") },
+                                    onClick = { controller.applyShizukuDestination("LunarMod/Packages") },
                                     enabled = !state.busy,
                                     modifier = Modifier.heightIn(min = 42.dp),
                                 ) { Text("Mặc định") }

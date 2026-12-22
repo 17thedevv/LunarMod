@@ -18,13 +18,22 @@ enum class BackendReadiness {
     UNAVAILABLE,
 }
 
-enum class AccessErrorCategory(val label: String) {
+enum class ControlLayer(val label: String) {
     NONE("Bình thường"),
-    PERMISSION("Lỗi phân quyền"),
-    SCOPED_STORAGE("Giới hạn Scoped Storage"),
-    SELINUX("Bị từ chối bởi chính sách hệ thống / SELinux"),
-    FILESYSTEM("Lỗi hệ thống tệp"),
-    IMPLEMENTATION("Lỗi xử lý / giao thức"),
+    INTERNAL_POLICY("Chính sách nội bộ LunarMod"),
+    BACKEND_ACCESS("Quyền truy cập backend"),
+    OS_PROTECTION("Cơ chế bảo vệ hệ điều hành"),
+}
+
+enum class AccessErrorCategory(val label: String, val defaultLayer: ControlLayer) {
+    NONE("Bình thường", ControlLayer.NONE),
+    POLICY_DENIED("Bị từ chối bởi chính sách nội bộ LunarMod", ControlLayer.INTERNAL_POLICY),
+    PERMISSION("Chưa cấp quyền cho backend", ControlLayer.BACKEND_ACCESS),
+    ACCESS_DENIED("Hệ điều hành từ chối truy cập (chưa xác định nguyên nhân)", ControlLayer.OS_PROTECTION),
+    SCOPED_STORAGE("Giới hạn Scoped Storage của Android", ControlLayer.OS_PROTECTION),
+    SELINUX("Bị từ chối bởi SELinux (đã xác minh)", ControlLayer.OS_PROTECTION),
+    FILESYSTEM("Lỗi hệ thống tệp", ControlLayer.OS_PROTECTION),
+    IMPLEMENTATION("Lỗi đường dẫn / giao thức", ControlLayer.INTERNAL_POLICY),
 }
 
 data class DestinationProbeResult(
@@ -37,6 +46,7 @@ data class DestinationProbeResult(
     val existingFileCount: Int = 0,
     val detectedResourceVersions: List<String> = emptyList(),
     val usableSpaceBytes: Long = 0L,
+    val controlLayer: ControlLayer = ControlLayer.NONE,
     val errorCategory: AccessErrorCategory = AccessErrorCategory.NONE,
     val errno: Int? = null,
     val message: String = "",
@@ -51,6 +61,7 @@ data class BackendStatus(
     val executorUid: Int? = null,
     val discoveredAdbEndpoint: String? = null,
     val shizukuInstalled: Boolean = false,
+    val controlLayer: ControlLayer = ControlLayer.NONE,
     val errorCategory: AccessErrorCategory = AccessErrorCategory.NONE,
     val probe: DestinationProbeResult? = null,
 )
@@ -168,9 +179,10 @@ data class PackageCompatibilityReport(
 internal class AccessBackendException(
     val category: AccessErrorCategory,
     message: String,
+    val controlLayer: ControlLayer = category.defaultLayer,
     val errno: Int? = null,
     cause: Throwable? = null,
-) : IllegalStateException("[${category.label}] $message", cause)
+) : IllegalStateException("[${controlLayer.label} · ${category.label}] $message", cause)
 
 class PackageIncompatibleException(
     val report: PackageCompatibilityReport,

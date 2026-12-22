@@ -36,66 +36,62 @@ import kotlin.system.exitProcess
 internal const val SHIZUKU_WORKSPACE_PREFIX = "LunarMod-Shizuku-Workspace-"
 internal const val ROOT_WORKSPACE_PREFIX = "LunarMod-Root-Workspace-"
 
-internal object SharedDestinationPolicy {
-    private val ALLOWED_ROOTS = setOf("Download", "Documents")
-    private val VERSION_DIR_REGEX = Regex("[0-9]+\\.[0-9]+\\.[0-9]+(?:\\.[0-9]+)?")
+internal data class ClassifiedOsError(
+    val controlLayer: ControlLayer,
+    val category: AccessErrorCategory,
+    val message: String,
+)
 
-    fun normalizeAndValidate(rawPath: String): String {
-        val cleaned = rawPath.trim().trimStart('/').trimEnd('/').replace('\\', '/')
-        if (cleaned.isEmpty() || '\u0000' in cleaned) {
-            throw AccessBackendException(
-                AccessErrorCategory.IMPLEMENTATION,
-                "Đường dẫn đích không được rỗng hoặc chứa ký tự điều khiển.",
-            )
-        }
-        val segments = cleaned.split('/')
-        if (segments.any { it.isEmpty() || it == "." || it == ".." || ':' in it }) {
-            throw AccessBackendException(
-                AccessErrorCategory.IMPLEMENTATION,
-                "Đường dẫn đích chứa phân đoạn không an toàn: $cleaned",
-            )
-        }
-        val root = segments.first()
-        if (root.equals("Android", ignoreCase = true)) {
-            throw AccessBackendException(
-                AccessErrorCategory.SCOPED_STORAGE,
-                "Đường dẫn $cleaned thuộc vùng Android/ (Scoped Storage / dữ liệu ứng dụng khác) và không được phép ghi qua LunarMod.",
-            )
-        }
-        val canonicalRoot = ALLOWED_ROOTS.firstOrNull { it.equals(root, ignoreCase = true) }
-            ?: throw AccessBackendException(
-                AccessErrorCategory.SCOPED_STORAGE,
-                "Đích cài đặt phải nằm trong thư mục con của Download/ hoặc Documents/ (nhận: $cleaned).",
-            )
-        if (segments.size < 2) {
-            throw AccessBackendException(
-                AccessErrorCategory.SCOPED_STORAGE,
-                "Chọn thư mục con bên trong $canonicalRoot/ thay vì dùng trực tiếp thư mục gốc $canonicalRoot/.",
-            )
-        }
-        val normalized = (listOf(canonicalRoot) + segments.drop(1)).joinToString("/")
-        if (!ModPackagePaths.isSafeRelativePath(normalized)) {
-            throw AccessBackendException(
-                AccessErrorCategory.IMPLEMENTATION,
-                "Đường dẫn đích chứa ký tự không hợp lệ: $normalized",
-            )
-        }
-        return normalized
-    }
-
-    fun defaultShizukuPath(workspaceId: String): String = "Download/$SHIZUKU_WORKSPACE_PREFIX$workspaceId"
-    fun defaultRootPath(workspaceId: String): String = "Download/$ROOT_WORKSPACE_PREFIX$workspaceId"
-
-    fun isVersionDirName(name: String): Boolean = VERSION_DIR_REGEX.matches(name)
+/**
+ * Classifies concrete POSIX errno values returned by the OS at runtime.
+ * Never infers SELinux from EACCES/EPERM + Enforcing alone; reports ACCESS_DENIED unless
+ * verified SELinux audit evidence exists.
+ */
+internal fun classifyOsErrno(errno: Int, uid: Int, path: String): ClassifiedOsError = when (errno) {
+    13, 1 -> ClassifiedOsError( // EACCES = 13, EPERM = 1 on Linux/Android
+        controlLayer = ControlLayer.OS_PROTECTION,
+        category = AccessErrorCategory.ACCESS_DENIED,
+        message = "Hệ điều hành từ chối truy cập của UID $uid tại $path (errno=$errno / ${if (errno == 13) "EACCES" else "EPERM"}; có thể do phân quyền DAC, chính sách FUSE/Scoped Storage hoặc SELinux — chưa đủ bằng chứng để kết luận riêng SELinux)",
+    )
+    2 -> ClassifiedOsError( // ENOENT
+        controlLayer = ControlLayer.OS_PROTECTION,
+        category = AccessErrorCategory.FILESYSTEM,
+        message = "Không tìm thấy tệp hoặc thư mục tại $path (ENOENT)",
+    )
+    28 -> ClassifiedOsError( // ENOSPC
+        controlLayer = ControlLayer.OS_PROTECTION,
+        category = AccessErrorCategory.FILESYSTEM,
+        message = "Bộ nhớ lưu trữ trên thiết bị đã đầy (ENOSPC)",
+    )
+    30 -> ClassifiedOsError( // EROFS
+        controlLayer = ControlLayer.OS_PROTECTION,
+        category = AccessErrorCategory.FILESYSTEM,
+        message = "Phân vùng lưu trữ đang ở chế độ chỉ đọc (EROFS)",
+    )
+    40 -> ClassifiedOsError( // ELOOP
+        controlLayer = ControlLayer.OS_PROTECTION,
+        category = AccessErrorCategory.FILESYSTEM,
+        message = "Phát hiện liên kết tượng trưng (symlink) không an toàn tại $path (ELOOP)",
+    )
+    20, 21 -> ClassifiedOsError( // ENOTDIR, EISDIR
+        controlLayer = ControlLayer.OS_PROTECTION,
+        category = AccessErrorCategory.FILESYSTEM,
+        message = "Xung đột kiểu tệp/thư mục tại $path (errno=$errno)",
+    )
+    else -> ClassifiedOsError(
+        controlLayer = ControlLayer.OS_PROTECTION,
+        category = AccessErrorCategory.FILESYSTEM,
+        message = "Lỗi hệ thống tệp trên $path (errno=$errno)",
+    )
 }
 
 /**
  * Shizuku UserService for multi-file package install, backup readback, checksum verification,
- * live access probing, restore, and rollback inside user-permitted shared directories under
- * `Download/` or `Documents/`.
+ * live access probing, restore, and rollback inside user-permitted storage destinations.
  *
- * Supports Shizuku ADB (UID 2000) and user-authorized Root (UID 0). Never acquires root automatically
- * and never bypasses OS Scoped Storage or SELinux restrictions.
+ * Supports Shizuku ADB (UID 2000) and user-authorized Root (UID 0). Enforces path traversal,
+ * symlink escape (`O_NOFOLLOW`, `lstat`, canonical path), and authorized-scope checks without
+ * bypassing any OS protection or third-party application security mechanism.
  */
 @Keep
 class PackageTransferService(context: Context) : IPackageTransfer.Stub() {
@@ -110,36 +106,44 @@ class PackageTransferService(context: Context) : IPackageTransfer.Stub() {
         action: (File, String) -> T,
     ): T {
         if (Binder.getCallingUid() != appUid) {
-            throw IllegalStateException("[PERMISSION] Yêu cầu phải đến từ LunarMod.")
+            throw IllegalStateException("[${ControlLayer.BACKEND_ACCESS.name}:${AccessErrorCategory.PERMISSION.name}] Yêu cầu phải đến từ LunarMod.")
         }
         val actualUid = Process.myUid()
         if (actualUid != expectedUid || (actualUid != SHIZUKU_SHELL_UID && actualUid != ROOT_UID)) {
-            throw IllegalStateException("[PERMISSION] UID dịch vụ ($actualUid) không khớp với phương thức yêu cầu ($expectedUid).")
+            throw IllegalStateException(
+                "[${ControlLayer.BACKEND_ACCESS.name}:${AccessErrorCategory.PERMISSION.name}] UID dịch vụ ($actualUid) không khớp với phương thức yêu cầu ($expectedUid).",
+            )
         }
         if (UserHandle.getUserHandleForUid(appUid) != Process.myUserHandle()) {
-            throw IllegalStateException("[PERMISSION] UserService và LunarMod đang chạy ở hai hồ sơ Android khác nhau.")
+            throw IllegalStateException(
+                "[${ControlLayer.BACKEND_ACCESS.name}:${AccessErrorCategory.PERMISSION.name}] UserService và LunarMod đang chạy ở hai hồ sơ Android khác nhau.",
+            )
         }
         val normalized = try {
-            SharedDestinationPolicy.normalizeAndValidate(destinationRelPath)
+            DestinationPolicy.validateRelativeDestination(destinationRelPath)
         } catch (e: AccessBackendException) {
-            throw IllegalStateException("[${e.category.name}] ${e.message}")
+            throw IllegalStateException("[${e.controlLayer.name}:${e.category.name}] ${e.message}")
         }
         return try {
             requireDirectory(sharedStorageRoot)
             val destination = File(sharedStorageRoot, normalized)
             action(destination, normalized)
+        } catch (e: AccessBackendException) {
+            throw IllegalStateException("[${e.controlLayer.name}:${e.category.name}] $operation: ${e.message}")
         } catch (failure: ErrnoException) {
-            val (category, explanation) = classifyErrno(failure, actualUid, normalized)
-            throw IllegalStateException("[${category.name}] $operation: $explanation (errno=${failure.errno}, ${failure.message})")
+            val classified = classifyOsErrno(failure.errno, actualUid, normalized)
+            throw IllegalStateException(
+                "[${classified.controlLayer.name}:${classified.category.name}] $operation: ${classified.message}",
+            )
         }
     }
 
     override fun checkDestination(expectedUid: Int, destinationRelPath: String, createIfMissing: Boolean): Int =
-        guarded("Kiểm tra đích cài đặt", expectedUid, destinationRelPath) { destination, normalized ->
+        guarded("Kiểm tra đích cài đặt", expectedUid, destinationRelPath) { _, normalized ->
             if (createIfMissing) {
                 ensureDestinationTree(normalized)
             } else {
-                requireDirectory(destination)
+                verifyExistingDestinationTree(normalized)
             }
             Process.myUid()
         }
@@ -151,6 +155,7 @@ class PackageTransferService(context: Context) : IPackageTransfer.Stub() {
                 DestinationProbeResult(
                     destinationRelPath = destinationRelPath,
                     executorUid = actualUid,
+                    controlLayer = ControlLayer.BACKEND_ACCESS,
                     errorCategory = AccessErrorCategory.PERMISSION,
                     message = "Yêu cầu không đến từ LunarMod.",
                 ),
@@ -161,18 +166,20 @@ class PackageTransferService(context: Context) : IPackageTransfer.Stub() {
                 DestinationProbeResult(
                     destinationRelPath = destinationRelPath,
                     executorUid = actualUid,
+                    controlLayer = ControlLayer.BACKEND_ACCESS,
                     errorCategory = AccessErrorCategory.PERMISSION,
                     message = "UID dịch vụ ($actualUid) không khớp yêu cầu ($expectedUid).",
                 ),
             )
         }
         val normalized = try {
-            SharedDestinationPolicy.normalizeAndValidate(destinationRelPath)
+            DestinationPolicy.validateRelativeDestination(destinationRelPath)
         } catch (e: AccessBackendException) {
             return gson.toJson(
                 DestinationProbeResult(
                     destinationRelPath = destinationRelPath,
                     executorUid = actualUid,
+                    controlLayer = e.controlLayer,
                     errorCategory = e.category,
                     message = e.message.orEmpty(),
                 ),
@@ -183,12 +190,12 @@ class PackageTransferService(context: Context) : IPackageTransfer.Stub() {
             val destination = if (createIfMissing) {
                 ensureDestinationTree(normalized)
             } else {
-                File(sharedStorageRoot, normalized).also(::requireDirectory)
+                verifyExistingDestinationTree(normalized)
             }
             val statFs = Os.statvfs(destination.path)
             val usableBytes = statFs.f_bavail * statFs.f_frsize
 
-            // Non-destructive atomic read/write/delete probe to verify real runtime access under actualUid.
+            // Non-destructive atomic write/readback/delete probe to verify real runtime access under actualUid.
             val probeFile = File(destination, ".lunarmod-probe-${UUID.randomUUID()}.tmp")
             val probePayload = "lunarmod-probe-$actualUid".toByteArray(Charsets.UTF_8)
             var readable = false
@@ -231,6 +238,7 @@ class PackageTransferService(context: Context) : IPackageTransfer.Stub() {
                     existingFileCount = fileCount,
                     detectedResourceVersions = versions,
                     usableSpaceBytes = usableBytes,
+                    controlLayer = if (readable && writable) ControlLayer.NONE else ControlLayer.OS_PROTECTION,
                     errorCategory = if (readable && writable) AccessErrorCategory.NONE else AccessErrorCategory.FILESYSTEM,
                     message = if (readable && writable) {
                         "Truy cập đọc/ghi thực tế thành công với UID $actualUid tại $normalized."
@@ -239,15 +247,27 @@ class PackageTransferService(context: Context) : IPackageTransfer.Stub() {
                     },
                 ),
             )
-        } catch (failure: ErrnoException) {
-            val (category, explanation) = classifyErrno(failure, actualUid, normalized)
+        } catch (e: AccessBackendException) {
             gson.toJson(
                 DestinationProbeResult(
                     destinationRelPath = normalized,
                     executorUid = actualUid,
-                    errorCategory = category,
+                    controlLayer = e.controlLayer,
+                    errorCategory = e.category,
+                    errno = e.errno,
+                    message = e.message.orEmpty(),
+                ),
+            )
+        } catch (failure: ErrnoException) {
+            val classified = classifyOsErrno(failure.errno, actualUid, normalized)
+            gson.toJson(
+                DestinationProbeResult(
+                    destinationRelPath = normalized,
+                    executorUid = actualUid,
+                    controlLayer = classified.controlLayer,
+                    errorCategory = classified.category,
                     errno = failure.errno,
-                    message = "$explanation (errno=${failure.errno}).",
+                    message = classified.message,
                 ),
             )
         } catch (failure: Exception) {
@@ -255,6 +275,7 @@ class PackageTransferService(context: Context) : IPackageTransfer.Stub() {
                 DestinationProbeResult(
                     destinationRelPath = normalized,
                     executorUid = actualUid,
+                    controlLayer = ControlLayer.INTERNAL_POLICY,
                     errorCategory = AccessErrorCategory.IMPLEMENTATION,
                     message = failure.message ?: "Lỗi không xác định khi kiểm tra đích.",
                 ),
@@ -281,15 +302,19 @@ class PackageTransferService(context: Context) : IPackageTransfer.Stub() {
         destinationFd: ParcelFileDescriptor,
     ) {
         ParcelFileDescriptor.AutoCloseOutputStream(destinationFd).use { output ->
-            guarded("Đọc tệp", expectedUid, destinationRelPath) { destination, _ ->
-                requireDirectory(destination)
+            guarded("Đọc tệp", expectedUid, destinationRelPath) { _, normalized ->
+                val destination = verifyExistingDestinationTree(normalized)
                 val target = resolveSafeFile(destination, relativePath)
                 requireRegularFile(target)
                 val fd = Os.open(target.path, OsConstants.O_RDONLY or OsConstants.O_NOFOLLOW or OsConstants.O_NONBLOCK, 0)
                 try {
                     val stat = Os.fstat(fd)
-                    require(OsConstants.S_ISREG(stat.st_mode) && stat.st_nlink == 1L) {
-                        "Đích đọc không phải tệp thông thường: $relativePath"
+                    if (!OsConstants.S_ISREG(stat.st_mode) || stat.st_nlink != 1L) {
+                        throw AccessBackendException(
+                            AccessErrorCategory.FILESYSTEM,
+                            "Đích đọc không phải tệp thông thường: $relativePath",
+                            ControlLayer.OS_PROTECTION,
+                        )
                     }
                     ParcelFileDescriptor.AutoCloseInputStream(ParcelFileDescriptor.dup(fd)).use { input ->
                         VerifiedModPayload.copyBounded(input, output, VerifiedModPayload.MAX_BYTES)
@@ -359,7 +384,8 @@ class PackageTransferService(context: Context) : IPackageTransfer.Stub() {
     }
 
     override fun deleteFileAndPrune(expectedUid: Int, destinationRelPath: String, relativePath: String): Boolean =
-        guarded("Xóa tệp", expectedUid, destinationRelPath) { destination, _ ->
+        guarded("Xóa tệp", expectedUid, destinationRelPath) { destination, normalized ->
+            verifyExistingDestinationTree(normalized)
             val target = resolveSafeFile(destination, relativePath)
             val deleted = try {
                 requireRegularFile(target)
@@ -392,7 +418,7 @@ class PackageTransferService(context: Context) : IPackageTransfer.Stub() {
         val resourcesDir = File(root, "Resources")
         if (resourcesDir.isDirectory) {
             resourcesDir.listFiles()?.forEach { child ->
-                if (child.isDirectory && SharedDestinationPolicy.isVersionDirName(child.name)) {
+                if (child.isDirectory && DestinationPolicy.isVersionDirName(child.name)) {
                     versions.add(child.name)
                 }
             }
@@ -408,46 +434,49 @@ class PackageTransferService(context: Context) : IPackageTransfer.Stub() {
         return count to versions.sorted()
     }
 
-    private fun classifyErrno(failure: ErrnoException, uid: Int, path: String): Pair<AccessErrorCategory, String> =
-        when (failure.errno) {
-            OsConstants.EACCES, OsConstants.EPERM -> {
-                val enforcing = readSelinuxEnforcing()
-                if (enforcing == true) {
-                    AccessErrorCategory.SELINUX to
-                        "UID $uid bị từ chối truy cập $path (EACCES/EPERM trên thiết bị SELinux Enforcing; kiểm tra quyền thư mục hoặc chính sách hệ thống)"
-                } else {
-                    AccessErrorCategory.PERMISSION to
-                        "UID $uid không đủ quyền thao tác trên $path (EACCES/EPERM)"
-                }
-            }
-            OsConstants.ENOENT -> AccessErrorCategory.FILESYSTEM to "Không tìm thấy tệp hoặc thư mục tại $path"
-            OsConstants.ENOSPC -> AccessErrorCategory.FILESYSTEM to "Bộ nhớ lưu trữ trên thiết bị đã đầy (ENOSPC)"
-            OsConstants.EROFS -> AccessErrorCategory.FILESYSTEM to "Phân vùng lưu trữ đang ở chế độ chỉ đọc (EROFS)"
-            OsConstants.ELOOP -> AccessErrorCategory.FILESYSTEM to "Phát hiện liên kết tượng trưng (symlink) không an toàn tại $path"
-            OsConstants.ENOTDIR, OsConstants.EISDIR -> AccessErrorCategory.FILESYSTEM to "Xung đột kiểu tệp/thư mục tại $path"
-            else -> AccessErrorCategory.FILESYSTEM to "Lỗi hệ thống tệp trên $path"
-        }
-
-    private fun readSelinuxEnforcing(): Boolean? = runCatching {
-        File("/sys/fs/selinux/enforce").readText().trim() == "1"
-    }.getOrNull()
-
-    private fun ensureDestinationTree(normalizedRelPath: String): File {
+    private fun verifyExistingDestinationTree(normalizedRelPath: String): File {
         var current = sharedStorageRoot
         for (segment in normalizedRelPath.split('/')) {
             current = File(current, segment)
-            ensureDirectory(current)
+            requireDirectory(current)
+        }
+        return current
+    }
+
+    private fun ensureDestinationTree(normalizedRelPath: String): File {
+        val segments = normalizedRelPath.split('/')
+        var current = sharedStorageRoot
+        for ((index, segment) in segments.withIndex()) {
+            current = File(current, segment)
+            // Never attempt mkdir on top-level Android/data/obb containers; require them to exist already.
+            val isSystemContainerAncestor = index == 0 && segment.equals("Android", ignoreCase = true) ||
+                (index == 1 && segments[0].equals("Android", ignoreCase = true) && segment.lowercase() in setOf("data", "obb", "media", "obj"))
+            if (isSystemContainerAncestor) {
+                requireDirectory(current)
+            } else {
+                ensureDirectory(current)
+            }
         }
         return current
     }
 
     private fun resolveSafeFile(destination: File, relativePath: String): File {
-        require(ModPackagePaths.isSafeRelativePath(relativePath)) { "Đường dẫn không an toàn: $relativePath" }
+        if (!ModPackagePaths.isSafeRelativePath(relativePath)) {
+            throw AccessBackendException(
+                AccessErrorCategory.IMPLEMENTATION,
+                "Đường dẫn tệp không an toàn: $relativePath",
+                ControlLayer.INTERNAL_POLICY,
+            )
+        }
         val file = File(destination, relativePath)
         val normalized = file.toPath().normalize()
         val rootPath = destination.toPath().normalize()
-        require(normalized.startsWith(rootPath) && normalized != rootPath) {
-            "Đường dẫn vượt khỏi thư mục đích: $relativePath"
+        if (!normalized.startsWith(rootPath) || normalized == rootPath) {
+            throw AccessBackendException(
+                AccessErrorCategory.IMPLEMENTATION,
+                "Đường dẫn vượt khỏi phạm vi thư mục đích được cấp quyền: $relativePath",
+                ControlLayer.INTERNAL_POLICY,
+            )
         }
         return file
     }
@@ -463,6 +492,12 @@ class PackageTransferService(context: Context) : IPackageTransfer.Stub() {
 
     private fun ensureDirectory(directory: File) {
         try {
+            requireDirectory(directory)
+            return
+        } catch (e: ErrnoException) {
+            if (e.errno != OsConstants.ENOENT) throw e
+        }
+        try {
             Os.mkdir(directory.path, 448)
         } catch (e: ErrnoException) {
             if (e.errno != OsConstants.EEXIST) throw e
@@ -472,15 +507,23 @@ class PackageTransferService(context: Context) : IPackageTransfer.Stub() {
 
     private fun requireDirectory(directory: File) {
         val stat = Os.lstat(directory.path)
-        require(OsConstants.S_ISDIR(stat.st_mode) && directory.canonicalFile == directory.absoluteFile) {
-            "Thư mục không hợp lệ hoặc đi qua liên kết: ${directory.name}"
+        if (!OsConstants.S_ISDIR(stat.st_mode) || directory.canonicalFile != directory.absoluteFile) {
+            throw AccessBackendException(
+                AccessErrorCategory.FILESYSTEM,
+                "Thư mục không hợp lệ hoặc đi qua liên kết tượng trưng (symlink): ${directory.name}",
+                ControlLayer.OS_PROTECTION,
+            )
         }
     }
 
     private fun requireRegularFile(file: File) {
         val stat = Os.lstat(file.path)
-        require(OsConstants.S_ISREG(stat.st_mode) && stat.st_nlink == 1L) {
-            "Tệp không phải tệp thông thường: ${file.name}"
+        if (!OsConstants.S_ISREG(stat.st_mode) || stat.st_nlink != 1L) {
+            throw AccessBackendException(
+                AccessErrorCategory.FILESYSTEM,
+                "Tệp không phải tệp thông thường hoặc có hardlink/symlink: ${file.name}",
+                ControlLayer.OS_PROTECTION,
+            )
         }
     }
 }
@@ -520,7 +563,7 @@ internal class ShizukuPackageClient(private val context: Context) {
     ): DestinationProbeResult {
         val expectedUid = expectedUidFor(backend)
         return try {
-            val normalized = SharedDestinationPolicy.normalizeAndValidate(destinationRelPath)
+            val normalized = DestinationPolicy.validateRelativeDestination(destinationRelPath)
             val binding = getOrBind(backend, expectedUid)
             val rawJson = withContext(Dispatchers.IO) {
                 binding.service.probeDestination(expectedUid, normalized, createIfMissing)
@@ -530,15 +573,17 @@ internal class ShizukuPackageClient(private val context: Context) {
             DestinationProbeResult(
                 destinationRelPath = destinationRelPath,
                 executorUid = if (shizukuStatus() == ShizukuStatus.SHELL) SHIZUKU_SHELL_UID else null,
+                controlLayer = e.controlLayer,
                 errorCategory = e.category,
                 errno = e.errno,
                 message = e.message.orEmpty(),
             )
         } catch (e: Exception) {
             invalidateBinding(expectedUid)
-            val (category, msg) = parseRemoteError(e)
+            val (layer, category, msg) = parseRemoteError(e)
             DestinationProbeResult(
                 destinationRelPath = destinationRelPath,
+                controlLayer = layer,
                 errorCategory = category,
                 message = msg,
             )
@@ -550,7 +595,7 @@ internal class ShizukuPackageClient(private val context: Context) {
         destinationRelPath: String,
     ): PackageFileSession {
         val expectedUid = expectedUidFor(backend)
-        val normalized = SharedDestinationPolicy.normalizeAndValidate(destinationRelPath)
+        val normalized = DestinationPolicy.validateRelativeDestination(destinationRelPath)
         val binding = getOrBind(backend, expectedUid)
         val probeJson = try {
             withContext(Dispatchers.IO) {
@@ -558,14 +603,17 @@ internal class ShizukuPackageClient(private val context: Context) {
             }
         } catch (failure: Exception) {
             invalidateBinding(expectedUid)
-            val (category, msg) = parseRemoteError(failure)
-            throw AccessBackendException(category, msg, cause = failure)
+            val (layer, category, msg) = parseRemoteError(failure)
+            throw AccessBackendException(category, msg, layer, cause = failure)
         }
         val probe = gson.fromJson(probeJson, DestinationProbeResult::class.java)
         if (!probe.reachable || !probe.readable || !probe.writable) {
+            val cat = probe.errorCategory.takeIf { it != AccessErrorCategory.NONE } ?: AccessErrorCategory.FILESYSTEM
+            val layer = probe.controlLayer.takeIf { it != ControlLayer.NONE } ?: cat.defaultLayer
             throw AccessBackendException(
-                category = probe.errorCategory.takeIf { it != AccessErrorCategory.NONE } ?: AccessErrorCategory.FILESYSTEM,
+                category = cat,
                 message = probe.message.ifBlank { "Không thể truy cập đích $normalized qua UID $expectedUid." },
+                controlLayer = layer,
                 errno = probe.errno,
             )
         }
@@ -590,6 +638,7 @@ internal class ShizukuPackageClient(private val context: Context) {
         else -> throw AccessBackendException(
             AccessErrorCategory.IMPLEMENTATION,
             "Backend $backend không dùng Shizuku UserService.",
+            ControlLayer.INTERNAL_POLICY,
         )
     }
 
@@ -602,7 +651,7 @@ internal class ShizukuPackageClient(private val context: Context) {
                 AccessBackend.ROOT -> "Chưa có dịch vụ Shizuku chạy với Root (UID 0). Trạng thái hiện tại: $currentStatus."
                 else -> "Shizuku (ADB / UID 2000) chưa sẵn sàng. Trạng thái hiện tại: $currentStatus."
             }
-            throw AccessBackendException(AccessErrorCategory.PERMISSION, msg)
+            throw AccessBackendException(AccessErrorCategory.PERMISSION, msg, ControlLayer.BACKEND_ACCESS)
         }
         val existing = bindings[expectedUid]
         if (existing != null && existing.isAlive()) {
@@ -615,7 +664,7 @@ internal class ShizukuPackageClient(private val context: Context) {
             .tag(sessionTag)
             .processNameSuffix("pkg_transfer_$expectedUid")
             .daemon(false)
-            .version(2)
+            .version(3)
         val deferred = CompletableDeferred<IPackageTransfer>()
         val connection = object : ServiceConnection {
             override fun onServiceConnected(name: ComponentName, binder: IBinder) {
@@ -624,7 +673,11 @@ internal class ShizukuPackageClient(private val context: Context) {
 
             override fun onServiceDisconnected(name: ComponentName) {
                 deferred.completeExceptionally(
-                    AccessBackendException(AccessErrorCategory.PERMISSION, "Shizuku PackageTransferService đã ngắt kết nối."),
+                    AccessBackendException(
+                        AccessErrorCategory.PERMISSION,
+                        "Shizuku PackageTransferService đã ngắt kết nối.",
+                        ControlLayer.BACKEND_ACCESS,
+                    ),
                 )
                 mainHandler.post { invalidateBinding(expectedUid) }
             }
@@ -642,6 +695,7 @@ internal class ShizukuPackageClient(private val context: Context) {
             throw AccessBackendException(
                 AccessErrorCategory.PERMISSION,
                 "Không kết nối được Shizuku UserService (UID $expectedUid): ${failure.message}",
+                ControlLayer.BACKEND_ACCESS,
                 cause = failure,
             )
         }
@@ -670,15 +724,20 @@ internal class ShizukuPackageClient(private val context: Context) {
         if (Looper.myLooper() == Looper.getMainLooper()) task.run() else mainHandler.post(task)
     }
 
-    private fun parseRemoteError(error: Throwable): Pair<AccessErrorCategory, String> {
+    private fun parseRemoteError(error: Throwable): Triple<ControlLayer, AccessErrorCategory, String> {
         val raw = error.message.orEmpty()
-        val match = Regex("^\\[([A-Z_]+)]\\s*(.*)$").find(raw)
-        if (match != null) {
-            val cat = AccessErrorCategory.entries.firstOrNull { it.name == match.groupValues[1] }
-                ?: AccessErrorCategory.IMPLEMENTATION
-            return cat to match.groupValues[2].ifBlank { raw }
+        val tagged = Regex("^\\[([A-Z_]+):([A-Z_]+)]\\s*(.*)$").find(raw)
+        if (tagged != null) {
+            val layer = ControlLayer.entries.firstOrNull { it.name == tagged.groupValues[1] } ?: ControlLayer.INTERNAL_POLICY
+            val cat = AccessErrorCategory.entries.firstOrNull { it.name == tagged.groupValues[2] } ?: AccessErrorCategory.IMPLEMENTATION
+            return Triple(layer, cat, tagged.groupValues[3].ifBlank { raw })
         }
-        return AccessErrorCategory.IMPLEMENTATION to (raw.ifBlank { error::class.java.simpleName })
+        val simple = Regex("^\\[([A-Z_]+)]\\s*(.*)$").find(raw)
+        if (simple != null) {
+            val cat = AccessErrorCategory.entries.firstOrNull { it.name == simple.groupValues[1] } ?: AccessErrorCategory.IMPLEMENTATION
+            return Triple(cat.defaultLayer, cat, simple.groupValues[2].ifBlank { raw })
+        }
+        return Triple(ControlLayer.INTERNAL_POLICY, AccessErrorCategory.IMPLEMENTATION, raw.ifBlank { error::class.java.simpleName })
     }
 
     private class PooledSession(
@@ -696,17 +755,21 @@ internal class ShizukuPackageClient(private val context: Context) {
         private fun <T> call(block: () -> T): T {
             if (!service.asBinder().pingBinder()) {
                 onFatalError()
-                throw AccessBackendException(AccessErrorCategory.PERMISSION, "Dịch vụ Shizuku đã ngắt kết nối giữa chừng.")
+                throw AccessBackendException(
+                    AccessErrorCategory.PERMISSION,
+                    "Dịch vụ Shizuku đã ngắt kết nối giữa chừng.",
+                    ControlLayer.BACKEND_ACCESS,
+                )
             }
             return try {
                 block()
             } catch (e: Exception) {
                 val raw = e.message.orEmpty()
-                val match = Regex("^\\[([A-Z_]+)]\\s*(.*)$").find(raw)
-                if (match != null) {
-                    val cat = AccessErrorCategory.entries.firstOrNull { it.name == match.groupValues[1] }
-                        ?: AccessErrorCategory.IMPLEMENTATION
-                    throw AccessBackendException(cat, match.groupValues[2].ifBlank { raw }, cause = e)
+                val tagged = Regex("^\\[([A-Z_]+):([A-Z_]+)]\\s*(.*)$").find(raw)
+                if (tagged != null) {
+                    val layer = ControlLayer.entries.firstOrNull { it.name == tagged.groupValues[1] } ?: ControlLayer.INTERNAL_POLICY
+                    val cat = AccessErrorCategory.entries.firstOrNull { it.name == tagged.groupValues[2] } ?: AccessErrorCategory.IMPLEMENTATION
+                    throw AccessBackendException(cat, tagged.groupValues[3].ifBlank { raw }, layer, cause = e)
                 }
                 if (!service.asBinder().pingBinder()) onFatalError()
                 throw e
@@ -740,7 +803,6 @@ internal class ShizukuPackageClient(private val context: Context) {
 
         override fun detectedResourceVersions(): List<String> = cachedVersions
 
-        // Session borrows the pooled UserService; do not kill the process on each operation.
         override fun close() = Unit
     }
 }

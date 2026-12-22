@@ -12,16 +12,17 @@
 - Create, edit, refactor, and delete project-owned files as needed. Select and install appropriate dependencies and research tools; run scripts, builds, and tests; use Internet, GitHub, MCP, ADB, and emulators within the access already granted.
 - Create branches and commits, push changes, and open pull requests when useful. Follow repository and hosting permissions; default new pull requests to Draft unless the user asks otherwise.
 
-## Authorized analysis and third-party rights
 
-- Work with project files, accounts, devices, and data that the user owns or is authorized to access. Use the access methods granted by the operating system, platform, publisher, and service.
-- Proactively find and analyze publicly available third-party software, binaries, assets, documentation, and user-provided samples that are within the user's actual access rights. Static analysis, dynamic analysis, reverse engineering, and isolated experiments do not require separate approval for each routine research step.
-- Prefer local copies and sandboxes for experiments. Record provenance and distinguish what was technically accessible from what is licensed for modification or redistribution.
-- Do not bypass passwords, encryption, DRM, anti-cheat, integrity protections, access controls, Android permission boundaries, or platform review. Do not guess archive passwords, crack them, or extract another application's encryption keys. Use credentials or an access path supplied by the owner or publisher.
-- Develop and test the Root backend only on a designated test device controlled by the user and explicitly authorized for root testing. Use an already authorized root service and limit operations to LunarMod-owned test files in user-granted storage. Never acquire root automatically.
-- Do not read other apps' private data, probe private endpoints, or interfere with a running game. Do not write to or replace files in an installed Liên Quân Mobile/Arena of Valor or Honor of Kings client. Test game-related changes in a project-owned sandbox or isolated copy.
-- Keep third-party asset provenance and rights explicit. Permission to inspect a sample does not grant permission to modify, redistribute, publish, or include it in a product. Obtain and record the required rights before those uses.
-- Do not contact people or send messages on the user's behalf unless the user explicitly requests it.
+## Supported Android file access methods and boundaries
+
+- Researching and implementing Android-supported file access backends — including Storage Access Framework (SAF), Shizuku, ADB (USB and Wireless Debugging), and user-authorized Root — is permitted using documented Android APIs, protocols, and user-granted permissions.
+- Separate three control layers cleanly in implementation and diagnostics:
+  1. **LunarMod internal policy** (`POLICY_DENIED` / `IMPLEMENTATION`): path syntax, traversal prevention, and scope hygiene. Never misclassify internal policy rejections as OS `SCOPED_STORAGE`.
+  2. **Backend access permissions** (`PERMISSION`): whether the selected backend is installed, running, and granted user authorization.
+  3. **OS protection mechanisms** (`ACCESS_DENIED` / `SCOPED_STORAGE` / `SELINUX` / `FILESYSTEM`): actual runtime enforcement by Android. Never conclude `SELINUX` solely from `EACCES`/`EPERM` and Enforcing status; report `ACCESS_DENIED` unless corroborated by concrete audit evidence.
+- Always enforce path traversal guards, symlink escape checks (`O_NOFOLLOW`, `lstat`, canonical path boundaries), authorized destination scoping, verified backups, and automatic rollback on failure.
+- Never bypass OS access controls or third-party application protection, encryption, or integrity mechanisms, and never acquire root automatically.
+
 
 ## Engineering and evidence
 

@@ -17,6 +17,19 @@ Branch: `phase-3/unified-skin-installer`
   - Nút **Cài đặt** một chạm ngay trên thẻ gói ở **Kho Skin**, **Gói Mix** và **Mod từ tệp** (`Tải & Cài`, `Cài đặt ngay`), kèm tiến trình từng bước (`Xác minh → Sao lưu → Cài đặt → Kiểm SHA-256 → Tự động hoàn tác nếu lỗi`).
   - Tab **Xóa mod** hiển thị danh sách **Gói đang cài đặt** kèm backend/UID thực thi, nút **Kiểm SHA-256**, **Khôi phục gốc** từng gói và **Khôi phục tất cả** theo thứ tự LIFO.
 
+### Tái cấu trúc chính sách đích lưu trữ 3 lớp (Destination Policy Refactoring — 22/12/2026)
+
+Nâng cấp từ mốc `775f1f3` trên nhánh `phase-3/unified-skin-installer`:
+
+- **Thay thế whitelist cố định (`Download/`, `Documents/`) bằng mô hình đích được cấp quyền (`DestinationPolicy.kt`):** chấp nhận mọi thư mục con an toàn trong bộ nhớ chia sẻ (`/storage/emulated/0/...`, VD: `LunarMod-Packs`, `Games/LunarMod/Skins`, `Download/...`, `Documents/...`, `Android/media/...`) và cho phép đồng bộ 1 chạm mọi thư mục SAF hợp lệ sang Shizuku.
+- **Tách rạch ròi 3 lớp kiểm soát (`ControlLayer` + `AccessErrorCategory`):**
+  1. `INTERNAL_POLICY` (`POLICY_DENIED` / `IMPLEMENTATION`): kiểm tra cú pháp đường dẫn, chặn path traversal (`..`, `.`, ký tự cấm) và chặn ghi trực tiếp vào thư mục container gốc (`Download`, `Documents`, `Android`, `Android/data`, `Android/obb`, phân vùng hệ thống `/system`, `/data`). Không còn gắn nhầm lỗi chính sách nội bộ thành `SCOPED_STORAGE`.
+  2. `BACKEND_ACCESS` (`PERMISSION`): trạng thái cài đặt, chạy dịch vụ và cấp quyền của từng backend (SAF URI grant, Shizuku UID 2000, Wireless ADB, Root UID 0).
+  3. `OS_PROTECTION` (`ACCESS_DENIED` / `SCOPED_STORAGE` / `SELINUX` / `FILESYSTEM`): thực thi thực tế của Android. `classifyOsErrno()` phân loại `EACCES` (13) / `EPERM` (1) thành `ACCESS_DENIED`, không suy diễn `SELINUX` chỉ từ trạng thái `Enforcing` khi chưa có bằng chứng audit (`avc: denied`).
+- **Giữ nguyên toàn bộ cơ chế an toàn:** chống path traversal, chống symlink escape (`O_NOFOLLOW`, `Os.lstat`, `canonicalFile == absoluteFile`, kiểm tra từng phân đoạn cha và không tự `mkdir` trên container hệ thống `Android/data`, `Android/obb`), sao lưu có kiểm chứng và tự động hoàn tác.
+- **Cập nhật `AGENTS.md`:** ghi nhận rõ phạm vi cho phép nghiên cứu và triển khai các phương thức truy cập tệp được Android hỗ trợ (SAF, Shizuku, ADB, Root do người dùng cấp quyền hợp lệ) cùng ranh giới 3 lớp và không vượt cơ chế bảo vệ của hệ điều hành / ứng dụng bên thứ ba.
+- **Kiểm chứng hồi quy (`VERIFIED`):** `:app:testDebugUnitTest` (32/32 PASS, bổ sung test `DestinationPolicy` 3 lớp và `classifyOsErrno`), `:app:lintDebug` (0 lỗi), `apksigner verify` PASS (`app-debug.apk`: **29.151.106 byte**, SHA-256 `87DF2F4A34EDCA34FBD97A11BB8A7EA201448C090D6E189313E0592D7DDD5CFD`), và xác minh ART trên `emulator-5554` (Android 14): `Download` → `INTERNAL_POLICY · POLICY_DENIED`, `Games/LunarMod-Packs` & `Android/data/com.garena.game.kgvn/files/Resources` → qua Lớp 1 sang `BACKEND_ACCESS · PERMISSION` (`OFFLINE`), `Download/../escape` → `INTERNAL_POLICY · IMPLEMENTATION`, 0 lỗi `AndroidRuntime:E`.
+
 ### Hoàn thiện trình cài đặt cuối (Priority 1–4 — 22/12/2026)
 
 Nâng cấp trực tiếp trên `UnifiedPackageInstaller` (`phase-3/unified-skin-installer`):

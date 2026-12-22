@@ -207,7 +207,7 @@ class ModHubController(
                         "Truy cập thực tế đạt: ${probe.message}"
                     } else null,
                     errorMessage = if (!probe.reachable || !probe.readable || !probe.writable) {
-                        "[${probe.errorCategory.label}] ${probe.message}"
+                        "[${probe.controlLayer.label} · ${probe.errorCategory.label}] ${probe.message}"
                     } else null,
                 )
             }
