@@ -194,43 +194,58 @@ class PackageTransferService(context: Context) : IPackageTransfer.Stub() {
             }
             val statFs = Os.statvfs(destination.path)
             val usableBytes = statFs.f_bavail * statFs.f_frsize
+            val canonical = destination.canonicalPath
+            // Phase 1: verify directory readability / traversal independently from write capability.
+            val canList = destination.listFiles() != null
+            val (fileCount, versions) = if (canList) scanDestinationMetadata(destination) else (0 to emptyList())
 
-            // Non-destructive atomic write/readback/delete probe to verify real runtime access under actualUid.
+            // Phase 2: non-destructive atomic write/readback/delete probe to verify write capability under actualUid.
             val probeFile = File(destination, ".lunarmod-probe-${UUID.randomUUID()}.tmp")
             val probePayload = "lunarmod-probe-$actualUid".toByteArray(Charsets.UTF_8)
-            var readable = false
+            var readable = canList
             var writable = false
-            val fd = Os.open(
-                probeFile.path,
-                OsConstants.O_WRONLY or OsConstants.O_CREAT or OsConstants.O_EXCL or OsConstants.O_NOFOLLOW,
-                384,
-            )
+            var writeErrorLayer = ControlLayer.NONE
+            var writeErrorCategory = AccessErrorCategory.NONE
+            var writeErrno: Int? = null
+            var writeErrorMsg: String? = null
             try {
-                val written = Os.write(fd, probePayload, 0, probePayload.size)
-                check(written == probePayload.size) { "Ghi kiểm thử không đủ byte." }
-                Os.fsync(fd)
-                writable = true
-            } finally {
-                Os.close(fd)
-            }
-            try {
-                val rfd = Os.open(probeFile.path, OsConstants.O_RDONLY or OsConstants.O_NOFOLLOW, 0)
+                val fd = Os.open(
+                    probeFile.path,
+                    OsConstants.O_WRONLY or OsConstants.O_CREAT or OsConstants.O_EXCL or OsConstants.O_NOFOLLOW,
+                    384,
+                )
                 try {
-                    val buf = ByteArray(probePayload.size)
-                    val read = Os.read(rfd, buf, 0, buf.size)
-                    readable = read == probePayload.size && buf.contentEquals(probePayload)
+                    val written = Os.write(fd, probePayload, 0, probePayload.size)
+                    check(written == probePayload.size) { "Ghi kiểm thử không đủ byte." }
+                    Os.fsync(fd)
+                    writable = true
                 } finally {
-                    Os.close(rfd)
+                    Os.close(fd)
                 }
-            } finally {
-                runCatching { Os.remove(probeFile.path) }
+                try {
+                    val rfd = Os.open(probeFile.path, OsConstants.O_RDONLY or OsConstants.O_NOFOLLOW, 0)
+                    try {
+                        val buf = ByteArray(probePayload.size)
+                        val read = Os.read(rfd, buf, 0, buf.size)
+                        readable = read == probePayload.size && buf.contentEquals(probePayload)
+                    } finally {
+                        Os.close(rfd)
+                    }
+                } finally {
+                    runCatching { Os.remove(probeFile.path) }
+                }
+            } catch (writeFailure: ErrnoException) {
+                val classified = classifyOsErrno(writeFailure.errno, actualUid, normalized)
+                writeErrorLayer = classified.controlLayer
+                writeErrorCategory = classified.category
+                writeErrno = writeFailure.errno
+                writeErrorMsg = "Thao tác ghi tại $normalized bị hạn chế (đọc=${if (readable) "có" else "không"}): ${classified.message}"
             }
 
-            val (fileCount, versions) = scanDestinationMetadata(destination)
             gson.toJson(
                 DestinationProbeResult(
                     destinationRelPath = normalized,
-                    canonicalPath = destination.canonicalPath,
+                    canonicalPath = canonical,
                     reachable = true,
                     readable = readable,
                     writable = writable,
@@ -238,12 +253,21 @@ class PackageTransferService(context: Context) : IPackageTransfer.Stub() {
                     existingFileCount = fileCount,
                     detectedResourceVersions = versions,
                     usableSpaceBytes = usableBytes,
-                    controlLayer = if (readable && writable) ControlLayer.NONE else ControlLayer.OS_PROTECTION,
-                    errorCategory = if (readable && writable) AccessErrorCategory.NONE else AccessErrorCategory.FILESYSTEM,
-                    message = if (readable && writable) {
-                        "Truy cập đọc/ghi thực tế thành công với UID $actualUid tại $normalized."
-                    } else {
-                        "Đọc lại tệp kiểm thử không khớp tại $normalized."
+                    controlLayer = when {
+                        readable && writable -> ControlLayer.NONE
+                        writeErrorLayer != ControlLayer.NONE -> writeErrorLayer
+                        else -> ControlLayer.OS_PROTECTION
+                    },
+                    errorCategory = when {
+                        readable && writable -> AccessErrorCategory.NONE
+                        writeErrorCategory != AccessErrorCategory.NONE -> writeErrorCategory
+                        else -> AccessErrorCategory.FILESYSTEM
+                    },
+                    errno = writeErrno,
+                    message = when {
+                        readable && writable -> "Truy cập đọc/ghi thực tế thành công với UID $actualUid tại $normalized."
+                        writeErrorMsg != null -> writeErrorMsg
+                        else -> "Đọc lại tệp kiểm thử không khớp tại $normalized."
                     },
                 ),
             )
@@ -593,13 +617,15 @@ internal class ShizukuPackageClient(private val context: Context) {
     suspend fun openSession(
         backend: AccessBackend,
         destinationRelPath: String,
+        createIfMissing: Boolean = true,
+        requireWrite: Boolean = true,
     ): PackageFileSession {
         val expectedUid = expectedUidFor(backend)
         val normalized = DestinationPolicy.validateRelativeDestination(destinationRelPath)
         val binding = getOrBind(backend, expectedUid)
         val probeJson = try {
             withContext(Dispatchers.IO) {
-                binding.service.probeDestination(expectedUid, normalized, true)
+                binding.service.probeDestination(expectedUid, normalized, createIfMissing)
             }
         } catch (failure: Exception) {
             invalidateBinding(expectedUid)
@@ -607,7 +633,8 @@ internal class ShizukuPackageClient(private val context: Context) {
             throw AccessBackendException(category, msg, layer, cause = failure)
         }
         val probe = gson.fromJson(probeJson, DestinationProbeResult::class.java)
-        if (!probe.reachable || !probe.readable || !probe.writable) {
+        val accessOk = probe.reachable && probe.readable && (!requireWrite || probe.writable)
+        if (!accessOk) {
             val cat = probe.errorCategory.takeIf { it != AccessErrorCategory.NONE } ?: AccessErrorCategory.FILESYSTEM
             val layer = probe.controlLayer.takeIf { it != ControlLayer.NONE } ?: cat.defaultLayer
             throw AccessBackendException(

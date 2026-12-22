@@ -5,19 +5,24 @@ import com.lunarmod.app.data.VaultPackEntry
 import com.lunarmod.app.feature.installer.AccessBackend
 import com.lunarmod.app.feature.installer.AccessBackendException
 import com.lunarmod.app.feature.installer.AccessErrorCategory
+import com.lunarmod.app.feature.installer.AuthorizedDestinationManager
 import com.lunarmod.app.feature.installer.BackendReadiness
 import com.lunarmod.app.feature.installer.BackendStatus
 import com.lunarmod.app.feature.installer.CompatibilitySeverity
 import com.lunarmod.app.feature.installer.ControlLayer
+import com.lunarmod.app.feature.installer.DestinationGrantSource
 import com.lunarmod.app.feature.installer.DestinationPolicy
+import com.lunarmod.app.feature.installer.DestinationProbeResult
 import com.lunarmod.app.feature.installer.InstallStage
 import com.lunarmod.app.feature.installer.InstallerConfigStore
 import com.lunarmod.app.feature.installer.PackageCompatibilityChecker
 import com.lunarmod.app.feature.installer.PackageConflictException
 import com.lunarmod.app.feature.installer.PackageFileSession
+import com.lunarmod.app.feature.installer.SessionAccessMode
 import com.lunarmod.app.feature.installer.TransactionState
 import com.lunarmod.app.feature.installer.UnifiedPackageInstaller
 import com.lunarmod.app.feature.installer.classifyOsErrno
+import org.junit.Assert.assertNull
 import com.lunarmod.resourcekit.ModPackExportFormat
 import com.lunarmod.resourcekit.ModPackageBuilder
 import com.lunarmod.resourcekit.VersionedSkinMapping
@@ -139,7 +144,7 @@ class UnifiedPackageInstallerTest {
             config = config,
             stageVaultPayload = { entry, dest -> repo.stageVaultPayload(entry, dest) },
             resolveVaultArchive = { entry -> repo.vaultArchiveFile(entry) },
-            openSessionFor = { backend, _ ->
+            openSessionFor = { backend, _, _ ->
                 FakePackageFileSession(backend, uids[backend], backendDirs.getValue(backend))
             },
             inspectBackendImpl = { backend ->
@@ -225,7 +230,7 @@ class UnifiedPackageInstallerTest {
             config = MemoryConfig(preferredBackend = AccessBackend.SHIZUKU),
             stageVaultPayload = { entry, dest -> repo.stageVaultPayload(entry, dest) },
             resolveVaultArchive = { entry -> repo.vaultArchiveFile(entry) },
-            openSessionFor = { backend, _ ->
+            openSessionFor = { backend, _, _ ->
                 FakePackageFileSession(backend, 2000, destRoot, failOnWritePath = relB)
             },
             inspectBackendImpl = { b -> BackendStatus(b, BackendReadiness.READY, "Ready", executorUid = 2000) },
@@ -246,7 +251,7 @@ class UnifiedPackageInstallerTest {
             config = MemoryConfig(preferredBackend = AccessBackend.SHIZUKU),
             stageVaultPayload = { entry, dest -> repo.stageVaultPayload(entry, dest) },
             resolveVaultArchive = { entry -> repo.vaultArchiveFile(entry) },
-            openSessionFor = { backend, _ -> FakePackageFileSession(backend, 2000, destRoot) },
+            openSessionFor = { backend, _, _ -> FakePackageFileSession(backend, 2000, destRoot) },
             inspectBackendImpl = { b -> BackendStatus(b, BackendReadiness.READY, "Ready", executorUid = 2000) },
         )
         val zip2 = buildPack("Pack 2", 190, mapOf(relB to "mod-heroskin-2".encodeToByteArray(), relC to "bundle-190".encodeToByteArray()))
@@ -334,6 +339,118 @@ class UnifiedPackageInstallerTest {
     }
 
     @Test
+    fun authorizedDestinationManagerReplacesUuidWorkspacesAndVerifiesAccessBeforeTransactions() = runTest {
+        val repo = ModHubRepository(temp.newFolder("vault-auth"), temp.newFolder("cache-auth"))
+        val destRoot = temp.newFolder("dest-auth")
+
+        // 1. Fresh config has NO auto-generated UUID destination; returns null until authorized.
+        val emptyConfig = MemoryConfig(
+            preferredBackend = AccessBackend.SHIZUKU,
+            safTreeUri = null,
+            shizukuDestinationPath = null,
+            rootDestinationPath = null,
+        )
+        val manager = AuthorizedDestinationManager(emptyConfig, safSharedPathProvider = { null })
+        assertNull(manager.resolve(AccessBackend.SHIZUKU))
+        assertNull(manager.resolve(AccessBackend.ROOT))
+        assertNull(manager.resolve(AccessBackend.SAF))
+
+        // 2. When SAF is granted, Shizuku and Root can inherit it cleanly without inventing UUID workspaces.
+        emptyConfig.safTreeUri = "content://com.android.externalstorage.documents/tree/primary:Games/LunarMod"
+        val inheritedManager = AuthorizedDestinationManager(
+            config = emptyConfig,
+            safLabelProvider = { "Games/LunarMod" },
+            safSharedPathProvider = { "Games/LunarMod" },
+        )
+        val inherited = inheritedManager.resolve(AccessBackend.SHIZUKU)
+        assertNotNull(inherited)
+        assertEquals("Games/LunarMod", inherited!!.displayPath)
+        assertEquals(DestinationGrantSource.INHERITED_FROM_SAF, inherited.grantSource)
+
+        // 3. Pre-transaction access verification blocks install on read-only OS-restricted target before writes,
+        //    while verifyInstalled (READ_ONLY) succeeds when readable=true & writable=false.
+        var writableNow = true
+        val config = MemoryConfig(
+            preferredBackend = AccessBackend.ROOT,
+            safTreeUri = null,
+            shizukuDestinationPath = null,
+            rootDestinationPath = null,
+        )
+        val installer = UnifiedPackageInstaller(
+            installerRoot = temp.newFolder("inst-auth"),
+            cacheRoot = temp.newFolder("stage-auth"),
+            config = config,
+            stageVaultPayload = { entry, dest -> repo.stageVaultPayload(entry, dest) },
+            resolveVaultArchive = { entry -> repo.vaultArchiveFile(entry) },
+            openSessionFor = { backend, _, _ -> FakePackageFileSession(backend, 0, destRoot) },
+            inspectBackendImpl = { b -> BackendStatus(b, BackendReadiness.READY, "Ready", executorUid = 0) },
+            probeBackendImpl = { _, customPath, _ ->
+                val target = customPath ?: config.rootDestinationPath.orEmpty()
+                DestinationProbeResult(
+                    destinationRelPath = target,
+                    canonicalPath = "/storage/emulated/0/$target",
+                    reachable = true,
+                    readable = true,
+                    writable = writableNow,
+                    executorUid = 0,
+                    controlLayer = if (writableNow) ControlLayer.NONE else ControlLayer.OS_PROTECTION,
+                    errorCategory = if (writableNow) AccessErrorCategory.NONE else AccessErrorCategory.ACCESS_DENIED,
+                    errno = if (writableNow) null else 13,
+                    message = if (writableNow) "OK" else "OS denied write (EACCES)",
+                )
+            },
+        )
+        val zip = buildPack(
+            "Root Custom Target",
+            150,
+            mapOf("Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes" to "ref-150".encodeToByteArray()),
+        )
+        val pack = repo.importZipToVault(zip.name, { zip.inputStream() })
+
+        // Unconfigured destination fails closed at VERIFYING_ACCESS (BACKEND_ACCESS · PERMISSION).
+        val unconfiguredErr = runCatching { installer.install(pack, backendOverride = AccessBackend.ROOT) }.exceptionOrNull() as? AccessBackendException
+        assertNotNull(unconfiguredErr)
+        assertEquals(ControlLayer.BACKEND_ACCESS, unconfiguredErr!!.controlLayer)
+        assertEquals(AccessErrorCategory.PERMISSION, unconfiguredErr.category)
+
+        // User explicitly authorizes a flexible non-Download destination for Root.
+        val probeSaved = installer.setDestination(AccessBackend.ROOT, "Games/LunarMod-Root")
+        assertEquals("Games/LunarMod-Root", probeSaved.destinationRelPath)
+        assertEquals("Games/LunarMod-Root", installer.authorizedDestination(AccessBackend.ROOT)?.displayPath)
+        assertEquals(DestinationGrantSource.ROOT_USER_SELECTED, installer.authorizedDestination(AccessBackend.ROOT)?.grantSource)
+
+        // Read-only OS restriction fails closed BEFORE writing anything.
+        writableNow = false
+        val readOnlyErr = runCatching { installer.install(pack, backendOverride = AccessBackend.ROOT) }.exceptionOrNull() as? AccessBackendException
+        assertNotNull(readOnlyErr)
+        assertEquals(ControlLayer.OS_PROTECTION, readOnlyErr!!.controlLayer)
+        assertEquals(AccessErrorCategory.ACCESS_DENIED, readOnlyErr.category)
+        assertTrue(installer.loadInstalledPacks().isEmpty())
+
+        // Once writable, install succeeds; flipping back to read-only still allows READ_ONLY verifyInstalled!
+        writableNow = true
+        val stages = ArrayList<InstallStage>()
+        val outcome = installer.install(pack, backendOverride = AccessBackend.ROOT) { stages.add(it) }
+        assertTrue(InstallStage.VERIFYING_ACCESS in stages)
+
+        writableNow = false
+        val verifyReadOnly = installer.verifyInstalled(outcome.record.transactionId)
+        assertTrue(verifyReadOnly.passed)
+
+        // Restore requires write and fails closed while read-only, keeping backups intact.
+        val restoreBlocked = runCatching { installer.restoreInstalled(outcome.record.transactionId) }.exceptionOrNull() as? AccessBackendException
+        assertNotNull(restoreBlocked)
+        assertEquals(AccessErrorCategory.ACCESS_DENIED, restoreBlocked!!.category)
+        assertEquals(1, installer.loadInstalledPacks().size)
+
+        // Once writable again, restore succeeds cleanly.
+        writableNow = true
+        val restored = installer.restoreInstalled(outcome.record.transactionId)
+        assertEquals(1, restored.deletedNewFileCount)
+        assertTrue(installer.loadInstalledPacks().isEmpty())
+    }
+
+    @Test
     fun autoPreferredBackendChoosesReadyShizukuUntilUserSelectsExplicitly() {
         val repo = ModHubRepository(temp.newFolder("vault-auto"), temp.newFolder("cache-auto"))
         val config = MemoryConfig(preferredBackend = AccessBackend.SAF, userSelectedBackend = false)
@@ -342,7 +459,7 @@ class UnifiedPackageInstallerTest {
             cacheRoot = temp.newFolder("stage-auto"),
             config = config,
             stageVaultPayload = { entry, dest -> repo.stageVaultPayload(entry, dest) },
-            openSessionFor = { b, _ -> FakePackageFileSession(b, 2000, temp.newFolder()) },
+            openSessionFor = { b, _, _ -> FakePackageFileSession(b, 2000, temp.newFolder()) },
             inspectBackendImpl = { b -> BackendStatus(b, BackendReadiness.NEEDS_SETUP, "Not ready") },
         )
 

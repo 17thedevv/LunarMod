@@ -35,7 +35,7 @@ class AdbPackageInstallerActivity : Activity() {
                         for ((backend, st) in states) {
                             Log.i(
                                 TAG,
-                                "BACKEND=${backend.name} readiness=${st.readiness} layer=${st.controlLayer} errorCategory=${st.errorCategory} uid=${st.executorUid} dest=${st.destinationLabel} adb=${st.discoveredAdbEndpoint} probeReadable=${st.probe?.readable} probeWritable=${st.probe?.writable} versions=${st.probe?.detectedResourceVersions} summary=${st.summary}",
+                                "BACKEND=${backend.name} readiness=${st.readiness} layer=${st.controlLayer} errorCategory=${st.errorCategory} uid=${st.executorUid} dest=${st.destinationLabel} grant=${st.grantSource} adb=${st.discoveredAdbEndpoint} probeReadable=${st.probe?.readable} probeWritable=${st.probe?.writable} versions=${st.probe?.detectedResourceVersions} summary=${st.summary}",
                             )
                         }
                     }
@@ -50,12 +50,13 @@ class AdbPackageInstallerActivity : Activity() {
                         )
                     }
                     "SET_DEST" -> {
+                        val targetBackend = backendExtra ?: AccessBackend.SHIZUKU
                         val customDest = intent.getStringExtra("destination")
                             ?: error("Thiếu extra --es destination <relative-path>")
-                        val probe = installer.setShizukuDestination(customDest, createIfMissing = true)
+                        val probe = installer.setDestination(targetBackend, customDest, createIfMissing = true)
                         Log.i(
                             TAG,
-                            "SET_DEST_OK dest=${probe.destinationRelPath} canonical=${probe.canonicalPath} uid=${probe.executorUid} versions=${probe.detectedResourceVersions}",
+                            "SET_DEST_OK backend=${targetBackend.name} dest=${probe.destinationRelPath} canonical=${probe.canonicalPath} uid=${probe.executorUid} versions=${probe.detectedResourceVersions}",
                         )
                     }
                     "CHECK" -> {

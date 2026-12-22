@@ -17,6 +17,22 @@ Branch: `phase-3/unified-skin-installer`
   - Nút **Cài đặt** một chạm ngay trên thẻ gói ở **Kho Skin**, **Gói Mix** và **Mod từ tệp** (`Tải & Cài`, `Cài đặt ngay`), kèm tiến trình từng bước (`Xác minh → Sao lưu → Cài đặt → Kiểm SHA-256 → Tự động hoàn tác nếu lỗi`).
   - Tab **Xóa mod** hiển thị danh sách **Gói đang cài đặt** kèm backend/UID thực thi, nút **Kiểm SHA-256**, **Khôi phục gốc** từng gói và **Khôi phục tất cả** theo thứ tự LIFO.
 
+### Tầng quản lý đích được người dùng cấp quyền (User-Authorized File Access — 22/12/2026)
+
+Hoàn thiện tiếp trên mốc `7d7e98e` (nhánh `phase-3/unified-skin-installer`):
+
+- **Thay thế kiến trúc workspace UUID cố định bằng `AuthorizedDestinationManager` ([DestinationPolicy.kt](file:///D:/Games/LunarMod/app/src/main/java/com/lunarmod/app/feature/installer/DestinationPolicy.kt)):**
+  - Không còn tự sinh ngẫu nhiên `Download/LunarMod-Shizuku-Workspace-<UUID>` hay `Download/LunarMod-Root-Workspace-<UUID>` khi người dùng chưa thiết lập đích; trạng thái khởi đầu sạch `dest=null, grant=null` (`NEEDS_SETUP`) cho tới khi người dùng chủ động cấp quyền đích qua SAF hoặc chọn/đồng bộ đích cho Shizuku / Root.
+  - Hỗ trợ tự kế thừa thư mục SAF đã cấp quyền (`DestinationGrantSource.INHERITED_FROM_SAF`) cho Shizuku/Root và vẫn giữ tương thích ngược (`normalizeTransactionDestination`) cho mọi bản ghi giao dịch UUID cũ.
+- **Tách kiểm chứng đọc và ghi độc lập (`PackageTransferService.probeDestination`):** kiểm tra khả năng truy cập/liệt kê thư mục (`readable`) tách khỏi kiểm thử ghi nguyên tử (`writable`), báo đúng thao tác bị hệ điều hành từ chối kèm `errno`, `controlLayer` và `errorCategory` thay vì đánh đồng toàn bộ backend không khả dụng.
+- **Xác minh quyền truy cập trước mọi giao dịch (`verifyAccessBeforeTransaction`, `InstallStage.VERIFYING_ACCESS`):**
+  - `install`: yêu cầu `READ_WRITE_CREATE` (`reachable && readable && writable`) trước khi tạo staging/sao lưu.
+  - `verifyInstalled`: chỉ yêu cầu `READ_ONLY` (`reachable && readable`), vẫn kiểm SHA-256 được khi thư mục đang chỉ đọc.
+  - `restoreInstalled`: yêu cầu `READ_WRITE_EXISTING` (`createIfMissing = false`, `writable = true`), fail-closed và giữ nguyên bản sao lưu nếu mất quyền ghi.
+- **Quản lý đích thống nhất cho Shizuku và Root:** bổ sung `setDestination(backend, path)`, `useSafFolderForBackend(backend)`, giao diện chọn/kiểm tra đích cho cả **Shizuku** và **Root** trong `InstallerBackendCard`, cùng lệnh `SET_DEST --es backend <SHIZUKU|ROOT>` trong `AdbPackageInstallerActivity`.
+- **Cập nhật `AGENTS.md`:** ghi rõ không đánh đồng công nghệ truy cập tệp được Android hỗ trợ (SAF, Shizuku, ADB, Root do người dùng chủ động thiết lập) với khai thác lỗ hổng, tách 3 lớp kiểm soát và báo cáo chính xác thao tác bị giới hạn.
+- **Kiểm chứng (`VERIFIED`):** `:app:testDebugUnitTest` (**33/33 PASS**, gồm test mới cho `AuthorizedDestinationManager`, kế thừa đích SAF, xác minh quyền trước giao dịch `READ_ONLY` vs `READ_WRITE`, chặn fail-closed khi thư mục chỉ đọc/chưa cấp quyền và giữ nguyên bản sao lưu), `:app:lintDebug` (0 lỗi), `apksigner verify` PASS (`app-debug.apk`: **29.152.229 byte**, SHA-256 `386D2BCC6C815D19E14FCB4881AEFC23EF55A272058AF3178D487F983460F782`), và xác minh ART trên `emulator-5554` (Android 14): khởi chạy sạch `dest=null grant=null` không tự sinh workspace UUID, `SET_DEST ROOT` báo đúng `[Quyền truy cập backend · Chưa cấp quyền cho backend]` khi Shizuku Root `OFFLINE`, 0 lỗi `AndroidRuntime:E`.
+
 ### Tái cấu trúc chính sách đích lưu trữ 3 lớp (Destination Policy Refactoring — 22/12/2026)
 
 Nâng cấp từ mốc `775f1f3` trên nhánh `phase-3/unified-skin-installer`:

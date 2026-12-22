@@ -64,7 +64,9 @@ data class ModHubUiState(
     val activeBackend: AccessBackend = AccessBackend.SAF,
     val backendStates: Map<AccessBackend, BackendStatus> = emptyMap(),
     val safSyncPathForShizuku: String? = null,
+    val safSyncPathForRoot: String? = null,
     val shizukuDestinationDraft: String = "",
+    val rootDestinationDraft: String = "",
     val lastDestinationProbe: DestinationProbeResult? = null,
     val pendingCompatibilityReport: PackageCompatibilityReport? = null,
     val pendingInstallPackId: String? = null,
@@ -130,15 +132,19 @@ class ModHubController(
             val states = runCatching { installer.inspectAllBackends() }.getOrDefault(emptyMap())
             val resolvedBackend = installer.resolveAutoPreferredBackend(states)
             val installed = runCatching { installer.loadInstalledPacks() }.getOrDefault(_state.value.installedPacks)
-            val safSync = runCatching { installer.canSyncSafToShizuku() }.getOrNull()
+            val safSyncShizuku = runCatching { installer.canSyncSafTo(AccessBackend.SHIZUKU) }.getOrNull()
+            val safSyncRoot = runCatching { installer.canSyncSafTo(AccessBackend.ROOT) }.getOrNull()
             val shizukuDest = runCatching { installer.currentShizukuDestination }.getOrDefault("")
+            val rootDest = runCatching { installer.currentRootDestination }.getOrDefault("")
             _state.update {
                 it.copy(
                     activeBackend = resolvedBackend,
                     backendStates = states,
                     installedPacks = installed,
-                    safSyncPathForShizuku = safSync,
+                    safSyncPathForShizuku = safSyncShizuku,
+                    safSyncPathForRoot = safSyncRoot,
                     shizukuDestinationDraft = it.shizukuDestinationDraft.ifBlank { shizukuDest },
+                    rootDestinationDraft = it.rootDestinationDraft.ifBlank { rootDest },
                     lastDestinationProbe = states[resolvedBackend]?.probe ?: it.lastDestinationProbe,
                 )
             }
@@ -156,42 +162,58 @@ class ModHubController(
         _state.update { it.copy(shizukuDestinationDraft = path) }
     }
 
-    fun applyShizukuDestination(pathOverride: String? = null) {
+    fun setRootDestinationDraft(path: String) {
+        _state.update { it.copy(rootDestinationDraft = path) }
+    }
+
+    fun applyBackendDestination(backend: AccessBackend, pathOverride: String? = null) {
         val installer = packageInstaller ?: return
-        val target = (pathOverride ?: _state.value.shizukuDestinationDraft).trim()
-        runJob("Đang kiểm tra quyền ghi Shizuku tại $target…") {
-            val probe = installer.setShizukuDestination(target, createIfMissing = true)
+        val draft = if (backend == AccessBackend.ROOT) _state.value.rootDestinationDraft else _state.value.shizukuDestinationDraft
+        val target = (pathOverride ?: draft).trim()
+        runJob("Đang xác minh quyền đọc/ghi ${backend.displayName} tại $target…") {
+            val probe = installer.setDestination(backend, target, createIfMissing = true)
             val states = installer.inspectAllBackends()
-            val safSync = installer.canSyncSafToShizuku()
+            val safSyncShizuku = installer.canSyncSafTo(AccessBackend.SHIZUKU)
+            val safSyncRoot = installer.canSyncSafTo(AccessBackend.ROOT)
             _state.update {
                 it.copy(
                     backendStates = states,
-                    safSyncPathForShizuku = safSync,
-                    shizukuDestinationDraft = probe.destinationRelPath,
+                    safSyncPathForShizuku = safSyncShizuku,
+                    safSyncPathForRoot = safSyncRoot,
+                    shizukuDestinationDraft = if (backend == AccessBackend.SHIZUKU) probe.destinationRelPath else it.shizukuDestinationDraft,
+                    rootDestinationDraft = if (backend == AccessBackend.ROOT) probe.destinationRelPath else it.rootDestinationDraft,
                     lastDestinationProbe = probe,
-                    statusMessage = "Đã đổi thư mục đích Shizuku (UID ${probe.executorUid ?: 2000}) sang ${probe.destinationRelPath} (${probe.existingFileCount} tệp hiện có).",
+                    statusMessage = "Đã xác minh và lưu đích ${backend.displayName} (UID ${probe.executorUid ?: "?"}): ${probe.destinationRelPath} (${probe.existingFileCount} tệp hiện có).",
                 )
             }
         }
     }
 
-    fun useSafFolderForShizuku() {
+    fun applyShizukuDestination(pathOverride: String? = null) =
+        applyBackendDestination(AccessBackend.SHIZUKU, pathOverride)
+
+    fun useSafFolderForBackend(backend: AccessBackend) {
         val installer = packageInstaller ?: return
-        runJob("Đang đồng bộ thư mục đích SAF sang Shizuku UID 2000…") {
-            val probe = installer.useSafFolderForShizuku()
+        runJob("Đang đồng bộ thư mục đích SAF sang ${backend.displayName}…") {
+            val probe = installer.useSafFolderForBackend(backend)
             val states = installer.inspectAllBackends()
-            val safSync = installer.canSyncSafToShizuku()
+            val safSyncShizuku = installer.canSyncSafTo(AccessBackend.SHIZUKU)
+            val safSyncRoot = installer.canSyncSafTo(AccessBackend.ROOT)
             _state.update {
                 it.copy(
                     backendStates = states,
-                    safSyncPathForShizuku = safSync,
-                    shizukuDestinationDraft = probe.destinationRelPath,
+                    safSyncPathForShizuku = safSyncShizuku,
+                    safSyncPathForRoot = safSyncRoot,
+                    shizukuDestinationDraft = if (backend == AccessBackend.SHIZUKU) probe.destinationRelPath else it.shizukuDestinationDraft,
+                    rootDestinationDraft = if (backend == AccessBackend.ROOT) probe.destinationRelPath else it.rootDestinationDraft,
                     lastDestinationProbe = probe,
-                    statusMessage = "Shizuku UID ${probe.executorUid ?: 2000} đã dùng chung thư mục SAF: ${probe.destinationRelPath}.",
+                    statusMessage = "${backend.displayName} (UID ${probe.executorUid ?: "?"}) đã dùng chung thư mục SAF: ${probe.destinationRelPath}.",
                 )
             }
         }
     }
+
+    fun useSafFolderForShizuku() = useSafFolderForBackend(AccessBackend.SHIZUKU)
 
     fun probeActiveBackendDestination(customPath: String? = null) {
         val installer = packageInstaller ?: return

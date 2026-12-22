@@ -30,6 +30,12 @@ internal interface InstallerConfigStore {
     var rootDestinationPath: String?
 }
 
+internal enum class SessionAccessMode(val createIfMissing: Boolean, val requireWrite: Boolean) {
+    READ_ONLY(createIfMissing = false, requireWrite = false),
+    READ_WRITE_EXISTING(createIfMissing = false, requireWrite = true),
+    READ_WRITE_CREATE(createIfMissing = true, requireWrite = true),
+}
+
 private class SharedPrefsInstallerConfig(context: Context) : InstallerConfigStore {
     private val prefs = context.applicationContext.getSharedPreferences("lunarmod-unified-installer", Context.MODE_PRIVATE)
 
@@ -59,7 +65,7 @@ private class SharedPrefsInstallerConfig(context: Context) : InstallerConfigStor
             val saved = prefs.getString("shizuku-dest-path", null)
             if (!saved.isNullOrBlank()) return saved
             val legacyId = prefs.getString("shizuku-workspace-id", null) ?: return null
-            return DestinationPolicy.defaultShizukuPath(legacyId)
+            return DestinationPolicy.legacyShizukuPath(legacyId)
         }
         set(value) {
             val editor = prefs.edit()
@@ -72,7 +78,7 @@ private class SharedPrefsInstallerConfig(context: Context) : InstallerConfigStor
             val saved = prefs.getString("root-dest-path", null)
             if (!saved.isNullOrBlank()) return saved
             val legacyId = prefs.getString("root-workspace-id", null) ?: return null
-            return DestinationPolicy.defaultRootPath(legacyId)
+            return DestinationPolicy.legacyRootPath(legacyId)
         }
         set(value) {
             val editor = prefs.edit()
@@ -83,8 +89,9 @@ private class SharedPrefsInstallerConfig(context: Context) : InstallerConfigStor
 
 /**
  * Unified multi-backend package installer for LunarMod.
- * Orchestrates: compatibility check -> validate -> resolve permitted destination -> backup originals ->
- * atomic install -> readback CRC32/SHA-256 verification -> automatic rollback on failure -> post-verified restore.
+ * Orchestrates: pre-transaction access verification -> compatibility check -> validate ->
+ * resolve user-authorized destination -> backup originals -> atomic install ->
+ * readback CRC32/SHA-256 verification -> automatic rollback on failure -> post-verified restore.
  */
 class UnifiedPackageInstaller internal constructor(
     private val installerRoot: File,
@@ -92,31 +99,33 @@ class UnifiedPackageInstaller internal constructor(
     private val config: InstallerConfigStore,
     private val stageVaultPayload: (VaultPackEntry, File) -> List<VerifiedModFile>,
     private val resolveVaultArchive: ((VaultPackEntry) -> File)? = null,
-    private val openSessionFor: suspend (AccessBackend, String?) -> PackageFileSession,
+    private val openSessionFor: suspend (AccessBackend, String?, SessionAccessMode) -> PackageFileSession,
     private val inspectBackendImpl: suspend (AccessBackend) -> BackendStatus,
     private val probeBackendImpl: (suspend (AccessBackend, String?, Boolean) -> DestinationProbeResult)? = null,
     private val persistSafGrant: ((Uri) -> String)? = null,
-    private val safSharedPathProvider: (() -> String?)? = null,
+    private val safLabelProvider: (String) -> String = { it },
+    private val safSharedPathProvider: () -> String? = { null },
 ) {
     private constructor(
         app: Context,
         repository: ModHubRepository,
         prefsConfig: SharedPrefsInstallerConfig,
         shizukuClient: ShizukuPackageClient,
+        destinationManager: AuthorizedDestinationManager,
     ) : this(
         installerRoot = File(app.filesDir, "lunarmod-installer"),
         cacheRoot = File(app.cacheDir, "lunarmod-installer-stage"),
         config = prefsConfig,
         stageVaultPayload = { entry, dest -> repository.stageVaultPayload(entry, dest) },
         resolveVaultArchive = { entry -> repository.vaultArchiveFile(entry) },
-        openSessionFor = { backend, destinationOverride ->
-            openAndroidSession(app, prefsConfig, shizukuClient, backend, destinationOverride)
+        openSessionFor = { backend, destinationOverride, mode ->
+            openAndroidSession(app, destinationManager, shizukuClient, backend, destinationOverride, mode)
         },
         inspectBackendImpl = { backend ->
-            inspectAndroidBackend(app, prefsConfig, shizukuClient, backend)
+            inspectAndroidBackend(app, destinationManager, shizukuClient, backend)
         },
         probeBackendImpl = { backend, customPath, createIfMissing ->
-            probeAndroidDestination(app, prefsConfig, shizukuClient, backend, customPath, createIfMissing)
+            probeAndroidDestination(app, destinationManager, shizukuClient, backend, customPath, createIfMissing)
         },
         persistSafGrant = { tree ->
             SafDestinationValidator.validateAndExtractRootId(tree)
@@ -125,10 +134,15 @@ class UnifiedPackageInstaller internal constructor(
                 it.uri == tree && it.isReadPermission && it.isWritePermission
             }
             if (!granted) {
-                throw AccessBackendException(AccessErrorCategory.PERMISSION, "Thư mục đích SAF cần cả quyền đọc và ghi.")
+                throw AccessBackendException(
+                    AccessErrorCategory.PERMISSION,
+                    "Thư mục đích SAF cần cả quyền đọc và ghi.",
+                    ControlLayer.BACKEND_ACCESS,
+                )
             }
             SafDestinationValidator.readableLabel(tree)
         },
+        safLabelProvider = { uriStr -> SafDestinationValidator.readableLabel(uriStr.toUri()) },
         safSharedPathProvider = {
             prefsConfig.safTreeUri?.let { uriStr ->
                 SafDestinationValidator.toSharedRelativePath(uriStr.toUri())
@@ -141,8 +155,22 @@ class UnifiedPackageInstaller internal constructor(
         repository = repository,
         prefsConfig = SharedPrefsInstallerConfig(context.applicationContext),
         shizukuClient = ShizukuPackageClient(context.applicationContext),
+        destinationManager = AuthorizedDestinationManager(
+            config = SharedPrefsInstallerConfig(context.applicationContext),
+            safLabelProvider = { uriStr -> SafDestinationValidator.readableLabel(uriStr.toUri()) },
+            safSharedPathProvider = {
+                SharedPrefsInstallerConfig(context.applicationContext).safTreeUri?.let { uriStr ->
+                    SafDestinationValidator.toSharedRelativePath(uriStr.toUri())
+                }
+            },
+        ),
     )
 
+    private val destinations = AuthorizedDestinationManager(
+        config = config,
+        safLabelProvider = safLabelProvider,
+        safSharedPathProvider = safSharedPathProvider,
+    )
     private val backupsDir: File get() = File(installerRoot, "backups")
     private val recordsFile: File get() = File(installerRoot, "installed-packs.json")
     private val gson = GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create()
@@ -155,13 +183,17 @@ class UnifiedPackageInstaller internal constructor(
             config.userSelectedBackend = true
         }
 
-    val currentShizukuDestination: String
-        get() = resolveShizukuPath(config)
+    fun authorizedDestination(backend: AccessBackend): AuthorizedDestination? = destinations.resolve(backend)
 
-    fun canSyncSafToShizuku(): String? {
-        val safRel = safSharedPathProvider?.invoke() ?: return null
-        return safRel.takeUnless { it.equals(config.shizukuDestinationPath, ignoreCase = true) }
-    }
+    val currentShizukuDestination: String
+        get() = destinations.resolve(AccessBackend.SHIZUKU)?.displayPath.orEmpty()
+
+    val currentRootDestination: String
+        get() = destinations.resolve(AccessBackend.ROOT)?.displayPath.orEmpty()
+
+    fun canSyncSafTo(backend: AccessBackend): String? = destinations.canSyncSafTo(backend)
+
+    fun canSyncSafToShizuku(): String? = canSyncSafTo(AccessBackend.SHIZUKU)
 
     /**
      * Automatically selects the highest-readiness backend on first launch when the user has not
@@ -197,41 +229,62 @@ class UnifiedPackageInstaller internal constructor(
     ): DestinationProbeResult = withContext(Dispatchers.IO) {
         val prober = probeBackendImpl ?: return@withContext DestinationProbeResult(
             destinationRelPath = customRelativePath.orEmpty(),
+            controlLayer = ControlLayer.INTERNAL_POLICY,
             errorCategory = AccessErrorCategory.IMPLEMENTATION,
             message = "Không hỗ trợ kiểm tra truy cập trực tiếp trong môi trường thử nghiệm này.",
         )
         prober(backend, customRelativePath, createIfMissing)
     }
 
-    suspend fun setShizukuDestination(
+    suspend fun setDestination(
+        backend: AccessBackend,
         rawRelativePath: String,
         createIfMissing: Boolean = true,
     ): DestinationProbeResult = withContext(Dispatchers.IO) {
+        if (backend != AccessBackend.SHIZUKU && backend != AccessBackend.ROOT) {
+            throw AccessBackendException(
+                category = AccessErrorCategory.IMPLEMENTATION,
+                message = "Backend ${backend.displayName} sử dụng thư mục đích cấp qua Android SAF.",
+                controlLayer = ControlLayer.INTERNAL_POLICY,
+            )
+        }
         val normalized = DestinationPolicy.validateRelativeDestination(rawRelativePath)
-        val probe = probeDestination(AccessBackend.SHIZUKU, normalized, createIfMissing)
+        val probe = probeDestination(backend, normalized, createIfMissing)
         if (!probe.reachable || !probe.readable || !probe.writable) {
             val category = probe.errorCategory.takeIf { it != AccessErrorCategory.NONE } ?: AccessErrorCategory.FILESYSTEM
             val layer = probe.controlLayer.takeIf { it != ControlLayer.NONE } ?: category.defaultLayer
             throw AccessBackendException(
                 category = category,
-                message = probe.message.ifBlank { "Không thể ghi vào $normalized qua Shizuku UID 2000." },
+                message = probe.message.ifBlank { "Không thể đọc/ghi tại $normalized qua ${backend.displayName}." },
                 controlLayer = layer,
                 errno = probe.errno,
             )
         }
-        config.shizukuDestinationPath = probe.destinationRelPath
+        destinations.saveDirectDestination(backend, probe.destinationRelPath)
         probe
     }
 
-    suspend fun useSafFolderForShizuku(): DestinationProbeResult {
-        val safRel = safSharedPathProvider?.invoke()
+    suspend fun setShizukuDestination(
+        rawRelativePath: String,
+        createIfMissing: Boolean = true,
+    ): DestinationProbeResult = setDestination(AccessBackend.SHIZUKU, rawRelativePath, createIfMissing)
+
+    suspend fun setRootDestination(
+        rawRelativePath: String,
+        createIfMissing: Boolean = true,
+    ): DestinationProbeResult = setDestination(AccessBackend.ROOT, rawRelativePath, createIfMissing)
+
+    suspend fun useSafFolderForBackend(backend: AccessBackend): DestinationProbeResult {
+        val safRel = safSharedPathProvider()?.takeIf { it.isNotBlank() }
             ?: throw AccessBackendException(
                 category = AccessErrorCategory.POLICY_DENIED,
-                message = "Chưa có thư mục SAF hợp lệ trên bộ nhớ chia sẻ để đồng bộ sang Shizuku.",
+                message = "Chưa có thư mục SAF hợp lệ trên bộ nhớ chia sẻ để đồng bộ sang ${backend.displayName}.",
                 controlLayer = ControlLayer.INTERNAL_POLICY,
             )
-        return setShizukuDestination(safRel, createIfMissing = false)
+        return setDestination(backend, safRel, createIfMissing = false)
     }
+
+    suspend fun useSafFolderForShizuku(): DestinationProbeResult = useSafFolderForBackend(AccessBackend.SHIZUKU)
 
     suspend fun inspectAllBackends(): Map<AccessBackend, BackendStatus> = withContext(Dispatchers.IO) {
         AccessBackend.entries.associateWith { inspectBackendImpl(it) }
@@ -254,7 +307,7 @@ class UnifiedPackageInstaller internal constructor(
             ?: error("Không tìm thấy tệp lưu trữ gốc của gói ${pack.title} để kiểm tra tương thích.")
         val backend = backendOverride ?: config.preferredBackend
         val activeInstalled = readRecords()
-        val session = runCatching { openSessionFor(backend, null) }.getOrNull()
+        val session = runCatching { openSessionFor(backend, null, SessionAccessMode.READ_ONLY) }.getOrNull()
         try {
             PackageCompatibilityChecker.check(
                 archiveFile = archive,
@@ -285,7 +338,15 @@ class UnifiedPackageInstaller internal constructor(
             val txBackupDir = File(backupsDir, txId).apply { mkdirs() }
 
             try {
-                openSessionFor(backend, null).use { session ->
+                onStage(InstallStage.VERIFYING_ACCESS)
+                val authorized = destinations.requireAuthorized(backend)
+                verifyAccessBeforeTransaction(
+                    backend = backend,
+                    scopeKey = authorized.scopeKey,
+                    mode = SessionAccessMode.READ_WRITE_CREATE,
+                )
+
+                openSessionFor(backend, authorized.scopeKey, SessionAccessMode.READ_WRITE_CREATE).use { session ->
                     var compatReport: PackageCompatibilityReport? = null
                     val archive = resolveVaultArchive?.invoke(pack)
                     if (archive != null) {
@@ -432,7 +493,12 @@ class UnifiedPackageInstaller internal constructor(
                 ?: error("Không tìm thấy giao dịch cài đặt $transactionId.")
             val verifyDir = File(cacheRoot, "verify-installed-${UUID.randomUUID()}").apply { mkdirs() }
             try {
-                openSessionFor(record.backend, record.destinationKey).use { session ->
+                verifyAccessBeforeTransaction(
+                    backend = record.backend,
+                    scopeKey = record.destinationKey,
+                    mode = SessionAccessMode.READ_ONLY,
+                )
+                openSessionFor(record.backend, record.destinationKey, SessionAccessMode.READ_ONLY).use { session ->
                     val missing = ArrayList<String>()
                     val mismatched = ArrayList<String>()
                     var verified = 0
@@ -477,8 +543,14 @@ class UnifiedPackageInstaller internal constructor(
             val txBackupDir = File(backupsDir, record.transactionId)
             val verifyDir = File(cacheRoot, "verify-restore-${UUID.randomUUID()}").apply { mkdirs() }
             try {
+                onStage(InstallStage.VERIFYING_ACCESS)
+                verifyAccessBeforeTransaction(
+                    backend = record.backend,
+                    scopeKey = record.destinationKey,
+                    mode = SessionAccessMode.READ_WRITE_EXISTING,
+                )
                 onStage(InstallStage.RESTORING)
-                openSessionFor(record.backend, record.destinationKey).use { session ->
+                openSessionFor(record.backend, record.destinationKey, SessionAccessMode.READ_WRITE_EXISTING).use { session ->
                     var restoredBackups = 0
                     var deletedNew = 0
                     for ((index, item) in record.files.withIndex()) {
@@ -549,6 +621,33 @@ class UnifiedPackageInstaller internal constructor(
         return results
     }
 
+    private suspend fun verifyAccessBeforeTransaction(
+        backend: AccessBackend,
+        scopeKey: String,
+        mode: SessionAccessMode,
+    ) {
+        val prober = probeBackendImpl ?: return
+        val probeTarget = if (scopeKey.startsWith("content://")) {
+            scopeKey
+        } else {
+            destinations.normalizeTransactionDestination(backend, scopeKey)
+        }
+        val probe = prober(backend, probeTarget, mode.createIfMissing)
+        val ok = probe.reachable && probe.readable && (!mode.requireWrite || probe.writable)
+        if (!ok) {
+            val cat = probe.errorCategory.takeIf { it != AccessErrorCategory.NONE } ?: AccessErrorCategory.ACCESS_DENIED
+            val layer = probe.controlLayer.takeIf { it != ControlLayer.NONE } ?: cat.defaultLayer
+            throw AccessBackendException(
+                category = cat,
+                message = probe.message.ifBlank {
+                    "Xác minh quyền truy cập trước giao dịch thất bại tại ${probe.destinationRelPath} (${backend.displayName})."
+                },
+                controlLayer = layer,
+                errno = probe.errno,
+            )
+        }
+    }
+
     private fun rollbackWrittenFiles(
         session: PackageFileSession,
         written: List<InstalledFileRecord>,
@@ -610,7 +709,6 @@ class UnifiedPackageInstaller internal constructor(
 
     companion object {
         private val operationLock = Mutex()
-        private val LEGACY_UUID_REGEX = Regex("^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$")
 
         internal fun checksumFile(file: File): Pair<String, Long> {
             val md = MessageDigest.getInstance("SHA-256")
@@ -628,115 +726,103 @@ class UnifiedPackageInstaller internal constructor(
             return shaHex to crc.value
         }
 
-        private fun resolveShizukuPath(config: InstallerConfigStore): String =
-            config.shizukuDestinationPath ?: DestinationPolicy.defaultShizukuPath(UUID.randomUUID().toString())
-                .also { config.shizukuDestinationPath = it }
-
-        private fun resolveRootPath(config: InstallerConfigStore): String =
-            config.rootDestinationPath ?: DestinationPolicy.defaultRootPath(UUID.randomUUID().toString())
-                .also { config.rootDestinationPath = it }
-
-        private fun normalizeOverrideDestination(backend: AccessBackend, rawOverride: String): String {
-            if ('/' !in rawOverride && LEGACY_UUID_REGEX.matches(rawOverride)) {
-                return if (backend == AccessBackend.ROOT) {
-                    DestinationPolicy.defaultRootPath(rawOverride)
-                } else {
-                    DestinationPolicy.defaultShizukuPath(rawOverride)
-                }
-            }
-            return rawOverride
-        }
-
         private suspend fun openAndroidSession(
             app: Context,
-            config: InstallerConfigStore,
+            destinations: AuthorizedDestinationManager,
             shizukuClient: ShizukuPackageClient,
             backend: AccessBackend,
             destinationOverride: String?,
+            mode: SessionAccessMode,
         ): PackageFileSession = when (backend) {
             AccessBackend.SAF -> {
-                val tree = destinationOverride ?: config.safTreeUri
-                    ?: throw AccessBackendException(
-                        AccessErrorCategory.PERMISSION,
-                        "Chưa chọn thư mục đích SAF. Hãy chạm \"Chọn thư mục đích SAF\" trước khi cài.",
-                    )
+                val tree = destinationOverride ?: destinations.requireAuthorized(AccessBackend.SAF).scopeKey
                 SafPackageFileSession(app, tree, AccessBackend.SAF)
             }
             AccessBackend.SHIZUKU -> {
-                val destPath = destinationOverride?.let { normalizeOverrideDestination(AccessBackend.SHIZUKU, it) }
-                    ?: resolveShizukuPath(config)
-                shizukuClient.openSession(AccessBackend.SHIZUKU, destPath)
+                val destPath = destinationOverride?.let { destinations.normalizeTransactionDestination(AccessBackend.SHIZUKU, it) }
+                    ?: destinations.requireAuthorized(AccessBackend.SHIZUKU).scopeKey
+                shizukuClient.openSession(AccessBackend.SHIZUKU, destPath, mode.createIfMissing, mode.requireWrite)
             }
             AccessBackend.WIRELESS_ADB -> {
-                if (destinationOverride != null) {
-                    if (destinationOverride.startsWith("content://")) {
-                        SafPackageFileSession(app, destinationOverride, AccessBackend.WIRELESS_ADB)
-                    } else {
-                        val destPath = normalizeOverrideDestination(AccessBackend.SHIZUKU, destinationOverride)
-                        shizukuClient.openSession(AccessBackend.SHIZUKU, destPath)
-                    }
+                val resolvedKey = destinationOverride ?: destinations.requireAuthorized(AccessBackend.WIRELESS_ADB).scopeKey
+                if (resolvedKey.startsWith("content://")) {
+                    SafPackageFileSession(app, resolvedKey, AccessBackend.WIRELESS_ADB)
                 } else {
-                    val tree = config.safTreeUri
-                    if (tree != null) {
-                        SafPackageFileSession(app, tree, AccessBackend.WIRELESS_ADB)
-                    } else {
-                        throw AccessBackendException(
-                            AccessErrorCategory.PERMISSION,
-                            "ADB Wi-Fi cần thư mục đích SAF đã cấp quyền (hoặc chuyển sang Shizuku UID 2000). " +
-                                "LunarMod không tích hợp máy khách ADB TLS bỏ qua xác thực chứng chỉ.",
-                        )
-                    }
+                    val destPath = destinations.normalizeTransactionDestination(AccessBackend.SHIZUKU, resolvedKey)
+                    shizukuClient.openSession(AccessBackend.SHIZUKU, destPath, mode.createIfMissing, mode.requireWrite)
                 }
             }
             AccessBackend.ROOT -> {
-                val destPath = destinationOverride?.let { normalizeOverrideDestination(AccessBackend.ROOT, it) }
-                    ?: resolveRootPath(config)
-                shizukuClient.openSession(AccessBackend.ROOT, destPath)
+                val destPath = destinationOverride?.let { destinations.normalizeTransactionDestination(AccessBackend.ROOT, it) }
+                    ?: destinations.requireAuthorized(AccessBackend.ROOT).scopeKey
+                shizukuClient.openSession(AccessBackend.ROOT, destPath, mode.createIfMissing, mode.requireWrite)
             }
         }
 
         private suspend fun probeAndroidDestination(
             app: Context,
-            config: InstallerConfigStore,
+            destinations: AuthorizedDestinationManager,
             shizukuClient: ShizukuPackageClient,
             backend: AccessBackend,
-            customRelativePath: String?,
+            customTarget: String?,
             createIfMissing: Boolean,
         ): DestinationProbeResult = when (backend) {
             AccessBackend.SAF -> {
-                val uriStr = config.safTreeUri
+                val uriStr = customTarget?.takeIf { it.startsWith("content://") }
+                    ?: destinations.resolve(AccessBackend.SAF)?.scopeKey
                     ?: return DestinationProbeResult(
-                        destinationRelPath = customRelativePath.orEmpty(),
+                        destinationRelPath = customTarget.orEmpty(),
+                        controlLayer = ControlLayer.BACKEND_ACCESS,
                         errorCategory = AccessErrorCategory.PERMISSION,
                         message = "Chưa chọn thư mục đích SAF.",
                     )
                 SafDestinationValidator.probeSafDestination(app, uriStr)
             }
             AccessBackend.SHIZUKU -> {
-                val target = customRelativePath?.trim()?.takeIf { it.isNotEmpty() } ?: resolveShizukuPath(config)
-                shizukuClient.probeDestination(AccessBackend.SHIZUKU, target, createIfMissing)
+                val target = customTarget?.trim()?.takeIf { it.isNotEmpty() }
+                    ?: destinations.resolve(AccessBackend.SHIZUKU)?.scopeKey
+                    ?: return DestinationProbeResult(
+                        destinationRelPath = "",
+                        controlLayer = ControlLayer.BACKEND_ACCESS,
+                        errorCategory = AccessErrorCategory.PERMISSION,
+                        message = "Chưa thiết lập thư mục đích được cấp quyền cho Shizuku.",
+                    )
+                val normalized = destinations.normalizeTransactionDestination(AccessBackend.SHIZUKU, target)
+                shizukuClient.probeDestination(AccessBackend.SHIZUKU, normalized, createIfMissing)
             }
             AccessBackend.ROOT -> {
-                val target = customRelativePath?.trim()?.takeIf { it.isNotEmpty() } ?: resolveRootPath(config)
-                shizukuClient.probeDestination(AccessBackend.ROOT, target, createIfMissing)
+                val target = customTarget?.trim()?.takeIf { it.isNotEmpty() }
+                    ?: destinations.resolve(AccessBackend.ROOT)?.scopeKey
+                    ?: return DestinationProbeResult(
+                        destinationRelPath = "",
+                        controlLayer = ControlLayer.BACKEND_ACCESS,
+                        errorCategory = AccessErrorCategory.PERMISSION,
+                        message = "Chưa thiết lập thư mục đích được cấp quyền cho Root.",
+                    )
+                val normalized = destinations.normalizeTransactionDestination(AccessBackend.ROOT, target)
+                shizukuClient.probeDestination(AccessBackend.ROOT, normalized, createIfMissing)
             }
             AccessBackend.WIRELESS_ADB -> {
-                val uriStr = config.safTreeUri
-                if (uriStr != null) {
-                    SafDestinationValidator.probeSafDestination(app, uriStr)
-                } else {
-                    DestinationProbeResult(
-                        destinationRelPath = customRelativePath.orEmpty(),
+                val target = customTarget?.trim()?.takeIf { it.isNotEmpty() }
+                    ?: destinations.resolve(AccessBackend.WIRELESS_ADB)?.scopeKey
+                    ?: return DestinationProbeResult(
+                        destinationRelPath = "",
+                        controlLayer = ControlLayer.BACKEND_ACCESS,
                         errorCategory = AccessErrorCategory.PERMISSION,
-                        message = "ADB Wi-Fi chưa có thư mục đích SAF đã cấp quyền.",
+                        message = "ADB Wi-Fi chưa có thư mục đích được cấp quyền (SAF hoặc Shizuku).",
                     )
+                if (target.startsWith("content://")) {
+                    SafDestinationValidator.probeSafDestination(app, target)
+                } else {
+                    val normalized = destinations.normalizeTransactionDestination(AccessBackend.SHIZUKU, target)
+                    shizukuClient.probeDestination(AccessBackend.SHIZUKU, normalized, createIfMissing)
                 }
             }
         }
 
         private suspend fun inspectAndroidBackend(
             app: Context,
-            config: InstallerConfigStore,
+            destinations: AuthorizedDestinationManager,
             shizukuClient: ShizukuPackageClient,
             backend: AccessBackend,
         ): BackendStatus {
@@ -745,8 +831,8 @@ class UnifiedPackageInstaller internal constructor(
             }.isSuccess
             return when (backend) {
                 AccessBackend.SAF -> {
-                    val uriStr = config.safTreeUri
-                    if (uriStr == null) {
+                    val dest = destinations.resolve(AccessBackend.SAF)
+                    if (dest == null) {
                         BackendStatus(
                             backend = AccessBackend.SAF,
                             readiness = BackendReadiness.NEEDS_SETUP,
@@ -756,7 +842,7 @@ class UnifiedPackageInstaller internal constructor(
                             errorCategory = AccessErrorCategory.PERMISSION,
                         )
                     } else {
-                        val probe = SafDestinationValidator.probeSafDestination(app, uriStr)
+                        val probe = SafDestinationValidator.probeSafDestination(app, dest.scopeKey)
                         if (probe.reachable && probe.readable && probe.writable) {
                             val verHint = probe.detectedResourceVersions.takeIf { it.isNotEmpty() }
                                 ?.joinToString(", ")?.let { " · Resources/$it" }.orEmpty()
@@ -766,6 +852,7 @@ class UnifiedPackageInstaller internal constructor(
                                 summary = "Sẵn sàng · ${probe.destinationRelPath}$verHint",
                                 detail = "Đã lưu quyền đọc/ghi lâu dài qua Android SAF (không cần chọn lại mỗi lần cài).",
                                 destinationLabel = probe.destinationRelPath,
+                                grantSource = dest.grantSource,
                                 controlLayer = ControlLayer.NONE,
                                 errorCategory = AccessErrorCategory.NONE,
                                 probe = probe,
@@ -781,6 +868,7 @@ class UnifiedPackageInstaller internal constructor(
                                 summary = "SAF chưa sẵn sàng (${probe.errorCategory.label})",
                                 detail = probe.message,
                                 destinationLabel = probe.destinationRelPath,
+                                grantSource = dest.grantSource,
                                 controlLayer = probe.controlLayer,
                                 errorCategory = probe.errorCategory,
                                 probe = probe,
@@ -791,43 +879,62 @@ class UnifiedPackageInstaller internal constructor(
 
                 AccessBackend.SHIZUKU -> {
                     val status = shizukuStatus()
-                    val destPath = resolveShizukuPath(config)
+                    val dest = destinations.resolve(AccessBackend.SHIZUKU)
                     when (status) {
                         ShizukuStatus.SHELL -> {
-                            val probe = shizukuClient.probeDestination(AccessBackend.SHIZUKU, destPath, createIfMissing = true)
-                            if (probe.reachable && probe.readable && probe.writable) {
-                                val freeMb = probe.usableSpaceBytes / (1024 * 1024)
-                                val verHint = probe.detectedResourceVersions.takeIf { it.isNotEmpty() }
-                                    ?.joinToString(", ")?.let { " · Resources/$it" }.orEmpty()
+                            if (dest == null) {
                                 BackendStatus(
                                     backend = AccessBackend.SHIZUKU,
-                                    readiness = BackendReadiness.READY,
-                                    summary = "Sẵn sàng · UID 2000 · ${probe.destinationRelPath}$verHint",
-                                    detail = "Phiên UserService UID 2000 đã kiểm chứng đọc/ghi thực tế (${probe.existingFileCount} tệp hiện có · trống $freeMb MiB). Dùng lại phiên liên tục không cần bind lại mỗi lần.",
-                                    destinationLabel = probe.destinationRelPath,
-                                    executorUid = probe.executorUid ?: SHIZUKU_SHELL_UID,
+                                    readiness = BackendReadiness.NEEDS_SETUP,
+                                    summary = "Shizuku UID 2000 sẵn sàng · chưa chọn thư mục đích",
+                                    detail = "Chọn thư mục đích được cấp quyền (nhập đường dẫn hoặc đồng bộ từ SAF) để bắt đầu cài 1 chạm.",
+                                    executorUid = SHIZUKU_SHELL_UID,
                                     shizukuInstalled = shizukuInstalled,
-                                    controlLayer = ControlLayer.NONE,
-                                    errorCategory = AccessErrorCategory.NONE,
-                                    probe = probe,
+                                    controlLayer = ControlLayer.BACKEND_ACCESS,
+                                    errorCategory = AccessErrorCategory.PERMISSION,
                                 )
                             } else {
-                                BackendStatus(
+                                val probe = shizukuClient.probeDestination(
                                     backend = AccessBackend.SHIZUKU,
-                                    readiness = if (probe.errorCategory == AccessErrorCategory.PERMISSION) {
-                                        BackendReadiness.NEEDS_PERMISSION
-                                    } else {
-                                        BackendReadiness.NEEDS_SETUP
-                                    },
-                                    summary = "Shizuku UID 2000 gặp ${probe.errorCategory.label}",
-                                    detail = probe.message,
-                                    destinationLabel = destPath,
-                                    executorUid = probe.executorUid ?: SHIZUKU_SHELL_UID,
-                                    shizukuInstalled = shizukuInstalled,
-                                    controlLayer = probe.controlLayer,
-                                    errorCategory = probe.errorCategory,
-                                    probe = probe,
+                                    destinationRelPath = dest.scopeKey,
+                                    createIfMissing = dest.grantSource == DestinationGrantSource.LEGACY_MIGRATED,
                                 )
+                                if (probe.reachable && probe.readable && probe.writable) {
+                                    val freeMb = probe.usableSpaceBytes / (1024 * 1024)
+                                    val verHint = probe.detectedResourceVersions.takeIf { it.isNotEmpty() }
+                                        ?.joinToString(", ")?.let { " · Resources/$it" }.orEmpty()
+                                    BackendStatus(
+                                        backend = AccessBackend.SHIZUKU,
+                                        readiness = BackendReadiness.READY,
+                                        summary = "Sẵn sàng · UID 2000 · ${probe.destinationRelPath}$verHint",
+                                        detail = "${dest.grantSource.label} · đã xác minh đọc/ghi thực tế (${probe.existingFileCount} tệp hiện có · trống $freeMb MiB).",
+                                        destinationLabel = probe.destinationRelPath,
+                                        grantSource = dest.grantSource,
+                                        executorUid = probe.executorUid ?: SHIZUKU_SHELL_UID,
+                                        shizukuInstalled = shizukuInstalled,
+                                        controlLayer = ControlLayer.NONE,
+                                        errorCategory = AccessErrorCategory.NONE,
+                                        probe = probe,
+                                    )
+                                } else {
+                                    BackendStatus(
+                                        backend = AccessBackend.SHIZUKU,
+                                        readiness = if (probe.errorCategory == AccessErrorCategory.PERMISSION) {
+                                            BackendReadiness.NEEDS_PERMISSION
+                                        } else {
+                                            BackendReadiness.NEEDS_SETUP
+                                        },
+                                        summary = "Shizuku UID 2000 gặp ${probe.errorCategory.label}",
+                                        detail = probe.message,
+                                        destinationLabel = dest.displayPath,
+                                        grantSource = dest.grantSource,
+                                        executorUid = probe.executorUid ?: SHIZUKU_SHELL_UID,
+                                        shizukuInstalled = shizukuInstalled,
+                                        controlLayer = probe.controlLayer,
+                                        errorCategory = probe.errorCategory,
+                                        probe = probe,
+                                    )
+                                }
                             }
                         }
                         ShizukuStatus.NEEDS_PERMISSION -> BackendStatus(
@@ -835,7 +942,8 @@ class UnifiedPackageInstaller internal constructor(
                             readiness = BackendReadiness.NEEDS_PERMISSION,
                             summary = "Chưa cấp quyền Shizuku",
                             detail = "Bấm \"Cấp quyền Shizuku\" để cho phép LunarMod dùng UserService UID 2000.",
-                            destinationLabel = destPath,
+                            destinationLabel = dest?.displayPath,
+                            grantSource = dest?.grantSource,
                             shizukuInstalled = shizukuInstalled,
                             controlLayer = ControlLayer.BACKEND_ACCESS,
                             errorCategory = AccessErrorCategory.PERMISSION,
@@ -845,7 +953,8 @@ class UnifiedPackageInstaller internal constructor(
                             readiness = BackendReadiness.NEEDS_PERMISSION,
                             summary = "Quyền Shizuku đã bị từ chối",
                             detail = "Mở ứng dụng Shizuku → Ứng dụng được cấp phép → bật LunarMod.",
-                            destinationLabel = destPath,
+                            destinationLabel = dest?.displayPath,
+                            grantSource = dest?.grantSource,
                             shizukuInstalled = shizukuInstalled,
                             controlLayer = ControlLayer.BACKEND_ACCESS,
                             errorCategory = AccessErrorCategory.PERMISSION,
@@ -854,8 +963,9 @@ class UnifiedPackageInstaller internal constructor(
                             backend = AccessBackend.SHIZUKU,
                             readiness = BackendReadiness.NEEDS_SETUP,
                             summary = "Shizuku đang chạy Root (UID 0)",
-                            detail = "Hãy chọn phương thức Root nếu thiết bị thử nghiệm được phép chạy UID 0.",
-                            destinationLabel = destPath,
+                            detail = "Chuyển sang phương thức Root để sử dụng dịch vụ UID 0 do người dùng khởi động.",
+                            destinationLabel = dest?.displayPath,
+                            grantSource = dest?.grantSource,
                             executorUid = ROOT_UID,
                             shizukuInstalled = shizukuInstalled,
                             controlLayer = ControlLayer.BACKEND_ACCESS,
@@ -876,7 +986,8 @@ class UnifiedPackageInstaller internal constructor(
                             summary = if (shizukuInstalled) "Shizuku chưa khởi động" else "Chưa cài Shizuku",
                             detail = if (shizukuInstalled) "Mở Shizuku và khởi động bằng Gỡ lỗi không dây (Wireless Debugging)."
                             else "Cài Shizuku rồi khởi động bằng Gỡ lỗi không dây (Android 11+).",
-                            destinationLabel = destPath,
+                            destinationLabel = dest?.displayPath,
+                            grantSource = dest?.grantSource,
                             shizukuInstalled = shizukuInstalled,
                             controlLayer = ControlLayer.BACKEND_ACCESS,
                             errorCategory = AccessErrorCategory.PERMISSION,
@@ -886,13 +997,17 @@ class UnifiedPackageInstaller internal constructor(
 
                 AccessBackend.WIRELESS_ADB -> {
                     val snap = WirelessAdbDiscovery.inspect(app)
-                    val hasSafDest = config.safTreeUri?.let { uriStr ->
-                        val uri = uriStr.toUri()
-                        app.contentResolver.persistedUriPermissions.any {
-                            it.uri == uri && it.isReadPermission && it.isWritePermission
+                    val dest = destinations.resolve(AccessBackend.WIRELESS_ADB)
+                    val hasAuthorizedDest = when (dest?.grantSource) {
+                        DestinationGrantSource.SAF_TREE_URI -> {
+                            val uri = dest.scopeKey.toUri()
+                            app.contentResolver.persistedUriPermissions.any {
+                                it.uri == uri && it.isReadPermission && it.isWritePermission
+                            }
                         }
-                    } == true
-                    val destLabel = config.safTreeUri?.let { SafDestinationValidator.readableLabel(it.toUri()) }
+                        DestinationGrantSource.SHIZUKU_USER_SELECTED -> shizukuStatus() == ShizukuStatus.SHELL
+                        else -> false
+                    }
                     val endpoint = snap.connectEndpoint ?: snap.pairingEndpoint
                     val debugSummary = buildString {
                         append(if (snap.wifiDebuggingEnabled == true) "Gỡ lỗi Wi-Fi: Bật" else if (snap.wifiDebuggingEnabled == false) "Gỡ lỗi Wi-Fi: Tắt" else "Gỡ lỗi Wi-Fi: Không rõ")
@@ -902,24 +1017,25 @@ class UnifiedPackageInstaller internal constructor(
                     val isDebug = BuildConfig.DEBUG
                     val readiness = when {
                         !isDebug -> BackendReadiness.UNAVAILABLE
-                        snap.wifiDebuggingEnabled == true && hasSafDest -> BackendReadiness.READY
+                        snap.wifiDebuggingEnabled == true && hasAuthorizedDest -> BackendReadiness.READY
                         else -> BackendReadiness.NEEDS_SETUP
                     }
                     val detail = when {
                         !isDebug -> "Cầu lệnh ADB trực tiếp chỉ mở trong bản debug (yêu cầu quyền hệ thống DUMP). Hãy dùng Shizuku UID 2000 hoặc SAF."
                         snap.wifiDebuggingEnabled != true ->
-                            "Bật Gỡ lỗi không dây trong Tùy chọn nhà phát triển; hoặc khởi động Shizuku qua Wireless ADB để cài 1 chạm trực tiếp trên máy."
-                        !hasSafDest ->
-                            "Đã phát hiện Gỡ lỗi Wi-Fi${endpoint?.let { " ($it)" } ?: ""}. Chọn thêm thư mục đích SAF để nhận lệnh cài từ ADB, hoặc chuyển sang Shizuku UID 2000."
+                            "Bật Gỡ lỗi không dây trong Tùy chọn nhà phát triển và ghép đôi ADB, hoặc dùng Shizuku UID 2000."
+                        !hasAuthorizedDest ->
+                            "Đã phát hiện Gỡ lỗi Wi-Fi${endpoint?.let { " ($it)" } ?: ""}. Chọn thư mục đích SAF hoặc Shizuku để nhận lệnh cài từ ADB."
                         else ->
-                            "Sẵn sàng nhận lệnh cài/xác minh/khôi phục qua Wireless ADB vào $destLabel. Máy khách ADB TLS nội bộ được tạm hoãn do Shizuku UID 2000 đã đáp ứng truy cập hợp lệ mà không cần TrustManager bỏ qua chứng chỉ."
+                            "Sẵn sàng nhận lệnh cài/xác minh/khôi phục qua Wireless ADB vào ${dest?.displayPath} (${dest?.grantSource?.label})."
                     }
                     BackendStatus(
                         backend = AccessBackend.WIRELESS_ADB,
                         readiness = readiness,
                         summary = debugSummary,
                         detail = detail,
-                        destinationLabel = destLabel,
+                        destinationLabel = dest?.displayPath,
+                        grantSource = dest?.grantSource,
                         discoveredAdbEndpoint = endpoint,
                         controlLayer = if (readiness == BackendReadiness.READY) ControlLayer.NONE else ControlLayer.BACKEND_ACCESS,
                         errorCategory = if (readiness == BackendReadiness.READY) AccessErrorCategory.NONE else AccessErrorCategory.PERMISSION,
@@ -928,45 +1044,68 @@ class UnifiedPackageInstaller internal constructor(
 
                 AccessBackend.ROOT -> {
                     val status = shizukuStatus()
-                    val destPath = config.rootDestinationPath ?: "Download/${ROOT_WORKSPACE_PREFIX}<tự tạo>"
+                    val dest = destinations.resolve(AccessBackend.ROOT)
                     when (status) {
                         ShizukuStatus.ROOT -> {
-                            val resolved = resolveRootPath(config)
-                            val probe = shizukuClient.probeDestination(AccessBackend.ROOT, resolved, createIfMissing = true)
-                            if (probe.reachable && probe.readable && probe.writable) {
-                                BackendStatus(
-                                    backend = AccessBackend.ROOT,
-                                    readiness = BackendReadiness.READY,
-                                    summary = "Sẵn sàng · Dịch vụ Root được cấp quyền (UID 0) · ${probe.destinationRelPath}",
-                                    detail = "Chỉ thao tác trong ${probe.destinationRelPath} theo phạm vi đích người dùng cấp quyền. Không tự chiếm root.",
-                                    destinationLabel = probe.destinationRelPath,
-                                    executorUid = probe.executorUid ?: ROOT_UID,
-                                    shizukuInstalled = shizukuInstalled,
-                                    controlLayer = ControlLayer.NONE,
-                                    errorCategory = AccessErrorCategory.NONE,
-                                    probe = probe,
-                                )
-                            } else {
+                            if (dest == null) {
                                 BackendStatus(
                                     backend = AccessBackend.ROOT,
                                     readiness = BackendReadiness.NEEDS_SETUP,
-                                    summary = "Root UID 0 gặp ${probe.errorCategory.label}",
-                                    detail = probe.message,
-                                    destinationLabel = resolved,
-                                    executorUid = probe.executorUid ?: ROOT_UID,
+                                    summary = "Root UID 0 sẵn sàng · chưa chọn thư mục đích",
+                                    detail = "Chọn thư mục đích được cấp quyền (nhập đường dẫn hoặc đồng bộ từ SAF) để thao tác với UID 0.",
+                                    executorUid = ROOT_UID,
                                     shizukuInstalled = shizukuInstalled,
-                                    controlLayer = probe.controlLayer,
-                                    errorCategory = probe.errorCategory,
-                                    probe = probe,
+                                    controlLayer = ControlLayer.BACKEND_ACCESS,
+                                    errorCategory = AccessErrorCategory.PERMISSION,
                                 )
+                            } else {
+                                val probe = shizukuClient.probeDestination(
+                                    backend = AccessBackend.ROOT,
+                                    destinationRelPath = dest.scopeKey,
+                                    createIfMissing = dest.grantSource == DestinationGrantSource.LEGACY_MIGRATED,
+                                )
+                                if (probe.reachable && probe.readable && probe.writable) {
+                                    BackendStatus(
+                                        backend = AccessBackend.ROOT,
+                                        readiness = BackendReadiness.READY,
+                                        summary = "Sẵn sàng · Root (UID 0) · ${probe.destinationRelPath}",
+                                        detail = "${dest.grantSource.label} · đã xác minh đọc/ghi thực tế với UID 0 (${probe.existingFileCount} tệp hiện có). Không tự nâng quyền.",
+                                        destinationLabel = probe.destinationRelPath,
+                                        grantSource = dest.grantSource,
+                                        executorUid = probe.executorUid ?: ROOT_UID,
+                                        shizukuInstalled = shizukuInstalled,
+                                        controlLayer = ControlLayer.NONE,
+                                        errorCategory = AccessErrorCategory.NONE,
+                                        probe = probe,
+                                    )
+                                } else {
+                                    BackendStatus(
+                                        backend = AccessBackend.ROOT,
+                                        readiness = if (probe.errorCategory == AccessErrorCategory.PERMISSION) {
+                                            BackendReadiness.NEEDS_PERMISSION
+                                        } else {
+                                            BackendReadiness.NEEDS_SETUP
+                                        },
+                                        summary = "Root UID 0 gặp ${probe.errorCategory.label}",
+                                        detail = probe.message,
+                                        destinationLabel = dest.displayPath,
+                                        grantSource = dest.grantSource,
+                                        executorUid = probe.executorUid ?: ROOT_UID,
+                                        shizukuInstalled = shizukuInstalled,
+                                        controlLayer = probe.controlLayer,
+                                        errorCategory = probe.errorCategory,
+                                        probe = probe,
+                                    )
+                                }
                             }
                         }
                         ShizukuStatus.SHELL -> BackendStatus(
                             backend = AccessBackend.ROOT,
                             readiness = BackendReadiness.UNAVAILABLE,
                             summary = "Root chưa sẵn sàng (Shizuku đang chạy UID 2000)",
-                            detail = "Thiết bị này chưa có dịch vụ Shizuku Root (UID 0) do người dùng khởi động. Không tự nâng quyền.",
-                            destinationLabel = destPath,
+                            detail = "Thiết bị chưa có dịch vụ Shizuku Root (UID 0) do người dùng khởi động. Không tự nâng quyền.",
+                            destinationLabel = dest?.displayPath,
+                            grantSource = dest?.grantSource,
                             executorUid = SHIZUKU_SHELL_UID,
                             shizukuInstalled = shizukuInstalled,
                             controlLayer = ControlLayer.BACKEND_ACCESS,
@@ -976,8 +1115,9 @@ class UnifiedPackageInstaller internal constructor(
                             backend = AccessBackend.ROOT,
                             readiness = BackendReadiness.NEEDS_PERMISSION,
                             summary = "Chưa cấp quyền dịch vụ Shizuku",
-                            detail = "Cấp quyền Shizuku (khi đang chạy bằng Root trên thiết bị được phép).",
-                            destinationLabel = destPath,
+                            detail = "Cấp quyền Shizuku (khi đang chạy bằng Root trên thiết bị đã được người dùng root).",
+                            destinationLabel = dest?.displayPath,
+                            grantSource = dest?.grantSource,
                             shizukuInstalled = shizukuInstalled,
                             controlLayer = ControlLayer.BACKEND_ACCESS,
                             errorCategory = AccessErrorCategory.PERMISSION,
@@ -986,8 +1126,9 @@ class UnifiedPackageInstaller internal constructor(
                             backend = AccessBackend.ROOT,
                             readiness = BackendReadiness.UNAVAILABLE,
                             summary = "Root chưa sẵn sàng",
-                            detail = "Chỉ dùng khi người dùng chủ động cấp quyền Root qua Shizuku (UID 0).",
-                            destinationLabel = destPath,
+                            detail = "Chỉ hoạt động trên thiết bị đã được người dùng root từ trước và khởi động Shizuku ở UID 0.",
+                            destinationLabel = dest?.displayPath,
+                            grantSource = dest?.grantSource,
                             shizukuInstalled = shizukuInstalled,
                             controlLayer = ControlLayer.BACKEND_ACCESS,
                             errorCategory = AccessErrorCategory.PERMISSION,

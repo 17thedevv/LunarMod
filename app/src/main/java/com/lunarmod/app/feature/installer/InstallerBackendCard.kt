@@ -68,6 +68,7 @@ internal fun InstallerBackendCard(
     val activeStatus = state.backendStates[state.activeBackend]
     var expanded by rememberSaveable { mutableStateOf(false) }
     var showShizukuDestEditor by rememberSaveable { mutableStateOf(false) }
+    var showRootDestEditor by rememberSaveable { mutableStateOf(false) }
 
     val safFolderPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
         if (uri != null) controller.selectSafInstallerDestination(uri)
@@ -238,6 +239,7 @@ internal fun InstallerBackendCard(
                     }
 
                     AccessBackend.SHIZUKU -> {
+                        val shizukuUidReady = activeStatus?.executorUid == 2000
                         Row(
                             Modifier.horizontalScroll(rememberScrollState()),
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -251,7 +253,7 @@ internal fun InstallerBackendCard(
                                     enabled = !state.busy,
                                     modifier = Modifier.heightIn(min = 44.dp),
                                 ) { Text("Cấp quyền Shizuku") }
-                            } else if (activeStatus?.shizukuInstalled == true && !isReady) {
+                            } else if (activeStatus?.shizukuInstalled == true && !shizukuUidReady) {
                                 Button(
                                     onClick = {
                                         val launch = context.packageManager.getLaunchIntentForPackage("moe.shizuku.privileged.api")
@@ -265,14 +267,14 @@ internal fun InstallerBackendCard(
                                     modifier = Modifier.heightIn(min = 44.dp),
                                 ) { Text("Mở Shizuku") }
                             }
-                            if (isReady && state.safSyncPathForShizuku != null) {
+                            if (shizukuUidReady && state.safSyncPathForShizuku != null) {
                                 FilledTonalButton(
                                     onClick = controller::useSafFolderForShizuku,
                                     enabled = !state.busy,
                                     modifier = Modifier.heightIn(min = 44.dp),
                                 ) { Text("Dùng thư mục SAF") }
                             }
-                            if (isReady) {
+                            if (shizukuUidReady) {
                                 OutlinedButton(
                                     onClick = { controller.probeActiveBackendDestination() },
                                     enabled = !state.busy,
@@ -282,7 +284,7 @@ internal fun InstallerBackendCard(
                                     onClick = { showShizukuDestEditor = !showShizukuDestEditor },
                                     enabled = !state.busy,
                                     modifier = Modifier.heightIn(min = 44.dp),
-                                ) { Text(if (showShizukuDestEditor) "Ẩn đích" else "Đổi thư mục đích") }
+                                ) { Text(if (showShizukuDestEditor) "Ẩn đích" else if (isReady) "Đổi thư mục đích" else "Chọn thư mục đích") }
                             }
                             OutlinedButton(
                                 onClick = { controller.refreshInstallerState() },
@@ -291,7 +293,7 @@ internal fun InstallerBackendCard(
                             ) { Text("Làm mới") }
                         }
 
-                        if (isReady && showShizukuDestEditor) {
+                        if (shizukuUidReady && (showShizukuDestEditor || !isReady)) {
                             OutlinedTextField(
                                 value = state.shizukuDestinationDraft,
                                 onValueChange = controller::setShizukuDestinationDraft,
@@ -305,12 +307,12 @@ internal fun InstallerBackendCard(
                                     onClick = { controller.applyShizukuDestination() },
                                     enabled = !state.busy && state.shizukuDestinationDraft.isNotBlank(),
                                     modifier = Modifier.weight(1f).heightIn(min = 42.dp),
-                                ) { Text("Kiểm tra & Lưu đích") }
+                                ) { Text("Xác minh & Lưu đích") }
                                 OutlinedButton(
                                     onClick = { controller.applyShizukuDestination("LunarMod/Packages") },
                                     enabled = !state.busy,
                                     modifier = Modifier.heightIn(min = 42.dp),
-                                ) { Text("Mặc định") }
+                                ) { Text("Gợi ý") }
                             }
                         }
                     }
@@ -376,7 +378,11 @@ internal fun InstallerBackendCard(
                     }
 
                     AccessBackend.ROOT -> {
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        val rootUidReady = activeStatus?.executorUid == 0
+                        Row(
+                            Modifier.horizontalScroll(rememberScrollState()),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
                             if (activeStatus?.readiness == BackendReadiness.NEEDS_PERMISSION) {
                                 Button(
                                     onClick = {
@@ -384,14 +390,56 @@ internal fun InstallerBackendCard(
                                             .onFailure { controller.showNotice("Không gửi được yêu cầu quyền Shizuku.") }
                                     },
                                     enabled = !state.busy,
-                                    modifier = Modifier.weight(1f).heightIn(min = 44.dp),
+                                    modifier = Modifier.heightIn(min = 44.dp),
                                 ) { Text("Cấp quyền dịch vụ Root") }
+                            }
+                            if (rootUidReady && state.safSyncPathForRoot != null) {
+                                FilledTonalButton(
+                                    onClick = { controller.useSafFolderForBackend(AccessBackend.ROOT) },
+                                    enabled = !state.busy,
+                                    modifier = Modifier.heightIn(min = 44.dp),
+                                ) { Text("Dùng thư mục SAF") }
+                            }
+                            if (rootUidReady) {
+                                OutlinedButton(
+                                    onClick = { controller.probeActiveBackendDestination() },
+                                    enabled = !state.busy,
+                                    modifier = Modifier.heightIn(min = 44.dp),
+                                ) { Text("Kiểm tra truy cập") }
+                                OutlinedButton(
+                                    onClick = { showRootDestEditor = !showRootDestEditor },
+                                    enabled = !state.busy,
+                                    modifier = Modifier.heightIn(min = 44.dp),
+                                ) { Text(if (showRootDestEditor) "Ẩn đích" else if (isReady) "Đổi thư mục đích" else "Chọn thư mục đích") }
                             }
                             OutlinedButton(
                                 onClick = { controller.refreshInstallerState() },
                                 enabled = !state.busy,
                                 modifier = Modifier.heightIn(min = 44.dp),
                             ) { Text("Kiểm tra lại") }
+                        }
+
+                        if (rootUidReady && (showRootDestEditor || !isReady)) {
+                            OutlinedTextField(
+                                value = state.rootDestinationDraft,
+                                onValueChange = controller::setRootDestinationDraft,
+                                label = { Text("Thư mục đích cho Root (VD: LunarMod/Packages)") },
+                                placeholder = { Text("LunarMod/Packages") },
+                                singleLine = true,
+                                modifier = Modifier.fillMaxWidth(),
+                            )
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                Button(
+                                    onClick = { controller.applyBackendDestination(AccessBackend.ROOT) },
+                                    enabled = !state.busy && state.rootDestinationDraft.isNotBlank(),
+                                    modifier = Modifier.weight(1f).heightIn(min = 42.dp),
+                                ) { Text("Xác minh & Lưu đích") }
+                                OutlinedButton(
+                                    onClick = { controller.applyBackendDestination(AccessBackend.ROOT, "LunarMod/Packages") },
+                                    enabled = !state.busy,
+                                    modifier = Modifier.heightIn(min = 42.dp),
+                                ) { Text("Gợi ý") }
+                            }
                         }
                     }
                 }

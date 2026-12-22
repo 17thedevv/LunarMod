@@ -15,13 +15,14 @@
 
 ## Supported Android file access methods and boundaries
 
-- Researching and implementing Android-supported file access backends — including Storage Access Framework (SAF), Shizuku, ADB (USB and Wireless Debugging), and user-authorized Root — is permitted using documented Android APIs, protocols, and user-granted permissions.
+- Researching and implementing Android-supported, user-authorized file access backends — including Storage Access Framework (SAF), Shizuku, ADB (USB and Wireless Debugging with authenticated pairing), and Root on devices already rooted by the user — is permitted using documented Android APIs, protocols, and user-granted permissions.
+- Do not prohibit a documented technology or equate it with vulnerability exploitation merely because it can perform privileged operations; evaluate concrete behavior against user authorization, destination scope, and OS/application boundaries.
 - Separate three control layers cleanly in implementation and diagnostics:
   1. **LunarMod internal policy** (`POLICY_DENIED` / `IMPLEMENTATION`): path syntax, traversal prevention, and scope hygiene. Never misclassify internal policy rejections as OS `SCOPED_STORAGE`.
   2. **Backend access permissions** (`PERMISSION`): whether the selected backend is installed, running, and granted user authorization.
-  3. **OS protection mechanisms** (`ACCESS_DENIED` / `SCOPED_STORAGE` / `SELINUX` / `FILESYSTEM`): actual runtime enforcement by Android. Never conclude `SELINUX` solely from `EACCES`/`EPERM` and Enforcing status; report `ACCESS_DENIED` unless corroborated by concrete audit evidence.
+  3. **OS protection mechanisms** (`ACCESS_DENIED` / `SCOPED_STORAGE` / `SELINUX` / `FILESYSTEM`): actual runtime enforcement by Android. Never conclude `SELINUX` solely from `EACCES`/`EPERM` and Enforcing status; report `ACCESS_DENIED` unless corroborated by concrete audit evidence. When a specific operation is restricted by the OS or target app, report that exact operation and cause rather than declaring the entire backend infeasible.
 - Always enforce path traversal guards, symlink escape checks (`O_NOFOLLOW`, `lstat`, canonical path boundaries), authorized destination scoping, verified backups, and automatic rollback on failure.
-- Never bypass OS access controls or third-party application protection, encryption, or integrity mechanisms, and never acquire root automatically.
+- Never exploit vulnerabilities to escalate privileges, never acquire root automatically, never disable SELinux or interfere with anti-cheat, and never bypass OS access controls or third-party application protection, encryption, or integrity mechanisms.
 
 
 ## Engineering and evidence

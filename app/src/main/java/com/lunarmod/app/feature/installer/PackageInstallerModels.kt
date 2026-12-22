@@ -58,6 +58,7 @@ data class BackendStatus(
     val summary: String,
     val detail: String? = null,
     val destinationLabel: String? = null,
+    val grantSource: DestinationGrantSource? = null,
     val executorUid: Int? = null,
     val discoveredAdbEndpoint: String? = null,
     val shizukuInstalled: Boolean = false,
@@ -68,6 +69,7 @@ data class BackendStatus(
 
 enum class InstallStage(val label: String) {
     IDLE(""),
+    VERIFYING_ACCESS("Đang xác minh quyền truy cập đích…"),
     CHECKING_COMPATIBILITY("Đang kiểm tra tương thích gói…"),
     VALIDATING("Đang xác minh gói (CRC32 / SHA-256)…"),
     BACKING_UP("Đang sao lưu tệp gốc tại đích…"),
@@ -182,7 +184,10 @@ internal class AccessBackendException(
     val controlLayer: ControlLayer = category.defaultLayer,
     val errno: Int? = null,
     cause: Throwable? = null,
-) : IllegalStateException("[${controlLayer.label} · ${category.label}] $message", cause)
+) : IllegalStateException(
+    if (message.startsWith("[${controlLayer.label} · ")) message else "[${controlLayer.label} · ${category.label}] $message",
+    cause,
+)
 
 class PackageIncompatibleException(
     val report: PackageCompatibilityReport,
