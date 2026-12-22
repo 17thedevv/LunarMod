@@ -5,17 +5,21 @@ import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
 import android.provider.Settings
+import android.text.format.Formatter
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -24,6 +28,7 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -62,6 +67,7 @@ internal fun InstallerBackendCard(
     val context = LocalContext.current
     val activeStatus = state.backendStates[state.activeBackend]
     var expanded by rememberSaveable { mutableStateOf(false) }
+    var showShizukuDestEditor by rememberSaveable { mutableStateOf(false) }
 
     val safFolderPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
         if (uri != null) controller.selectSafInstallerDestination(uri)
@@ -134,6 +140,19 @@ internal fun InstallerBackendCard(
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                     )
+                    if (activeStatus != null && activeStatus.errorCategory != AccessErrorCategory.NONE) {
+                        Surface(
+                            color = MaterialTheme.colorScheme.errorContainer,
+                            contentColor = MaterialTheme.colorScheme.onErrorContainer,
+                            shape = RoundedCornerShape(6.dp),
+                        ) {
+                            Text(
+                                activeStatus.errorCategory.label,
+                                Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
+                                style = MaterialTheme.typography.labelSmall,
+                            )
+                        }
+                    }
                 }
                 TextButton(onClick = { expanded = !expanded }) {
                     Text(if (expanded) "Thu gọn" else "Đổi / Cấp quyền")
@@ -182,6 +201,22 @@ internal fun InstallerBackendCard(
                     )
                 }
 
+                activeStatus?.probe?.let { probe ->
+                    if (probe.reachable) {
+                        val freeLabel = if (probe.usableSpaceBytes > 0L) {
+                            " · trống ${Formatter.formatFileSize(context, probe.usableSpaceBytes)}"
+                        } else ""
+                        val verLabel = probe.detectedResourceVersions.takeIf { it.isNotEmpty() }
+                            ?.joinToString(", ")?.let { " · Resources/$it" }.orEmpty()
+                        Text(
+                            "Đích thực tế: ${probe.destinationRelPath}$verLabel$freeLabel",
+                            style = MaterialTheme.typography.labelSmall,
+                            fontFamily = FontFamily.Monospace,
+                            color = MaterialTheme.colorScheme.primary,
+                        )
+                    }
+                }
+
                 when (state.activeBackend) {
                     AccessBackend.SAF -> {
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -192,11 +227,21 @@ internal fun InstallerBackendCard(
                             ) {
                                 Text(if (isReady) "Đổi thư mục đích SAF" else "Chọn thư mục đích SAF")
                             }
+                            if (isReady) {
+                                OutlinedButton(
+                                    onClick = { controller.probeActiveBackendDestination() },
+                                    enabled = !state.busy,
+                                    modifier = Modifier.heightIn(min = 44.dp),
+                                ) { Text("Kiểm tra") }
+                            }
                         }
                     }
 
                     AccessBackend.SHIZUKU -> {
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Row(
+                            Modifier.horizontalScroll(rememberScrollState()),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
                             if (activeStatus?.readiness == BackendReadiness.NEEDS_PERMISSION) {
                                 Button(
                                     onClick = {
@@ -204,7 +249,7 @@ internal fun InstallerBackendCard(
                                             .onFailure { controller.showNotice("Không gửi được yêu cầu quyền Shizuku.") }
                                     },
                                     enabled = !state.busy,
-                                    modifier = Modifier.weight(1f).heightIn(min = 44.dp),
+                                    modifier = Modifier.heightIn(min = 44.dp),
                                 ) { Text("Cấp quyền Shizuku") }
                             } else if (activeStatus?.shizukuInstalled == true && !isReady) {
                                 Button(
@@ -217,18 +262,68 @@ internal fun InstallerBackendCard(
                                         }
                                     },
                                     enabled = !state.busy,
-                                    modifier = Modifier.weight(1f).heightIn(min = 44.dp),
+                                    modifier = Modifier.heightIn(min = 44.dp),
                                 ) { Text("Mở Shizuku") }
+                            }
+                            if (isReady && state.safSyncPathForShizuku != null) {
+                                FilledTonalButton(
+                                    onClick = controller::useSafFolderForShizuku,
+                                    enabled = !state.busy,
+                                    modifier = Modifier.heightIn(min = 44.dp),
+                                ) { Text("Dùng thư mục SAF") }
+                            }
+                            if (isReady) {
+                                OutlinedButton(
+                                    onClick = { controller.probeActiveBackendDestination() },
+                                    enabled = !state.busy,
+                                    modifier = Modifier.heightIn(min = 44.dp),
+                                ) { Text("Kiểm tra truy cập") }
+                                OutlinedButton(
+                                    onClick = { showShizukuDestEditor = !showShizukuDestEditor },
+                                    enabled = !state.busy,
+                                    modifier = Modifier.heightIn(min = 44.dp),
+                                ) { Text(if (showShizukuDestEditor) "Ẩn đích" else "Đổi thư mục đích") }
                             }
                             OutlinedButton(
                                 onClick = { controller.refreshInstallerState() },
                                 enabled = !state.busy,
                                 modifier = Modifier.heightIn(min = 44.dp),
-                            ) { Text("Kiểm tra lại") }
+                            ) { Text("Làm mới") }
+                        }
+
+                        if (isReady && showShizukuDestEditor) {
+                            OutlinedTextField(
+                                value = state.shizukuDestinationDraft,
+                                onValueChange = controller::setShizukuDestinationDraft,
+                                label = { Text("Thư mục đích trong Download/ hoặc Documents/") },
+                                placeholder = { Text("Download/LunarMod-Packages") },
+                                singleLine = true,
+                                modifier = Modifier.fillMaxWidth(),
+                            )
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                Button(
+                                    onClick = { controller.applyShizukuDestination() },
+                                    enabled = !state.busy && state.shizukuDestinationDraft.isNotBlank(),
+                                    modifier = Modifier.weight(1f).heightIn(min = 42.dp),
+                                ) { Text("Kiểm tra & Lưu đích") }
+                                OutlinedButton(
+                                    onClick = { controller.applyShizukuDestination("Download/LunarMod-Packages") },
+                                    enabled = !state.busy,
+                                    modifier = Modifier.heightIn(min = 42.dp),
+                                ) { Text("Mặc định") }
+                            }
                         }
                     }
 
                     AccessBackend.WIRELESS_ADB -> {
+                        val shizukuReady = state.backendStates[AccessBackend.SHIZUKU]?.readiness == BackendReadiness.READY
+                        if (shizukuReady) {
+                            Button(
+                                onClick = { controller.selectAccessBackend(AccessBackend.SHIZUKU) },
+                                enabled = !state.busy,
+                                modifier = Modifier.fillMaxWidth().heightIn(min = 44.dp),
+                            ) { Text("Chuyển sang Shizuku UID 2000 (Sẵn sàng 1 chạm ✓)") }
+                        }
                         val adbCmd = "adb shell am start -W -n com.lunarmod.app/.feature.installer.AdbPackageInstallerActivity --es operation INSTALL"
                         if (BuildConfig.DEBUG) {
                             Text(
@@ -303,6 +398,153 @@ internal fun InstallerBackendCard(
             }
         }
     }
+}
+
+/**
+ * Full pre-install package compatibility & conflict resolution dialog showing all 7 checks
+ * (STRUCTURE, VERSION, MANIFEST, INTEGRITY, DEPENDENCIES, CONFLICTS, RESTORE).
+ */
+@Composable
+internal fun CompatibilityReportDialog(
+    report: PackageCompatibilityReport,
+    packId: String?,
+    busy: Boolean,
+    onDismiss: () -> Unit,
+    onInstall: (packId: String, allowConflictOverwrite: Boolean) -> Unit,
+    onOpenMixTab: () -> Unit,
+) {
+    val context = LocalContext.current
+    val heroes = report.detectedHeroIds.joinToString(", ") { AovHeroDirectory.displayName(it) }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = {
+            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(
+                    "Kiểm tra tương thích gói",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.SemiBold,
+                )
+                Text(
+                    report.packTitle,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+        },
+        text = {
+            Column(
+                Modifier.verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Text(
+                    buildString {
+                        append("Phiên bản gói ${report.detectedVersion}")
+                        report.targetVersion?.let { append(" · Game $it") }
+                        append(" · ${report.entryCount} tệp (${Formatter.formatFileSize(context, report.totalUncompressedBytes)})")
+                        if (heroes.isNotBlank()) append("\nTướng: $heroes")
+                    },
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                if (report.protectedInnerEntryCount > 0) {
+                    Text(
+                        "Lưu ý: ${report.protectedInnerEntryCount} tệp mang tiêu đề 22 4A 67 được giữ nguyên trạng (không giải mã).",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.tertiary,
+                    )
+                }
+
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+
+                report.checks.forEach { item ->
+                    val (badge, bg, fg) = when (item.severity) {
+                        CompatibilitySeverity.OK -> Triple(
+                            "Đạt ✓",
+                            MaterialTheme.colorScheme.primaryContainer,
+                            MaterialTheme.colorScheme.onPrimaryContainer,
+                        )
+                        CompatibilitySeverity.WARNING -> Triple(
+                            "Cảnh báo",
+                            MaterialTheme.colorScheme.secondaryContainer,
+                            MaterialTheme.colorScheme.onSecondaryContainer,
+                        )
+                        CompatibilitySeverity.BLOCKING -> Triple(
+                            "Chặn ✕",
+                            MaterialTheme.colorScheme.errorContainer,
+                            MaterialTheme.colorScheme.onErrorContainer,
+                        )
+                    }
+                    Surface(
+                        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f),
+                        shape = RoundedCornerShape(10.dp),
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Column(Modifier.padding(9.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Row(
+                                Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                Text(
+                                    item.title,
+                                    style = MaterialTheme.typography.labelLarge,
+                                    fontWeight = FontWeight.SemiBold,
+                                    modifier = Modifier.weight(1f),
+                                )
+                                Surface(color = bg, contentColor = fg, shape = RoundedCornerShape(6.dp)) {
+                                    Text(
+                                        badge,
+                                        Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
+                                        style = MaterialTheme.typography.labelSmall,
+                                        fontWeight = FontWeight.SemiBold,
+                                    )
+                                }
+                            }
+                            Text(
+                                item.summary,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurface,
+                            )
+                            item.details.take(4).forEach { line ->
+                                Text(
+                                    "• $line",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            if (packId != null && report.canInstall) {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    if (report.canSuggestMix) {
+                        FilledTonalButton(
+                            onClick = {
+                                onDismiss()
+                                onOpenMixTab()
+                            },
+                            enabled = !busy,
+                            contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+                        ) { Text("Mở Gói Mix") }
+                    }
+                    Button(
+                        onClick = { onInstall(packId, report.requiresConflictConfirmation) },
+                        enabled = !busy,
+                    ) {
+                        Text(if (report.requiresConflictConfirmation) "Cài đè (sao lưu LIFO)" else "Cài đặt ngay")
+                    }
+                }
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) { Text("Đóng") }
+        },
+    )
 }
 
 /**

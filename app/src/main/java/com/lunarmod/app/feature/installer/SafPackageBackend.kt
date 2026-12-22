@@ -10,27 +10,38 @@ import com.lunarmod.app.feature.hub.RAW_BINARY_MIME
 import com.lunarmod.resourcekit.ModPackagePaths
 import com.lunarmod.resourcekit.VerifiedModPayload
 import java.io.File
+import java.io.IOException
 import java.util.Locale
 
 private const val EXTERNAL_STORAGE_PROVIDER = "com.android.externalstorage.documents"
 
 internal object SafDestinationValidator {
     fun validateAndExtractRootId(treeUri: Uri): String {
-        require(
-            treeUri.scheme == "content" &&
-                treeUri.authority == EXTERNAL_STORAGE_PROVIDER &&
-                DocumentsContract.isTreeUri(treeUri),
+        if (treeUri.scheme != "content" ||
+            treeUri.authority != EXTERNAL_STORAGE_PROVIDER ||
+            !DocumentsContract.isTreeUri(treeUri)
         ) {
-            "Chọn thư mục lưu trữ chia sẻ trong trình chọn tệp Android."
+            throw AccessBackendException(
+                AccessErrorCategory.IMPLEMENTATION,
+                "Chọn thư mục lưu trữ chia sẻ trong trình chọn tệp Android.",
+            )
         }
         val id = DocumentsContract.getTreeDocumentId(treeUri)
         val path = id.substringAfter(':', "")
-        require(
-            path.isNotBlank() &&
-                path.split('/').all { it.isNotEmpty() && it != "." && it != ".." && '\\' !in it && '\u0000' !in it } &&
-                !path.substringBefore('/').equals("Android", ignoreCase = true),
+        val segments = path.split('/')
+        if (path.isBlank() ||
+            segments.any { it.isEmpty() || it == "." || it == ".." || '\\' in it || '\u0000' in it }
         ) {
-            "Chọn thư mục con trong Download hoặc Documents (không chọn thư mục Android/)."
+            throw AccessBackendException(
+                AccessErrorCategory.IMPLEMENTATION,
+                "Thư mục SAF không hợp lệ hoặc chứa phân đoạn không an toàn.",
+            )
+        }
+        if (segments.first().equals("Android", ignoreCase = true)) {
+            throw AccessBackendException(
+                AccessErrorCategory.SCOPED_STORAGE,
+                "Android chặn truy cập SAF vào vùng Android/ (Scoped Storage). Hãy chọn thư mục con trong Download hoặc Documents.",
+            )
         }
         return id
     }
@@ -38,6 +49,70 @@ internal object SafDestinationValidator {
     fun readableLabel(treeUri: Uri): String =
         runCatching { DocumentsContract.getTreeDocumentId(treeUri).substringAfter(':', treeUri.toString()) }
             .getOrDefault(treeUri.toString())
+
+    /**
+     * Converts a primary-volume SAF tree URI under `Download/...` or `Documents/...` into a normalized
+     * shared relative path usable by Shizuku UID 2000 so both backends can target the same folder.
+     */
+    fun toSharedRelativePath(treeUri: Uri): String? {
+        val rootId = runCatching { validateAndExtractRootId(treeUri) }.getOrNull() ?: return null
+        if (!rootId.startsWith("primary:", ignoreCase = true)) return null
+        val rel = rootId.substringAfter(':', "")
+        return runCatching { SharedDestinationPolicy.normalizeAndValidate(rel) }.getOrNull()
+    }
+
+    fun probeSafDestination(context: Context, treeUriString: String): DestinationProbeResult {
+        val tree = treeUriString.toUri()
+        val label = readableLabel(tree)
+        val resolver = context.applicationContext.contentResolver
+        val granted = resolver.persistedUriPermissions.any {
+            it.uri == tree && it.isReadPermission && it.isWritePermission
+        }
+        if (!granted) {
+            return DestinationProbeResult(
+                destinationRelPath = label,
+                reachable = false,
+                readable = false,
+                writable = false,
+                errorCategory = AccessErrorCategory.PERMISSION,
+                message = "Quyền đọc/ghi SAF cho $label đã hết hạn hoặc chưa được cấp.",
+            )
+        }
+        return try {
+            SafPackageFileSession(context, treeUriString).use { session ->
+                val versions = session.detectedResourceVersions()
+                DestinationProbeResult(
+                    destinationRelPath = label,
+                    canonicalPath = treeUriString,
+                    reachable = true,
+                    readable = true,
+                    writable = true,
+                    detectedResourceVersions = versions,
+                    errorCategory = AccessErrorCategory.NONE,
+                    message = "Quyền SAF đọc/ghi đang hoạt động tại $label.",
+                )
+            }
+        } catch (e: AccessBackendException) {
+            DestinationProbeResult(
+                destinationRelPath = label,
+                errorCategory = e.category,
+                errno = e.errno,
+                message = e.message.orEmpty(),
+            )
+        } catch (e: SecurityException) {
+            DestinationProbeResult(
+                destinationRelPath = label,
+                errorCategory = AccessErrorCategory.PERMISSION,
+                message = "Android từ chối truy cập SAF vào $label: ${e.message ?: "SecurityException"}.",
+            )
+        } catch (e: Exception) {
+            DestinationProbeResult(
+                destinationRelPath = label,
+                errorCategory = AccessErrorCategory.FILESYSTEM,
+                message = e.message ?: "Không đọc được thư mục SAF $label.",
+            )
+        }
+    }
 }
 
 /**
@@ -61,29 +136,36 @@ internal class SafPackageFileSession(
         val granted = resolver.persistedUriPermissions.any {
             it.uri == tree && it.isReadPermission && it.isWritePermission
         }
-        check(granted) { "Quyền đọc/ghi SAF cho $destinationLabel đã hết hạn. Hãy chọn lại thư mục đích." }
+        if (!granted) {
+            throw AccessBackendException(
+                AccessErrorCategory.PERMISSION,
+                "Quyền đọc/ghi SAF cho $destinationLabel đã hết hạn. Hãy chọn lại thư mục đích.",
+            )
+        }
     }
 
     private data class Child(val id: String, val directory: Boolean)
 
-    override fun exists(relativePath: String): Boolean {
-        val node = findNode(relativePath) ?: return false
-        return !node.directory
+    override fun exists(relativePath: String): Boolean = wrapSafError("Kiểm tra tệp") {
+        val node = findNode(relativePath) ?: return@wrapSafError false
+        !node.directory
     }
 
-    override fun readToFile(relativePath: String, destination: File): Long {
+    override fun readToFile(relativePath: String, destination: File): Long = wrapSafError("Đọc tệp") {
         val node = findNode(relativePath)?.takeUnless { it.directory }
-            ?: error("Không tìm thấy tệp SAF: $relativePath")
+            ?: throw AccessBackendException(AccessErrorCategory.FILESYSTEM, "Không tìm thấy tệp SAF: $relativePath")
         destination.parentFile?.mkdirs()
         val uri = DocumentsContract.buildDocumentUriUsingTree(tree, node.id)
-        return checkNotNull(resolver.openInputStream(uri)) { "Không mở được tệp SAF để đọc: $relativePath" }.use { input ->
+        val input = resolver.openInputStream(uri)
+            ?: throw AccessBackendException(AccessErrorCategory.FILESYSTEM, "Không mở được tệp SAF để đọc: $relativePath")
+        input.use { stream ->
             destination.outputStream().use { out ->
-                VerifiedModPayload.copyBounded(input, out, VerifiedModPayload.MAX_BYTES)
+                VerifiedModPayload.copyBounded(stream, out, VerifiedModPayload.MAX_BYTES)
             }
         }
     }
 
-    override fun writeFromFile(relativePath: String, source: File, expectedBytes: Long) {
+    override fun writeFromFile(relativePath: String, source: File, expectedBytes: Long) = wrapSafError("Ghi tệp") {
         require(ModPackagePaths.isSafeRelativePath(relativePath)) { "Đường dẫn không an toàn: $relativePath" }
         val parts = relativePath.split('/')
         var currentDirId = rootId
@@ -105,31 +187,31 @@ internal class SafPackageFileSession(
             createExactFile(currentDirId, fileName)
         }
         source.inputStream().use { input ->
-            checkNotNull(resolver.openOutputStream(destUri, "wt")) {
-                "Không mở được tệp SAF để ghi: $relativePath"
-            }.use { output ->
+            val out = resolver.openOutputStream(destUri, "wt")
+                ?: throw AccessBackendException(AccessErrorCategory.FILESYSTEM, "Không mở được tệp SAF để ghi: $relativePath")
+            out.use { output ->
                 val copied = VerifiedModPayload.copyBounded(input, output, expectedBytes)
                 check(copied == expectedBytes) { "Dung lượng ghi không khớp cho $relativePath." }
             }
         }
     }
 
-    override fun deleteAndPrune(relativePath: String): Boolean {
+    override fun deleteAndPrune(relativePath: String): Boolean = wrapSafError("Xóa tệp") {
         require(ModPackagePaths.isSafeRelativePath(relativePath)) { "Đường dẫn không an toàn: $relativePath" }
         val parts = relativePath.split('/')
         val parentIds = ArrayList<String>()
         var currentId = rootId
         for (segment in parts.dropLast(1)) {
-            val next = listChildren(currentId)[segment] ?: return false
-            if (!next.directory) return false
+            val next = listChildren(currentId)[segment] ?: return@wrapSafError false
+            if (!next.directory) return@wrapSafError false
             parentIds.add(next.id)
             currentId = next.id
         }
-        val target = listChildren(currentId)[parts.last()] ?: return false
+        val target = listChildren(currentId)[parts.last()] ?: return@wrapSafError false
         check(!target.directory) { "Đích xóa là thư mục: $relativePath" }
         val targetUri = DocumentsContract.buildDocumentUriUsingTree(tree, target.id)
         val deleted = DocumentsContract.deleteDocument(resolver, targetUri)
-        if (!deleted) return false
+        if (!deleted) return@wrapSafError false
         // Prune empty intermediate directories back up to (but never deleting) rootId.
         for (dirId in parentIds.asReversed()) {
             if (listChildren(dirId).isEmpty()) {
@@ -140,10 +222,36 @@ internal class SafPackageFileSession(
                 break
             }
         }
-        return true
+        true
     }
 
+    override fun detectedResourceVersions(): List<String> = runCatching {
+        val resourcesDir = listChildren(rootId)["Resources"]?.takeIf { it.directory } ?: return emptyList()
+        listChildren(resourcesDir.id)
+            .filter { (name, child) -> child.directory && SharedDestinationPolicy.isVersionDirName(name) }
+            .keys
+            .sorted()
+    }.getOrDefault(emptyList())
+
     override fun close() = Unit
+
+    private fun <T> wrapSafError(operation: String, block: () -> T): T = try {
+        block()
+    } catch (e: AccessBackendException) {
+        throw e
+    } catch (e: SecurityException) {
+        throw AccessBackendException(
+            AccessErrorCategory.PERMISSION,
+            "$operation SAF bị từ chối quyền tại $destinationLabel: ${e.message ?: "SecurityException"}",
+            cause = e,
+        )
+    } catch (e: IOException) {
+        throw AccessBackendException(
+            AccessErrorCategory.FILESYSTEM,
+            "$operation SAF gặp lỗi đọc/ghi tại $destinationLabel: ${e.message ?: "IOException"}",
+            cause = e,
+        )
+    }
 
     private fun findNode(relativePath: String): Child? {
         require(ModPackagePaths.isSafeRelativePath(relativePath)) { "Đường dẫn không an toàn: $relativePath" }
@@ -167,11 +275,13 @@ internal class SafPackageFileSession(
             DocumentsContract.Document.COLUMN_MIME_TYPE,
         )
         val query = DocumentsContract.buildChildDocumentsUriUsingTree(tree, parentId)
-        checkNotNull(resolver.query(query, columns, null, null, null)) { "Không liệt kê được thư mục SAF." }.use { cursor ->
-            while (cursor.moveToNext()) {
-                val name = cursor.getString(0)
+        val cursor = resolver.query(query, columns, null, null, null)
+            ?: throw AccessBackendException(AccessErrorCategory.FILESYSTEM, "Không liệt kê được thư mục SAF.")
+        cursor.use {
+            while (it.moveToNext()) {
+                val name = it.getString(0)
                 check(folded.add(name.lowercase(Locale.ROOT))) { "Tên tệp SAF không duy nhất: $name" }
-                found[name] = Child(cursor.getString(1), cursor.getString(2) == DocumentsContract.Document.MIME_TYPE_DIR)
+                found[name] = Child(it.getString(1), it.getString(2) == DocumentsContract.Document.MIME_TYPE_DIR)
             }
         }
         return found
@@ -179,9 +289,8 @@ internal class SafPackageFileSession(
 
     private fun createExactDirectory(parentId: String, name: String): Uri {
         val parentUri = DocumentsContract.buildDocumentUriUsingTree(tree, parentId)
-        val created = checkNotNull(
-            DocumentsContract.createDocument(resolver, parentUri, DocumentsContract.Document.MIME_TYPE_DIR, name),
-        ) { "Không tạo được thư mục SAF: $name" }
+        val created = DocumentsContract.createDocument(resolver, parentUri, DocumentsContract.Document.MIME_TYPE_DIR, name)
+            ?: throw AccessBackendException(AccessErrorCategory.FILESYSTEM, "Không tạo được thư mục SAF: $name")
         return ensureExactName(created, name)
     }
 
@@ -189,9 +298,8 @@ internal class SafPackageFileSession(
         val parentUri = DocumentsContract.buildDocumentUriUsingTree(tree, parentId)
         val created = runCatching {
             DocumentsContract.createDocument(resolver, parentUri, RAW_BINARY_MIME, name)
-        }.getOrNull() ?: checkNotNull(
-            DocumentsContract.createDocument(resolver, parentUri, FALLBACK_BINARY_MIME, name),
-        ) { "Không tạo được tệp SAF: $name" }
+        }.getOrNull() ?: DocumentsContract.createDocument(resolver, parentUri, FALLBACK_BINARY_MIME, name)
+            ?: throw AccessBackendException(AccessErrorCategory.FILESYSTEM, "Không tạo được tệp SAF: $name")
         return ensureExactName(created, name)
     }
 
@@ -201,7 +309,10 @@ internal class SafPackageFileSession(
         val renamed = runCatching { DocumentsContract.renameDocument(resolver, documentUri, expectedName) }.getOrNull()
         if (renamed != null && displayName(renamed) == expectedName) return renamed
         runCatching { DocumentsContract.deleteDocument(resolver, renamed ?: documentUri) }
-        error("Trình cung cấp SAF đổi tên \"$expectedName\" thành \"${actual ?: "không xác định"}\".")
+        throw AccessBackendException(
+            AccessErrorCategory.FILESYSTEM,
+            "Trình cung cấp SAF đổi tên \"$expectedName\" thành \"${actual ?: "không xác định"}\".",
+        )
     }
 
     private fun displayName(documentUri: Uri): String? =

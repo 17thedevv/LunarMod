@@ -1,21 +1,33 @@
 package com.lunarmod.app
 
 import com.lunarmod.app.data.ModHubRepository
+import com.lunarmod.app.data.VaultPackEntry
 import com.lunarmod.app.feature.installer.AccessBackend
+import com.lunarmod.app.feature.installer.AccessBackendException
+import com.lunarmod.app.feature.installer.AccessErrorCategory
 import com.lunarmod.app.feature.installer.BackendReadiness
 import com.lunarmod.app.feature.installer.BackendStatus
+import com.lunarmod.app.feature.installer.CompatibilitySeverity
 import com.lunarmod.app.feature.installer.InstallStage
 import com.lunarmod.app.feature.installer.InstallerConfigStore
+import com.lunarmod.app.feature.installer.PackageCompatibilityChecker
+import com.lunarmod.app.feature.installer.PackageConflictException
 import com.lunarmod.app.feature.installer.PackageFileSession
+import com.lunarmod.app.feature.installer.SharedDestinationPolicy
 import com.lunarmod.app.feature.installer.TransactionState
 import com.lunarmod.app.feature.installer.UnifiedPackageInstaller
+import com.lunarmod.resourcekit.ModPackExportFormat
 import com.lunarmod.resourcekit.ModPackageBuilder
 import com.lunarmod.resourcekit.VersionedSkinMapping
 import java.io.File
+import java.io.FileOutputStream
 import java.io.IOException
+import java.util.zip.ZipEntry
+import java.util.zip.ZipOutputStream
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -27,9 +39,10 @@ class UnifiedPackageInstallerTest {
 
     private class MemoryConfig(
         override var preferredBackend: AccessBackend = AccessBackend.SAF,
+        override var userSelectedBackend: Boolean = false,
         override var safTreeUri: String? = "content://com.android.externalstorage.documents/tree/primary:Download/MockSaf",
-        override var shizukuWorkspaceId: String? = "11111111-1111-4111-8111-111111111111",
-        override var rootWorkspaceId: String? = "22222222-2222-4222-8222-222222222222",
+        override var shizukuDestinationPath: String? = "Download/LunarMod-Shizuku-Test",
+        override var rootDestinationPath: String? = "Download/LunarMod-Root-Test",
     ) : InstallerConfigStore
 
     private class FakePackageFileSession(
@@ -75,19 +88,33 @@ class UnifiedPackageInstallerTest {
             return deleted
         }
 
+        override fun detectedResourceVersions(): List<String> =
+            File(rootDir, "Resources").listFiles()
+                ?.filter { it.isDirectory && SharedDestinationPolicy.isVersionDirName(it.name) }
+                ?.map { it.name }
+                ?.sorted()
+                .orEmpty()
+
         override fun close() = Unit
     }
 
-    private fun buildPack(repo: ModHubRepository, name: String, heroId: Int, payloads: Map<String, String>) = run {
+    private fun buildPack(
+        name: String,
+        heroId: Int,
+        payloads: Map<String, ByteArray>,
+        version: String = "1.64.1",
+        format: ModPackExportFormat = ModPackExportFormat.VERSIONED_WITH_MANIFEST,
+    ): File {
         val zip = temp.newFile("$name-${System.nanoTime()}.zip")
         ModPackageBuilder.buildVersionedPack(
             outputZip = zip.toPath(),
             title = name,
-            resourceVersion = "1.64.1",
-            payloads = payloads.mapValues { it.value.encodeToByteArray() },
+            resourceVersion = version,
+            payloads = payloads,
             skinMappings = listOf(VersionedSkinMapping(heroId, heroId * 100, heroId * 100 + 9)),
+            exportFormat = format,
         )
-        zip
+        return zip
     }
 
     @Test
@@ -109,6 +136,7 @@ class UnifiedPackageInstallerTest {
             cacheRoot = stageRoot,
             config = config,
             stageVaultPayload = { entry, dest -> repo.stageVaultPayload(entry, dest) },
+            resolveVaultArchive = { entry -> repo.vaultArchiveFile(entry) },
             openSessionFor = { backend, _ ->
                 FakePackageFileSession(backend, uids[backend], backendDirs.getValue(backend))
             },
@@ -118,12 +146,18 @@ class UnifiedPackageInstallerTest {
         )
 
         val relExisting = "Resources/1.64.1/Databin/Client/Actor/heroSkin.bytes"
+        val relRef = "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes"
+        val relPrefab = "Resources/1.64.1/Prefab_Characters/Prefab_Hero/Actor_150_Infos.bytes"
         val relNew = "Resources/1.64.1/AssetBundle/150_skin9.assetbundle"
         val zip = buildPack(
-            repo,
             "Nakroth Unified",
             150,
-            mapOf(relExisting to "modded-heroskin", relNew to "modded-bundle"),
+            mapOf(
+                relExisting to "modded-heroskin".encodeToByteArray(),
+                relRef to "modded-ref".encodeToByteArray(),
+                relPrefab to "modded-infos".encodeToByteArray(),
+                relNew to "modded-bundle".encodeToByteArray(),
+            ),
         )
         val vaultPack = repo.importZipToVault(zip.name, { zip.inputStream() })
 
@@ -135,31 +169,33 @@ class UnifiedPackageInstallerTest {
             }
 
             val stages = ArrayList<InstallStage>()
-            val outcome = installer.install(vaultPack, backendOverride = backend) { stages.add(it) }
+            val outcome = installer.install(vaultPack, backendOverride = backend, targetGameVersion = "1.64.1") {
+                stages.add(it)
+            }
             assertEquals(backend, outcome.record.backend)
             assertEquals(uids[backend], outcome.record.executorUid)
             assertEquals(1, outcome.backedUpFileCount)
-            assertEquals(1, outcome.createdFileCount)
+            assertEquals(3, outcome.createdFileCount)
             assertEquals(TransactionState.INSTALLED, outcome.record.state)
+            assertNotNull(outcome.compatibilityReport)
+            assertTrue(outcome.compatibilityReport!!.canInstall)
+            assertTrue(InstallStage.CHECKING_COMPATIBILITY in stages)
             assertTrue(InstallStage.BACKING_UP in stages && InstallStage.VERIFYING in stages)
             assertEquals("modded-heroskin", preExisting.readText())
             assertEquals("modded-bundle", File(destRoot, relNew).readText())
 
-            // Verify checksum passes cleanly
             val verifyOk = installer.verifyInstalled(outcome.record.transactionId)
             assertTrue(verifyOk.passed)
-            assertEquals(2, verifyOk.verifiedCount)
+            assertEquals(4, verifyOk.verifiedCount)
 
-            // Tampering target is caught by verifyInstalled
             File(destRoot, relNew).writeText("corrupted")
             val verifyTampered = installer.verifyInstalled(outcome.record.transactionId)
             assertFalse(verifyTampered.passed)
             assertEquals(listOf(relNew), verifyTampered.mismatchedPaths)
 
-            // Restore returns pre-existing file to exact original bytes and deletes newly created file + empty dirs
             val restore = installer.restoreInstalled(outcome.record.transactionId)
             assertEquals(1, restore.restoredBackupCount)
-            assertEquals(1, restore.deletedNewFileCount)
+            assertEquals(3, restore.deletedNewFileCount)
             assertEquals("original-heroskin-${backend.name}", preExisting.readText())
             assertFalse(File(destRoot, relNew).exists())
             assertFalse(File(destRoot, "Resources/1.64.1/AssetBundle").exists())
@@ -168,7 +204,7 @@ class UnifiedPackageInstallerTest {
     }
 
     @Test
-    fun rollsBackAutomaticallyWhenMidInstallWriteFailsAndUnwindsMultiPackLifo() = runTest {
+    fun rollsBackOnWriteFailureDetectsConflictsAndUnwindsLifo() = runTest {
         val repo = ModHubRepository(temp.newFolder("vault-rb"), temp.newFolder("cache-rb"))
         val destRoot = temp.newFolder("dest-rb")
         val relA = "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes"
@@ -180,18 +216,19 @@ class UnifiedPackageInstallerTest {
             writeText("base-heroskin")
         }
 
-        // 1. Mid-write failure on relB triggers automatic rollback of relA (deleted) and preserves base-heroskin.
+        // 1. Mid-write failure on relB triggers automatic rollback of relA and preserves base-heroskin.
         val failingInstaller = UnifiedPackageInstaller(
             installerRoot = temp.newFolder("inst-fail"),
             cacheRoot = temp.newFolder("stage-fail"),
             config = MemoryConfig(preferredBackend = AccessBackend.SHIZUKU),
             stageVaultPayload = { entry, dest -> repo.stageVaultPayload(entry, dest) },
+            resolveVaultArchive = { entry -> repo.vaultArchiveFile(entry) },
             openSessionFor = { backend, _ ->
                 FakePackageFileSession(backend, 2000, destRoot, failOnWritePath = relB)
             },
             inspectBackendImpl = { b -> BackendStatus(b, BackendReadiness.READY, "Ready", executorUid = 2000) },
         )
-        val zip1 = buildPack(repo, "Fail Pack", 150, mapOf(relA to "new-assetref", relB to "mod-heroskin-1"))
+        val zip1 = buildPack("Fail Pack", 150, mapOf(relA to "new-assetref".encodeToByteArray(), relB to "mod-heroskin-1".encodeToByteArray()))
         val pack1 = repo.importZipToVault(zip1.name, { zip1.inputStream() })
 
         val err = runCatching { failingInstaller.install(pack1) }.exceptionOrNull()
@@ -200,21 +237,32 @@ class UnifiedPackageInstallerTest {
         assertFalse(File(destRoot, relA).exists())
         assertTrue(failingInstaller.loadInstalledPacks().isEmpty())
 
-        // 2. Two overlapping packs installed sequentially unwind cleanly in LIFO order via restoreAll().
+        // 2. Overlapping second pack stops with PackageConflictException (suggesting Mix) unless explicitly confirmed.
         val okInstaller = UnifiedPackageInstaller(
             installerRoot = temp.newFolder("inst-lifo"),
             cacheRoot = temp.newFolder("stage-lifo"),
             config = MemoryConfig(preferredBackend = AccessBackend.SHIZUKU),
             stageVaultPayload = { entry, dest -> repo.stageVaultPayload(entry, dest) },
+            resolveVaultArchive = { entry -> repo.vaultArchiveFile(entry) },
             openSessionFor = { backend, _ -> FakePackageFileSession(backend, 2000, destRoot) },
             inspectBackendImpl = { b -> BackendStatus(b, BackendReadiness.READY, "Ready", executorUid = 2000) },
         )
-        val zip2 = buildPack(repo, "Pack 2", 190, mapOf(relB to "mod-heroskin-2", relC to "bundle-190"))
+        val zip2 = buildPack("Pack 2", 190, mapOf(relB to "mod-heroskin-2".encodeToByteArray(), relC to "bundle-190".encodeToByteArray()))
         val pack2 = repo.importZipToVault(zip2.name, { zip2.inputStream() })
 
         okInstaller.install(pack1)
         assertEquals("mod-heroskin-1", File(destRoot, relB).readText())
-        okInstaller.install(pack2)
+
+        val conflictErr = runCatching { okInstaller.install(pack2, allowConflictOverwrite = false) }.exceptionOrNull()
+        assertTrue(conflictErr is PackageConflictException)
+        val conflictReport = (conflictErr as PackageConflictException).report
+        assertEquals(1, conflictReport.conflictsWithInstalled.size)
+        assertEquals(relB, conflictReport.conflictsWithInstalled.single().relativePath)
+        assertTrue(conflictReport.canSuggestMix)
+        assertEquals("mod-heroskin-1", File(destRoot, relB).readText())
+
+        // Confirmed overwrite backs up pack1's relB and unwinds cleanly in LIFO order.
+        okInstaller.install(pack2, allowConflictOverwrite = true)
         assertEquals("mod-heroskin-2", File(destRoot, relB).readText())
         assertEquals(2, okInstaller.loadInstalledPacks().size)
 
@@ -224,5 +272,167 @@ class UnifiedPackageInstallerTest {
         assertFalse(File(destRoot, relA).exists())
         assertFalse(File(destRoot, relC).exists())
         assertTrue(okInstaller.loadInstalledPacks().isEmpty())
+    }
+
+    @Test
+    fun destinationPolicyClassifiesScopedStorageAndUnsafePaths() {
+        assertEquals("Download/LunarMod-Packs", SharedDestinationPolicy.normalizeAndValidate("download/LunarMod-Packs/"))
+        assertEquals("Documents/AoV/Trial", SharedDestinationPolicy.normalizeAndValidate("Documents\\AoV\\Trial"))
+
+        val scoped = runCatching {
+            SharedDestinationPolicy.normalizeAndValidate("Android/data/com.garena.game.kgvn/files/Resources")
+        }.exceptionOrNull() as? AccessBackendException
+        assertNotNull(scoped)
+        assertEquals(AccessErrorCategory.SCOPED_STORAGE, scoped!!.category)
+
+        val rootOnly = runCatching {
+            SharedDestinationPolicy.normalizeAndValidate("Download")
+        }.exceptionOrNull() as? AccessBackendException
+        assertNotNull(rootOnly)
+        assertEquals(AccessErrorCategory.SCOPED_STORAGE, rootOnly!!.category)
+
+        val traversal = runCatching {
+            SharedDestinationPolicy.normalizeAndValidate("Download/../Android/data")
+        }.exceptionOrNull() as? AccessBackendException
+        assertNotNull(traversal)
+        assertEquals(AccessErrorCategory.IMPLEMENTATION, traversal!!.category)
+    }
+
+    @Test
+    fun autoPreferredBackendChoosesReadyShizukuUntilUserSelectsExplicitly() {
+        val repo = ModHubRepository(temp.newFolder("vault-auto"), temp.newFolder("cache-auto"))
+        val config = MemoryConfig(preferredBackend = AccessBackend.SAF, userSelectedBackend = false)
+        val installer = UnifiedPackageInstaller(
+            installerRoot = temp.newFolder("inst-auto"),
+            cacheRoot = temp.newFolder("stage-auto"),
+            config = config,
+            stageVaultPayload = { entry, dest -> repo.stageVaultPayload(entry, dest) },
+            openSessionFor = { b, _ -> FakePackageFileSession(b, 2000, temp.newFolder()) },
+            inspectBackendImpl = { b -> BackendStatus(b, BackendReadiness.NEEDS_SETUP, "Not ready") },
+        )
+
+        val states = mapOf(
+            AccessBackend.SAF to BackendStatus(AccessBackend.SAF, BackendReadiness.NEEDS_SETUP, "No SAF"),
+            AccessBackend.SHIZUKU to BackendStatus(AccessBackend.SHIZUKU, BackendReadiness.READY, "UID 2000", executorUid = 2000),
+            AccessBackend.WIRELESS_ADB to BackendStatus(AccessBackend.WIRELESS_ADB, BackendReadiness.NEEDS_SETUP, "Off"),
+            AccessBackend.ROOT to BackendStatus(AccessBackend.ROOT, BackendReadiness.UNAVAILABLE, "No root"),
+        )
+        assertEquals(AccessBackend.SHIZUKU, installer.resolveAutoPreferredBackend(states))
+
+        // Explicit user selection is respected even when SAF needs setup.
+        installer.preferredBackend = AccessBackend.SAF
+        assertEquals(AccessBackend.SAF, installer.resolveAutoPreferredBackend(states))
+    }
+
+    @Test
+    fun compatibilityCheckerValidatesRealArtifactsAndBlocksBrokenPackages() = runTest {
+        val backupDir = temp.newFolder("compat-backups")
+
+        // 1. Corrupt / tampered archive fails closed on INTEGRITY.
+        val goodZip = buildPack(
+            "Valid Nakroth",
+            150,
+            mapOf(
+                "Resources/1.64.1/Databin/Client/Actor/heroSkin.bytes" to byteArrayOf(0x22, 0x4A, 0x67, 0x01, 0x04, 0x00, 0x00, 0x00, 0x11, 0x22),
+                "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes" to "ref".encodeToByteArray(),
+            ),
+        )
+        val (sha, _) = UnifiedPackageInstaller.checksumFile(goodZip)
+        val entry = VaultPackEntry(
+            id = "p1",
+            title = "Valid Nakroth",
+            fileName = goodZip.name,
+            sha256 = sha,
+            sizeBytes = goodZip.length(),
+            resourceVersion = "1.64.1",
+            heroIds = listOf(150),
+            skinMappings = emptyList(),
+            entryCount = 3,
+            sourceLabel = "Test",
+            addedAtEpochMs = 1L,
+        )
+        val destDir = temp.newFolder("compat-dest")
+        val session = FakePackageFileSession(AccessBackend.SHIZUKU, 2000, destDir)
+
+        val reportOk = PackageCompatibilityChecker.check(goodZip, entry, "1.64.1", emptyList(), session, backupDir)
+        assertTrue(reportOk.canInstall)
+        assertEquals(1, reportOk.protectedInnerEntryCount)
+        assertTrue(reportOk.missingDependencies.any { it.contains("Actor_150") })
+
+        // Version mismatch surfaces WARNING without falsely crashing.
+        val reportMismatch = PackageCompatibilityChecker.check(goodZip, entry, "1.65.1", emptyList(), session, backupDir)
+        assertTrue(reportMismatch.canInstall)
+        assertEquals(CompatibilitySeverity.WARNING, reportMismatch.checks.first { it.id == "VERSION" }.severity)
+
+        // Tampered Vault SHA-256 fails closed (BLOCKING).
+        val tamperedEntry = entry.copy(sha256 = "0".repeat(64))
+        val reportTampered = PackageCompatibilityChecker.check(goodZip, tamperedEntry, "1.64.1", emptyList(), session, backupDir)
+        assertFalse(reportTampered.canInstall)
+        assertEquals(CompatibilitySeverity.BLOCKING, reportTampered.checks.first { it.id == "INTEGRITY" }.severity)
+
+        // Unsupported OTHER file path fails closed (BLOCKING).
+        val badZip = temp.newFile("bad-other.zip")
+        ZipOutputStream(FileOutputStream(badZip)).use { zos ->
+            zos.putNextEntry(ZipEntry("Resources/1.64.1/Unknown/random.exe"))
+            zos.write("nope".encodeToByteArray())
+            zos.closeEntry()
+        }
+        val (badSha, _) = UnifiedPackageInstaller.checksumFile(badZip)
+        val badEntry = entry.copy(id = "bad", fileName = badZip.name, sha256 = badSha, sizeBytes = badZip.length())
+        val reportBad = PackageCompatibilityChecker.check(badZip, badEntry, "1.64.1", emptyList(), session, backupDir)
+        assertFalse(reportBad.canInstall)
+        assertEquals(CompatibilitySeverity.BLOCKING, reportBad.checks.first { it.id == "STRUCTURE" }.severity)
+
+        // Real-world local artifact check (runs when lab sample is present on developer machine).
+        val realRefZip = File("D:/Games/LunarMod-Lab/artifacts/skin-15009-1.64.1/LunarMod-15009-1.64.1-reference-trial.zip")
+        if (realRefZip.isFile) {
+            val (refSha, _) = UnifiedPackageInstaller.checksumFile(realRefZip)
+            val realEntry = entry.copy(
+                id = "real-15009",
+                title = "Nakroth 15000 -> 15009 Reference",
+                fileName = realRefZip.name,
+                sha256 = refSha,
+                sizeBytes = realRefZip.length(),
+                heroIds = listOf(150),
+            )
+            val realReport = PackageCompatibilityChecker.check(realRefZip, realEntry, "1.64.1", emptyList(), session, backupDir)
+            assertTrue("Expected real Nakroth reference ZIP to pass compatibility", realReport.canInstall)
+            assertEquals("1.64.1", realReport.detectedVersion)
+            assertEquals(2, realReport.entryCount)
+            assertTrue("Real Actor_150_Infos.pkg.bytes and 150_AssetRef.bytes must satisfy hero 150 companions", realReport.missingDependencies.isEmpty())
+        }
+
+        val realSoundZip = File("D:/Games/LunarMod-research-direct-client/experiments/sandbox-target/direct-client/lunarmod-saf-pipeline/sound-sample.zip")
+        if (realSoundZip.isFile) {
+            val (sndSha, _) = UnifiedPackageInstaller.checksumFile(realSoundZip)
+            val sndEntry = entry.copy(
+                id = "real-sound-29",
+                title = "Real 1.64.1 Databin Sample",
+                fileName = realSoundZip.name,
+                sha256 = sndSha,
+                sizeBytes = realSoundZip.length(),
+                heroIds = emptyList(),
+            )
+            val sndReport = PackageCompatibilityChecker.check(realSoundZip, sndEntry, "1.64.1", emptyList(), session, backupDir)
+            assertTrue("Expected real 29-file 1.64.1 Databin ZIP to pass compatibility", sndReport.canInstall)
+            assertEquals("1.64.1", sndReport.detectedVersion)
+            assertEquals(29, sndReport.entryCount)
+        }
+
+        // Real-world encrypted ZIP check (must fail closed without attempting decryption).
+        val realEncryptedZip = File("C:/Users/84387/Downloads/android_edras_van_tam_kiem_full.zip")
+        if (realEncryptedZip.isFile) {
+            val (encSha, _) = UnifiedPackageInstaller.checksumFile(realEncryptedZip)
+            val encEntry = entry.copy(
+                id = "real-enc",
+                title = "Encrypted External ZIP",
+                fileName = realEncryptedZip.name,
+                sha256 = encSha,
+                sizeBytes = realEncryptedZip.length(),
+            )
+            val encReport = PackageCompatibilityChecker.check(realEncryptedZip, encEntry, "1.64.1", emptyList(), session, backupDir)
+            assertFalse("Encrypted external ZIP must be blocked fail-closed", encReport.canInstall)
+            assertEquals(CompatibilitySeverity.BLOCKING, encReport.checks.first { it.id == "STRUCTURE" }.severity)
+        }
     }
 }

@@ -34,11 +34,13 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
 import coil3.request.crossfade
+import androidx.core.net.toUri
 import com.lunarmod.app.R
 import com.lunarmod.app.data.RemoteCatalogPack
 import com.lunarmod.app.data.VaultPackEntry
 import com.lunarmod.app.designsystem.ConfirmAction
 import com.lunarmod.app.feature.installer.BackendReadiness
+import com.lunarmod.app.feature.installer.CompatibilityReportDialog
 import com.lunarmod.app.feature.installer.InstalledPacksManagerCard
 import com.lunarmod.app.feature.installer.InstallerBackendCard
 import com.lunarmod.resourcekit.ModArchiveFormat
@@ -77,6 +79,11 @@ fun HubCatalogTab(
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val state by controller.state.collectAsStateWithLifecycle()
+    val installedGame = remember(context) { detectInstalledAovGame(context) }
+
+    LaunchedEffect(installedGame?.shortVersion) {
+        controller.updateDetectedGameVersion(installedGame?.shortVersion)
+    }
 
     var searchQuery by rememberSaveable { mutableStateOf("") }
     var onlyWithPacks by rememberSaveable { mutableStateOf(false) }
@@ -512,6 +519,11 @@ fun HubCatalogTab(
                                                         enabled = !state.busy,
                                                         modifier = Modifier.weight(1f).heightIn(min = 38.dp),
                                                     ) { Text("Cài đặt") }
+                                                    OutlinedButton(
+                                                        onClick = { controller.checkPackCompatibility(vp.id) },
+                                                        enabled = !state.busy,
+                                                        modifier = Modifier.heightIn(min = 38.dp),
+                                                    ) { Text("Kiểm tra") }
                                                 }
                                             }
                                             OutlinedButton(
@@ -636,6 +648,17 @@ fun HubCatalogTab(
             )
         }
     }
+
+    state.pendingCompatibilityReport?.let { report ->
+        CompatibilityReportDialog(
+            report = report,
+            packId = state.pendingInstallPackId,
+            busy = state.busy,
+            onDismiss = controller::dismissCompatibilityReport,
+            onInstall = { id, allowConflict -> controller.installVaultPack(id, allowConflict) },
+            onOpenMixTab = openMixTab,
+        )
+    }
 }
 
 @Composable
@@ -643,6 +666,11 @@ fun HubMixTab(controller: ModHubController) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val state by controller.state.collectAsStateWithLifecycle()
+    val installedGame = remember(context) { detectInstalledAovGame(context) }
+
+    LaunchedEffect(installedGame?.shortVersion) {
+        controller.updateDetectedGameVersion(installedGame?.shortVersion)
+    }
     val mixablePacks = state.vaultPacks.filter { it.restoreForSha256 == null }
     LaunchedEffect(Unit) {
         controller.syncSafTrialState(context)
@@ -861,6 +889,11 @@ fun HubMixTab(controller: ModHubController) {
                                 enabled = !state.busy,
                                 modifier = Modifier.weight(1f).heightIn(min = 42.dp),
                             ) { Text("Cài đặt") }
+                            OutlinedButton(
+                                onClick = { controller.checkPackCompatibility(pack.id) },
+                                enabled = !state.busy,
+                                modifier = Modifier.heightIn(min = 42.dp),
+                            ) { Text("Kiểm tra") }
                             FilledTonalButton(
                                 onClick = {
                                     scope.launch {
@@ -1019,6 +1052,17 @@ fun HubMixTab(controller: ModHubController) {
             },
         )
     }
+
+    state.pendingCompatibilityReport?.let { report ->
+        CompatibilityReportDialog(
+            report = report,
+            packId = state.pendingInstallPackId,
+            busy = state.busy,
+            onDismiss = controller::dismissCompatibilityReport,
+            onInstall = { id, allowConflict -> controller.installVaultPack(id, allowConflict) },
+            onOpenMixTab = {},
+        )
+    }
 }
 
 @Composable
@@ -1039,6 +1083,9 @@ fun HubFileTab(
     LaunchedEffect(Unit) {
         controller.syncSafTrialState(context)
         controller.refreshInstallerState()
+    }
+    LaunchedEffect(installedGame?.shortVersion) {
+        controller.updateDetectedGameVersion(installedGame?.shortVersion)
     }
     val trialLabel = state.activeSafTrialLabel
     val trialPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { tree ->
@@ -1222,7 +1269,7 @@ fun HubFileTab(
                             if (savedUri != null) {
                                 Button(
                                     onClick = {
-                                        val uri = Uri.parse(savedUri)
+                                        val uri = savedUri.toUri()
                                         controller.importAndInstallZip(
                                             displayName = lastPickedDisplayName ?: report.archiveName,
                                             openStream = {
@@ -1240,7 +1287,7 @@ fun HubFileTab(
                                 if (savedUri != null) {
                                     FilledTonalButton(
                                         onClick = {
-                                            val uri = Uri.parse(savedUri)
+                                            val uri = savedUri.toUri()
                                             controller.importZipToVault(
                                                 displayName = lastPickedDisplayName ?: report.archiveName,
                                                 openStream = {
@@ -1339,6 +1386,17 @@ fun HubFileTab(
             )
         }
     }
+
+    state.pendingCompatibilityReport?.let { report ->
+        CompatibilityReportDialog(
+            report = report,
+            packId = state.pendingInstallPackId,
+            busy = state.busy,
+            onDismiss = controller::dismissCompatibilityReport,
+            onInstall = { id, allowConflict -> controller.installVaultPack(id, allowConflict) },
+            onOpenMixTab = openMixTab,
+        )
+    }
 }
 
 @Composable
@@ -1347,6 +1405,10 @@ fun HubRestoreTab(controller: ModHubController) {
     val scope = rememberCoroutineScope()
     val state by controller.state.collectAsStateWithLifecycle()
     val installedGame = remember(context) { detectInstalledAovGame(context) }
+
+    LaunchedEffect(installedGame?.shortVersion) {
+        controller.updateDetectedGameVersion(installedGame?.shortVersion)
+    }
     LaunchedEffect(Unit) {
         controller.syncSafTrialState(context)
         controller.refreshInstallerState()

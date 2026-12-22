@@ -11,8 +11,9 @@ import kotlinx.coroutines.launch
 
 /**
  * Debug-only Wireless/USB ADB bridge protected by `android.permission.DUMP`.
- * Executes the exact same [UnifiedPackageInstaller] pipeline (import, validate, backup, install,
- * checksum verify, restore, rollback) and persists state into the shared LunarMod UI registry.
+ * Executes the exact same [UnifiedPackageInstaller] pipeline (probe, compatibility check, import,
+ * validate, backup, install, checksum verify, restore, rollback) and persists state into the shared
+ * LunarMod UI registry.
  */
 class AdbPackageInstallerActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -24,6 +25,7 @@ class AdbPackageInstallerActivity : Activity() {
         val backendExtra = intent.getStringExtra("backend")?.uppercase()?.let { name ->
             AccessBackend.entries.firstOrNull { it.name == name }
         }
+        val detectedGameVersion = detectGameVersion()
 
         CoroutineScope(Dispatchers.IO).launch {
             runCatching {
@@ -33,16 +35,47 @@ class AdbPackageInstallerActivity : Activity() {
                         for ((backend, st) in states) {
                             Log.i(
                                 TAG,
-                                "BACKEND=${backend.name} readiness=${st.readiness} uid=${st.executorUid} dest=${st.destinationLabel} adb=${st.discoveredAdbEndpoint} summary=${st.summary}",
+                                "BACKEND=${backend.name} readiness=${st.readiness} errorCategory=${st.errorCategory} uid=${st.executorUid} dest=${st.destinationLabel} adb=${st.discoveredAdbEndpoint} probeReadable=${st.probe?.readable} probeWritable=${st.probe?.writable} versions=${st.probe?.detectedResourceVersions} summary=${st.summary}",
                             )
+                        }
+                    }
+                    "PROBE" -> {
+                        val targetBackend = backendExtra ?: AccessBackend.SHIZUKU
+                        val customDest = intent.getStringExtra("destination")
+                        val createIfMissing = intent.getBooleanExtra("createIfMissing", false)
+                        val probe = installer.probeDestination(targetBackend, customDest, createIfMissing)
+                        Log.i(
+                            TAG,
+                            "PROBE backend=${targetBackend.name} dest=${probe.destinationRelPath} reachable=${probe.reachable} readable=${probe.readable} writable=${probe.writable} uid=${probe.executorUid} files=${probe.existingFileCount} versions=${probe.detectedResourceVersions} freeMiB=${probe.usableSpaceBytes / (1024 * 1024)} errorCategory=${probe.errorCategory} errno=${probe.errno} msg=${probe.message}",
+                        )
+                    }
+                    "SET_DEST" -> {
+                        val customDest = intent.getStringExtra("destination")
+                            ?: error("Thiếu extra --es destination <Download/...>")
+                        val probe = installer.setShizukuDestination(customDest, createIfMissing = true)
+                        Log.i(
+                            TAG,
+                            "SET_DEST_OK dest=${probe.destinationRelPath} canonical=${probe.canonicalPath} uid=${probe.executorUid} versions=${probe.detectedResourceVersions}",
+                        )
+                    }
+                    "CHECK" -> {
+                        val pack = resolvePack(repo)
+                        val targetBackend = backendExtra ?: installer.preferredBackend
+                        val report = installer.checkCompatibility(pack, targetBackend, detectedGameVersion)
+                        Log.i(
+                            TAG,
+                            "CHECK pack=${report.packTitle} version=${report.detectedVersion} targetGame=${report.targetVersion} entries=${report.entryCount} canInstall=${report.canInstall} conflicts=${report.conflictsWithInstalled.size} preExisting=${report.preExistingDestinationFiles.size} missingDeps=${report.missingDependencies.size} protectedInner=${report.protectedInnerEntryCount} canSuggestMix=${report.canSuggestMix}",
+                        )
+                        report.checks.forEach { item ->
+                            Log.i(TAG, "CHECK_ITEM id=${item.id} severity=${item.severity} summary=${item.summary}")
                         }
                     }
                     "LIST" -> {
                         val vault = repo.loadVaultPacks()
                         val installed = installer.loadInstalledPacks()
-                        Log.i(TAG, "VAULT_COUNT=${vault.size} INSTALLED_COUNT=${installed.size}")
+                        Log.i(TAG, "VAULT_COUNT=${vault.size} INSTALLED_COUNT=${installed.size} GAME_VERSION=$detectedGameVersion")
                         vault.forEach { v ->
-                            Log.i(TAG, "VAULT id=${v.id} title=${v.title} sha256=${v.sha256.take(12)} restoreFor=${v.restoreForSha256 != null}")
+                            Log.i(TAG, "VAULT id=${v.id} title=${v.title} ver=${v.resourceVersion} entries=${v.entryCount} sha256=${v.sha256.take(12)} restoreFor=${v.restoreForSha256 != null}")
                         }
                         installed.forEach { rec ->
                             Log.i(
@@ -52,24 +85,18 @@ class AdbPackageInstallerActivity : Activity() {
                         }
                     }
                     "INSTALL" -> {
-                        val zipPath = intent.getStringExtra("zipPath")
-                        val packId = intent.getStringExtra("packId")
-                        val pack = when {
-                            !zipPath.isNullOrBlank() -> {
-                                val file = File(zipPath)
-                                require(file.isFile && file.canRead()) { "Không đọc được ZIP tại $zipPath" }
-                                repo.importZipToVault(file.name, { file.inputStream() }, sourceLabel = "ADB Wi-Fi")
-                            }
-                            !packId.isNullOrBlank() -> repo.loadVaultPacks().firstOrNull { it.id == packId }
-                                ?: error("Không tìm thấy gói packId=$packId trong Kho.")
-                            else -> repo.loadVaultPacks().firstOrNull { it.restoreForSha256 == null }
-                                ?: error("Kho chưa có gói mod nào để cài.")
-                        }
+                        val pack = resolvePack(repo)
                         val targetBackend = backendExtra ?: AccessBackend.WIRELESS_ADB
-                        val outcome = installer.install(pack, backendOverride = targetBackend)
+                        val allowConflict = intent.getBooleanExtra("allowConflict", false)
+                        val outcome = installer.install(
+                            pack = pack,
+                            backendOverride = targetBackend,
+                            targetGameVersion = detectedGameVersion,
+                            allowConflictOverwrite = allowConflict,
+                        )
                         Log.i(
                             TAG,
-                            "INSTALL_OK tx=${outcome.record.transactionId} pack=${outcome.record.packTitle} backend=${outcome.record.backend} uid=${outcome.record.executorUid} files=${outcome.record.files.size} backedUp=${outcome.backedUpFileCount} created=${outcome.createdFileCount} dest=${outcome.record.destinationLabel}",
+                            "INSTALL_OK tx=${outcome.record.transactionId} pack=${outcome.record.packTitle} backend=${outcome.record.backend} uid=${outcome.record.executorUid} files=${outcome.record.files.size} backedUp=${outcome.backedUpFileCount} created=${outcome.createdFileCount} dest=${outcome.record.destinationLabel} compatChecks=${outcome.compatibilityReport?.checks?.size ?: 0}",
                         )
                     }
                     "VERIFY" -> {
@@ -100,13 +127,48 @@ class AdbPackageInstallerActivity : Activity() {
                             )
                         }
                     }
-                    else -> Log.e(TAG, "Unsupported operation=$op. Use STATUS, LIST, INSTALL, VERIFY, or RESTORE.")
+                    else -> Log.e(TAG, "Unsupported operation=$op. Use STATUS, PROBE, SET_DEST, CHECK, LIST, INSTALL, VERIFY, or RESTORE.")
                 }
             }.onFailure { err ->
-                Log.e(TAG, "OPERATION_FAILED op=$op error=${err.message}", err)
+                when (err) {
+                    is PackageConflictException -> Log.w(
+                        TAG,
+                        "CONFLICT_BLOCKED op=$op conflicts=${err.report.conflictsWithInstalled.size} canSuggestMix=${err.report.canSuggestMix} msg=${err.message}",
+                    )
+                    is PackageIncompatibleException -> Log.e(
+                        TAG,
+                        "INCOMPATIBLE op=$op pack=${err.report.packTitle} msg=${err.message}",
+                    )
+                    else -> Log.e(TAG, "OPERATION_FAILED op=$op error=${err.message}", err)
+                }
             }
             runOnUiThread { finish() }
         }
+    }
+
+    private suspend fun resolvePack(repo: com.lunarmod.app.data.ModHubRepository) = when {
+        !intent.getStringExtra("zipPath").isNullOrBlank() -> {
+            val zipPath = intent.getStringExtra("zipPath")!!
+            val file = File(zipPath)
+            require(file.isFile && file.canRead()) { "Không đọc được ZIP tại $zipPath" }
+            repo.importZipToVault(file.name, { file.inputStream() }, sourceLabel = "ADB Wi-Fi")
+        }
+        !intent.getStringExtra("packId").isNullOrBlank() -> {
+            val packId = intent.getStringExtra("packId")!!
+            repo.loadVaultPacks().firstOrNull { it.id == packId }
+                ?: error("Không tìm thấy gói packId=$packId trong Kho.")
+        }
+        else -> repo.loadVaultPacks().firstOrNull { it.restoreForSha256 == null }
+            ?: error("Kho chưa có gói mod nào để cài.")
+    }
+
+    private fun detectGameVersion(): String? {
+        val packages = listOf("com.garena.game.kgvn", "com.garena.game.kgtw", "com.garena.game.kgth", "com.garena.game.kgid", "com.ngame.allstar.eu")
+        for (pkg in packages) {
+            val ver = runCatching { packageManager.getPackageInfo(pkg, 0).versionName }.getOrNull() ?: continue
+            return Regex("""\d+\.\d+\.\d+""").find(ver)?.value ?: ver
+        }
+        return null
     }
 
     private companion object {

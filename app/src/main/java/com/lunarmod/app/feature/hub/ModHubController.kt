@@ -9,8 +9,12 @@ import com.lunarmod.app.data.VaultMixResult
 import com.lunarmod.app.data.VaultPackEntry
 import com.lunarmod.app.feature.installer.AccessBackend
 import com.lunarmod.app.feature.installer.BackendStatus
+import com.lunarmod.app.feature.installer.DestinationProbeResult
 import com.lunarmod.app.feature.installer.InstallStage
 import com.lunarmod.app.feature.installer.InstalledPackRecord
+import com.lunarmod.app.feature.installer.PackageCompatibilityReport
+import com.lunarmod.app.feature.installer.PackageConflictException
+import com.lunarmod.app.feature.installer.PackageIncompatibleException
 import com.lunarmod.app.feature.installer.UnifiedPackageInstaller
 import com.lunarmod.app.feature.installer.VerifyOutcome
 import com.lunarmod.resourcekit.ModPackExportFormat
@@ -52,12 +56,18 @@ data class ModHubUiState(
     val lastRestoreResult: RestorePackResult? = null,
     val resourceVersion: String = "1.64.1",
     val extraDirectory: String = "2019.V2",
+    val detectedGameVersion: String? = null,
     val optionalDictName: String? = null,
     val optionalDictSizeBytes: Int = 0,
     val activeSafTrialLabel: String? = null,
     val activeSafTrialProtectedShas: Set<String> = emptySet(),
     val activeBackend: AccessBackend = AccessBackend.SAF,
     val backendStates: Map<AccessBackend, BackendStatus> = emptyMap(),
+    val safSyncPathForShizuku: String? = null,
+    val shizukuDestinationDraft: String = "",
+    val lastDestinationProbe: DestinationProbeResult? = null,
+    val pendingCompatibilityReport: PackageCompatibilityReport? = null,
+    val pendingInstallPackId: String? = null,
     val installedPacks: List<InstalledPackRecord> = emptyList(),
     val installStage: InstallStage = InstallStage.IDLE,
     val lastVerifyOutcome: VerifyOutcome? = null,
@@ -106,16 +116,30 @@ class ModHubController(
         }
     }
 
+    fun updateDetectedGameVersion(shortVersion: String?) {
+        val clean = shortVersion?.trim()?.takeIf { it.isNotEmpty() } ?: return
+        _state.update { current ->
+            if (current.detectedGameVersion == clean) current
+            else current.copy(detectedGameVersion = clean, resourceVersion = clean)
+        }
+    }
+
     fun refreshInstallerState() {
         val installer = packageInstaller ?: return
         scope.launch {
             val states = runCatching { installer.inspectAllBackends() }.getOrDefault(emptyMap())
+            val resolvedBackend = installer.resolveAutoPreferredBackend(states)
             val installed = runCatching { installer.loadInstalledPacks() }.getOrDefault(_state.value.installedPacks)
+            val safSync = runCatching { installer.canSyncSafToShizuku() }.getOrNull()
+            val shizukuDest = runCatching { installer.currentShizukuDestination }.getOrDefault("")
             _state.update {
                 it.copy(
-                    activeBackend = installer.preferredBackend,
+                    activeBackend = resolvedBackend,
                     backendStates = states,
                     installedPacks = installed,
+                    safSyncPathForShizuku = safSync,
+                    shizukuDestinationDraft = it.shizukuDestinationDraft.ifBlank { shizukuDest },
+                    lastDestinationProbe = states[resolvedBackend]?.probe ?: it.lastDestinationProbe,
                 )
             }
         }
@@ -128,43 +152,164 @@ class ModHubController(
         refreshInstallerState()
     }
 
+    fun setShizukuDestinationDraft(path: String) {
+        _state.update { it.copy(shizukuDestinationDraft = path) }
+    }
+
+    fun applyShizukuDestination(pathOverride: String? = null) {
+        val installer = packageInstaller ?: return
+        val target = (pathOverride ?: _state.value.shizukuDestinationDraft).trim()
+        runJob("Đang kiểm tra quyền ghi Shizuku tại $target…") {
+            val probe = installer.setShizukuDestination(target, createIfMissing = true)
+            val states = installer.inspectAllBackends()
+            val safSync = installer.canSyncSafToShizuku()
+            _state.update {
+                it.copy(
+                    backendStates = states,
+                    safSyncPathForShizuku = safSync,
+                    shizukuDestinationDraft = probe.destinationRelPath,
+                    lastDestinationProbe = probe,
+                    statusMessage = "Đã đổi thư mục đích Shizuku (UID ${probe.executorUid ?: 2000}) sang ${probe.destinationRelPath} (${probe.existingFileCount} tệp hiện có).",
+                )
+            }
+        }
+    }
+
+    fun useSafFolderForShizuku() {
+        val installer = packageInstaller ?: return
+        runJob("Đang đồng bộ thư mục đích SAF sang Shizuku UID 2000…") {
+            val probe = installer.useSafFolderForShizuku()
+            val states = installer.inspectAllBackends()
+            val safSync = installer.canSyncSafToShizuku()
+            _state.update {
+                it.copy(
+                    backendStates = states,
+                    safSyncPathForShizuku = safSync,
+                    shizukuDestinationDraft = probe.destinationRelPath,
+                    lastDestinationProbe = probe,
+                    statusMessage = "Shizuku UID ${probe.executorUid ?: 2000} đã dùng chung thư mục SAF: ${probe.destinationRelPath}.",
+                )
+            }
+        }
+    }
+
+    fun probeActiveBackendDestination(customPath: String? = null) {
+        val installer = packageInstaller ?: return
+        val backend = _state.value.activeBackend
+        runJob("Đang kiểm tra truy cập thực tế (${backend.displayName})…") {
+            val probe = installer.probeDestination(backend, customPath, createIfMissing = false)
+            val states = installer.inspectAllBackends()
+            _state.update {
+                it.copy(
+                    backendStates = states,
+                    lastDestinationProbe = probe,
+                    statusMessage = if (probe.reachable && probe.readable && probe.writable) {
+                        "Truy cập thực tế đạt: ${probe.message}"
+                    } else null,
+                    errorMessage = if (!probe.reachable || !probe.readable || !probe.writable) {
+                        "[${probe.errorCategory.label}] ${probe.message}"
+                    } else null,
+                )
+            }
+        }
+    }
+
     fun selectSafInstallerDestination(tree: Uri) {
         val installer = packageInstaller ?: return
         runJob("Đang lưu thư mục đích SAF…") {
             val label = withContext(Dispatchers.IO) { installer.selectSafDestination(tree) }
             val states = installer.inspectAllBackends()
+            val safSync = installer.canSyncSafToShizuku()
             _state.update {
                 it.copy(
                     backendStates = states,
+                    safSyncPathForShizuku = safSync,
                     statusMessage = "Đã lưu thư mục đích SAF: $label (sẵn sàng cài 1 chạm).",
                 )
             }
         }
     }
 
-    fun installVaultPack(packId: String) {
+    fun checkPackCompatibility(packId: String) {
         val installer = packageInstaller ?: run {
             _state.update { it.copy(errorMessage = "Trình cài đặt gói chưa được khởi tạo.") }
             return
         }
-        runJob("Đang chuẩn bị cài đặt gói…") {
+        runJob("Đang kiểm tra tương thích gói (7 hạng mục)…") {
             val pack = repository.loadVaultPacks().firstOrNull { it.id == packId }
                 ?: error("Không tìm thấy gói này trong Kho.")
-            val outcome = installer.install(pack) { stage ->
-                _state.update { it.copy(installStage = stage, statusMessage = stage.label.ifEmpty { it.statusMessage }) }
-            }
-            val installed = installer.loadInstalledPacks()
-            val states = installer.inspectAllBackends()
-            val uidHint = outcome.record.executorUid?.let { " (UID $it)" }.orEmpty()
+            val report = installer.checkCompatibility(
+                pack = pack,
+                targetGameVersion = _state.value.detectedGameVersion,
+            )
             _state.update {
                 it.copy(
-                    installedPacks = installed,
-                    backendStates = states,
-                    installStage = InstallStage.IDLE,
-                    lastVerifyOutcome = null,
-                    statusMessage = "Đã cài \"${outcome.record.packTitle}\" qua ${outcome.record.backend.displayName}$uidHint: " +
-                        "${outcome.record.files.size} tệp đạt SHA-256 (${outcome.backedUpFileCount} sao lưu gốc, ${outcome.createdFileCount} tệp mới).",
+                    pendingCompatibilityReport = report,
+                    pendingInstallPackId = pack.id,
+                    statusMessage = if (report.canInstall) {
+                        "Kiểm tra tương thích hoàn tất cho \"${report.packTitle}\" (${report.entryCount} tệp)."
+                    } else {
+                        "Gói \"${report.packTitle}\" có lỗi chặn cài đặt."
+                    },
                 )
+            }
+        }
+    }
+
+    fun dismissCompatibilityReport() {
+        _state.update { it.copy(pendingCompatibilityReport = null, pendingInstallPackId = null) }
+    }
+
+    fun installVaultPack(packId: String, allowConflictOverwrite: Boolean = false) {
+        val installer = packageInstaller ?: run {
+            _state.update { it.copy(errorMessage = "Trình cài đặt gói chưa được khởi tạo.") }
+            return
+        }
+        runJob("Đang kiểm tra tương thích và cài đặt gói…") {
+            val pack = repository.loadVaultPacks().firstOrNull { it.id == packId }
+                ?: error("Không tìm thấy gói này trong Kho.")
+            try {
+                val outcome = installer.install(
+                    pack = pack,
+                    targetGameVersion = _state.value.detectedGameVersion,
+                    allowConflictOverwrite = allowConflictOverwrite,
+                ) { stage ->
+                    _state.update { it.copy(installStage = stage, statusMessage = stage.label.ifEmpty { it.statusMessage }) }
+                }
+                val installed = installer.loadInstalledPacks()
+                val states = installer.inspectAllBackends()
+                val uidHint = outcome.record.executorUid?.let { " (UID $it)" }.orEmpty()
+                _state.update {
+                    it.copy(
+                        installedPacks = installed,
+                        backendStates = states,
+                        installStage = InstallStage.IDLE,
+                        pendingCompatibilityReport = null,
+                        pendingInstallPackId = null,
+                        lastVerifyOutcome = null,
+                        statusMessage = "Đã cài \"${outcome.record.packTitle}\" qua ${outcome.record.backend.displayName}$uidHint: " +
+                            "${outcome.record.files.size} tệp đạt SHA-256 (${outcome.backedUpFileCount} sao lưu gốc, ${outcome.createdFileCount} tệp mới).",
+                    )
+                }
+            } catch (conflict: PackageConflictException) {
+                _state.update {
+                    it.copy(
+                        pendingCompatibilityReport = conflict.report,
+                        pendingInstallPackId = pack.id,
+                        installStage = InstallStage.IDLE,
+                        statusMessage = "Phát hiện ${conflict.report.conflictsWithInstalled.size} tệp trùng với gói đang cài — xác nhận cài đè hoặc dùng Gói Mix.",
+                    )
+                }
+            } catch (incompatible: PackageIncompatibleException) {
+                _state.update {
+                    it.copy(
+                        pendingCompatibilityReport = incompatible.report,
+                        pendingInstallPackId = pack.id,
+                        installStage = InstallStage.IDLE,
+                        errorMessage = incompatible.message,
+                        statusMessage = null,
+                    )
+                }
             }
         }
     }
@@ -178,22 +323,52 @@ class ModHubController(
             _state.update { it.copy(errorMessage = "Trình cài đặt gói chưa được khởi tạo.") }
             return
         }
-        runJob("Đang nhập, xác minh và cài đặt $displayName…") {
+        runJob("Đang nhập, kiểm tra tương thích và cài đặt $displayName…") {
             val imported = repository.importZipToVault(displayName, openStream, sourceLabel)
-            val outcome = installer.install(imported) { stage ->
-                _state.update { it.copy(installStage = stage, statusMessage = stage.label.ifEmpty { it.statusMessage }) }
-            }
             val refreshedVault = repository.loadVaultPacks()
-            val installed = installer.loadInstalledPacks()
-            val uidHint = outcome.record.executorUid?.let { " (UID $it)" }.orEmpty()
-            _state.update {
-                it.copy(
-                    vaultPacks = refreshedVault,
-                    installedPacks = installed,
-                    installStage = InstallStage.IDLE,
-                    lastVerifyOutcome = null,
-                    statusMessage = "Đã nhập và cài \"${outcome.record.packTitle}\" qua ${outcome.record.backend.displayName}$uidHint (${outcome.record.files.size} tệp khớp SHA-256).",
-                )
+            try {
+                val outcome = installer.install(
+                    pack = imported,
+                    targetGameVersion = _state.value.detectedGameVersion,
+                ) { stage ->
+                    _state.update { it.copy(installStage = stage, statusMessage = stage.label.ifEmpty { it.statusMessage }) }
+                }
+                val installed = installer.loadInstalledPacks()
+                val states = installer.inspectAllBackends()
+                val uidHint = outcome.record.executorUid?.let { " (UID $it)" }.orEmpty()
+                _state.update {
+                    it.copy(
+                        vaultPacks = refreshedVault,
+                        installedPacks = installed,
+                        backendStates = states,
+                        installStage = InstallStage.IDLE,
+                        pendingCompatibilityReport = null,
+                        pendingInstallPackId = null,
+                        lastVerifyOutcome = null,
+                        statusMessage = "Đã nhập và cài \"${outcome.record.packTitle}\" qua ${outcome.record.backend.displayName}$uidHint (${outcome.record.files.size} tệp khớp SHA-256).",
+                    )
+                }
+            } catch (conflict: PackageConflictException) {
+                _state.update {
+                    it.copy(
+                        vaultPacks = refreshedVault,
+                        pendingCompatibilityReport = conflict.report,
+                        pendingInstallPackId = imported.id,
+                        installStage = InstallStage.IDLE,
+                        statusMessage = "Đã nhập gói vào Kho; phát hiện ${conflict.report.conflictsWithInstalled.size} tệp xung đột cần xác nhận.",
+                    )
+                }
+            } catch (incompatible: PackageIncompatibleException) {
+                _state.update {
+                    it.copy(
+                        vaultPacks = refreshedVault,
+                        pendingCompatibilityReport = incompatible.report,
+                        pendingInstallPackId = imported.id,
+                        installStage = InstallStage.IDLE,
+                        errorMessage = incompatible.message,
+                        statusMessage = null,
+                    )
+                }
             }
         }
     }
@@ -205,20 +380,50 @@ class ModHubController(
         }
         runJob("Đang tải, xác minh SHA-256 và cài đặt \"${pack.title}\"…") {
             val imported = repository.downloadRemotePackToVault(pack)
-            val outcome = installer.install(imported) { stage ->
-                _state.update { it.copy(installStage = stage, statusMessage = stage.label.ifEmpty { it.statusMessage }) }
-            }
             val refreshedVault = repository.loadVaultPacks()
-            val installed = installer.loadInstalledPacks()
-            val uidHint = outcome.record.executorUid?.let { " (UID $it)" }.orEmpty()
-            _state.update {
-                it.copy(
-                    vaultPacks = refreshedVault,
-                    installedPacks = installed,
-                    installStage = InstallStage.IDLE,
-                    lastVerifyOutcome = null,
-                    statusMessage = "Đã tải & cài \"${outcome.record.packTitle}\" qua ${outcome.record.backend.displayName}$uidHint (${outcome.record.files.size} tệp khớp SHA-256).",
-                )
+            try {
+                val outcome = installer.install(
+                    pack = imported,
+                    targetGameVersion = _state.value.detectedGameVersion,
+                ) { stage ->
+                    _state.update { it.copy(installStage = stage, statusMessage = stage.label.ifEmpty { it.statusMessage }) }
+                }
+                val installed = installer.loadInstalledPacks()
+                val states = installer.inspectAllBackends()
+                val uidHint = outcome.record.executorUid?.let { " (UID $it)" }.orEmpty()
+                _state.update {
+                    it.copy(
+                        vaultPacks = refreshedVault,
+                        installedPacks = installed,
+                        backendStates = states,
+                        installStage = InstallStage.IDLE,
+                        pendingCompatibilityReport = null,
+                        pendingInstallPackId = null,
+                        lastVerifyOutcome = null,
+                        statusMessage = "Đã tải & cài \"${outcome.record.packTitle}\" qua ${outcome.record.backend.displayName}$uidHint (${outcome.record.files.size} tệp khớp SHA-256).",
+                    )
+                }
+            } catch (conflict: PackageConflictException) {
+                _state.update {
+                    it.copy(
+                        vaultPacks = refreshedVault,
+                        pendingCompatibilityReport = conflict.report,
+                        pendingInstallPackId = imported.id,
+                        installStage = InstallStage.IDLE,
+                        statusMessage = "Đã tải gói vào Kho; phát hiện ${conflict.report.conflictsWithInstalled.size} tệp xung đột cần xác nhận.",
+                    )
+                }
+            } catch (incompatible: PackageIncompatibleException) {
+                _state.update {
+                    it.copy(
+                        vaultPacks = refreshedVault,
+                        pendingCompatibilityReport = incompatible.report,
+                        pendingInstallPackId = imported.id,
+                        installStage = InstallStage.IDLE,
+                        errorMessage = incompatible.message,
+                        statusMessage = null,
+                    )
+                }
             }
         }
     }
@@ -248,10 +453,12 @@ class ModHubController(
                 _state.update { it.copy(installStage = stage, statusMessage = stage.label.ifEmpty { it.statusMessage }) }
             }
             val installed = installer.loadInstalledPacks()
+            val states = installer.inspectAllBackends()
             val uidHint = outcome.executorUid?.let { " (UID $it)" }.orEmpty()
             _state.update {
                 it.copy(
                     installedPacks = installed,
+                    backendStates = states,
                     installStage = InstallStage.IDLE,
                     lastVerifyOutcome = null,
                     statusMessage = "Đã khôi phục \"${outcome.packTitle}\" qua ${outcome.backend.displayName}$uidHint: " +
@@ -268,9 +475,11 @@ class ModHubController(
                 _state.update { it.copy(installStage = stage, statusMessage = stage.label.ifEmpty { it.statusMessage }) }
             }
             val installed = installer.loadInstalledPacks()
+            val states = installer.inspectAllBackends()
             _state.update {
                 it.copy(
                     installedPacks = installed,
+                    backendStates = states,
                     installStage = InstallStage.IDLE,
                     lastVerifyOutcome = null,
                     statusMessage = "Đã khôi phục sạch toàn bộ ${results.size} gói đã cài về trạng thái gốc.",
@@ -466,7 +675,7 @@ class ModHubController(
             val notice = if (report.encryptedEntryCount > 0) {
                 "Đã kiểm kê ${report.entries.size} tệp (${report.encryptedEntryCount} tệp mã hóa — chỉ xem, chặn nhập vào Kho)."
             } else {
-                "Đã kiểm kê ${report.entries.size} tệp an toàn. Bạn có thể lưu gói này vào Kho hoặc trộn thành Gói Mix."
+                "Đã kiểm kê ${report.entries.size} tệp an toàn. Bạn có thể lưu gói này vào Kho hoặc cài đặt 1 chạm."
             }
             _state.update { it.copy(inspectionReport = report, statusMessage = notice) }
         }

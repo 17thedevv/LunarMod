@@ -163,7 +163,7 @@ object ModPackagePaths {
         return null
     }
 
-    internal fun stripVersionRootPrefix(path: String): String {
+    fun stripVersionRootPrefix(path: String): String {
         if (path.startsWith("Resources/")) {
             val parts = path.split('/', limit = 3)
             if (parts.size == 3) return parts[2]

@@ -281,6 +281,8 @@ class ModHubRepository(
             }
         }
 
+    internal fun vaultArchiveFile(entry: VaultPackEntry): File = File(packsDir, entry.fileName)
+
     internal fun stageVaultPayload(entry: VaultPackEntry, destination: File): List<VerifiedModFile> {
         val archive = File(packsDir, entry.fileName)
         require(archive.isFile && archive.length() == entry.sizeBytes && sha256File(archive) == entry.sha256) {
@@ -564,7 +566,17 @@ class ModHubRepository(
         report.manifest?.skinMappings?.forEach { heroIds.add(it.heroId) }
         fallbackHeroId?.let(heroIds::add)
 
-        val effectiveVersion = report.manifest?.resourceVersion?.takeIf { it.isNotBlank() } ?: fallbackVersion
+        val detectedPathVersion = report.entries
+            .mapNotNull { entry ->
+                if (!entry.archivePath.startsWith("Resources/")) null
+                else entry.archivePath.split('/', limit = 3).getOrNull(1)
+                    ?.takeIf { Regex("""[0-9]+\.[0-9]+\.[0-9]+(?:\.[0-9]+)?""").matches(it) }
+            }
+            .distinct()
+            .singleOrNull()
+        val effectiveVersion = report.manifest?.resourceVersion?.takeIf { it.isNotBlank() }
+            ?: detectedPathVersion
+            ?: fallbackVersion
         val effectiveTitle = customTitle?.trim()?.takeIf { it.isNotEmpty() }
             ?: report.manifest?.title?.takeIf { it.isNotBlank() }
             ?: displayName.removeSuffix(".zip")

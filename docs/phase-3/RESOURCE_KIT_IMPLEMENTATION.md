@@ -17,6 +17,32 @@ Branch: `phase-3/unified-skin-installer`
   - Nút **Cài đặt** một chạm ngay trên thẻ gói ở **Kho Skin**, **Gói Mix** và **Mod từ tệp** (`Tải & Cài`, `Cài đặt ngay`), kèm tiến trình từng bước (`Xác minh → Sao lưu → Cài đặt → Kiểm SHA-256 → Tự động hoàn tác nếu lỗi`).
   - Tab **Xóa mod** hiển thị danh sách **Gói đang cài đặt** kèm backend/UID thực thi, nút **Kiểm SHA-256**, **Khôi phục gốc** từng gói và **Khôi phục tất cả** theo thứ tự LIFO.
 
+### Hoàn thiện trình cài đặt cuối (Priority 1–4 — 22/12/2026)
+
+Nâng cấp trực tiếp trên `UnifiedPackageInstaller` (`phase-3/unified-skin-installer`):
+
+1. **Priority 1 — Hoàn thiện Shizuku & SAF backend (`IPackageTransfer.aidl`, `ShizukuPackageService.kt`, `SafPackageBackend.kt`, `UnifiedPackageInstaller.kt`):**
+   - **Quản lý đích cài đặt linh hoạt (`SharedDestinationPolicy`):** cho phép chọn mọi thư mục con hợp lệ dưới `Download/` hoặc `Documents/`, đồng bộ 1 chạm từ thư mục SAF sang Shizuku (`useSafFolderForShizuku()`), tự chuyển đổi cấu hình workspace UUID cũ sang đường dẫn mới để giữ nguyên bản ghi giao dịch cũ.
+   - **Kiểm tra truy cập thực tế (`probeDestination`):** ghi/đọc lại/xóa tệp kiểm thử nguyên tử với `O_NOFOLLOW`, đọc dung lượng trống qua `Os.statvfs`, quét phiên bản `Resources/<ver>/` và số tệp hiện có tại đích.
+   - **Tái sử dụng phiên UserService:** `ShizukuPackageClient` tái dùng binding sống theo UID (`2000` / `0`), tự vô hiệu hóa và bind lại an toàn khi binder chết.
+   - **Phân loại lỗi tường minh (`AccessErrorCategory`):** tách rạch ròi `PERMISSION`, `SCOPED_STORAGE` (chặn `Android/` ngay trước khi bind), `SELINUX` (`EACCES`/`EPERM` khi `/sys/fs/selinux/enforce == 1`), `FILESYSTEM` (`ENOENT`/`ENOSPC`/`EROFS`/`ELOOP`) và `IMPLEMENTATION`.
+2. **Priority 2 — Kiểm tra tương thích gói thực (`PackageCompatibilityChecker.kt`):**
+   - Tái sử dụng `:core:resource-kit` (`ModPackageInspector`, `ModPackagePaths`, `VerifiedModPayload`, `AovZstdEnvelope`) kiểm tra đủ 7 hạng mục trước khi cài: `STRUCTURE`, `VERSION` (so với phiên bản game trên máy và thư mục đích), `MANIFEST` (đối khớp 1-1 với ZIP), `INTEGRITY` (SHA-256 Kho + CRC32 từng tệp + nhận diện chỉ đọc tiêu đề bảo vệ `22 4A 67`), `DEPENDENCIES` (tệp phụ thuộc theo tướng `heroSkin.bytes`, `AssetRef`, `Prefab_Characters/Actor_<id>_Infos.pkg.bytes`), `CONFLICTS` (trùng đường dẫn với gói đang cài + gợi ý Gói Mix), và `RESTORE` (dung lượng trống sao lưu + sẵn sàng đích).
+   - Fail-closed khi gặp gói mã hóa, manifest sai, đường dẫn `OTHER`/ngoài `Resources/<ver>/`, lệch SHA-256/CRC32 hoặc thiếu dung lượng sao lưu. Khi phát hiện xung đột không chặn với gói đang cài, tạm dừng bằng `PackageConflictException` để người dùng chọn **Cài đè (sao lưu LIFO)** hoặc **Mở Gói Mix**.
+3. **Priority 3 — Wireless ADB:** tạm hoãn máy khách ADB TLS+SPAKE2 ghép đôi độc lập trong app vì Shizuku UID `2000` đã đáp ứng truy cập hợp lệ trên máy mà không cần dùng TrustManager chấp nhận mọi chứng chỉ; giữ nguyên `WirelessAdbDiscovery`, `AdbPackageInstallerActivity` (bổ sung `PROBE`, `SET_DEST`, `CHECK`) và nút chuyển 1 chạm sang Shizuku khi khả dụng.
+4. **Priority 4 — Tích hợp luồng 1 chạm (`ModHubController.kt`, `InstallerBackendCard.kt`, `ModHubScreens.kt`):**
+   - Tự phát hiện phiên bản game cài trên máy, tự chọn backend sẵn sàng tốt nhất (ưu tiên Shizuku UID 2000 → SAF → Root) nếu người dùng chưa ghim thủ công.
+   - Hiển thị nhãn `AccessErrorCategory`, kết quả live probe, nút **Dùng thư mục SAF**, đổi/kiểm tra đích Shizuku và hộp thoại `CompatibilityReportDialog` trên cả 3 tab **Kho Skin**, **Gói Mix**, **Mod từ tệp**.
+
+#### Bằng chứng kiểm chứng đợt hoàn thiện mới (22/12/2026)
+
+| Hạng mục | Trạng thái | Chi tiết & lệnh tái lập |
+| --- | --- | --- |
+| Unit test JVM (`:core:resource-kit:test :app:testDebugUnitTest`) | **VERIFIED** | 31/31 test `:app` PASS (gồm 5 test `UnifiedPackageInstallerTest`: 4 backend, rollback + xung đột + LIFO, phân loại `SCOPED_STORAGE`/`IMPLEMENTATION`, auto-backend, kiểm tra gói thực `LunarMod-15009-1.64.1-reference-trial.zip` 2 tệp đạt 0 thiếu phụ thuộc, `sound-sample.zip` 29 tệp đạt 100% CRC32, và chặn fail-closed gói mã hóa `android_edras_van_tam_kiem_full.zip`). |
+| Lint & APK debug mới (`:app:lintDebug :app:assembleDebug`) | **VERIFIED** | 0 lỗi lint; `apksigner verify` PASS.<br>• `app/build/outputs/apk/debug/app-debug.apk`: **29.091.408 byte**, SHA-256 `040B6AB32BDC995F0E54789E67899A96035819E3C78DDEA0062C6C5072BE6CCD` |
+| Thực thi ART trên `emulator-5554` (Android 14 / API 34) | **VERIFIED** | Cài APK mới, mở `MainActivity` (0 lỗi `AndroidRuntime:E`); `AdbPackageInstallerActivity` xác minh:<br>• `PROBE SHIZUKU Android/data/com.garena.game.kgvn` → `errorCategory=SCOPED_STORAGE` (fail-closed trước khi bind).<br>• `PROBE SHIZUKU Download/LunarMod-ProbeTest` → `errorCategory=PERMISSION` (`OFFLINE`).<br>• `CHECK real-15009.zip` → `canInstall=true`, 2/2 tệp đạt CRC32, 0 thiếu phụ thuộc.<br>• `CHECK real-sound-29.zip` → `canInstall=true`, 29/29 tệp đạt CRC32, nhận diện `protectedInner=5` tệp `22 4A 67` (chỉ đọc, không giải mã). |
+| Kiểm thử lại bản APK mới trên **Redmi K50 Ultra** (Android 15) | **BLOCKED (mất kết nối ADB Wi-Fi)** | Các lượt thử trên Redmi trước đợt nâng cấp này (baseline `be5cc3f`) đã **VERIFIED** cho SAF, Shizuku UID `2000` và Wireless ADB. Với APK mới `040B6AB3…`, kết nối tới `192.168.1.17:41599` hết thời gian chờ (lỗi 10060) và `adb mdns services` không thấy Redmi (cổng Wireless Debugging đã đổi/tắt). Cần bật lại Gỡ lỗi không dây hoặc cắm cáp USB để xác minh trực tiếp live probe UID `2000` và `SET_DEST`/`CHECK` trên Redmi. |
+
 ### Kết quả kiểm thử từng backend trên Redmi K50 Ultra (Android 15 / API 35, HyperOS `OS3.0.4.0.VLFCNXM`, 22/12/2026)
 
 | Backend | Mức bằng chứng | Kết quả thực tế & blocker |
