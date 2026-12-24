@@ -13,11 +13,15 @@ import com.lunarmod.app.feature.installer.ControlLayer
 import com.lunarmod.app.feature.installer.DestinationGrantSource
 import com.lunarmod.app.feature.installer.DestinationPolicy
 import com.lunarmod.app.feature.installer.DestinationProbeResult
+import com.lunarmod.app.feature.installer.GameClientBuild
+import com.lunarmod.app.feature.installer.GameResourceProfile
+import com.lunarmod.app.feature.installer.GameResourceTarget
 import com.lunarmod.app.feature.installer.InstallStage
 import com.lunarmod.app.feature.installer.InstallerConfigStore
 import com.lunarmod.app.feature.installer.PackageCompatibilityChecker
 import com.lunarmod.app.feature.installer.PackageConflictException
 import com.lunarmod.app.feature.installer.PackageFileSession
+import com.lunarmod.app.feature.installer.PackageIncompatibleException
 import com.lunarmod.app.feature.installer.SessionAccessMode
 import com.lunarmod.app.feature.installer.TransactionState
 import com.lunarmod.app.feature.installer.UnifiedPackageInstaller
@@ -36,6 +40,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
+import org.junit.Assume.assumeTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
@@ -58,8 +63,8 @@ class UnifiedPackageInstallerTest {
         private val rootDir: File,
         private val failOnWritePath: String? = null,
         private var remainingWriteFailures: Int = if (failOnWritePath != null) 1 else 0,
+        override val destinationKey: String = rootDir.absolutePath,
     ) : PackageFileSession {
-        override val destinationKey: String = rootDir.absolutePath
         override val destinationLabel: String = "Download/${rootDir.name}"
 
         override fun exists(relativePath: String): Boolean = File(rootDir, relativePath).isFile
@@ -384,7 +389,7 @@ class UnifiedPackageInstallerTest {
             resolveVaultArchive = { entry -> repo.vaultArchiveFile(entry) },
             openSessionFor = { backend, _, _ -> FakePackageFileSession(backend, 0, destRoot) },
             inspectBackendImpl = { b -> BackendStatus(b, BackendReadiness.READY, "Ready", executorUid = 0) },
-            probeBackendImpl = { _, customPath, _ ->
+            probeBackendImpl = { _, customPath, _, _ ->
                 val target = customPath ?: config.rootDestinationPath.orEmpty()
                 DestinationProbeResult(
                     destinationRelPath = target,
@@ -477,6 +482,83 @@ class UnifiedPackageInstallerTest {
     }
 
     @Test
+    fun gameTargetChecksRealArchiveAgainstBaselineAndReusesVerifiedRestore() = runTest {
+        val samples = File("D:/Games/LunarMod-Lab/artifacts/skin-15009-1.64.1")
+        val archive = File(samples, "LunarMod-15009-1.64.1-reference-trial.zip")
+        val originals = File(samples, "input")
+        assumeTrue(archive.isFile && originals.isDirectory)
+        val rootPath = GameResourceTarget.RESOURCE_ROOT
+        val destination = temp.newFolder("game-target")
+        val installerRoot = temp.newFolder("game-installer")
+        val cache = temp.newFolder("game-cache")
+        val repo = ModHubRepository(temp.newFolder("game-vault"), cache)
+        val pack = repo.importZipToVault(archive.name, { archive.inputStream() })
+        val client = GameClientBuild("1.64.1.14", 181013064L)
+        var detectedClient = client
+        val marker = File(destination, "Resources/1.64.1/version.txt").apply {
+            checkNotNull(parentFile).mkdirs()
+            writeText("1.64.1.15|1823833")
+        }
+        val originalPaths = listOf(
+            "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes",
+            "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes",
+        )
+        val dependency = "Resources/1.64.1/Databin/Client/Actor/heroSkin.bytes"
+        val profile = GameResourceProfile(
+            authorizationReference = "JVM test of the project-owned temporary destination",
+            client = client, resourceVersion = "1.64.1", extraDirectory = null,
+            resourceMarkerSha256 = UnifiedPackageInstaller.checksumFile(marker).first,
+            archiveSha256 = pack.sha256,
+            originalFiles = originalPaths.associateWith {
+                File(originals, it).copyTo(File(destination, it))
+                UnifiedPackageInstaller.checksumFile(File(originals, it)).first
+            },
+            externalDependencies = mapOf(dependency to UnifiedPackageInstaller.checksumFile(File(originals, dependency)).first),
+        )
+        val installer = UnifiedPackageInstaller(
+            installerRoot = installerRoot,
+            cacheRoot = cache,
+            config = MemoryConfig(preferredBackend = AccessBackend.SHIZUKU, shizukuDestinationPath = rootPath),
+            stageVaultPayload = { entry, dir -> repo.stageVaultPayload(entry, dir) },
+            resolveVaultArchive = { entry -> repo.vaultArchiveFile(entry) },
+            openSessionFor = { backend, scope, mode ->
+                assertEquals(rootPath, scope)
+                assertFalse(mode.createIfMissing)
+                FakePackageFileSession(backend, 2000, destination, destinationKey = rootPath)
+            },
+            inspectBackendImpl = { BackendStatus(it, BackendReadiness.READY, "Test") },
+            probeBackendImpl = { _, scope, create, writeProbe ->
+                assertFalse(create)
+                assertFalse(writeProbe)
+                DestinationProbeResult(checkNotNull(scope), reachable = true, readable = true)
+            },
+            gameTarget = GameResourceTarget(detectClient = { detectedClient }, profiles = listOf(profile)),
+        )
+
+        val missing = runCatching { installer.install(pack) }.exceptionOrNull()
+        assertTrue(missing is PackageIncompatibleException)
+        assertEquals(listOf(dependency), (missing as PackageIncompatibleException).report.missingDependencies)
+        assertTrue(installer.loadInstalledPacks().isEmpty())
+        File(originals, dependency).copyTo(File(destination, dependency))
+
+        val outcome = installer.install(pack)
+        assertEquals(2, outcome.backedUpFileCount)
+        assertEquals(0, outcome.createdFileCount)
+        assertTrue(installer.verifyInstalled(outcome.record.transactionId).passed)
+        detectedClient = client.copy(versionCode = client.versionCode + 1)
+        val changedClient = runCatching { installer.restoreInstalled(outcome.record.transactionId) }.exceptionOrNull()
+        assertEquals(AccessErrorCategory.POLICY_DENIED, (changedClient as AccessBackendException).category)
+        assertEquals(1, installer.loadInstalledPacks().size)
+        detectedClient = client
+        val restored = installer.restoreInstalled(outcome.record.transactionId)
+        assertEquals(2, restored.restoredBackupCount)
+        assertTrue(installer.loadInstalledPacks().isEmpty())
+        for ((path, sha) in profile.originalFiles) {
+            assertEquals(sha, UnifiedPackageInstaller.checksumFile(File(destination, path)).first)
+        }
+    }
+
+    @Test
     fun compatibilityCheckerValidatesRealArtifactsAndBlocksBrokenPackages() = runTest {
         val backupDir = temp.newFolder("compat-backups")
 
@@ -508,6 +590,7 @@ class UnifiedPackageInstallerTest {
 
         val reportOk = PackageCompatibilityChecker.check(goodZip, entry, "1.64.1", emptyList(), session, backupDir)
         assertTrue(reportOk.canInstall)
+        assertTrue(reportOk.packageVerified)
         assertEquals(1, reportOk.protectedInnerEntryCount)
         assertTrue(reportOk.missingDependencies.any { it.contains("Actor_150") })
 
@@ -520,6 +603,7 @@ class UnifiedPackageInstallerTest {
         val tamperedEntry = entry.copy(sha256 = "0".repeat(64))
         val reportTampered = PackageCompatibilityChecker.check(goodZip, tamperedEntry, "1.64.1", emptyList(), session, backupDir)
         assertFalse(reportTampered.canInstall)
+        assertFalse(reportTampered.packageVerified)
         assertEquals(CompatibilitySeverity.BLOCKING, reportTampered.checks.first { it.id == "INTEGRITY" }.severity)
 
         // Unsupported OTHER file path fails closed (BLOCKING).
@@ -552,6 +636,10 @@ class UnifiedPackageInstallerTest {
             assertEquals("1.64.1", realReport.detectedVersion)
             assertEquals(2, realReport.entryCount)
             assertTrue("Real Actor_150_Infos.pkg.bytes and 150_AssetRef.bytes must satisfy hero 150 companions", realReport.missingDependencies.isEmpty())
+            val gameReport = GameResourceTarget().assess(realReport, GameResourceTarget.RESOURCE_ROOT, session, backupDir)
+            assertTrue(gameReport.packageVerified)
+            assertFalse(gameReport.canInstall)
+            assertEquals(CompatibilitySeverity.BLOCKING, gameReport.checks.first { it.id == "GAME_TARGET" }.severity)
         }
 
         val realSoundZip = File("D:/Games/LunarMod-research-direct-client/experiments/sandbox-target/direct-client/lunarmod-saf-pipeline/sound-sample.zip")

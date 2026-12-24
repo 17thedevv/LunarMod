@@ -105,18 +105,13 @@ class PackageTransferService(context: Context) : IPackageTransfer.Stub() {
         destinationRelPath: String,
         action: (File, String) -> T,
     ): T {
-        if (Binder.getCallingUid() != appUid) {
+        if (Binder.getCallingUid() != appUid || UserHandle.getUserHandleForUid(appUid) != Process.myUserHandle()) {
             throw IllegalStateException("[${ControlLayer.BACKEND_ACCESS.name}:${AccessErrorCategory.PERMISSION.name}] Yêu cầu phải đến từ LunarMod.")
         }
         val actualUid = Process.myUid()
         if (actualUid != expectedUid || (actualUid != SHIZUKU_SHELL_UID && actualUid != ROOT_UID)) {
             throw IllegalStateException(
                 "[${ControlLayer.BACKEND_ACCESS.name}:${AccessErrorCategory.PERMISSION.name}] UID dịch vụ ($actualUid) không khớp với phương thức yêu cầu ($expectedUid).",
-            )
-        }
-        if (UserHandle.getUserHandleForUid(appUid) != Process.myUserHandle()) {
-            throw IllegalStateException(
-                "[${ControlLayer.BACKEND_ACCESS.name}:${AccessErrorCategory.PERMISSION.name}] UserService và LunarMod đang chạy ở hai hồ sơ Android khác nhau.",
             )
         }
         val normalized = try {
@@ -140,7 +135,7 @@ class PackageTransferService(context: Context) : IPackageTransfer.Stub() {
 
     override fun checkDestination(expectedUid: Int, destinationRelPath: String, createIfMissing: Boolean): Int =
         guarded("Kiểm tra đích cài đặt", expectedUid, destinationRelPath) { _, normalized ->
-            if (createIfMissing) {
+            if (createIfMissing && !GameResourceTarget.ownsDestination(normalized)) {
                 ensureDestinationTree(normalized)
             } else {
                 verifyExistingDestinationTree(normalized)
@@ -148,9 +143,14 @@ class PackageTransferService(context: Context) : IPackageTransfer.Stub() {
             Process.myUid()
         }
 
-    override fun probeDestination(expectedUid: Int, destinationRelPath: String, createIfMissing: Boolean): String {
+    override fun probeDestination(
+        expectedUid: Int,
+        destinationRelPath: String,
+        createIfMissing: Boolean,
+        verifyWrite: Boolean,
+    ): String {
         val actualUid = Process.myUid()
-        if (Binder.getCallingUid() != appUid) {
+        if (Binder.getCallingUid() != appUid || UserHandle.getUserHandleForUid(appUid) != Process.myUserHandle()) {
             return gson.toJson(
                 DestinationProbeResult(
                     destinationRelPath = destinationRelPath,
@@ -187,7 +187,8 @@ class PackageTransferService(context: Context) : IPackageTransfer.Stub() {
         }
         return try {
             requireDirectory(sharedStorageRoot)
-            val destination = if (createIfMissing) {
+            val gameScope = GameResourceTarget.ownsDestination(normalized)
+            val destination = if (createIfMissing && verifyWrite && !gameScope) {
                 ensureDestinationTree(normalized)
             } else {
                 verifyExistingDestinationTree(normalized)
@@ -195,51 +196,74 @@ class PackageTransferService(context: Context) : IPackageTransfer.Stub() {
             val statFs = Os.statvfs(destination.path)
             val usableBytes = statFs.f_bavail * statFs.f_frsize
             val canonical = destination.canonicalPath
-            // Phase 1: verify directory readability / traversal independently from write capability.
-            val canList = destination.listFiles() != null
-            val (fileCount, versions) = if (canList) scanDestinationMetadata(destination) else (0 to emptyList())
+            val fd = Os.open(
+                destination.path, OsConstants.O_RDONLY or OsConstants.O_NONBLOCK or OsConstants.O_NOFOLLOW, 0,
+            )
+            try {
+                if (!OsConstants.S_ISDIR(Os.fstat(fd).st_mode)) {
+                    throw AccessBackendException(AccessErrorCategory.FILESYSTEM, "Đích không còn là thư mục: $normalized.")
+                }
+            } finally {
+                Os.close(fd)
+            }
+            if (destination.list() == null) {
+                throw AccessBackendException(AccessErrorCategory.FILESYSTEM, "Không liệt kê được $normalized.")
+            }
+            val (fileCount, versions) = scanDestinationMetadata(destination, scanFiles = !gameScope)
+            val extra = safeSubdirectories(File(destination, "Extra"))
+            if (!verifyWrite || gameScope) {
+                return gson.toJson(DestinationProbeResult(
+                    destinationRelPath = normalized,
+                    canonicalPath = canonical,
+                    reachable = true,
+                    readable = true,
+                    executorUid = actualUid,
+                    existingFileCount = fileCount,
+                    detectedResourceVersions = versions,
+                    detectedExtraDirectories = extra,
+                    usableSpaceBytes = usableBytes,
+                    message = "Đã liệt kê thư mục qua UID $actualUid tại $normalized. Chưa kiểm thử ghi.",
+                ))
+            }
 
-            // Phase 2: non-destructive atomic write/readback/delete probe to verify write capability under actualUid.
             val probeFile = File(destination, ".lunarmod-probe-${UUID.randomUUID()}.tmp")
             val probePayload = "lunarmod-probe-$actualUid".toByteArray(Charsets.UTF_8)
-            var readable = canList
-            var writable = false
+            var writeVerified = false
             var writeErrorLayer = ControlLayer.NONE
             var writeErrorCategory = AccessErrorCategory.NONE
             var writeErrno: Int? = null
             var writeErrorMsg: String? = null
             try {
-                val fd = Os.open(
+                val probeFd = Os.open(
                     probeFile.path,
                     OsConstants.O_WRONLY or OsConstants.O_CREAT or OsConstants.O_EXCL or OsConstants.O_NOFOLLOW,
                     384,
                 )
                 try {
-                    val written = Os.write(fd, probePayload, 0, probePayload.size)
-                    check(written == probePayload.size) { "Ghi kiểm thử không đủ byte." }
-                    Os.fsync(fd)
-                    writable = true
-                } finally {
-                    Os.close(fd)
-                }
-                try {
+                    try {
+                        val written = Os.write(probeFd, probePayload, 0, probePayload.size)
+                        check(written == probePayload.size) { "Ghi kiểm thử không đủ byte." }
+                        Os.fsync(probeFd)
+                    } finally {
+                        Os.close(probeFd)
+                    }
                     val rfd = Os.open(probeFile.path, OsConstants.O_RDONLY or OsConstants.O_NOFOLLOW, 0)
                     try {
                         val buf = ByteArray(probePayload.size)
                         val read = Os.read(rfd, buf, 0, buf.size)
-                        readable = read == probePayload.size && buf.contentEquals(probePayload)
+                        writeVerified = read == probePayload.size && buf.contentEquals(probePayload)
                     } finally {
                         Os.close(rfd)
                     }
                 } finally {
-                    runCatching { Os.remove(probeFile.path) }
+                    Os.remove(probeFile.path)
                 }
             } catch (writeFailure: ErrnoException) {
                 val classified = classifyOsErrno(writeFailure.errno, actualUid, normalized)
                 writeErrorLayer = classified.controlLayer
                 writeErrorCategory = classified.category
                 writeErrno = writeFailure.errno
-                writeErrorMsg = "Thao tác ghi tại $normalized bị hạn chế (đọc=${if (readable) "có" else "không"}): ${classified.message}"
+                writeErrorMsg = "Phép thử ghi tại $normalized: ${writeFailure.message}. ${classified.message}"
             }
 
             gson.toJson(
@@ -247,26 +271,27 @@ class PackageTransferService(context: Context) : IPackageTransfer.Stub() {
                     destinationRelPath = normalized,
                     canonicalPath = canonical,
                     reachable = true,
-                    readable = readable,
-                    writable = writable,
+                    readable = true,
+                    writable = writeVerified && writeErrorMsg == null,
                     executorUid = actualUid,
                     existingFileCount = fileCount,
                     detectedResourceVersions = versions,
+                    detectedExtraDirectories = extra,
                     usableSpaceBytes = usableBytes,
                     controlLayer = when {
-                        readable && writable -> ControlLayer.NONE
                         writeErrorLayer != ControlLayer.NONE -> writeErrorLayer
+                        writeVerified -> ControlLayer.NONE
                         else -> ControlLayer.OS_PROTECTION
                     },
                     errorCategory = when {
-                        readable && writable -> AccessErrorCategory.NONE
                         writeErrorCategory != AccessErrorCategory.NONE -> writeErrorCategory
+                        writeVerified -> AccessErrorCategory.NONE
                         else -> AccessErrorCategory.FILESYSTEM
                     },
                     errno = writeErrno,
                     message = when {
-                        readable && writable -> "Truy cập đọc/ghi thực tế thành công với UID $actualUid tại $normalized."
                         writeErrorMsg != null -> writeErrorMsg
+                        writeVerified -> "Truy cập đọc/ghi thực tế thành công với UID $actualUid tại $normalized."
                         else -> "Đọc lại tệp kiểm thử không khớp tại $normalized."
                     },
                 ),
@@ -308,9 +333,11 @@ class PackageTransferService(context: Context) : IPackageTransfer.Stub() {
     }
 
     override fun fileExists(expectedUid: Int, destinationRelPath: String, relativePath: String): Boolean =
-        guarded("Kiểm tra tệp", expectedUid, destinationRelPath) { destination, _ ->
+        guarded("Kiểm tra tệp", expectedUid, destinationRelPath) { _, normalized ->
+            val destination = verifyExistingDestinationTree(normalized)
             val target = resolveSafeFile(destination, relativePath)
             try {
+                verifyParentTree(destination, relativePath)
                 requireRegularFile(target)
                 true
             } catch (failure: ErrnoException) {
@@ -329,6 +356,7 @@ class PackageTransferService(context: Context) : IPackageTransfer.Stub() {
             guarded("Đọc tệp", expectedUid, destinationRelPath) { _, normalized ->
                 val destination = verifyExistingDestinationTree(normalized)
                 val target = resolveSafeFile(destination, relativePath)
+                verifyParentTree(destination, relativePath)
                 requireRegularFile(target)
                 val fd = Os.open(target.path, OsConstants.O_RDONLY or OsConstants.O_NOFOLLOW or OsConstants.O_NONBLOCK, 0)
                 try {
@@ -362,15 +390,16 @@ class PackageTransferService(context: Context) : IPackageTransfer.Stub() {
                 require(expectedBytes in 0..VerifiedModPayload.MAX_BYTES) {
                     "Dung lượng tệp vượt giới hạn cho phép: $relativePath"
                 }
-                val destination = ensureDestinationTree(normalized)
+                val gameScope = GameResourceTarget.ownsDestination(normalized)
+                val destination = if (gameScope) verifyExistingDestinationTree(normalized) else ensureDestinationTree(normalized)
                 val target = resolveSafeFile(destination, relativePath)
                 val parent = checkNotNull(target.parentFile) { "Đường dẫn không có thư mục cha." }
-                ensureParentTree(destination, relativePath)
+                if (gameScope) verifyParentTree(destination, relativePath) else ensureParentTree(destination, relativePath)
                 requireDirectory(parent)
                 try {
                     requireRegularFile(target)
                 } catch (e: ErrnoException) {
-                    if (e.errno != OsConstants.ENOENT) throw e
+                    if (gameScope || e.errno != OsConstants.ENOENT) throw e
                 }
                 val staging = File(parent, ".lunarmod-${UUID.randomUUID()}.tmp")
                 val fd = Os.open(
@@ -412,6 +441,7 @@ class PackageTransferService(context: Context) : IPackageTransfer.Stub() {
             verifyExistingDestinationTree(normalized)
             val target = resolveSafeFile(destination, relativePath)
             val deleted = try {
+                verifyParentTree(destination, relativePath)
                 requireRegularFile(target)
                 Os.remove(target.path)
                 true
@@ -436,26 +466,25 @@ class PackageTransferService(context: Context) : IPackageTransfer.Stub() {
         exitProcess(0)
     }
 
-    private fun scanDestinationMetadata(root: File): Pair<Int, List<String>> {
+    private fun scanDestinationMetadata(root: File, scanFiles: Boolean): Pair<Int, List<String>> {
         var count = 0
-        val versions = LinkedHashSet<String>()
-        val resourcesDir = File(root, "Resources")
-        if (resourcesDir.isDirectory) {
-            resourcesDir.listFiles()?.forEach { child ->
-                if (child.isDirectory && DestinationPolicy.isVersionDirName(child.name)) {
-                    versions.add(child.name)
-                }
-            }
-        }
+        val versions = safeSubdirectories(File(root, "Resources")).filter(DestinationPolicy::isVersionDirName)
         fun walk(dir: File, depth: Int) {
             if (depth > 8 || count >= 5_000) return
             dir.listFiles()?.forEach { child ->
-                if (child.isDirectory) walk(child, depth + 1)
-                else if (child.isFile) count++
+                val stat = runCatching { Os.lstat(child.path) }.getOrNull() ?: return@forEach
+                if (OsConstants.S_ISDIR(stat.st_mode)) walk(child, depth + 1)
+                else if (OsConstants.S_ISREG(stat.st_mode)) count++
             }
         }
-        walk(root, 0)
-        return count to versions.sorted()
+        if (scanFiles) walk(root, 0)
+        return count to versions
+    }
+
+    private fun safeSubdirectories(root: File): List<String> {
+        if (runCatching { requireDirectory(root) }.isFailure) return emptyList()
+        return root.listFiles().orEmpty().filter { runCatching { requireDirectory(it) }.isSuccess }
+            .map { it.name }.sorted()
     }
 
     private fun verifyExistingDestinationTree(normalizedRelPath: String): File {
@@ -511,6 +540,14 @@ class PackageTransferService(context: Context) : IPackageTransfer.Stub() {
         for (segment in parts.dropLast(1)) {
             current = File(current, segment)
             ensureDirectory(current)
+        }
+    }
+
+    private fun verifyParentTree(destination: File, relativePath: String) {
+        var current = destination
+        for (segment in relativePath.split('/').dropLast(1)) {
+            current = File(current, segment)
+            requireDirectory(current)
         }
     }
 
@@ -584,13 +621,14 @@ internal class ShizukuPackageClient(private val context: Context) {
         backend: AccessBackend,
         destinationRelPath: String,
         createIfMissing: Boolean = false,
+        verifyWrite: Boolean = true,
     ): DestinationProbeResult {
         val expectedUid = expectedUidFor(backend)
         return try {
             val normalized = DestinationPolicy.validateRelativeDestination(destinationRelPath)
             val binding = getOrBind(backend, expectedUid)
             val rawJson = withContext(Dispatchers.IO) {
-                binding.service.probeDestination(expectedUid, normalized, createIfMissing)
+                binding.service.probeDestination(expectedUid, normalized, createIfMissing, verifyWrite)
             }
             gson.fromJson(rawJson, DestinationProbeResult::class.java)
         } catch (e: AccessBackendException) {
@@ -623,9 +661,10 @@ internal class ShizukuPackageClient(private val context: Context) {
         val expectedUid = expectedUidFor(backend)
         val normalized = DestinationPolicy.validateRelativeDestination(destinationRelPath)
         val binding = getOrBind(backend, expectedUid)
+        val verifyWrite = requireWrite && !GameResourceTarget.ownsDestination(normalized)
         val probeJson = try {
             withContext(Dispatchers.IO) {
-                binding.service.probeDestination(expectedUid, normalized, createIfMissing)
+                binding.service.probeDestination(expectedUid, normalized, createIfMissing, verifyWrite)
             }
         } catch (failure: Exception) {
             invalidateBinding(expectedUid)
@@ -633,7 +672,7 @@ internal class ShizukuPackageClient(private val context: Context) {
             throw AccessBackendException(category, msg, layer, cause = failure)
         }
         val probe = gson.fromJson(probeJson, DestinationProbeResult::class.java)
-        val accessOk = probe.reachable && probe.readable && (!requireWrite || probe.writable)
+        val accessOk = probe.reachable && probe.readable && (!verifyWrite || probe.writable)
         if (!accessOk) {
             val cat = probe.errorCategory.takeIf { it != AccessErrorCategory.NONE } ?: AccessErrorCategory.FILESYSTEM
             val layer = probe.controlLayer.takeIf { it != ControlLayer.NONE } ?: cat.defaultLayer
@@ -651,6 +690,7 @@ internal class ShizukuPackageClient(private val context: Context) {
             expectedUid = expectedUid,
             destinationRelPath = probe.destinationRelPath,
             cachedVersions = probe.detectedResourceVersions,
+            cachedExtraDirectories = probe.detectedExtraDirectories,
             onFatalError = { invalidateBinding(expectedUid) },
         )
     }
@@ -691,7 +731,7 @@ internal class ShizukuPackageClient(private val context: Context) {
             .tag(sessionTag)
             .processNameSuffix("pkg_transfer_$expectedUid")
             .daemon(false)
-            .version(3)
+            .version(4)
         val deferred = CompletableDeferred<IPackageTransfer>()
         val connection = object : ServiceConnection {
             override fun onServiceConnected(name: ComponentName, binder: IBinder) {
@@ -774,6 +814,7 @@ internal class ShizukuPackageClient(private val context: Context) {
         private val expectedUid: Int,
         private val destinationRelPath: String,
         private val cachedVersions: List<String>,
+        private val cachedExtraDirectories: List<String>,
         private val onFatalError: () -> Unit,
     ) : PackageFileSession {
         override val destinationKey: String = destinationRelPath
@@ -829,6 +870,7 @@ internal class ShizukuPackageClient(private val context: Context) {
         }
 
         override fun detectedResourceVersions(): List<String> = cachedVersions
+        override fun detectedExtraDirectories(): List<String> = cachedExtraDirectories
 
         override fun close() = Unit
     }

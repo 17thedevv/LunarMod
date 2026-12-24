@@ -12,6 +12,7 @@ import com.lunarmod.app.feature.fileaccess.ROOT_UID
 import com.lunarmod.app.feature.fileaccess.SHIZUKU_SHELL_UID
 import com.lunarmod.app.feature.fileaccess.ShizukuStatus
 import com.lunarmod.app.feature.fileaccess.shizukuStatus
+import com.lunarmod.resourcekit.ModPackagePaths
 import com.lunarmod.resourcekit.VerifiedModFile
 import java.io.File
 import java.security.MessageDigest
@@ -101,10 +102,12 @@ class UnifiedPackageInstaller internal constructor(
     private val resolveVaultArchive: ((VaultPackEntry) -> File)? = null,
     private val openSessionFor: suspend (AccessBackend, String?, SessionAccessMode) -> PackageFileSession,
     private val inspectBackendImpl: suspend (AccessBackend) -> BackendStatus,
-    private val probeBackendImpl: (suspend (AccessBackend, String?, Boolean) -> DestinationProbeResult)? = null,
+    private val probeBackendImpl: (suspend (AccessBackend, String?, Boolean, Boolean) -> DestinationProbeResult)? = null,
     private val persistSafGrant: ((Uri) -> String)? = null,
     private val safLabelProvider: (String) -> String = { it },
     private val safSharedPathProvider: () -> String? = { null },
+    private val primarySafPathProvider: (String) -> String? = { null },
+    private val gameTarget: GameResourceTarget = GameResourceTarget(),
 ) {
     private constructor(
         app: Context,
@@ -124,8 +127,8 @@ class UnifiedPackageInstaller internal constructor(
         inspectBackendImpl = { backend ->
             inspectAndroidBackend(app, destinationManager, shizukuClient, backend)
         },
-        probeBackendImpl = { backend, customPath, createIfMissing ->
-            probeAndroidDestination(app, destinationManager, shizukuClient, backend, customPath, createIfMissing)
+        probeBackendImpl = { backend, customPath, createIfMissing, verifyWrite ->
+            probeAndroidDestination(app, destinationManager, shizukuClient, backend, customPath, createIfMissing, verifyWrite)
         },
         persistSafGrant = { tree ->
             SafDestinationValidator.validateAndExtractRootId(tree)
@@ -148,6 +151,8 @@ class UnifiedPackageInstaller internal constructor(
                 SafDestinationValidator.toSharedRelativePath(uriStr.toUri())
             }
         },
+        primarySafPathProvider = { SafDestinationValidator.toSharedRelativePath(it.toUri()) },
+        gameTarget = GameResourceTarget.forDevice(app),
     )
 
     constructor(context: Context, repository: ModHubRepository) : this(
@@ -226,6 +231,7 @@ class UnifiedPackageInstaller internal constructor(
         backend: AccessBackend,
         customRelativePath: String? = null,
         createIfMissing: Boolean = false,
+        verifyWrite: Boolean = true,
     ): DestinationProbeResult = withContext(Dispatchers.IO) {
         val prober = probeBackendImpl ?: return@withContext DestinationProbeResult(
             destinationRelPath = customRelativePath.orEmpty(),
@@ -233,7 +239,7 @@ class UnifiedPackageInstaller internal constructor(
             errorCategory = AccessErrorCategory.IMPLEMENTATION,
             message = "Không hỗ trợ kiểm tra truy cập trực tiếp trong môi trường thử nghiệm này.",
         )
-        prober(backend, customRelativePath, createIfMissing)
+        prober(backend, customRelativePath, createIfMissing, verifyWrite)
     }
 
     suspend fun setDestination(
@@ -249,8 +255,9 @@ class UnifiedPackageInstaller internal constructor(
             )
         }
         val normalized = DestinationPolicy.validateRelativeDestination(rawRelativePath)
-        val probe = probeDestination(backend, normalized, createIfMissing)
-        if (!probe.reachable || !probe.readable || !probe.writable) {
+        val gameScope = GameResourceTarget.ownsDestination(normalized)
+        val probe = probeDestination(backend, normalized, createIfMissing && !gameScope, verifyWrite = !gameScope)
+        if (!probe.reachable || !probe.readable || (!gameScope && !probe.writable)) {
             val category = probe.errorCategory.takeIf { it != AccessErrorCategory.NONE } ?: AccessErrorCategory.FILESYSTEM
             val layer = probe.controlLayer.takeIf { it != ControlLayer.NONE } ?: category.defaultLayer
             throw AccessBackendException(
@@ -302,14 +309,25 @@ class UnifiedPackageInstaller internal constructor(
         pack: VaultPackEntry,
         backendOverride: AccessBackend? = null,
         targetGameVersion: String? = null,
+        gameTargetOnly: Boolean = false,
     ): PackageCompatibilityReport = withContext(Dispatchers.IO) {
         val archive = resolveVaultArchive?.invoke(pack)
             ?: error("Không tìm thấy tệp lưu trữ gốc của gói ${pack.title} để kiểm tra tương thích.")
         val backend = backendOverride ?: config.preferredBackend
         val activeInstalled = readRecords()
-        val session = runCatching { openSessionFor(backend, null, SessionAccessMode.READ_ONLY) }.getOrNull()
-        try {
-            PackageCompatibilityChecker.check(
+        val selectedScope = destinations.resolve(backend)?.scopeKey
+        val explicitGameProbe = gameTargetOnly && (backend == AccessBackend.SHIZUKU || backend == AccessBackend.ROOT)
+        val scope = if (explicitGameProbe) GameResourceTarget.RESOURCE_ROOT else selectedScope
+        val gameScope = gameScope(scope)
+        val session = if (scope != null && (!gameTargetOnly || gameScope != null)) {
+            try {
+                openSessionFor(backend, scope, SessionAccessMode.READ_ONLY)
+            } catch (_: AccessBackendException) {
+                null
+            }
+        } else null
+        session.use {
+            val report = PackageCompatibilityChecker.check(
                 archiveFile = archive,
                 vaultPack = pack,
                 targetGameVersion = targetGameVersion,
@@ -317,8 +335,8 @@ class UnifiedPackageInstaller internal constructor(
                 session = session,
                 backupRoot = backupsDir,
             )
-        } finally {
-            runCatching { session?.close() }
+            if (gameScope == null && !gameTargetOnly) report
+            else gameTarget.assess(report, gameScope ?: GameResourceTarget.RESOURCE_ROOT, session, cacheRoot)
         }
     }
 
@@ -340,18 +358,21 @@ class UnifiedPackageInstaller internal constructor(
             try {
                 onStage(InstallStage.VERIFYING_ACCESS)
                 val authorized = destinations.requireAuthorized(backend)
+                val gameScope = gameScope(authorized.scopeKey)
+                val profile = gameScope?.let { gameTarget.requireProfile(pack.sha256, it) }
+                val mode = if (profile == null) SessionAccessMode.READ_WRITE_CREATE else SessionAccessMode.READ_WRITE_EXISTING
                 verifyAccessBeforeTransaction(
                     backend = backend,
                     scopeKey = authorized.scopeKey,
-                    mode = SessionAccessMode.READ_WRITE_CREATE,
+                    mode = mode,
                 )
 
-                openSessionFor(backend, authorized.scopeKey, SessionAccessMode.READ_WRITE_CREATE).use { session ->
+                openSessionFor(backend, authorized.scopeKey, mode).use { session ->
                     var compatReport: PackageCompatibilityReport? = null
                     val archive = resolveVaultArchive?.invoke(pack)
                     if (archive != null) {
                         onStage(InstallStage.CHECKING_COMPATIBILITY)
-                        val report = PackageCompatibilityChecker.check(
+                        val packageReport = PackageCompatibilityChecker.check(
                             archiveFile = archive,
                             vaultPack = pack,
                             targetGameVersion = targetGameVersion,
@@ -359,6 +380,8 @@ class UnifiedPackageInstaller internal constructor(
                             session = session,
                             backupRoot = backupsDir,
                         )
+                        val report = if (profile == null) packageReport
+                        else gameTarget.assess(packageReport, gameScope, session, verifyDir)
                         compatReport = report
                         if (!report.canInstall) {
                             throw PackageIncompatibleException(report)
@@ -371,6 +394,11 @@ class UnifiedPackageInstaller internal constructor(
                     onStage(InstallStage.VALIDATING)
                     val stagedFiles = stageVaultPayload(pack, stageDir)
                     check(stagedFiles.isNotEmpty()) { "Gói không chứa tệp tài nguyên hợp lệ." }
+                    if (profile != null) {
+                        check(compatReport != null && stagedFiles.size == profile.originalFiles.size &&
+                            stagedFiles.map { it.relativePath }.toSet() == profile.originalFiles.keys
+                        ) { "Danh sách tệp đã giải nén không khớp hồ sơ đích Liên Quân." }
+                    }
 
                     onStage(InstallStage.BACKING_UP)
                     val fileRecords = ArrayList<InstalledFileRecord>(stagedFiles.size)
@@ -386,6 +414,11 @@ class UnifiedPackageInstaller internal constructor(
                             check(backupFile.length() == backupSize) {
                                 "Sao lưu tệp gốc thất bại tại ${staged.relativePath}."
                             }
+                            if (profile != null) {
+                                check(backupSha == profile.originalFiles[staged.relativePath]) {
+                                    "Tệp gốc khác hồ sơ đã xác minh: ${staged.relativePath}."
+                                }
+                            }
                             backedUpCount++
                             fileRecords.add(
                                 InstalledFileRecord(
@@ -400,6 +433,7 @@ class UnifiedPackageInstaller internal constructor(
                                 ),
                             )
                         } else {
+                            check(profile == null) { "Thiếu tệp gốc đã xác minh: ${staged.relativePath}." }
                             createdCount++
                             fileRecords.add(
                                 InstalledFileRecord(
@@ -413,6 +447,7 @@ class UnifiedPackageInstaller internal constructor(
                         }
                     }
 
+                    if (profile != null) gameTarget.requireUnchangedTarget(profile, session, verifyDir)
                     val pendingRecord = InstalledPackRecord(
                         transactionId = txId,
                         packId = pack.id,
@@ -544,40 +579,31 @@ class UnifiedPackageInstaller internal constructor(
             val verifyDir = File(cacheRoot, "verify-restore-${UUID.randomUUID()}").apply { mkdirs() }
             try {
                 onStage(InstallStage.VERIFYING_ACCESS)
+                val profile = gameScope(record.destinationKey)?.let { gameTarget.requireProfile(record.packSha256, it) }
+                val mode = SessionAccessMode.READ_WRITE_EXISTING
                 verifyAccessBeforeTransaction(
                     backend = record.backend,
                     scopeKey = record.destinationKey,
-                    mode = SessionAccessMode.READ_WRITE_EXISTING,
+                    mode = mode,
                 )
                 onStage(InstallStage.RESTORING)
-                openSessionFor(record.backend, record.destinationKey, SessionAccessMode.READ_WRITE_EXISTING).use { session ->
+                openSessionFor(record.backend, record.destinationKey, mode).use { session ->
+                    if (profile != null) {
+                        gameTarget.verifyRestore(profile, record, session, verifyDir)
+                        record.files.forEach { verifiedBackupFile(txBackupDir, it) }
+                    }
                     var restoredBackups = 0
                     var deletedNew = 0
                     for ((index, item) in record.files.withIndex()) {
                         if (item.existedBefore) {
-                            val backupName = checkNotNull(item.backupFileName) {
-                                "Thiếu tham chiếu tệp sao lưu cho ${item.relativePath}."
-                            }
-                            val expectedSha = checkNotNull(item.backupSha256) {
-                                "Thiếu SHA-256 sao lưu cho ${item.relativePath}."
-                            }
-                            val expectedSize = checkNotNull(item.backupSizeBytes) {
-                                "Thiếu dung lượng sao lưu cho ${item.relativePath}."
-                            }
-                            val backupFile = File(txBackupDir, backupName)
-                            check(backupFile.isFile && backupFile.length() == expectedSize) {
-                                "Tệp sao lưu gốc bị thiếu hoặc sai dung lượng cho ${item.relativePath}."
-                            }
-                            val (backupActualSha, _) = checksumFile(backupFile)
-                            check(backupActualSha == expectedSha) {
-                                "Tệp sao lưu gốc bị hỏng checksum tại ${item.relativePath}."
-                            }
+                            val backupFile = verifiedBackupFile(txBackupDir, item)
+                            val expectedSize = checkNotNull(item.backupSizeBytes)
                             session.writeFromFile(item.relativePath, backupFile, expectedSize)
                             val readback = File(verifyDir, "r-$index.bin")
                             val received = session.readToFile(item.relativePath, readback)
                             val (restoredSha, _) = checksumFile(readback)
                             readback.delete()
-                            check(received == expectedSize && restoredSha == expectedSha) {
+                            check(received == expectedSize && restoredSha == item.backupSha256) {
                                 "Xác minh tệp sau khi khôi phục không khớp tại ${item.relativePath}. Bản sao lưu vẫn được giữ."
                             }
                             restoredBackups++
@@ -632,8 +658,9 @@ class UnifiedPackageInstaller internal constructor(
         } else {
             destinations.normalizeTransactionDestination(backend, scopeKey)
         }
-        val probe = prober(backend, probeTarget, mode.createIfMissing)
-        val ok = probe.reachable && probe.readable && (!mode.requireWrite || probe.writable)
+        val verifyWrite = mode.requireWrite && gameScope(scopeKey) == null
+        val probe = prober(backend, probeTarget, mode.createIfMissing, verifyWrite)
+        val ok = probe.reachable && probe.readable && (!verifyWrite || probe.writable)
         if (!ok) {
             val cat = probe.errorCategory.takeIf { it != AccessErrorCategory.NONE } ?: AccessErrorCategory.ACCESS_DENIED
             val layer = probe.controlLayer.takeIf { it != ControlLayer.NONE } ?: cat.defaultLayer
@@ -648,6 +675,27 @@ class UnifiedPackageInstaller internal constructor(
         }
     }
 
+    private fun gameScope(scopeKey: String?): String? {
+        val scope = scopeKey ?: return null
+        if (!scope.startsWith("content://")) return scope.takeIf(GameResourceTarget::ownsDestination)
+        val label = safLabelProvider(scope).takeIf(GameResourceTarget::ownsDestination) ?: return null
+        return primarySafPathProvider(scope) ?: "SAF/$label"
+    }
+
+    private fun verifiedBackupFile(directory: File, item: InstalledFileRecord): File {
+        val name = checkNotNull(item.backupFileName)
+        check(ModPackagePaths.isSafeRelativePath(name) && '/' !in name) { "Tham chiếu sao lưu không hợp lệ." }
+        val file = File(directory, name)
+        val expectedPath = File(File(backupsDir.canonicalFile, directory.name), name)
+        check(file.isFile && file.canonicalFile == expectedPath && file.length() == item.backupSizeBytes) {
+            "Tệp sao lưu gốc bị thiếu hoặc sai dung lượng tại ${item.relativePath}."
+        }
+        check(checksumFile(file).first == item.backupSha256) {
+            "Tệp sao lưu gốc sai SHA-256 tại ${item.relativePath}."
+        }
+        return file
+    }
+
     private fun rollbackWrittenFiles(
         session: PackageFileSession,
         written: List<InstalledFileRecord>,
@@ -656,7 +704,7 @@ class UnifiedPackageInstaller internal constructor(
     ) {
         for ((idx, item) in written.asReversed().withIndex()) {
             if (item.existedBefore) {
-                val backupFile = File(txBackupDir, checkNotNull(item.backupFileName))
+                val backupFile = verifiedBackupFile(txBackupDir, item)
                 val expectedSize = checkNotNull(item.backupSizeBytes)
                 val expectedSha = checkNotNull(item.backupSha256)
                 session.writeFromFile(item.relativePath, backupFile, expectedSize)
@@ -668,7 +716,7 @@ class UnifiedPackageInstaller internal constructor(
                     "Hoàn tác không khớp SHA-256 tại ${item.relativePath}."
                 }
             } else if (session.exists(item.relativePath)) {
-                check(session.deleteAndPrune(item.relativePath)) {
+                check(session.deleteAndPrune(item.relativePath) && !session.exists(item.relativePath)) {
                     "Hoàn tác không xóa được ${item.relativePath}."
                 }
             }
@@ -736,7 +784,7 @@ class UnifiedPackageInstaller internal constructor(
         ): PackageFileSession = when (backend) {
             AccessBackend.SAF -> {
                 val tree = destinationOverride ?: destinations.requireAuthorized(AccessBackend.SAF).scopeKey
-                SafPackageFileSession(app, tree, AccessBackend.SAF)
+                SafPackageFileSession(app, tree, AccessBackend.SAF, mode.requireWrite)
             }
             AccessBackend.SHIZUKU -> {
                 val destPath = destinationOverride?.let { destinations.normalizeTransactionDestination(AccessBackend.SHIZUKU, it) }
@@ -746,7 +794,7 @@ class UnifiedPackageInstaller internal constructor(
             AccessBackend.WIRELESS_ADB -> {
                 val resolvedKey = destinationOverride ?: destinations.requireAuthorized(AccessBackend.WIRELESS_ADB).scopeKey
                 if (resolvedKey.startsWith("content://")) {
-                    SafPackageFileSession(app, resolvedKey, AccessBackend.WIRELESS_ADB)
+                    SafPackageFileSession(app, resolvedKey, AccessBackend.WIRELESS_ADB, mode.requireWrite)
                 } else {
                     val destPath = destinations.normalizeTransactionDestination(AccessBackend.SHIZUKU, resolvedKey)
                     shizukuClient.openSession(AccessBackend.SHIZUKU, destPath, mode.createIfMissing, mode.requireWrite)
@@ -766,17 +814,20 @@ class UnifiedPackageInstaller internal constructor(
             backend: AccessBackend,
             customTarget: String?,
             createIfMissing: Boolean,
+            verifyWrite: Boolean,
         ): DestinationProbeResult = when (backend) {
             AccessBackend.SAF -> {
-                val uriStr = customTarget?.takeIf { it.startsWith("content://") }
-                    ?: destinations.resolve(AccessBackend.SAF)?.scopeKey
-                    ?: return DestinationProbeResult(
-                        destinationRelPath = customTarget.orEmpty(),
+                if (customTarget != null && !customTarget.startsWith("content://")) {
+                    SafDestinationValidator.probeNewTreePath(app, customTarget)
+                } else {
+                    val uriStr = customTarget ?: destinations.resolve(AccessBackend.SAF)?.scopeKey
+                    if (uriStr == null) DestinationProbeResult(
+                        destinationRelPath = "",
                         controlLayer = ControlLayer.BACKEND_ACCESS,
                         errorCategory = AccessErrorCategory.PERMISSION,
                         message = "Chưa chọn thư mục đích SAF.",
-                    )
-                SafDestinationValidator.probeSafDestination(app, uriStr)
+                    ) else SafDestinationValidator.probeSafDestination(app, uriStr, verifyWrite)
+                }
             }
             AccessBackend.SHIZUKU -> {
                 val target = customTarget?.trim()?.takeIf { it.isNotEmpty() }
@@ -788,7 +839,7 @@ class UnifiedPackageInstaller internal constructor(
                         message = "Chưa thiết lập thư mục đích được cấp quyền cho Shizuku.",
                     )
                 val normalized = destinations.normalizeTransactionDestination(AccessBackend.SHIZUKU, target)
-                shizukuClient.probeDestination(AccessBackend.SHIZUKU, normalized, createIfMissing)
+                shizukuClient.probeDestination(AccessBackend.SHIZUKU, normalized, createIfMissing, verifyWrite)
             }
             AccessBackend.ROOT -> {
                 val target = customTarget?.trim()?.takeIf { it.isNotEmpty() }
@@ -800,7 +851,7 @@ class UnifiedPackageInstaller internal constructor(
                         message = "Chưa thiết lập thư mục đích được cấp quyền cho Root.",
                     )
                 val normalized = destinations.normalizeTransactionDestination(AccessBackend.ROOT, target)
-                shizukuClient.probeDestination(AccessBackend.ROOT, normalized, createIfMissing)
+                shizukuClient.probeDestination(AccessBackend.ROOT, normalized, createIfMissing, verifyWrite)
             }
             AccessBackend.WIRELESS_ADB -> {
                 val target = customTarget?.trim()?.takeIf { it.isNotEmpty() }
@@ -812,10 +863,10 @@ class UnifiedPackageInstaller internal constructor(
                         message = "ADB Wi-Fi chưa có thư mục đích được cấp quyền (SAF hoặc Shizuku).",
                     )
                 if (target.startsWith("content://")) {
-                    SafDestinationValidator.probeSafDestination(app, target)
+                    SafDestinationValidator.probeSafDestination(app, target, verifyWrite)
                 } else {
                     val normalized = destinations.normalizeTransactionDestination(AccessBackend.SHIZUKU, target)
-                    shizukuClient.probeDestination(AccessBackend.SHIZUKU, normalized, createIfMissing)
+                    shizukuClient.probeDestination(AccessBackend.SHIZUKU, normalized, createIfMissing, verifyWrite)
                 }
             }
         }
@@ -899,15 +950,15 @@ class UnifiedPackageInstaller internal constructor(
                                     destinationRelPath = dest.scopeKey,
                                     createIfMissing = dest.grantSource == DestinationGrantSource.LEGACY_MIGRATED,
                                 )
-                                if (probe.reachable && probe.readable && probe.writable) {
-                                    val freeMb = probe.usableSpaceBytes / (1024 * 1024)
+                                val gameScope = GameResourceTarget.ownsDestination(dest.scopeKey)
+                                if (probe.reachable && probe.readable && (probe.writable || gameScope)) {
                                     val verHint = probe.detectedResourceVersions.takeIf { it.isNotEmpty() }
                                         ?.joinToString(", ")?.let { " · Resources/$it" }.orEmpty()
                                     BackendStatus(
                                         backend = AccessBackend.SHIZUKU,
                                         readiness = BackendReadiness.READY,
                                         summary = "Sẵn sàng · UID 2000 · ${probe.destinationRelPath}$verHint",
-                                        detail = "${dest.grantSource.label} · đã xác minh đọc/ghi thực tế (${probe.existingFileCount} tệp hiện có · trống $freeMb MiB).",
+                                        detail = "${dest.grantSource.label} · ${probe.message}",
                                         destinationLabel = probe.destinationRelPath,
                                         grantSource = dest.grantSource,
                                         executorUid = probe.executorUid ?: SHIZUKU_SHELL_UID,
@@ -1064,12 +1115,13 @@ class UnifiedPackageInstaller internal constructor(
                                     destinationRelPath = dest.scopeKey,
                                     createIfMissing = dest.grantSource == DestinationGrantSource.LEGACY_MIGRATED,
                                 )
-                                if (probe.reachable && probe.readable && probe.writable) {
+                                val gameScope = GameResourceTarget.ownsDestination(dest.scopeKey)
+                                if (probe.reachable && probe.readable && (probe.writable || gameScope)) {
                                     BackendStatus(
                                         backend = AccessBackend.ROOT,
                                         readiness = BackendReadiness.READY,
                                         summary = "Sẵn sàng · Root (UID 0) · ${probe.destinationRelPath}",
-                                        detail = "${dest.grantSource.label} · đã xác minh đọc/ghi thực tế với UID 0 (${probe.existingFileCount} tệp hiện có). Không tự nâng quyền.",
+                                        detail = "${dest.grantSource.label} · ${probe.message}",
                                         destinationLabel = probe.destinationRelPath,
                                         grantSource = dest.grantSource,
                                         executorUid = probe.executorUid ?: ROOT_UID,

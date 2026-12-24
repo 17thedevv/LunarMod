@@ -235,8 +235,7 @@ internal object PackageCompatibilityChecker {
                     summary = if (mismatch) {
                         "Lệch phiên bản tài nguyên ($detectedVersion vs ${targetGameVersion ?: destinationVersions.joinToString()})."
                     } else {
-                        "Phiên bản $detectedVersion tương thích" +
-                            (targetGameVersion?.let { " với game $it." } ?: ".")
+                        "Đã kiểm tra định danh phiên bản tài nguyên $detectedVersion."
                     },
                     details = versionDetails,
                 )
@@ -252,6 +251,9 @@ internal object PackageCompatibilityChecker {
             } else {
                 if (manifest.schemaVersion != 1) {
                     manifestIssues.add("schemaVersion=${manifest.schemaVersion} không được hỗ trợ (chỉ hỗ trợ 1).")
+                }
+                if (manifest.targetPackage !in KNOWN_AOV_PACKAGES) {
+                    manifestIssues.add("targetPackage trong manifest không được hỗ trợ: ${manifest.targetPackage}.")
                 }
                 if (manifest.resourceVersion.isBlank() || !DestinationPolicy.isVersionDirName(manifest.resourceVersion)) {
                     manifestIssues.add("resourceVersion trong manifest không hợp lệ: \"${manifest.resourceVersion}\".")
@@ -466,15 +468,14 @@ internal object PackageCompatibilityChecker {
                     id = "DEPENDENCIES",
                     title = "Phụ thuộc & tệp đi kèm",
                     severity = CompatibilitySeverity.OK,
-                    summary = "Đủ bộ metadata cốt lõi cho ${detectedHeroes.size} tướng.",
+                    summary = "Đã tìm thấy tệp đi kèm theo quy tắc tên cho ${detectedHeroes.size} tướng.",
                     details = depNotes,
                 )
                 else -> CompatibilityCheckItem(
                     id = "DEPENDENCIES",
                     title = "Phụ thuộc & tệp đi kèm",
                     severity = CompatibilitySeverity.OK,
-                    summary = if (isRestoreLike) "Gói tài nguyên tổng hợp (${payloadEntries.size} tệp) đầy đủ cấu trúc."
-                    else "Đủ bộ tệp tài nguyên và phụ thuộc cần thiết.",
+                    summary = "Đã kiểm tra nhóm tệp của gói. Xác minh phụ thuộc trên game cần hồ sơ đích.",
                 )
             },
         )
@@ -577,7 +578,7 @@ internal object PackageCompatibilityChecker {
                 id = "RESTORE",
                 title = "Sao lưu & khả năng khôi phục",
                 severity = CompatibilitySeverity.OK,
-                summary = "Sẵn sàng sao lưu gốc, đối chiếu SHA-256 và tự động hoàn tác khi gặp lỗi qua ${session.backend.displayName}.",
+                summary = "Đã kết nối đích qua ${session.backend.displayName} để đối chiếu tệp và dung lượng sao lưu.",
                 details = listOf(
                     "Đích: ${session.destinationLabel}",
                     "Bộ nhớ trống cho bản sao lưu: ${availableBackupBytes / (1024 * 1024)} MiB.",
@@ -607,6 +608,8 @@ internal object PackageCompatibilityChecker {
             canInstall = canInstall,
             requiresConflictConfirmation = canInstall && conflicts.isNotEmpty(),
             canSuggestMix = canSuggestMix,
+            archiveTargetPackage = manifest?.targetPackage,
+            payloadPaths = payloadEntries.map { it.archivePath },
         )
     }
 

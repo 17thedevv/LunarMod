@@ -45,6 +45,7 @@ data class DestinationProbeResult(
     val executorUid: Int? = null,
     val existingFileCount: Int = 0,
     val detectedResourceVersions: List<String> = emptyList(),
+    val detectedExtraDirectories: List<String> = emptyList(),
     val usableSpaceBytes: Long = 0L,
     val controlLayer: ControlLayer = ControlLayer.NONE,
     val errorCategory: AccessErrorCategory = AccessErrorCategory.NONE,
@@ -176,7 +177,14 @@ data class PackageCompatibilityReport(
     val canInstall: Boolean,
     val requiresConflictConfirmation: Boolean,
     val canSuggestMix: Boolean,
-)
+    val archiveTargetPackage: String? = null,
+    val payloadPaths: List<String> = emptyList(),
+) {
+    val packageVerified: Boolean
+        get() = listOf("STRUCTURE", "MANIFEST", "INTEGRITY").all { id ->
+            checks.any { it.id == id && it.severity == CompatibilitySeverity.OK }
+        }
+}
 
 internal class AccessBackendException(
     val category: AccessErrorCategory,
@@ -215,4 +223,5 @@ internal interface PackageFileSession : Closeable {
     fun writeFromFile(relativePath: String, source: File, expectedBytes: Long)
     fun deleteAndPrune(relativePath: String): Boolean
     fun detectedResourceVersions(): List<String> = emptyList()
+    fun detectedExtraDirectories(): List<String> = emptyList()
 }

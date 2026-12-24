@@ -1,0 +1,38 @@
+Redmi K50 Ultra 22081212C / Android 15 API 35 / HyperOS OS3.0.4.0.VLFCNXM
+Kênh: Wireless Debugging _adb-tls-connect._tcp, platform-tools 37.0.1
+APK debug SHA-256: 6abe5b3e62d93249fd820061130fa1c6b306d92935148f743be126359cbf2adc
+Thời gian: 24/12/2026, 23:46 (UTC+07)
+Resources/1.64.1/version.txt: 1.64.1.15|1823833
+SHA-256 của bốn tệp đối chứng trùng nhau trước và sau lượt thăm dò:
+1dcaa4c07018316f4dab8de6b38189d8003ce7c8d60a4a336e8ab5e33a6e341e  Resources/1.64.1/version.txt
+997c3d48c002758cf75d0ec29317d2640892cf2bc401eda21b3f3d70bbe90224  Resources/1.64.1/Databin/Client/Actor/heroSkin.bytes
+e61bfd8a2876414bd7a55f892bd61089285afde366d95b3c8391acade5122865  Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes
+c61431d2f7a7d01f95acb2917e03c9763da39fdae532615c70e6042e1539a57c  Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes
+
+Log từ AdbPackageInstallerActivity:
+--------- beginning of main
+12-24 23:46:08.226  5754 13292 I LunarModAdbInstaller: GAME_INFO package=com.garena.game.kgvn installed=true versionName=1.64.1.14 versionCode=181013064 resourceRoot=Android/data/com.garena.game.kgvn/files
+12-24 23:46:11.281  5754 13292 I LunarModAdbInstaller: PROBE backend=SAF dest=Android/data/com.garena.game.kgvn/files reachable=false readable=false writable=false uid=null versions=[] extra=[] layer=OS_PROTECTION errorCategory=SCOPED_STORAGE errno=null msg=ACTION_OPEN_DOCUMENT_TREE trên Android 11 trở lên không cấp quyền mới cho thư mục Android/data hoặc Android/obb.
+12-24 23:46:14.718  5754 13292 I LunarModAdbInstaller: PROBE backend=SHIZUKU dest=Android/data/com.garena.game.kgvn/files reachable=true readable=true writable=false uid=2000 versions=[1.64.1] extra=[2022.V3] layer=NONE errorCategory=NONE errno=null msg=Đã liệt kê thư mục qua UID 2000 tại Android/data/com.garena.game.kgvn/files. Chưa kiểm thử ghi.
+12-24 23:46:16.860  5754 13292 I LunarModAdbInstaller: PROBE backend=WIRELESS_ADB dest=Android/data/com.garena.game.kgvn/files reachable=true readable=true writable=false uid=2000 versions=[1.64.1] extra=[2022.V3] layer=NONE errorCategory=NONE errno=null msg=Đã liệt kê thư mục qua UID 2000 tại Android/data/com.garena.game.kgvn/files. Chưa kiểm thử ghi.
+12-24 23:46:19.627  5754 13292 I LunarModAdbInstaller: PROBE backend=ROOT dest=Android/data/com.garena.game.kgvn/files reachable=false readable=false writable=false uid=2000 versions=[] extra=[] layer=BACKEND_ACCESS errorCategory=PERMISSION errno=null msg=[Quyền truy cập backend · Chưa cấp quyền cho backend] Chưa có dịch vụ Shizuku chạy với Root (UID 0). Trạng thái hiện tại: SHELL.
+12-24 23:46:22.433  5754 13292 I LunarModAdbInstaller: PROBE backend=SHIZUKU dest=Android/data reachable=false readable=false writable=false uid=2000 versions=[] extra=[] layer=INTERNAL_POLICY errorCategory=POLICY_DENIED errno=null msg=[Chính sách nội bộ LunarMod · Bị từ chối bởi chính sách nội bộ LunarMod] Chính sách nội bộ yêu cầu chọn thư mục con cụ thể bên trong Android/data/ thay vì dùng trực tiếp thư mục gốc chứa nhiều ứng dụng.
+12-24 23:46:25.233  5754 13292 I LunarModAdbInstaller: PROBE backend=SHIZUKU dest=Android/data/com.garena.game.kgvn/files/../Resources reachable=false readable=false writable=false uid=2000 versions=[] extra=[] layer=INTERNAL_POLICY errorCategory=IMPLEMENTATION errno=null msg=[Chính sách nội bộ LunarMod · Lỗi đường dẫn / giao thức] Đường dẫn đích chứa phân đoạn không an toàn (path traversal hoặc ký tự cấm): Android/data/com.garena.game.kgvn/files/../Resources
+12-24 23:46:28.101  5754 13292 I LunarModAdbInstaller: CHECK pack=phase4-reference sha256=ad0808369c9ba823697f6fa8a6bfa0f28e65344fd3c1c55c820d2a43ec36582e version=1.64.1 targetGame=1.64.1 entries=2 packageVerified=true canInstall=false conflicts=0 preExisting=2 missingDeps=0 protectedInner=0 canSuggestMix=false
+12-24 23:46:28.101  5754 13292 I LunarModAdbInstaller: CHECK_ITEM id=STRUCTURE severity=OK summary=2 tệp hợp lệ dưới Resources/1.64.1/.
+12-24 23:46:28.101  5754 13292 I LunarModAdbInstaller: CHECK_ITEM id=VERSION severity=OK summary=Đã kiểm tra định danh phiên bản tài nguyên 1.64.1.
+12-24 23:46:28.101  5754 13292 I LunarModAdbInstaller: CHECK_ITEM id=MANIFEST severity=OK summary=Gói Resources/ thuần (không kèm manifest.json); xác minh toàn vẹn bằng CRC32 ZIP và SHA-256 Kho.
+12-24 23:46:28.101  5754 13292 I LunarModAdbInstaller: CHECK_ITEM id=INTEGRITY severity=OK summary=Đạt 100% · 2 tệp khớp CRC32.
+12-24 23:46:28.101  5754 13292 I LunarModAdbInstaller: CHECK_ITEM id=DEPENDENCIES severity=OK summary=Đã tìm thấy tệp đi kèm theo quy tắc tên cho 1 tướng.
+12-24 23:46:28.101  5754 13292 I LunarModAdbInstaller: CHECK_ITEM id=CONFLICTS severity=OK summary=Không xung đột với gói đang cài · sẽ tự sao lưu 2 tệp gốc có sẵn tại đích.
+12-24 23:46:28.101  5754 13292 I LunarModAdbInstaller: CHECK_ITEM id=RESTORE severity=OK summary=Đã kết nối đích qua Shizuku để đối chiếu tệp và dung lượng sao lưu.
+12-24 23:46:28.101  5754 13292 I LunarModAdbInstaller: CHECK_ITEM id=GAME_TARGET severity=BLOCKING summary=Chưa có hồ sơ xác nhận quyền sửa đổi cho gói và bản client này.
+12-24 23:46:30.971  5754 13292 I LunarModAdbInstaller: CHECK pack=phase4-databin sha256=4267a35755561604002268aa02e3b0c1c280ef36ee06b8584e3275fe5bbc1d38 version=1.64.1 targetGame=1.64.1 entries=29 packageVerified=true canInstall=false conflicts=0 preExisting=29 missingDeps=0 protectedInner=5 canSuggestMix=false
+12-24 23:46:30.971  5754 13292 I LunarModAdbInstaller: CHECK_ITEM id=STRUCTURE severity=OK summary=29 tệp hợp lệ dưới Resources/1.64.1/.
+12-24 23:46:30.971  5754 13292 I LunarModAdbInstaller: CHECK_ITEM id=VERSION severity=OK summary=Đã kiểm tra định danh phiên bản tài nguyên 1.64.1.
+12-24 23:46:30.971  5754 13292 I LunarModAdbInstaller: CHECK_ITEM id=MANIFEST severity=OK summary=Gói Resources/ thuần (không kèm manifest.json); xác minh toàn vẹn bằng CRC32 ZIP và SHA-256 Kho.
+12-24 23:46:30.971  5754 13292 I LunarModAdbInstaller: CHECK_ITEM id=INTEGRITY severity=OK summary=Đạt 100% · 29 tệp khớp CRC32.
+12-24 23:46:30.971  5754 13292 I LunarModAdbInstaller: CHECK_ITEM id=DEPENDENCIES severity=OK summary=Đã kiểm tra nhóm tệp của gói. Xác minh phụ thuộc trên game cần hồ sơ đích.
+12-24 23:46:30.971  5754 13292 I LunarModAdbInstaller: CHECK_ITEM id=CONFLICTS severity=OK summary=Không xung đột với gói đang cài · sẽ tự sao lưu 29 tệp gốc có sẵn tại đích.
+12-24 23:46:30.971  5754 13292 I LunarModAdbInstaller: CHECK_ITEM id=RESTORE severity=OK summary=Đã kết nối đích qua Shizuku để đối chiếu tệp và dung lượng sao lưu.
+12-24 23:46:30.971  5754 13292 I LunarModAdbInstaller: CHECK_ITEM id=GAME_TARGET severity=BLOCKING summary=Chưa có hồ sơ xác nhận quyền sửa đổi cho gói và bản client này.

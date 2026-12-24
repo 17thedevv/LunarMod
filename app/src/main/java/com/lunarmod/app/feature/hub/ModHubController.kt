@@ -8,6 +8,7 @@ import com.lunarmod.app.data.RemoteCatalogPack
 import com.lunarmod.app.data.VaultMixResult
 import com.lunarmod.app.data.VaultPackEntry
 import com.lunarmod.app.feature.installer.AccessBackend
+import com.lunarmod.app.feature.installer.AccessErrorCategory
 import com.lunarmod.app.feature.installer.BackendStatus
 import com.lunarmod.app.feature.installer.DestinationProbeResult
 import com.lunarmod.app.feature.installer.InstallStage
@@ -183,7 +184,7 @@ class ModHubController(
                     shizukuDestinationDraft = if (backend == AccessBackend.SHIZUKU) probe.destinationRelPath else it.shizukuDestinationDraft,
                     rootDestinationDraft = if (backend == AccessBackend.ROOT) probe.destinationRelPath else it.rootDestinationDraft,
                     lastDestinationProbe = probe,
-                    statusMessage = "Đã xác minh và lưu đích ${backend.displayName} (UID ${probe.executorUid ?: "?"}): ${probe.destinationRelPath} (${probe.existingFileCount} tệp hiện có).",
+                    statusMessage = "Đã lưu đích ${backend.displayName}. ${probe.message}",
                 )
             }
         }
@@ -221,14 +222,13 @@ class ModHubController(
         runJob("Đang kiểm tra truy cập thực tế (${backend.displayName})…") {
             val probe = installer.probeDestination(backend, customPath, createIfMissing = false)
             val states = installer.inspectAllBackends()
+            val readable = probe.reachable && probe.readable && probe.errorCategory == AccessErrorCategory.NONE
             _state.update {
                 it.copy(
                     backendStates = states,
                     lastDestinationProbe = probe,
-                    statusMessage = if (probe.reachable && probe.readable && probe.writable) {
-                        "Truy cập thực tế đạt: ${probe.message}"
-                    } else null,
-                    errorMessage = if (!probe.reachable || !probe.readable || !probe.writable) {
+                    statusMessage = probe.message.takeIf { readable },
+                    errorMessage = if (!readable) {
                         "[${probe.controlLayer.label} · ${probe.errorCategory.label}] ${probe.message}"
                     } else null,
                 )
@@ -246,7 +246,7 @@ class ModHubController(
                 it.copy(
                     backendStates = states,
                     safSyncPathForShizuku = safSync,
-                    statusMessage = "Đã lưu thư mục đích SAF: $label (sẵn sàng cài 1 chạm).",
+                    statusMessage = "Đã lưu thư mục đích SAF $label.",
                 )
             }
         }
@@ -257,7 +257,7 @@ class ModHubController(
             _state.update { it.copy(errorMessage = "Trình cài đặt gói chưa được khởi tạo.") }
             return
         }
-        runJob("Đang kiểm tra tương thích gói (7 hạng mục)…") {
+        runJob("Đang kiểm tra tương thích gói…") {
             val pack = repository.loadVaultPacks().firstOrNull { it.id == packId }
                 ?: error("Không tìm thấy gói này trong Kho.")
             val report = installer.checkCompatibility(

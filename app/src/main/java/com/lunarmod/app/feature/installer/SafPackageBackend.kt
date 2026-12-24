@@ -3,6 +3,7 @@ package com.lunarmod.app.feature.installer
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
 import android.provider.DocumentsContract
 import androidx.core.net.toUri
 import com.lunarmod.app.feature.hub.FALLBACK_BINARY_MIME
@@ -57,14 +58,35 @@ internal object SafDestinationValidator {
         return runCatching { DestinationPolicy.validateRelativeDestination(rel) }.getOrNull()
     }
 
-    fun probeSafDestination(context: Context, treeUriString: String): DestinationProbeResult {
+    fun probeNewTreePath(context: Context, rawPath: String): DestinationProbeResult {
+        val path = try {
+            DestinationPolicy.validateRelativeDestination(rawPath)
+        } catch (e: AccessBackendException) {
+            return DestinationProbeResult(
+                destinationRelPath = rawPath, controlLayer = e.controlLayer,
+                errorCategory = e.category, message = e.message.orEmpty(),
+            )
+        }
+        val pickerRestricted = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R &&
+            context.applicationInfo.targetSdkVersion >= Build.VERSION_CODES.R && isAndroidScopedSubtree(path)
+        return DestinationProbeResult(
+            destinationRelPath = path,
+            controlLayer = if (pickerRestricted) ControlLayer.OS_PROTECTION else ControlLayer.BACKEND_ACCESS,
+            errorCategory = if (pickerRestricted) AccessErrorCategory.SCOPED_STORAGE else AccessErrorCategory.PERMISSION,
+            message = if (pickerRestricted) {
+                "ACTION_OPEN_DOCUMENT_TREE trên Android 11 trở lên không cấp quyền mới cho thư mục Android/data hoặc Android/obb."
+            } else {
+                "SAF cần URI của đúng thư mục do người dùng cấp quyền."
+            },
+        )
+    }
+
+    fun probeSafDestination(context: Context, treeUriString: String, requireWrite: Boolean = true): DestinationProbeResult {
         val tree = treeUriString.toUri()
         val label = readableLabel(tree)
         val resolver = context.applicationContext.contentResolver
-        val granted = resolver.persistedUriPermissions.any {
-            it.uri == tree && it.isReadPermission && it.isWritePermission
-        }
-        if (!granted) {
+        val grant = resolver.persistedUriPermissions.firstOrNull { it.uri == tree && it.isReadPermission }
+        if (grant == null) {
             return DestinationProbeResult(
                 destinationRelPath = label,
                 reachable = false,
@@ -72,22 +94,38 @@ internal object SafDestinationValidator {
                 writable = false,
                 controlLayer = ControlLayer.BACKEND_ACCESS,
                 errorCategory = AccessErrorCategory.PERMISSION,
-                message = "Quyền đọc/ghi SAF cho $label đã hết hạn hoặc chưa được cấp.",
+                message = "Chưa có quyền đọc SAF cho $label hoặc quyền đã bị thu hồi.",
             )
         }
         return try {
-            SafPackageFileSession(context, treeUriString).use { session ->
+            SafPackageFileSession(context, treeUriString, requireWrite = false).use { session ->
                 val versions = session.detectedResourceVersions()
+                val writable = requireWrite && grant.isWritePermission && session.canCreateAtRoot()
+                val missingWriteGrant = requireWrite && !grant.isWritePermission
                 DestinationProbeResult(
                     destinationRelPath = label,
                     canonicalPath = treeUriString,
                     reachable = true,
                     readable = true,
-                    writable = true,
+                    writable = writable,
                     detectedResourceVersions = versions,
-                    controlLayer = ControlLayer.NONE,
-                    errorCategory = AccessErrorCategory.NONE,
-                    message = "Quyền SAF đọc/ghi đang hoạt động tại $label.",
+                    detectedExtraDirectories = session.detectedExtraDirectories(),
+                    errorCategory = when {
+                        missingWriteGrant -> AccessErrorCategory.PERMISSION
+                        requireWrite && !writable -> AccessErrorCategory.ACCESS_DENIED
+                        else -> AccessErrorCategory.NONE
+                    },
+                    controlLayer = when {
+                        missingWriteGrant -> ControlLayer.BACKEND_ACCESS
+                        requireWrite && !writable -> ControlLayer.OS_PROTECTION
+                        else -> ControlLayer.NONE
+                    },
+                    message = when {
+                        missingWriteGrant -> "Liệt kê được $label, cần cấp thêm quyền ghi SAF."
+                        writable -> "Liệt kê được $label, trình cung cấp báo có thể tạo tệp."
+                        requireWrite -> "Liệt kê được $label, trình cung cấp không cho tạo tệp."
+                        else -> "Đã liệt kê thư mục SAF $label."
+                    },
                 )
             }
         } catch (e: AccessBackendException) {
@@ -99,11 +137,10 @@ internal object SafDestinationValidator {
                 message = e.message.orEmpty(),
             )
         } catch (e: SecurityException) {
-            val isAndroidRestrictedTree = isAndroidScopedSubtree(label)
             DestinationProbeResult(
                 destinationRelPath = label,
                 controlLayer = ControlLayer.OS_PROTECTION,
-                errorCategory = if (isAndroidRestrictedTree) AccessErrorCategory.SCOPED_STORAGE else AccessErrorCategory.ACCESS_DENIED,
+                errorCategory = AccessErrorCategory.ACCESS_DENIED,
                 message = "Hệ điều hành từ chối truy cập SAF vào $label: ${e.message ?: "SecurityException"}.",
             )
         } catch (e: Exception) {
@@ -130,6 +167,7 @@ internal class SafPackageFileSession(
     context: Context,
     treeUriString: String,
     override val backend: AccessBackend = AccessBackend.SAF,
+    requireWrite: Boolean = true,
 ) : PackageFileSession {
     private val resolver = context.applicationContext.contentResolver
     private val tree: Uri = treeUriString.toUri()
@@ -141,12 +179,12 @@ internal class SafPackageFileSession(
 
     init {
         val granted = resolver.persistedUriPermissions.any {
-            it.uri == tree && it.isReadPermission && it.isWritePermission
+            it.uri == tree && it.isReadPermission && (!requireWrite || it.isWritePermission)
         }
         if (!granted) {
             throw AccessBackendException(
                 category = AccessErrorCategory.PERMISSION,
-                message = "Quyền đọc/ghi SAF cho $destinationLabel đã hết hạn. Hãy chọn lại thư mục đích.",
+                message = "Thiếu quyền SAF cần thiết cho $destinationLabel. Hãy chọn lại thư mục đích.",
                 controlLayer = ControlLayer.BACKEND_ACCESS,
             )
         }
@@ -233,13 +271,23 @@ internal class SafPackageFileSession(
         true
     }
 
-    override fun detectedResourceVersions(): List<String> = runCatching {
-        val resourcesDir = listChildren(rootId)["Resources"]?.takeIf { it.directory } ?: return emptyList()
-        listChildren(resourcesDir.id)
-            .filter { (name, child) -> child.directory && DestinationPolicy.isVersionDirName(name) }
-            .keys
-            .sorted()
-    }.getOrDefault(emptyList())
+    override fun detectedResourceVersions(): List<String> = subdirectories("Resources")
+        .filter(DestinationPolicy::isVersionDirName)
+
+    override fun detectedExtraDirectories(): List<String> = subdirectories("Extra")
+
+    private fun subdirectories(name: String): List<String> = wrapSafError("Liệt kê thư mục") {
+        val dir = listChildren(rootId)[name]?.takeIf { it.directory } ?: return@wrapSafError emptyList()
+        listChildren(dir.id).filterValues { it.directory }.keys.sorted()
+    }
+
+    fun canCreateAtRoot(): Boolean = wrapSafError("Kiểm tra khả năng tạo tệp") {
+        val uri = DocumentsContract.buildDocumentUriUsingTree(tree, rootId)
+        val columns = arrayOf(DocumentsContract.Document.COLUMN_FLAGS)
+        resolver.query(uri, columns, null, null, null)?.use { cursor ->
+            cursor.moveToFirst() && cursor.getInt(0) and DocumentsContract.Document.FLAG_DIR_SUPPORTS_CREATE != 0
+        } ?: false
+    }
 
     override fun close() = Unit
 
@@ -248,13 +296,8 @@ internal class SafPackageFileSession(
     } catch (e: AccessBackendException) {
         throw e
     } catch (e: SecurityException) {
-        val cat = if (SafDestinationValidator.isAndroidScopedSubtree(destinationLabel)) {
-            AccessErrorCategory.SCOPED_STORAGE
-        } else {
-            AccessErrorCategory.ACCESS_DENIED
-        }
         throw AccessBackendException(
-            category = cat,
+            category = AccessErrorCategory.ACCESS_DENIED,
             message = "$operation SAF bị hệ điều hành từ chối tại $destinationLabel: ${e.message ?: "SecurityException"}",
             controlLayer = ControlLayer.OS_PROTECTION,
             cause = e,

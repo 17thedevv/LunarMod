@@ -43,10 +43,11 @@ class AdbPackageInstallerActivity : Activity() {
                         val targetBackend = backendExtra ?: AccessBackend.SHIZUKU
                         val customDest = intent.getStringExtra("destination")
                         val createIfMissing = intent.getBooleanExtra("createIfMissing", false)
-                        val probe = installer.probeDestination(targetBackend, customDest, createIfMissing)
+                        val verifyWrite = intent.getBooleanExtra("verifyWrite", createIfMissing)
+                        val probe = installer.probeDestination(targetBackend, customDest, createIfMissing, verifyWrite)
                         Log.i(
                             TAG,
-                            "PROBE backend=${targetBackend.name} dest=${probe.destinationRelPath} reachable=${probe.reachable} readable=${probe.readable} writable=${probe.writable} uid=${probe.executorUid} files=${probe.existingFileCount} versions=${probe.detectedResourceVersions} freeMiB=${probe.usableSpaceBytes / (1024 * 1024)} layer=${probe.controlLayer} errorCategory=${probe.errorCategory} errno=${probe.errno} msg=${probe.message}",
+                            "PROBE backend=${targetBackend.name} dest=${probe.destinationRelPath} reachable=${probe.reachable} readable=${probe.readable} writable=${probe.writable} uid=${probe.executorUid} versions=${probe.detectedResourceVersions} extra=${probe.detectedExtraDirectories} layer=${probe.controlLayer} errorCategory=${probe.errorCategory} errno=${probe.errno} msg=${probe.message}",
                         )
                     }
                     "SET_DEST" -> {
@@ -59,13 +60,17 @@ class AdbPackageInstallerActivity : Activity() {
                             "SET_DEST_OK backend=${targetBackend.name} dest=${probe.destinationRelPath} canonical=${probe.canonicalPath} uid=${probe.executorUid} versions=${probe.detectedResourceVersions}",
                         )
                     }
-                    "CHECK" -> {
+                    "GAME_INFO" -> {
+                        val client = GameClientBuild.detect(this@AdbPackageInstallerActivity)
+                        Log.i(TAG, "GAME_INFO package=${GameResourceTarget.PACKAGE_NAME} installed=${client != null} versionName=${client?.versionName} versionCode=${client?.versionCode} resourceRoot=${GameResourceTarget.RESOURCE_ROOT}")
+                    }
+                    "CHECK", "GAME_CHECK" -> {
                         val pack = resolvePack(repo)
                         val targetBackend = backendExtra ?: installer.preferredBackend
-                        val report = installer.checkCompatibility(pack, targetBackend, detectedGameVersion)
+                        val report = installer.checkCompatibility(pack, targetBackend, detectedGameVersion, gameTargetOnly = op == "GAME_CHECK")
                         Log.i(
                             TAG,
-                            "CHECK pack=${report.packTitle} version=${report.detectedVersion} targetGame=${report.targetVersion} entries=${report.entryCount} canInstall=${report.canInstall} conflicts=${report.conflictsWithInstalled.size} preExisting=${report.preExistingDestinationFiles.size} missingDeps=${report.missingDependencies.size} protectedInner=${report.protectedInnerEntryCount} canSuggestMix=${report.canSuggestMix}",
+                            "CHECK pack=${report.packTitle} sha256=${report.packSha256} version=${report.detectedVersion} targetGame=${report.targetVersion} entries=${report.entryCount} packageVerified=${report.packageVerified} canInstall=${report.canInstall} conflicts=${report.conflictsWithInstalled.size} preExisting=${report.preExistingDestinationFiles.size} missingDeps=${report.missingDependencies.size} protectedInner=${report.protectedInnerEntryCount} canSuggestMix=${report.canSuggestMix}",
                         )
                         report.checks.forEach { item ->
                             Log.i(TAG, "CHECK_ITEM id=${item.id} severity=${item.severity} summary=${item.summary}")
@@ -128,10 +133,14 @@ class AdbPackageInstallerActivity : Activity() {
                             )
                         }
                     }
-                    else -> Log.e(TAG, "Unsupported operation=$op. Use STATUS, PROBE, SET_DEST, CHECK, LIST, INSTALL, VERIFY, or RESTORE.")
+                    else -> Log.e(TAG, "Unsupported operation=$op. Use STATUS, PROBE, SET_DEST, GAME_INFO, GAME_CHECK, CHECK, LIST, INSTALL, VERIFY, or RESTORE.")
                 }
             }.onFailure { err ->
                 when (err) {
+                    is AccessBackendException -> Log.w(
+                        TAG,
+                        "BLOCKED op=$op layer=${err.controlLayer} errorCategory=${err.category} errno=${err.errno} msg=${err.message}",
+                    )
                     is PackageConflictException -> Log.w(
                         TAG,
                         "CONFLICT_BLOCKED op=$op conflicts=${err.report.conflictsWithInstalled.size} canSuggestMix=${err.report.canSuggestMix} msg=${err.message}",

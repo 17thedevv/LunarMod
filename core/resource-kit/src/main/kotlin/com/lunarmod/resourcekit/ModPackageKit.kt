@@ -1,8 +1,7 @@
 package com.lunarmod.resourcekit
 
-import com.google.gson.Gson
 import com.google.gson.GsonBuilder
-import com.google.gson.JsonParser
+import com.google.gson.Strictness
 import java.io.BufferedOutputStream
 import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
@@ -192,7 +191,7 @@ object ModPackageInspector {
     private const val MAX_MANIFEST_BYTES = 1024 * 1024
     private const val MAX_CENTRAL_DIR_BYTES = 64L * 1024L * 1024L
     private const val UINT32_MAX = 0xFFFF_FFFFL
-    private val gson = Gson()
+    private val gson = GsonBuilder().setStrictness(Strictness.STRICT).create()
 
     fun inspectZip(
         zipPath: Path,
@@ -269,10 +268,19 @@ object ModPackageInspector {
         if (manifestRaw != null && !manifestRaw.encrypted && manifestRaw.uncompressedSize <= MAX_MANIFEST_BYTES) {
             runCatching {
                 val manifestBytes = readEntryBytesFromChannel(channel, manifestRaw, MAX_MANIFEST_BYTES.toLong())
-                val obj = JsonParser.parseString(manifestBytes.toString(Charsets.UTF_8))
-                if (obj.isJsonObject) {
-                    manifest = gson.fromJson(obj, VersionedModManifest::class.java)
-                }
+                val parsed = checkNotNull(gson.fromJson(manifestBytes.toString(Charsets.UTF_8), VersionedModManifest::class.java))
+                require(!parsed.title.isNullOrBlank() && !parsed.resourceVersion.isNullOrBlank() &&
+                    !parsed.targetPackage.isNullOrBlank() && parsed.entries.isNotEmpty()
+                ) { "Manifest requires a title, resource version, target package and payload entries" }
+                require(parsed.entries.all { spec ->
+                    !spec.path.isNullOrBlank() && !spec.category.isNullOrBlank() &&
+                        !spec.sha256.isNullOrBlank() && spec.sizeBytes >= 0L
+                }) { "Manifest contains an incomplete payload entry" }
+                manifest = parsed.copy(
+                    heroIds = parsed.heroIds.orEmpty(),
+                    skinMappings = parsed.skinMappings.orEmpty(),
+                    provenance = parsed.provenance.orEmpty(),
+                )
             }.onFailure {
                 safetyIssues.add("Malformed manifest.json: ${it.message}")
             }

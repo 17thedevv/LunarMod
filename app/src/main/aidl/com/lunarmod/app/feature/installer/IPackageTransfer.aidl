@@ -4,7 +4,7 @@ import android.os.ParcelFileDescriptor;
 
 interface IPackageTransfer {
     int checkDestination(int expectedUid, String destinationRelPath, boolean createIfMissing) = 0;
-    String probeDestination(int expectedUid, String destinationRelPath, boolean createIfMissing) = 1;
+    String probeDestination(int expectedUid, String destinationRelPath, boolean createIfMissing, boolean verifyWrite) = 1;
     boolean fileExists(int expectedUid, String destinationRelPath, String relativePath) = 2;
     void readFileToFd(int expectedUid, String destinationRelPath, String relativePath, in ParcelFileDescriptor destination) = 3;
     void writeFileFromFd(int expectedUid, String destinationRelPath, String relativePath, in ParcelFileDescriptor source, long expectedBytes) = 4;

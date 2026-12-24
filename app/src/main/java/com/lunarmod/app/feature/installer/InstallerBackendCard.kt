@@ -491,6 +491,7 @@ internal fun CompatibilityReportDialog(
                         append("Phiên bản gói ${report.detectedVersion}")
                         report.targetVersion?.let { append(" · Game $it") }
                         append(" · ${report.entryCount} tệp (${Formatter.formatFileSize(context, report.totalUncompressedBytes)})")
+                        if (report.packageVerified) append("\nĐã xác minh cấu trúc và toàn vẹn gói.")
                         if (heroes.isNotBlank()) append("\nTướng: $heroes")
                     },
                     style = MaterialTheme.typography.bodySmall,
