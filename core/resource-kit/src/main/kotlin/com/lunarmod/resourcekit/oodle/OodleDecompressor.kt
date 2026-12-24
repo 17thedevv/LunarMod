@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Based on the Kraken decompressor, Copyright (C) 2016 Powzix.
+// Modified for LunarMod as a Kotlin port. See LICENSES/GPL-3.0-or-later.txt.
 package com.lunarmod.resourcekit.oodle
 
 import com.lunarmod.resourcekit.ResourceFormatException

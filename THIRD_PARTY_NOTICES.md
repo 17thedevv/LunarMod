@@ -14,7 +14,7 @@ Tài liệu này ghi rõ nguồn gốc và giấy phép của các thư viện/t
 
 ## 3. Bộ giải nén Oodle Leviathan / Kraken (`core/resource-kit/.../oodle/OodleDecompressor.kt`)
 - Nguồn tham chiếu: chuyển dịch sang Kotlin thuần từ dự án nguồn mở `oozextract` (`https://github.com/lvlvllvlvllvlvl/oozextract`, công bố MIT) vốn được chuyển dịch từ `zao/ooz` và `powzix/ooz` (`https://github.com/powzix/ooz`, giấy phép **GNU GPL-3.0**).
-- **Lưu ý giấy phép:** do nguồn gốc thượng nguồn `powzix/ooz` mang giấy phép **GPL-3.0**, mọi bản phát hành phân phối công khai có kèm `OodleDecompressor.kt` cần tuân thủ điều khoản GPL-3.0 tương ứng (hoặc thay bằng bộ giải nén có giấy phép khác nếu cần phân phối phi-GPL).
+- Bản chuyển dịch Kotlin giữ thông báo bản quyền năm 2016 của Powzix và giấy phép **GPL-3.0-or-later** của mã nguồn thượng nguồn. Xem [bản đầy đủ giấy phép](LICENSES/GPL-3.0-or-later.txt) và [thông báo trong mã nguồn Powzix](https://github.com/powzix/ooz/blob/master/kraken.cpp).
 - Mục đích: giải nén luồng nén không mã hóa (method `0x22` — Oodle Leviathan) trong `assets/game_resources.png` đọc từ APK công khai đã cài đặt trên thiết bị của người dùng. Không giải mã hay phá khóa bất kỳ dữ liệu mã hóa nào.
 
 ## 4. Shizuku API và Provider (`dev.rikka.shizuku:api`, `dev.rikka.shizuku:provider` phiên bản `13.1.5`)

@@ -1,6 +1,7 @@
 # Triển khai kiến trúc 2 APK: `LunarMod` (`:app`) và `LunarMod Studio` (`:studio`)
 
-Ngày: 22/12/2026 (Asia/Bangkok)  
+Ngày: 22/12/2026 (Asia/Bangkok)
+
 Branch: `phase-3/unified-skin-installer`
 
 ## Trình cài đặt gói 1 chạm thống nhất (Unified Skin Installer — SAF / Shizuku / Wireless ADB / Root)
