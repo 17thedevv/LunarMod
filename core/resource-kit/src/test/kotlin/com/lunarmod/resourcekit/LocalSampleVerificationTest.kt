@@ -52,6 +52,40 @@ class LocalSampleVerificationTest {
     @get:Rule val temp = TemporaryFolder()
 
     @Test
+    fun generatesReferencePackageAndEvidenceFromRealNakrothBaseline() {
+        val dictionary = Files.readAllBytes(requireLocalVerification())
+        val root = Paths.get(System.getProperty("lunarmod.localResourceTree").orEmpty())
+        val version = "1.64.1"
+        val prefix = "Resources/$version/"
+        val baseline = root.resolve(prefix)
+        val marker = baseline.resolve("version.txt")
+        assumeTrue("Physical Redmi snapshot is unavailable", Files.isRegularFile(marker))
+        val patch = Files.readString(marker).trim().substringBefore('|')
+        assertEquals("1.64.1.15", patch)
+        val task = SkinTransformTask(15000, 15009)
+        val input = baseline.resolve("AssetRefs/Hero/150_AssetRef.bytes")
+        val initial = VerifiedModPayload.sha256(input)
+        val plan = SkinGenerationEngine.transform(baseline, version, listOf(task), dictionary)
+        assertTrue(plan.diffs.isNotEmpty())
+        val inventory = SkinResourceInventory(baselineHash = { path ->
+            root.resolve(path).takeIf(Files::isRegularFile)?.let(VerifiedModPayload::sha256)
+        })
+        fun build(name: String) = SkinGenerationEngine.build(
+            temp.root.toPath().resolve("$name.zip"), "Nakroth 15009 reference study", plan, patch, dictionary, "2022.V3", inventory,
+        ) { path -> root.resolve(path).takeIf(Files::isRegularFile)?.let(Files::readAllBytes) }
+        val result = build("game-reference")
+        val repeat = build("game-reference-repeat")
+        assertEquals(initial, VerifiedModPayload.sha256(input))
+        assertEquals(SkinPackageKind.REFERENCE_ONLY, result.evidence.kind)
+        assertFalse(result.evidence.dependenciesComplete)
+        assertEquals(result.archive.archiveSha256, repeat.archive.archiveSha256)
+        assertEquals(result.evidence.encode(), repeat.evidence.encode())
+        assertTrue(result.evidence.graphs.single().nodes.any { it.key.kind == SkinDependencyKind.PREFAB })
+        assertTrue(result.evidence.graphs.single().nodes.any { it.key.kind == SkinDependencyKind.SOUND_BANK })
+        generationEvidenceDirectory()?.let { out -> Files.writeString(out.resolve("nakroth-redmi-reference.json"), result.evidence.encode()) }
+    }
+
+    @Test
     fun verifySoundRebaseOnPublicApk() {
         val dictionary = Files.readAllBytes(requireLocalVerification())
         val apk = Paths.get(System.getProperty("lunarmod.localApkPath", ""))

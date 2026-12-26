@@ -40,6 +40,10 @@ import coil3.request.ImageRequest
 import coil3.request.crossfade
 import com.lunarmod.resourcekit.HeroSkinRecord
 import com.lunarmod.resourcekit.ModArchiveFormat
+import com.lunarmod.resourcekit.SkinDependencyBinding
+import com.lunarmod.resourcekit.SkinDependencyCatalog
+import com.lunarmod.resourcekit.SkinDependencyStatus
+import com.lunarmod.resourcekit.SkinGenerationEvidence
 import com.lunarmod.resourcekit.SkinResourceProfile
 import com.lunarmod.visual.AovHeroDirectory
 import com.lunarmod.visual.OfficialPreviewRepository
@@ -86,6 +90,9 @@ fun StudioBuildTab(
 
     val readUri: suspend (Uri) -> ByteArray = { uri -> readUriBounded(context, uri) }
     var overlay by remember { mutableStateOf<StudioOverlay?>(null) }
+    var dependencyBindings by remember { mutableStateOf<List<SkinDependencyBinding>>(emptyList()) }
+    var dependencyCatalogName by remember { mutableStateOf<String?>(null) }
+    var showDependencies by rememberSaveable { mutableStateOf(false) }
     var includeRestore by rememberSaveable { mutableStateOf(false) }
     var exportingBundle by remember { mutableStateOf(false) }
     val overlayZipPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
@@ -104,13 +111,29 @@ fun StudioBuildTab(
             }.onFailure { controller.showNotice(it.message ?: "Không đọc được thư mục overlay.") }
         }
     }
+    val dependencyCatalogPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) scope.launch {
+            try {
+                val bytes = readUriBounded(context, uri, maxBytes = 4 * 1024 * 1024)
+                dependencyBindings = withContext(Dispatchers.Default) { SkinDependencyCatalog.parse(bytes.decodeToString()) }
+                dependencyCatalogName = displayNameFor(context, uri)
+            } catch (failure: Exception) {
+                if (failure is CancellationException) throw failure
+                controller.showNotice("Không đọc được catalog phụ thuộc. ${failure.message.orEmpty()}")
+            }
+        }
+    }
+    val generation = state.buildResult?.generation
+    if (showDependencies && generation != null) {
+        GenerationDependenciesDialog(generation) { showDependencies = false }
+    }
     val bundleExportPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
         val result = state.buildResult
         if (uri != null && result != null) scope.launch {
             exportingBundle = true
             try {
                 val folder = withContext(Dispatchers.IO) { exportStudioBundle(context, uri, result) }
-                controller.showNotice("Đã lưu ZIP và catalog.json đã xác minh vào $folder.")
+                controller.showNotice("Đã lưu ZIP, catalog.json và báo cáo phụ thuộc vào $folder.")
             } catch (failure: Exception) {
                 if (failure is CancellationException) throw failure
                 controller.showNotice(failure.message ?: "Xuất bộ gói thất bại.")
@@ -602,6 +625,7 @@ fun StudioBuildTab(
                                 readUri = readUri,
                                 overlay = overlay,
                                 includeRestore = includeRestore,
+                                dependencyBindings = dependencyBindings,
                             )
                         },
                         enabled = !state.busy && state.hasAnySource,
@@ -617,6 +641,17 @@ fun StudioBuildTab(
                     overlay?.let { choice ->
                         Text(choice.name, style = MaterialTheme.typography.bodySmall)
                         TextButton(onClick = { overlay = null }, enabled = !state.busy) { Text("Bỏ overlay") }
+                    }
+                    OutlinedButton(
+                        onClick = { dependencyCatalogPicker.launch(arrayOf("application/json", "text/plain", "application/octet-stream")) },
+                        enabled = !state.busy,
+                    ) { Text("Chọn catalog phụ thuộc JSON") }
+                    dependencyCatalogName?.let { name ->
+                        Text("$name · ${dependencyBindings.size} ánh xạ", style = MaterialTheme.typography.bodySmall)
+                        TextButton(onClick = {
+                            dependencyCatalogName = null
+                            dependencyBindings = emptyList()
+                        }, enabled = !state.busy) { Text("Bỏ catalog phụ thuộc") }
                     }
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Checkbox(checked = includeRestore, onCheckedChange = { includeRestore = it }, enabled = !state.busy)
@@ -634,7 +669,13 @@ fun StudioBuildTab(
                             style = MaterialTheme.typography.labelSmall,
                             fontFamily = FontFamily.Monospace,
                         )
-                        result.warnings.forEach { warn ->
+                        Text(
+                            "${result.generation.kind} · ${result.generation.resourceVersion} · " +
+                                if (result.generation.dependenciesComplete) "Đã đối chiếu phụ thuộc" else "Phụ thuộc chưa đủ bằng chứng",
+                            style = MaterialTheme.typography.bodySmall,
+                        )
+                        OutlinedButton(onClick = { showDependencies = true }) { Text("Xem đồ thị phụ thuộc") }
+                        result.warnings.take(6).forEach { warn ->
                             Text("⚠ $warn", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.secondary)
                         }
                         result.diffs.take(6).forEach { diff ->
@@ -655,13 +696,14 @@ fun StudioBuildTab(
                             onClick = { bundleExportPicker.launch(null) },
                             enabled = !state.busy && !exportingBundle,
                             modifier = Modifier.fillMaxWidth(),
-                        ) { Text("Xuất bộ ZIP và catalog.json") }
+                        ) { Text("Xuất ZIP và báo cáo JSON") }
                         OutlinedButton(
                             onClick = {
                                 val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
                                 cm.setPrimaryClip(ClipData.newPlainText("LunarMod Catalog Entry", result.catalogEntryJson))
                                 controller.showNotice("Đã chép mục JSON (sẵn SHA-256) vào bộ nhớ tạm để dán lên kho LunarMod.")
                             },
+                            enabled = result.generation.dependenciesComplete,
                             modifier = Modifier.fillMaxWidth().heightIn(min = 46.dp),
                         ) { Text(stringResource(R.string.studio_copy_catalog_json)) }
                     }
@@ -677,6 +719,44 @@ fun StudioBuildTab(
             )
         }
     }
+}
+
+@Composable
+private fun GenerationDependenciesDialog(evidence: SkinGenerationEvidence, onDismiss: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text("Phụ thuộc và thay đổi") },
+        text = {
+            LazyColumn(
+                modifier = Modifier.heightIn(max = 510.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                for (graph in evidence.graphs) {
+                    val needsEvidence = graph.nodes.filter { it.status != SkinDependencyStatus.RESOLVED }
+                    val edges = graph.edges.groupBy { it.from }
+                    item {
+                        Text("Skin ${graph.skinId} · ${needsEvidence.size}/${graph.nodes.size} mục cần đối chiếu")
+                        if (!graph.closureAttested) Text("Chưa có dữ liệu xác nhận toàn bộ phụ thuộc của skin.")
+                    }
+                    items(needsEvidence + graph.nodes.filter { it.status == SkinDependencyStatus.RESOLVED }) { node ->
+                        Column {
+                            Text("${node.key.kind} · ${node.status}", style = MaterialTheme.typography.labelMedium)
+                            Text(node.key.logicalPath, style = MaterialTheme.typography.bodySmall)
+                            node.physicalPath?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
+                            edges[node.key].orEmpty().forEach {
+                                Text("→ ${it.to.logicalPath}", style = MaterialTheme.typography.bodySmall)
+                            }
+                        }
+                    }
+                }
+                item { Text("Thay đổi trường (${evidence.semanticDiff.size})") }
+                items(evidence.semanticDiff) { diff ->
+                    Text("${diff.fieldPath}\n${diff.before.orEmpty()} → ${diff.after.orEmpty()}", style = MaterialTheme.typography.bodySmall)
+                }
+            }
+        },
+        confirmButton = { TextButton(onClick = onDismiss) { Text("Đóng") } },
+    )
 }
 
 @Composable
@@ -1388,13 +1468,15 @@ private fun exportStudioBundle(context: Context, tree: Uri, result: StudioBuildR
             check(displayNameFor(context, uri) == pack.outputZip.fileName.toString()) { "Tên tệp ZIP xuất ra đã thay đổi." }
             writeVerifiedZip(context, uri, pack.outputZip, pack.archiveBytes, pack.archiveSha256)
         }
-        val catalog = checkNotNull(DocumentsContract.createDocument(resolver, folder, "application/json", StudioCatalog.FILE_NAME))
-        check(displayNameFor(context, catalog) == StudioCatalog.FILE_NAME) { "Tên catalog xuất ra đã thay đổi." }
-        val bytes = result.catalogJson.encodeToByteArray()
-        checkNotNull(resolver.openOutputStream(catalog, "wt")).use { it.write(bytes) }
-        val readback = java.io.ByteArrayOutputStream(bytes.size)
-        checkNotNull(resolver.openInputStream(catalog)).use { VerifiedModPayload.copyBounded(it, readback, bytes.size.toLong()) }
-        check(bytes.contentEquals(readback.toByteArray())) { "Nội dung catalog xuất ra không khớp." }
+        for ((name, json) in listOf(StudioCatalog.FILE_NAME to result.catalogJson, "dependency-evidence.json" to result.generation.encode())) {
+            val uri = checkNotNull(DocumentsContract.createDocument(resolver, folder, "application/json", name))
+            check(displayNameFor(context, uri) == name) { "Tên tệp JSON xuất ra đã thay đổi." }
+            val bytes = json.encodeToByteArray()
+            checkNotNull(resolver.openOutputStream(uri, "wt")).use { it.write(bytes) }
+            val readback = ByteArrayOutputStream(bytes.size)
+            checkNotNull(resolver.openInputStream(uri)).use { VerifiedModPayload.copyBounded(it, readback, bytes.size.toLong()) }
+            check(bytes.contentEquals(readback.toByteArray())) { "Nội dung tệp JSON xuất ra không khớp." }
+        }
         return displayNameFor(context, folder)
     } catch (failure: Exception) {
         runCatching { DocumentsContract.deleteDocument(resolver, folder) }

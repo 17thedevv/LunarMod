@@ -206,6 +206,7 @@ data class PackageCompatibilityReport(
     val gameInventory: GameResourceInventory? = null,
     val overlayDependencies: OverlayDependencyReport? = null,
     val checkedAudioBanks: Map<String, List<String>> = emptyMap(),
+    val archiveResourceRevision: String? = null,
 ) {
     val packageVerified: Boolean
         get() = listOf("STRUCTURE", "MANIFEST", "INTEGRITY").all { id ->

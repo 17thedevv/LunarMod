@@ -8,6 +8,8 @@ import com.lunarmod.resourcekit.ModArchiveFormat
 import com.lunarmod.resourcekit.ModPackExportFormat
 import com.lunarmod.resourcekit.MsesHeroSkinTable
 import com.lunarmod.resourcekit.SkinTransformTask
+import com.lunarmod.resourcekit.SkinPackageKind
+import com.lunarmod.resourcekit.SkinDependencyStatus
 import com.lunarmod.resourcekit.StudioCatalog
 import com.lunarmod.resourcekit.VerifiedModPayload
 import java.nio.file.Files
@@ -18,7 +20,8 @@ import java.util.zip.ZipEntry
 import java.util.zip.ZipOutputStream
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNull
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -63,6 +66,9 @@ class ModStudioRepositoryTest {
             includeRestore = true,
         )
         assertEquals(ModArchiveFormat.LUNARMOD_VERSIONED_PACK, withManifest.inspection.format)
+        assertEquals(SkinPackageKind.INCOMPLETE_PACKAGE, withManifest.generation.kind)
+        assertFalse(withManifest.generation.dependenciesComplete)
+        assertTrue(withManifest.generation.encode().contains("dependency mapping"))
         assertTrue(withManifest.catalogEntryJson.contains("15009"))
         assertTrue(withManifest.catalogEntryJson.contains(withManifest.builtPackage.archiveSha256))
         val catalog = StudioCatalog.decode(withManifest.catalogJson.encodeToByteArray())
@@ -85,7 +91,9 @@ class ModStudioRepositoryTest {
             dictionaryBytes = null,
             exportFormat = ModPackExportFormat.RAW_RESOURCES_ONLY,
         )
-        assertNull(rawPack.inspection.manifest)
+        assertEquals(SkinPackageKind.REFERENCE_ONLY, rawPack.generation.kind)
+        assertFalse(rawPack.inspection.manifest!!.generation!!.dependenciesComplete)
+        assertTrue(rawPack.warnings.any { it.contains("manifest") })
 
         val zipFile = temp.newFile("big-resources.zip")
         zipFile.writeBytes(packZip(files.mapKeys { (k, _) -> "Wrapper/Resources/1.64.1/$k" }))
@@ -224,7 +232,8 @@ class ModStudioRepositoryTest {
             includeRestore = true,
             availableSourcePaths = files.keys,
         )
-        assertTrue(metaOnly.warnings.any { "chưa nạp tệp nền vật lý" in it })
+        assertEquals(SkinPackageKind.INCOMPLETE_PACKAGE, metaOnly.generation.kind)
+        assertEquals(setOf(15009, 19005), metaOnly.generation.graphs.map { it.skinId }.toSet())
         assertEquals(2, metaOnly.restorePackages.size)
         val catalog = StudioCatalog.decode(metaOnly.catalogJson.encodeToByteArray())
         assertEquals(3, catalog.packs.size)
@@ -234,7 +243,7 @@ class ModStudioRepositoryTest {
         assertTrue(unpacked.any { it.relativePath == "Resources/1.64.1/assetbundle/battle/hero/150_demo_battle.assetbundle" })
         assertTrue(unpacked.any { it.relativePath == "Extra/2019.V2/Sound_DLC/Android/Hero_190_VO.bnk" })
 
-        // 2. When source includes physical bundles, missing physical files are explicitly counted.
+        // Filenames in the inventory do not attest which objects are present.
         val withPhysicalBaseline = repo.buildModPack(
             title = "Baseline Coverage Check",
             resourceVersion = "1.64.1",
@@ -250,7 +259,22 @@ class ModStudioRepositoryTest {
                 "assetbundle/show/150_demo_show.assetbundle",
             ),
         )
-        assertTrue(withPhysicalBaseline.warnings.any { "1 tệp vật lý khớp, 1 tệp nền vắng" in it })
+        assertEquals(SkinPackageKind.INCOMPLETE_PACKAGE, withPhysicalBaseline.generation.kind)
+        assertTrue(withPhysicalBaseline.generation.graphs.single().nodes.any { it.status == SkinDependencyStatus.UNVERIFIED })
+        assertTrue(withPhysicalBaseline.warnings.any { "No verified dependency mapping" in it })
+    }
+
+    @Test
+    fun keepsResourcePatchMarkerAndExactDlcPathInTheBaseline() {
+        val marker = "Resources/1.64.1/version.txt"
+        val bank = "Extra/2022.V3/Sound_DLC/Android/English(US)/fixture.bnk"
+        val bundle = "Resources/1.64.1/assetbundle/battle/skin/fixture.assetbundle"
+        val (tree, paths) = ModStudioRepository.resolveResourcePaths("fixture", listOf(marker, bank, bundle))
+        assertEquals("1.64.1", tree.detectedVersion)
+        assertEquals(mapOf("version.txt" to marker, bank to bank, "assetbundle/battle/skin/fixture.assetbundle" to bundle), paths)
+        assertThrows(IllegalArgumentException::class.java) {
+            ModStudioRepository.resolveResourcePaths("fixture", listOf(marker, "Resources/1.64.2/version.txt"))
+        }
     }
 
     @Test

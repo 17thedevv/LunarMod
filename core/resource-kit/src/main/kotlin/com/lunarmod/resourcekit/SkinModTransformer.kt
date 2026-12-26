@@ -6,6 +6,10 @@ import java.nio.file.Path
 import java.util.zip.Deflater
 import java.util.zip.ZipEntry
 import java.util.zip.ZipOutputStream
+import javax.xml.transform.OutputKeys
+import javax.xml.transform.TransformerFactory
+import javax.xml.transform.dom.DOMSource
+import javax.xml.transform.stream.StreamResult
 
 data class SkinTransformTask(
     val sourceSkinId: Int,
@@ -63,6 +67,7 @@ data class ActionPackageTransformResult(
     val rewrittenMembers: List<String>,
     val protectedSkippedMembers: List<String>,
     val diffs: List<TransformDiffEntry>,
+    val unsupportedMembers: List<String> = emptyList(),
 )
 
 data class TransformOptions(
@@ -263,6 +268,7 @@ object SkinModTransformer {
         val outMembers = LinkedHashMap<String, ByteArray>(members.size)
         val rewritten = ArrayList<String>()
         val protectedSkipped = ArrayList<String>()
+        val unsupported = ArrayList<String>()
         val diffs = ArrayList<TransformDiffEntry>()
 
         for ((name, rawEntry) in members) {
@@ -274,25 +280,48 @@ object SkinModTransformer {
                 }
                 AovEnvelopeKind.ZSTD_WRAPPED -> {
                     val xmlBytes = AovZstdEnvelope.decode(rawEntry, dictionary, codec = codec)
-                    val xmlText = xmlBytes.toString(Charsets.UTF_8)
-                    var updated = xmlText
-                    var changed = false
-                    for ((oldPath, newPath) in pathRewriteMap) {
-                        val needle = "value=\"$oldPath\""
-                        if (needle in updated) {
-                            updated = updated.replace(needle, "value=\"$newPath\"")
-                            changed = true
-                            diffs.add(TransformDiffEntry(resourcePath, "$name/$oldPath", oldPath, newPath))
+                    val doc = try {
+                        PrefabReferenceIndexer.parseActionXml(xmlBytes)
+                    } catch (_: org.xml.sax.SAXException) {
+                        unsupported.add(name)
+                        outMembers[name] = rawEntry
+                        continue
+                    }
+                    val fields = PrefabReferenceIndexer.actionStrings(doc)
+                    val expected = fields.map { (event, element) -> Triple(event, element.getAttribute("name"), element.getAttribute("value")) }.toMutableList()
+                    val changes = ArrayList<TransformDiffEntry>()
+                    fields.forEachIndexed { index, (event, element) ->
+                        val (_, field, before) = expected[index]
+                        if (field in PrefabReferenceIndexer.actionReferenceFields) {
+                            val after = pathRewriteMap[before]
+                            if (after != null && after != before) {
+                                require(after.isNotBlank() && after.none(Char::isISOControl)) { "Invalid Action resource reference" }
+                                element.setAttribute("value", after)
+                                expected[index] = Triple(event, field, after)
+                                changes.add(TransformDiffEntry(resourcePath, "$name/$event/$field[$index]", before, after))
+                            }
                         }
                     }
-                    if (changed) {
+                    if (changes.isNotEmpty()) {
+                        val updated = ByteArrayOutputStream()
+                        TransformerFactory.newInstance().newTransformer().apply {
+                            setOutputProperty(OutputKeys.ENCODING, "UTF-8")
+                        }.transform(DOMSource(doc), StreamResult(updated))
+                        val updatedBytes = updated.toByteArray()
+                        val readBack = PrefabReferenceIndexer.actionStrings(PrefabReferenceIndexer.parseActionXml(updatedBytes))
+                            .map { (event, element) -> Triple(event, element.getAttribute("name"), element.getAttribute("value")) }
+                        check(readBack == expected) { "Action references changed during serialization: $name" }
                         rewritten.add(name)
-                        outMembers[name] = AovZstdEnvelope.encode(updated.toByteArray(Charsets.UTF_8), dictionary, codec = codec)
+                        diffs.addAll(changes)
+                        outMembers[name] = AovZstdEnvelope.encode(updatedBytes, dictionary, codec = codec)
                     } else {
                         outMembers[name] = rawEntry
                     }
                 }
-                else -> outMembers[name] = rawEntry
+                else -> {
+                    unsupported.add(name)
+                    outMembers[name] = rawEntry
+                }
             }
         }
         return ActionPackageTransformResult(
@@ -300,6 +329,7 @@ object SkinModTransformer {
             rewrittenMembers = rewritten,
             protectedSkippedMembers = protectedSkipped,
             diffs = diffs,
+            unsupportedMembers = unsupported,
         )
     }
 
@@ -324,12 +354,21 @@ object SkinModTransformer {
         val diffs = ArrayList<TransformDiffEntry>()
         val warnings = ArrayList<String>()
         val prefix = "Resources/$resourceVersion/"
+        val sourceRoot by lazy { resourcesVersionRoot.toRealPath() }
+
+        fun readSource(path: Path): ByteArray {
+            val resolved = path.toRealPath()
+            require(resolved.startsWith(sourceRoot)) { "Resource metadata is outside the selected baseline: $path" }
+            return Files.newInputStream(resolved).use { input ->
+                ByteArrayOutputStream().also { VerifiedModPayload.copyBounded(input, it, 32L * 1024 * 1024) }.toByteArray()
+            }
+        }
 
         // 1. Shared heroSkin.bytes (MSES v7)
         val heroSkinRel = "Databin/Client/Actor/heroSkin.bytes"
         val heroSkinPath = resourcesVersionRoot.resolve(heroSkinRel)
         if (options.includeHeroSkinDatabin && Files.isRegularFile(heroSkinPath)) {
-            val decoded = AovZstdEnvelope.decode(Files.readAllBytes(heroSkinPath), dictionary, codec = codec)
+            val decoded = AovZstdEnvelope.decode(readSource(heroSkinPath), dictionary, codec = codec)
             var table = MsesHeroSkinTable.parse(decoded)
             for (task in tasks) {
                 val src = table.findSkin(task.sourceSkinId)
@@ -359,7 +398,7 @@ object SkinModTransformer {
             if (isSound && !options.includeSoundDatabin || !isSound && !options.includeSkinAuxDatabin) continue
             val file = resourcesVersionRoot.resolve(relative)
             if (!Files.isRegularFile(file)) continue
-            val stored = Files.readAllBytes(file)
+            val stored = readSource(file)
             val envelope = AovZstdEnvelope.inspect(stored).kind
             if (envelope == AovEnvelopeKind.PROTECTED_LIKELY) {
                 warnings.add("Bảng được bảo vệ, giữ nguyên: $relative")
@@ -390,7 +429,7 @@ object SkinModTransformer {
             val assetRefRel = "AssetRefs/Hero/${task.heroId}_AssetRef.bytes"
             val assetRefPath = resourcesVersionRoot.resolve(assetRefRel)
             if (options.includeAssetRef && Files.isRegularFile(assetRefPath)) {
-                val decoded = AovZstdEnvelope.decode(Files.readAllBytes(assetRefPath), dictionary, codec = codec)
+                val decoded = AovZstdEnvelope.decode(readSource(assetRefPath), dictionary, codec = codec)
                 val res = transformAssetRef(decoded, task.heroId, task.targetSkinId, prefix + assetRefRel)
                 outputs[prefix + assetRefRel] = AovZstdEnvelope.encode(res.outputBinaryX, dictionary, codec = codec)
                 diffs.addAll(res.diffs)
@@ -403,7 +442,7 @@ object SkinModTransformer {
             val actorInfoPath = resourcesVersionRoot.resolve(actorInfoRel)
             if (options.includeActorInfo && Files.isRegularFile(actorInfoPath)) {
                 val res = transformActorInfoPackage(
-                    Files.readAllBytes(actorInfoPath), task, dictionary, prefix + actorInfoRel, codec,
+                    readSource(actorInfoPath), task, dictionary, prefix + actorInfoRel, codec,
                 )
                 outputs[prefix + actorInfoRel] = res.outputZipBytes
                 diffs.addAll(res.diffs)
@@ -415,12 +454,15 @@ object SkinModTransformer {
             val actionsPath = resourcesVersionRoot.resolve(actionsRel)
             if (options.includeActions && Files.isRegularFile(actionsPath) && rewriteMap.isNotEmpty()) {
                 val res = transformActionPackage(
-                    Files.readAllBytes(actionsPath), rewriteMap, dictionary, prefix + actionsRel, codec,
+                    readSource(actionsPath), rewriteMap, dictionary, prefix + actionsRel, codec,
                 )
                 if (res.protectedSkippedMembers.isNotEmpty()) {
                     warnings.add(
                         "Preserved ${res.protectedSkippedMembers.size} protected (22 4A 67) member(s) untouched in $actionsRel",
                     )
+                }
+                if (res.unsupportedMembers.isNotEmpty()) {
+                    warnings.add("${res.unsupportedMembers.size} unsupported Action member(s) preserved in $actionsRel")
                 }
                 if (res.rewrittenMembers.isNotEmpty()) {
                     outputs[prefix + actionsRel] = res.outputZipBytes

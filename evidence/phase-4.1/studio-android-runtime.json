@@ -1,0 +1,56 @@
+{
+  "observedAt": "2026-12-27",
+  "environment": "Pixel_8_API_34 emulator, Android API 34",
+  "sample": "LunarMod-owned AssetRef fixture imported from Phase41Studio-fixture.zip",
+  "studioExportBuildSha256": "a4db361f47f08afe2efe182aa3d296f7f698a439ff56e4fcaf01f7d229890cf6",
+  "appCheckBuildSha256": "2b9d1144304ff5a58d81e565acd13ca6651afb87ab59f820795f22d6df0d83a7",
+  "output": {
+    "lunarmod-15000-to-15009-1.64.1.zip": {
+      "bytes": 987,
+      "sha256": "c90f2054c91560b191fe46901b810b35d64f756ca35ad57aadcf8d492971dd92"
+    },
+    "catalog.json": {
+      "bytes": 550,
+      "sha256": "806ee61ddcaf11435d5085c64d779fb6e071552bad5bcbe62187e020cffaf9a8"
+    },
+    "dependency-evidence.json": {
+      "bytes": 4910,
+      "sha256": "33ed0ddfc41f22052d58e106da562cac119f8d44632ead6ed42e076477669e09"
+    }
+  },
+  "kind": "REFERENCE_ONLY",
+  "payloads": [
+    {
+      "change": "CHANGED",
+      "crc32": 3257244785,
+      "path": "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes",
+      "sha256": "aa2d3213d136b8409d8acecd9272ce27c09b6d11cdf21deb522d7e5eb53d1a0a"
+    }
+  ],
+  "semanticDiffCount": 1,
+  "graphUi": [
+    "Phụ thuộc và thay đổi",
+    "Skin 15009 · 1/3 mục cần đối chiếu",
+    "Chưa có dữ liệu xác nhận toàn bộ phụ thuộc của skin.",
+    "SKILL_EFFECT · UNVERIFIED",
+    "prefab_skill_effects/hero_skill_effects/150_fixture/15009/fixture_hurt",
+    "HERO · RESOLVED",
+    "150",
+    "SKIN · RESOLVED",
+    "15009",
+    "→ 150",
+    "→ prefab_skill_effects/hero_skill_effects/150_fixture/15009/fixture_hurt",
+    "Thay đổi trường (1)",
+    "AssetRef/baseSubset/particlesInFirstLayer/Element[0]/v1\nprefab_skill_effects/hero_skill_effects/150_fixture/fixture_hurt → prefab_skill_effects/hero_skill_effects/150_fixture/15009/fixture_hurt",
+    "Đóng"
+  ],
+  "installerReadOnlyCheck": [
+    "12-27 00:11:28.234  5416  5447 I LunarModAdbInstaller: CHECK pack=LunarMod Skin Pack sha256=c90f2054c91560b191fe46901b810b35d64f756ca35ad57aadcf8d492971dd92 version=1.64.1 targetGame=null entries=1 packageVerified=true canInstall=false conflicts=0 preExisting=1 missingDeps=2 protectedInner=0 canSuggestMix=false",
+    "12-27 00:11:28.255  5416  5447 I LunarModAdbInstaller: CHECK_ITEM id=DEPENDENCIES severity=BLOCKING summary=Bản xuất Studio có phụ thuộc chưa xác minh. Xem dependency-evidence.json."
+  ],
+  "studioFinalBuildSha256": "a45b9fd5925561d8667ce5cd4a21c29a1b4181b919424d0f06021f10bbdf9f6f",
+  "studioFinalBuildUi": [
+    "REFERENCE_ONLY · 1.64.1 · Phụ thuộc chưa đủ bằng chứng",
+    "SHA-256: c90f2054c91560b191fe4690… · 1 tệp · 1 thay đổi"
+  ]
+}

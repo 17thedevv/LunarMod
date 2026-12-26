@@ -6,6 +6,7 @@ import java.nio.file.Files
 import java.util.zip.CRC32
 import java.util.zip.ZipFile
 import javax.xml.parsers.DocumentBuilderFactory
+import org.w3c.dom.Document
 import org.w3c.dom.Element
 
 enum class ReferenceSource {
@@ -362,32 +363,41 @@ object PrefabReferenceIndexer {
         return members
     }
 
-    private fun parseActionXmlReferences(xmlBytes: ByteArray): Pair<List<Pair<String, String>>, List<String>> {
+    internal fun parseActionXml(xmlBytes: ByteArray): Document {
         val factory = DocumentBuilderFactory.newInstance().apply {
             setFeature("http://apache.org/xml/features/disallow-doctype-decl", true)
             setFeature("http://xml.org/sax/features/external-general-entities", false)
             setFeature("http://xml.org/sax/features/external-parameter-entities", false)
             isExpandEntityReferences = false
         }
-        val doc = factory.newDocumentBuilder().parse(ByteArrayInputStream(xmlBytes))
-        val refs = ArrayList<Pair<String, String>>()
-        val sounds = ArrayList<String>()
+        return factory.newDocumentBuilder().parse(ByteArrayInputStream(xmlBytes))
+    }
 
+    internal fun actionStrings(doc: Document): List<Pair<String, Element>> {
+        val strings = linkedMapOf<Element, String>()
         val tracks = doc.getElementsByTagName("Track")
         for (i in 0 until tracks.length) {
-            val track = tracks.item(i) as? Element ?: continue
+            val track = tracks.item(i) as Element
             val eventType = track.getAttribute("eventType")
-            val strings = track.getElementsByTagName("String")
-            for (j in 0 until strings.length) {
-                val strEl = strings.item(j) as? Element ?: continue
-                val attrName = strEl.getAttribute("name")
-                val attrValue = strEl.getAttribute("value")
-                if (attrValue.isNullOrEmpty()) continue
-                if (attrName == "resourceName" || attrName == "prefabName") {
-                    refs.add("$eventType.$attrName" to attrValue)
-                } else if (eventType == "PlayHeroSoundTick" && attrName == "eventName") {
-                    sounds.add(attrValue)
-                }
+            val fields = track.getElementsByTagName("String")
+            for (j in 0 until fields.length) strings[fields.item(j) as Element] = eventType
+        }
+        return strings.map { (field, eventType) -> eventType to field }
+    }
+
+    internal val actionReferenceFields = setOf("resourceName", "prefabName")
+
+    private fun parseActionXmlReferences(xmlBytes: ByteArray): Pair<List<Pair<String, String>>, List<String>> {
+        val refs = ArrayList<Pair<String, String>>()
+        val sounds = ArrayList<String>()
+        for ((eventType, field) in actionStrings(parseActionXml(xmlBytes))) {
+            val attrName = field.getAttribute("name")
+            val attrValue = field.getAttribute("value")
+            if (attrValue.isEmpty()) continue
+            if (attrName in actionReferenceFields) {
+                refs.add("$eventType.$attrName" to attrValue)
+            } else if (eventType == "PlayHeroSoundTick" && attrName == "eventName") {
+                sounds.add(attrValue)
             }
         }
         return refs to sounds

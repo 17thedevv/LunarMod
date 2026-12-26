@@ -5,6 +5,7 @@ import com.lunarmod.resourcekit.ExportedRawResourcePack
 import com.lunarmod.resourcekit.GameSkinCoverageSummary
 import com.lunarmod.resourcekit.ModPackExportFormat
 import com.lunarmod.resourcekit.ModPackageInspectionReport
+import com.lunarmod.resourcekit.SkinDependencyBinding
 import com.lunarmod.resourcekit.SkinResourceProfile
 import com.lunarmod.resourcekit.SkinTransformTask
 import com.lunarmod.visual.AovHeroDirectory
@@ -546,6 +547,7 @@ class ModStudioController(
         readUri: suspend (Uri) -> ByteArray,
         overlay: StudioOverlay? = null,
         includeRestore: Boolean = false,
+        dependencyBindings: List<SkinDependencyBinding> = emptyList(),
     ) = launchBusy {
         val current = _state.value
         val tasks = if (current.queuedTasks.isNotEmpty()) {
@@ -571,6 +573,8 @@ class ModStudioController(
             extraDirectory = current.extraDirectory.ifBlank { "2019.V2" },
             includeRestore = includeRestore,
             availableSourcePaths = current.allAvailableRelativePaths,
+            baselineVersion = current.activeTree?.detectedVersion,
+            dependencyBindings = dependencyBindings,
         )
         _state.update {
             it.copy(

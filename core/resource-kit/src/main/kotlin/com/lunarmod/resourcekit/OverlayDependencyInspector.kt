@@ -39,6 +39,23 @@ object OverlayDependencyInspector {
         dictionary: ByteArray?,
         targetSkinIds: Set<Int> = emptySet(),
         readBaseline: (String) -> ByteArray?,
+    ): OverlayDependencyReport = ZipFile(archive).use { zip ->
+        inspectFiles(payloadPaths, resourceVersion, dictionary, targetSkinIds, readBaseline = readBaseline) { path ->
+            val entry = checkNotNull(zip.getEntry(path)) { "Thiếu mục ZIP $path" }
+            val output = ByteArrayOutputStream()
+            zip.getInputStream(entry).use { VerifiedModPayload.copyBounded(it, output, MAX_METADATA_BYTES) }
+            output.toByteArray()
+        }
+    }
+
+    internal fun inspectFiles(
+        payloadPaths: Collection<String>,
+        resourceVersion: String,
+        dictionary: ByteArray?,
+        targetSkinIds: Set<Int>,
+        outputSkinIds: Set<Int> = targetSkinIds,
+        readBaseline: (String) -> ByteArray?,
+        readOutput: (String) -> ByteArray,
     ): OverlayDependencyReport {
         val compared = mutableListOf<String>()
         val introduced = linkedSetOf<OverlayReference>()
@@ -49,55 +66,51 @@ object OverlayDependencyInspector {
             ModPackagePaths.classifyPath(it) in setOf(ModResourceCategory.ASSET_BUNDLE, ModResourceCategory.SOUND, ModResourceCategory.SOUND_DLC)
         }
 
-        ZipFile(archive).use { zip ->
-            for (path in payloadPaths) {
-                val relative = ModPackagePaths.stripVersionRootPrefix(path)
-                val heroId = ModPackagePaths.detectHeroId(relative)
-                val indexable = relative.matches(assetRef) || relative.matches(actorInfo) || relative.matches(actions)
-                if (!indexable && relative !in audioFiles) continue
-                val beforeRaw = try {
-                    readBaseline(path)
-                } catch (error: IllegalArgumentException) {
-                    issues.add("$path: ${error.message}")
-                    continue
-                }
-                if (beforeRaw == null) {
-                    issues.add("$path: thiếu bản nền để đối chiếu")
-                    continue
-                }
-                try {
-                    val entry = checkNotNull(zip.getEntry(path)) { "Thiếu mục ZIP $path" }
-                    val output = ByteArrayOutputStream()
-                    zip.getInputStream(entry).use { VerifiedModPayload.copyBounded(it, output, MAX_METADATA_BYTES) }
-                    val afterRaw = output.toByteArray()
-                    if (relative in audioFiles) {
-                        if (targetSkinIds.isEmpty()) {
-                            issues.add("$path: cần Skin ID đích để chọn bản ghi âm thanh")
-                            continue
-                        }
-                        val before = audioReferences(relative, beforeRaw, dictionary, targetSkinIds)
-                        val after = audioReferences(relative, afterRaw, dictionary, targetSkinIds)
-                        for ((kind, key) in after - before) introduced.add(OverlayReference(path, kind, key))
-                    } else {
-                        val before = index(checkNotNull(heroId), resourceVersion, relative, beforeRaw, dictionary)
-                        val after = index(heroId, resourceVersion, relative, afterRaw, dictionary)
-                        val beforeByKey = before.references.associateBy { it.path }
-                        for (reference in after.references) {
-                            val match = beforeByKey[reference.path]
-                            val candidate = OverlayReference(path, referenceKind(reference.path), reference.path)
-                            if (match == null) introduced.add(candidate)
-                            else if (!match.origins.containsAll(reference.origins)) retargeted.add(candidate)
-                        }
-                        for (event in after.soundEvents - before.soundEvents.toSet()) {
-                            introduced.add(OverlayReference(path, OverlayReferenceKind.AUDIO_EVENT, event))
-                        }
-                        val opaque = after.actionMembers.count { it.status != ActionMemberStatus.READABLE_XML }
-                        if (opaque > 0) issues.add("$path: $opaque mục Actions chưa đọc được")
+        for (path in payloadPaths.sorted()) {
+            val relative = ModPackagePaths.stripVersionRootPrefix(path)
+            val heroId = ModPackagePaths.detectHeroId(relative)
+            val indexable = relative.matches(assetRef) || relative.matches(actorInfo) || relative.matches(actions)
+            if (!indexable && relative !in audioFiles) continue
+            val beforeRaw = try {
+                readBaseline(path)
+            } catch (error: IllegalArgumentException) {
+                issues.add("$path: ${error.message}")
+                continue
+            }
+            if (beforeRaw == null) {
+                issues.add("$path: thiếu bản nền để đối chiếu")
+                continue
+            }
+            try {
+                val afterRaw = readOutput(path)
+                require(afterRaw.size.toLong() <= MAX_METADATA_BYTES) { "Tệp metadata vượt giới hạn: $path" }
+                if (relative in audioFiles) {
+                    if (outputSkinIds.isEmpty()) {
+                        issues.add("$path: cần Skin ID đích để chọn bản ghi âm thanh")
+                        continue
                     }
-                    compared.add(path)
-                } catch (error: Exception) {
-                    issues.add("$path: ${error.message ?: error.javaClass.simpleName}")
+                    val before = audioReferences(relative, beforeRaw, dictionary, outputSkinIds)
+                    val after = audioReferences(relative, afterRaw, dictionary, outputSkinIds)
+                    for ((kind, key) in after - before) introduced.add(OverlayReference(path, kind, key))
+                } else {
+                    val before = index(checkNotNull(heroId), resourceVersion, relative, beforeRaw, dictionary)
+                    val after = index(heroId, resourceVersion, relative, afterRaw, dictionary)
+                    val beforeByKey = before.references.associateBy { it.path }
+                    for (reference in after.references) {
+                        val match = beforeByKey[reference.path]
+                        val candidate = OverlayReference(path, referenceKind(reference.path), reference.path)
+                        if (match == null) introduced.add(candidate)
+                        else if (!match.origins.containsAll(reference.origins)) retargeted.add(candidate)
+                    }
+                    for (event in after.soundEvents - before.soundEvents.toSet()) {
+                        introduced.add(OverlayReference(path, OverlayReferenceKind.AUDIO_EVENT, event))
+                    }
+                    val opaque = after.actionMembers.count { it.status != ActionMemberStatus.READABLE_XML }
+                    if (opaque > 0) issues.add("$path: $opaque mục Actions chưa đọc được")
                 }
+                compared.add(path)
+            } catch (error: Exception) {
+                issues.add("$path: ${error.message ?: error.javaClass.simpleName}")
             }
         }
 

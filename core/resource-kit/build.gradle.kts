@@ -21,4 +21,5 @@ tasks.test {
     systemProperty("lunarmod.verifyLocalSamples", System.getProperty("lunarmod.verifyLocalSamples", "false"))
     systemProperty("lunarmod.localApkPath", System.getProperty("lunarmod.localApkPath", ""))
     systemProperty("lunarmod.localResourceTree", System.getProperty("lunarmod.localResourceTree", ""))
+    systemProperty("lunarmod.generationEvidenceDir", System.getProperty("lunarmod.generationEvidenceDir", ""))
 }

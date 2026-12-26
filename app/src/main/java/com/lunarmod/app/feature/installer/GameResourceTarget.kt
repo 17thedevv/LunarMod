@@ -108,6 +108,8 @@ internal class GameResourceTarget(
             session == null -> "Chưa đọc được thư mục đích qua backend đã chọn."
             inventory.clientVersion == null -> "Không đọc được định danh client $PACKAGE_NAME."
             marker?.patchVersion == null -> marker?.issue ?: "Thiếu dấu phiên bản Resources/${report.detectedVersion}."
+            report.archiveResourceRevision != null && report.archiveResourceRevision != marker.patchVersion ->
+                "Bản vá tài nguyên ${marker.patchVersion} khác bản vá ${report.archiveResourceRevision} ghi trong gói."
             !inventory.extraDirectories.containsAll(extraRoots) ->
                 "Không tìm thấy cây Extra đã khai báo: ${(extraRoots - inventory.extraDirectories.toSet()).joinToString()}."
             else -> null

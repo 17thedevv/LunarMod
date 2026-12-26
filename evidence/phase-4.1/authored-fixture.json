@@ -1,0 +1,420 @@
+{
+  "schemaVersion": 1,
+  "layoutVersion": "1.64.1",
+  "resourceVersion": "1.64.1.15",
+  "kind": "FULL_RESOURCE_PACKAGE",
+  "dependenciesComplete": true,
+  "archiveSha256": "cfe08ee8b61a0144eddf798c93a34cec1919dc718120114078dd355054cab8df",
+  "graphs": [
+    {
+      "heroId": 150,
+      "skinId": 15009,
+      "version": "1.64.1.15",
+      "nodes": [
+        {
+          "key": {
+            "kind": "ANIMATION",
+            "logicalPath": "fixture/model/idle"
+          },
+          "status": "RESOLVED",
+          "version": "1.64.1.15",
+          "origins": [
+            {
+              "sourcePath": "Resources/1.64.1/assetbundle/animation.assetbundle",
+              "evidence": "LunarMod authored graph fixture"
+            },
+            {
+              "sourcePath": "Resources/1.64.1/assetbundle/mesh.assetbundle",
+              "evidence": "LunarMod authored graph fixture"
+            }
+          ],
+          "physicalPath": "Resources/1.64.1/assetbundle/animation.assetbundle",
+          "objectId": "fixture/model/idle",
+          "sha256": "e0207a389bde46f2ab8b58d67ae6d2fa8e18854ca7427d583cbbdf95933c0a76",
+          "candidates": [
+            "1.64.1.15:Resources/1.64.1/assetbundle/animation.assetbundle#fixture/model/idle"
+          ],
+          "supplied": true
+        },
+        {
+          "key": {
+            "kind": "HERO",
+            "logicalPath": "150"
+          },
+          "status": "RESOLVED",
+          "version": "1.64.1.15",
+          "origins": [
+            {
+              "sourcePath": "skin-selection",
+              "evidence": "Hero and skin identifiers in the selected resource scope"
+            }
+          ],
+          "candidates": [],
+          "supplied": false
+        },
+        {
+          "key": {
+            "kind": "MATERIAL",
+            "logicalPath": "fixture/model/material"
+          },
+          "status": "RESOLVED",
+          "version": "1.64.1.15",
+          "origins": [
+            {
+              "sourcePath": "Resources/1.64.1/assetbundle/material.assetbundle",
+              "evidence": "LunarMod authored graph fixture"
+            },
+            {
+              "sourcePath": "Resources/1.64.1/assetbundle/mesh.assetbundle",
+              "evidence": "LunarMod authored graph fixture"
+            }
+          ],
+          "physicalPath": "Resources/1.64.1/assetbundle/material.assetbundle",
+          "objectId": "fixture/model/material",
+          "sha256": "e7cf9ac8cf36b2e1a2ab5c9c0eff2cb0d9ea352f4ea5a4597e93303536cddcb1",
+          "candidates": [
+            "1.64.1.15:Resources/1.64.1/assetbundle/material.assetbundle#fixture/model/material"
+          ],
+          "supplied": true
+        },
+        {
+          "key": {
+            "kind": "MESH",
+            "logicalPath": "fixture/model/mesh"
+          },
+          "status": "RESOLVED",
+          "version": "1.64.1.15",
+          "origins": [
+            {
+              "sourcePath": "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes",
+              "evidence": "LunarMod authored graph fixture"
+            },
+            {
+              "sourcePath": "Resources/1.64.1/assetbundle/mesh.assetbundle",
+              "evidence": "LunarMod authored graph fixture"
+            },
+            {
+              "sourcePath": "Resources/1.64.1/assetbundle/skill_effect.assetbundle",
+              "evidence": "LunarMod authored graph fixture"
+            }
+          ],
+          "physicalPath": "Resources/1.64.1/assetbundle/mesh.assetbundle",
+          "objectId": "fixture/model/mesh",
+          "sha256": "25dcc586be8282a4436b6f55bd03688ac87d1de805618454376ef1417c990159",
+          "candidates": [
+            "1.64.1.15:Resources/1.64.1/assetbundle/mesh.assetbundle#fixture/model/mesh"
+          ],
+          "supplied": true
+        },
+        {
+          "key": {
+            "kind": "SKILL_EFFECT",
+            "logicalPath": "prefab_skill_effects/hero_skill_effects/150_fixture/15009/fixture_hurt"
+          },
+          "status": "RESOLVED",
+          "version": "1.64.1.15",
+          "origins": [
+            {
+              "sourcePath": "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes",
+              "evidence": "LunarMod authored graph fixture"
+            },
+            {
+              "sourcePath": "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes",
+              "evidence": "Parsed resource metadata"
+            },
+            {
+              "sourcePath": "Resources/1.64.1/assetbundle/skill_effect.assetbundle",
+              "evidence": "LunarMod authored graph fixture"
+            }
+          ],
+          "physicalPath": "Resources/1.64.1/assetbundle/skill_effect.assetbundle",
+          "objectId": "prefab_skill_effects/hero_skill_effects/150_fixture/15009/fixture_hurt",
+          "sha256": "74a50bf39df70defa3490b2ecb83075e6e93bcf40f54425e12dab3c5f20df039",
+          "candidates": [
+            "1.64.1.15:Resources/1.64.1/assetbundle/skill_effect.assetbundle#prefab_skill_effects/hero_skill_effects/150_fixture/15009/fixture_hurt"
+          ],
+          "supplied": true
+        },
+        {
+          "key": {
+            "kind": "SKIN",
+            "logicalPath": "15009"
+          },
+          "status": "RESOLVED",
+          "version": "1.64.1.15",
+          "origins": [
+            {
+              "sourcePath": "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes",
+              "evidence": "LunarMod authored graph fixture"
+            },
+            {
+              "sourcePath": "skin-selection",
+              "evidence": "Hero and skin identifiers in the selected resource scope"
+            }
+          ],
+          "candidates": [],
+          "supplied": false
+        },
+        {
+          "key": {
+            "kind": "SOUND_BANK",
+            "logicalPath": "Fixture_15009_SFX"
+          },
+          "status": "RESOLVED",
+          "version": "1.64.1.15",
+          "origins": [
+            {
+              "sourcePath": "Resources/1.64.1/Sound/Fixture_15009_SFX.bnk",
+              "evidence": "LunarMod authored graph fixture"
+            }
+          ],
+          "physicalPath": "Resources/1.64.1/Sound/Fixture_15009_SFX.bnk",
+          "objectId": "Fixture_15009_SFX",
+          "sha256": "764cc801a93926e3639ca30843613cd8a77b010df8892ebea62a551be7a9095d",
+          "candidates": [
+            "1.64.1.15:Resources/1.64.1/Sound/Fixture_15009_SFX.bnk#Fixture_15009_SFX"
+          ],
+          "supplied": true
+        },
+        {
+          "key": {
+            "kind": "SOUND_BANK",
+            "logicalPath": "Fixture_15009_VO"
+          },
+          "status": "RESOLVED",
+          "version": "1.64.1.15",
+          "origins": [
+            {
+              "sourcePath": "Resources/1.64.1/Sound/Fixture_15009_SFX.bnk",
+              "evidence": "LunarMod authored graph fixture"
+            },
+            {
+              "sourcePath": "Resources/1.64.1/Sound/Fixture_15009_VO.bnk",
+              "evidence": "LunarMod authored graph fixture"
+            }
+          ],
+          "physicalPath": "Resources/1.64.1/Sound/Fixture_15009_VO.bnk",
+          "objectId": "Fixture_15009_VO",
+          "sha256": "69d7fdff27a54b36ac371127b313099ad62b59aaf389343f3f5d0f1b8e0ce640",
+          "candidates": [
+            "1.64.1.15:Resources/1.64.1/Sound/Fixture_15009_VO.bnk#Fixture_15009_VO"
+          ],
+          "supplied": true
+        },
+        {
+          "key": {
+            "kind": "SOUND_EVENT",
+            "logicalPath": "Fixture_cast"
+          },
+          "status": "RESOLVED",
+          "version": "1.64.1.15",
+          "origins": [
+            {
+              "sourcePath": "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes",
+              "evidence": "LunarMod authored graph fixture"
+            },
+            {
+              "sourcePath": "Resources/1.64.1/Sound/Fixture_15009_SFX.bnk",
+              "evidence": "LunarMod authored graph fixture"
+            }
+          ],
+          "physicalPath": "Resources/1.64.1/Sound/Fixture_15009_SFX.bnk",
+          "objectId": "Fixture_cast",
+          "sha256": "764cc801a93926e3639ca30843613cd8a77b010df8892ebea62a551be7a9095d",
+          "candidates": [
+            "1.64.1.15:Resources/1.64.1/Sound/Fixture_15009_SFX.bnk#Fixture_cast"
+          ],
+          "supplied": true
+        },
+        {
+          "key": {
+            "kind": "TEXTURE",
+            "logicalPath": "fixture/model/texture"
+          },
+          "status": "RESOLVED",
+          "version": "1.64.1.15",
+          "origins": [
+            {
+              "sourcePath": "Resources/1.64.1/assetbundle/material.assetbundle",
+              "evidence": "LunarMod authored graph fixture"
+            },
+            {
+              "sourcePath": "Resources/1.64.1/assetbundle/texture.assetbundle",
+              "evidence": "LunarMod authored graph fixture"
+            }
+          ],
+          "physicalPath": "Resources/1.64.1/assetbundle/texture.assetbundle",
+          "objectId": "fixture/model/texture",
+          "sha256": "533dbcdf9a4b93a08c6ffba291f50f34a5c69f013d08b7fa43d31d30d9ed1641",
+          "candidates": [
+            "1.64.1.15:Resources/1.64.1/assetbundle/texture.assetbundle#fixture/model/texture"
+          ],
+          "supplied": true
+        }
+      ],
+      "edges": [
+        {
+          "from": {
+            "kind": "MATERIAL",
+            "logicalPath": "fixture/model/material"
+          },
+          "to": {
+            "kind": "TEXTURE",
+            "logicalPath": "fixture/model/texture"
+          }
+        },
+        {
+          "from": {
+            "kind": "MESH",
+            "logicalPath": "fixture/model/mesh"
+          },
+          "to": {
+            "kind": "ANIMATION",
+            "logicalPath": "fixture/model/idle"
+          }
+        },
+        {
+          "from": {
+            "kind": "MESH",
+            "logicalPath": "fixture/model/mesh"
+          },
+          "to": {
+            "kind": "MATERIAL",
+            "logicalPath": "fixture/model/material"
+          }
+        },
+        {
+          "from": {
+            "kind": "SKILL_EFFECT",
+            "logicalPath": "prefab_skill_effects/hero_skill_effects/150_fixture/15009/fixture_hurt"
+          },
+          "to": {
+            "kind": "MESH",
+            "logicalPath": "fixture/model/mesh"
+          }
+        },
+        {
+          "from": {
+            "kind": "SKIN",
+            "logicalPath": "15009"
+          },
+          "to": {
+            "kind": "HERO",
+            "logicalPath": "150"
+          }
+        },
+        {
+          "from": {
+            "kind": "SKIN",
+            "logicalPath": "15009"
+          },
+          "to": {
+            "kind": "MESH",
+            "logicalPath": "fixture/model/mesh"
+          }
+        },
+        {
+          "from": {
+            "kind": "SKIN",
+            "logicalPath": "15009"
+          },
+          "to": {
+            "kind": "SKILL_EFFECT",
+            "logicalPath": "prefab_skill_effects/hero_skill_effects/150_fixture/15009/fixture_hurt"
+          }
+        },
+        {
+          "from": {
+            "kind": "SKIN",
+            "logicalPath": "15009"
+          },
+          "to": {
+            "kind": "SOUND_EVENT",
+            "logicalPath": "Fixture_cast"
+          }
+        },
+        {
+          "from": {
+            "kind": "SOUND_EVENT",
+            "logicalPath": "Fixture_cast"
+          },
+          "to": {
+            "kind": "SOUND_BANK",
+            "logicalPath": "Fixture_15009_SFX"
+          }
+        },
+        {
+          "from": {
+            "kind": "SOUND_EVENT",
+            "logicalPath": "Fixture_cast"
+          },
+          "to": {
+            "kind": "SOUND_BANK",
+            "logicalPath": "Fixture_15009_VO"
+          }
+        }
+      ],
+      "issues": [],
+      "closureAttested": true
+    }
+  ],
+  "files": [
+    {
+      "path": "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes",
+      "change": "CHANGED",
+      "sha256": "aa2d3213d136b8409d8acecd9272ce27c09b6d11cdf21deb522d7e5eb53d1a0a",
+      "crc32": 3257244785
+    },
+    {
+      "path": "Resources/1.64.1/Sound/Fixture_15009_SFX.bnk",
+      "change": "ADDED",
+      "sha256": "764cc801a93926e3639ca30843613cd8a77b010df8892ebea62a551be7a9095d",
+      "crc32": 1967175284
+    },
+    {
+      "path": "Resources/1.64.1/Sound/Fixture_15009_VO.bnk",
+      "change": "ADDED",
+      "sha256": "69d7fdff27a54b36ac371127b313099ad62b59aaf389343f3f5d0f1b8e0ce640",
+      "crc32": 567596125
+    },
+    {
+      "path": "Resources/1.64.1/assetbundle/animation.assetbundle",
+      "change": "ADDED",
+      "sha256": "e0207a389bde46f2ab8b58d67ae6d2fa8e18854ca7427d583cbbdf95933c0a76",
+      "crc32": 1167258431
+    },
+    {
+      "path": "Resources/1.64.1/assetbundle/material.assetbundle",
+      "change": "ADDED",
+      "sha256": "e7cf9ac8cf36b2e1a2ab5c9c0eff2cb0d9ea352f4ea5a4597e93303536cddcb1",
+      "crc32": 4234864995
+    },
+    {
+      "path": "Resources/1.64.1/assetbundle/mesh.assetbundle",
+      "change": "ADDED",
+      "sha256": "25dcc586be8282a4436b6f55bd03688ac87d1de805618454376ef1417c990159",
+      "crc32": 2027519100
+    },
+    {
+      "path": "Resources/1.64.1/assetbundle/skill_effect.assetbundle",
+      "change": "ADDED",
+      "sha256": "74a50bf39df70defa3490b2ecb83075e6e93bcf40f54425e12dab3c5f20df039",
+      "crc32": 2020815832
+    },
+    {
+      "path": "Resources/1.64.1/assetbundle/texture.assetbundle",
+      "change": "ADDED",
+      "sha256": "533dbcdf9a4b93a08c6ffba291f50f34a5c69f013d08b7fa43d31d30d9ed1641",
+      "crc32": 865939687
+    }
+  ],
+  "semanticDiff": [
+    {
+      "resourcePath": "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes",
+      "fieldPath": "AssetRef/baseSubset/particlesInFirstLayer/Element[0]/v1",
+      "before": "prefab_skill_effects/hero_skill_effects/150_fixture/fixture_hurt",
+      "after": "prefab_skill_effects/hero_skill_effects/150_fixture/15009/fixture_hurt"
+    }
+  ],
+  "issues": []
+}

@@ -13,10 +13,14 @@ import com.lunarmod.resourcekit.ModPackageBuilder
 import com.lunarmod.resourcekit.ModPackageInspectionReport
 import com.lunarmod.resourcekit.ModPackageInspector
 import com.lunarmod.resourcekit.ModPackagePaths
+import com.lunarmod.resourcekit.ModResourceCategory
 import com.lunarmod.resourcekit.MsesHeroSkinTable
 import com.lunarmod.resourcekit.ResourceFormatException
 import com.lunarmod.resourcekit.SevenZipGameResourcesExtractor
-import com.lunarmod.resourcekit.SkinModTransformer
+import com.lunarmod.resourcekit.SkinDependencyBinding
+import com.lunarmod.resourcekit.SkinGenerationEngine
+import com.lunarmod.resourcekit.SkinGenerationEvidence
+import com.lunarmod.resourcekit.SkinResourceInventory
 import com.lunarmod.resourcekit.SkinResourceProfile
 import com.lunarmod.resourcekit.SkinResourceProfiler
 import com.lunarmod.resourcekit.SkinTransformTask
@@ -25,7 +29,6 @@ import com.lunarmod.resourcekit.StudioCatalogPack
 import com.lunarmod.resourcekit.TransformDiffEntry
 import com.lunarmod.resourcekit.VerifiedModPayload
 import com.lunarmod.resourcekit.VersionedSkinMapping
-import com.lunarmod.resourcekit.compareOverlay
 import com.lunarmod.visual.AovHeroDirectory
 import com.lunarmod.visual.LanguageMapParser
 import com.lunarmod.visual.OfficialPreviewRepository
@@ -77,6 +80,7 @@ data class StudioBuildResult(
     val catalogEntryJson: String,
     val restorePackages: List<BuiltModPackage>,
     val catalogJson: String,
+    val generation: SkinGenerationEvidence,
 )
 
 sealed interface StudioOverlay {
@@ -582,10 +586,17 @@ class ModStudioRepository(
         extraDirectory: String = "2019.V2",
         includeRestore: Boolean = false,
         availableSourcePaths: Set<String> = emptySet(),
+        baselineVersion: String? = null,
+        dependencyBindings: List<SkinDependencyBinding> = emptyList(),
     ): StudioBuildResult = withContext(Dispatchers.IO) {
         if (tasks.isEmpty()) throw ResourceFormatException("Cần chọn ít nhất một cặp skin để tạo gói.")
         require(resourceVersion.matches(Regex("[0-9]+\\.[0-9]+\\.[0-9]+(?:\\.[0-9]+)?"))) { "Phiên bản tài nguyên không hợp lệ." }
+        require(baselineVersion == null || baselineVersion == resourceVersion) {
+            "Phiên bản thư mục nguồn $baselineVersion khác thư mục gói $resourceVersion."
+        }
         val workRoot = File(cacheRoot, "build-${UUID.randomUUID()}")
+        var exportDir: File? = null
+        var finished = false
         try {
             val resVersionDir = File(workRoot, "Resources/$resourceVersion")
             val neededPaths = LinkedHashSet<String>()
@@ -610,12 +621,7 @@ class ModStudioRepository(
                 throw ResourceFormatException("Không tìm thấy tệp tài nguyên phù hợp (heroSkin / AssetRef / ActorInfo) cho các tướng đã chọn.")
             }
 
-            val plan = SkinModTransformer.transformVersionedResourceTree(
-                resourcesVersionRoot = resVersionDir.toPath(),
-                resourceVersion = resourceVersion,
-                tasks = tasks,
-                dictionary = dictionaryBytes,
-            )
+            val plan = SkinGenerationEngine.transform(resVersionDir.toPath(), resourceVersion, tasks, dictionaryBytes)
             if (plan.outputFiles.isEmpty()) {
                 throw ResourceFormatException("Không có tệp đầu ra nào được tạo; kiểm tra lại mã skin và tệp nguồn.")
             }
@@ -643,52 +649,54 @@ class ModStudioRepository(
                 }
                 null -> emptyMap()
             }
-            val exportDir = File(exportsDir, workRoot.name).apply { mkdirs() }
+            val outDir = File(exportsDir, workRoot.name).apply { mkdirs() }
+            exportDir = outDir
             val fileSlug = if (tasks.size == 1) {
                 "lunarmod-${tasks[0].sourceSkinId}-to-${tasks[0].targetSkinId}-$resourceVersion.zip"
             } else {
                 "lunarmod-pack-${tasks.size}skins-$resourceVersion.zip"
             }
-            val outZip = File(exportDir, fileSlug).toPath()
+            val outZip = File(outDir, fileSlug).toPath()
             val effectiveTitle = title.ifBlank {
                 if (tasks.size == 1) "Skin ${tasks[0].sourceSkinId} -> ${tasks[0].targetSkinId}"
                 else "Mod Pack (${tasks.size} skin)"
             }
-            val built = ModPackageBuilder.buildVersionedPack(
-                outputZip = outZip,
-                title = effectiveTitle,
-                resourceVersion = resourceVersion,
-                payloads = plan.outputFiles,
-                stagedPayloads = stagedOverlay,
-                skinMappings = tasks.map { VersionedSkinMapping(it.heroId, it.sourceSkinId, it.targetSkinId) },
-                extraDirectory = extraDirectory,
-                provenance = "LunarMod Studio build",
-                exportFormat = exportFormat,
-            )
-            val inspection = ModPackageInspector.inspectZip(outZip, resourceVersion)
-            val warnings = plan.warnings.toMutableList()
+            val prefix = "Resources/$resourceVersion/"
+            val marker = readResource("version.txt")
+            val resourceRevision = if (marker == null) resourceVersion else {
+                val value = marker.takeIf { it.size <= 128 }?.decodeToString()?.trim()
+                require(value != null && value.matches(Regex("[0-9]+\\.[0-9]+\\.[0-9]+(?:\\.[0-9]+)?\\|[0-9]+"))) {
+                    "Dấu phiên bản nguồn version.txt không đúng định dạng."
+                }
+                value.substringBefore('|')
+            }
+            val knownPaths = availableSourcePaths.mapTo(linkedSetOf()) { path ->
+                if (path.startsWith("Extra/") || path.startsWith("Resources/")) path else prefix + path
+            }
+            val baselineHashes = mutableMapOf<String, String>()
+            for (path in (plan.outputFiles.keys + stagedOverlay.keys + dependencyBindings.map { it.physicalPath }).sorted()) {
+                val relative = path.removePrefix(prefix)
+                val staged = File(resVersionDir, relative)
+                val digest = if (path.startsWith(prefix) && staged.isFile) {
+                    VerifiedModPayload.sha256(staged.toPath())
+                } else if (path in knownPaths) {
+                    readResource(relative)?.let(VerifiedModPayload::sha256)
+                } else null
+                if (digest != null) baselineHashes[path] = digest
+            }
+            val generated = SkinGenerationEngine.build(
+                outZip, effectiveTitle, plan, resourceRevision, dictionaryBytes, extraDirectory,
+                SkinResourceInventory(stagedOverlay, knownPaths, baselineHash = baselineHashes::get),
+                dependencyBindings, exportFormat,
+            ) { path ->
+                File(resVersionDir, path.removePrefix(prefix)).takeIf { path.startsWith(prefix) && it.isFile }?.readBytes()
+            }
+            val built = generated.archive
+            val warnings = generated.evidence.issues.toMutableList()
             val modId = fileSlug.removeSuffix(".zip")
             val heroes = tasks.map { it.heroId }.distinct()
-            if (overlay != null) {
-                val paths = availableSourcePaths + neededPaths
-                for (task in tasks) {
-                    val profile = SkinResourceProfiler.profileSkin(
-                        task.heroId, task.targetSkinId, "#${task.heroId}", "#${task.targetSkinId}", resourceVersion,
-                        msesTable = null, msesRecord = null, availableRelativePaths = paths,
-                        readResource = { rel -> File(resVersionDir, rel).takeIf { it.isFile }?.readBytes() },
-                        dictionary = dictionaryBytes,
-                    )
-                    val coverage = profile.compareOverlay(stagedOverlay.keys)
-                    val hasPhysicalBaseline = profile.backingFiles.any {
-                        it.category == "ASSET_BUNDLE" || it.category == "SOUND" || it.category == "SOUND_DLC"
-                    }
-                    if (hasPhysicalBaseline) {
-                        warnings += "Overlay #${task.targetSkinId}: ${coverage.present.size} tệp vật lý khớp, ${coverage.missing.size} tệp nền vắng, ${coverage.unmatchedReferences.size} tham chiếu chưa xác nhận."
-                        if (coverage.missing.isNotEmpty()) warnings += "Tệp nền vắng: ${coverage.missing.take(8).joinToString()}"
-                    } else {
-                        warnings += "Overlay #${task.targetSkinId}: nguồn hiện tại chưa nạp tệp nền vật lý (AssetBundle/Sound) để so thiếu; đã ghép ${stagedOverlay.size} tệp overlay, ${coverage.unmatchedReferences.size} tham chiếu logic chưa khớp."
-                    }
-                }
+            if (!generated.evidence.dependenciesComplete && exportFormat == ModPackExportFormat.RAW_RESOURCES_ONLY) {
+                warnings += "Đã giữ manifest cho bản xuất nghiên cứu vì phụ thuộc chưa xác minh."
             }
             val restorePacks = if (includeRestore) heroes.mapNotNull { heroId ->
                 val original = LinkedHashMap<String, ByteArray>()
@@ -696,12 +704,11 @@ class ModStudioRepository(
                     ModPackagePaths.detectHeroId(path)?.let { it == heroId } ?: true
                 }
                 for (path in modified) {
-                    val relative = path.removePrefix("Resources/$resourceVersion/").removePrefix("Extra/$extraDirectory/")
-                    readResource(relative)?.let { original[path] = it }
+                    readResource(path.removePrefix(prefix))?.let { original[path] = it }
                 }
                 if (modified.size != original.size) warnings += "Khôi phục #$heroId: ${modified.size - original.size} tệp không có bản gốc trong nguồn."
                 if (original.isEmpty()) null else ModPackageBuilder.buildVersionedPack(
-                    File(exportDir, "restore-$heroId-$resourceVersion.zip").toPath(), "Khôi phục gốc #$heroId", resourceVersion,
+                    File(outDir, "restore-$heroId-$resourceVersion.zip").toPath(), "Khôi phục gốc #$heroId", resourceVersion,
                     original, skinMappings = tasks.filter { it.heroId == heroId }
                         .map { VersionedSkinMapping(it.heroId, it.sourceSkinId, it.targetSkinId) },
                     extraDirectory = extraDirectory, provenance = "LunarMod Studio baseline",
@@ -730,9 +737,14 @@ class ModStudioRepository(
                 "sizeBytes" to built.archiveBytes,
                 "tags" to listOf(resourceVersion, if (tasks.size > 1) "Mix ${tasks.size}" else "Single"),
             )
-            StudioBuildResult(built, inspection, plan.diffs, warnings, prettyGson.toJson(catalogEntry), restorePacks, catalog)
+            finished = true
+            StudioBuildResult(
+                built, generated.inspection, generated.evidence.semanticDiff, warnings, prettyGson.toJson(catalogEntry),
+                restorePacks, catalog, generated.evidence,
+            )
         } finally {
             workRoot.deleteRecursively()
+            if (!finished) exportDir?.deleteRecursively()
         }
     }
 
@@ -744,6 +756,8 @@ class ModStudioRepository(
         private const val MAX_STREAM_INSPECT_BYTES = 1024L * 1024L * 1024L
         private const val MAX_SINGLE_ENTRY_BYTES = 64L * 1024L * 1024L
         private val VERSION_SEGMENT = Regex("[0-9]+\\.[0-9]+\\.[0-9]+(?:\\.[0-9]+)?")
+        private val RESOURCE_SCOPE = Regex("""(?:^|/)Resources/([0-9]+\.[0-9]+\.[0-9]+(?:\.[0-9]+)?)/(.+)$""")
+        private val DLC_SCOPE = Regex("""(?:^|/)(Extra/[^/]+/.+)$""")
 
         private val SKIN_METADATA_REGEX = Regex(
             """(?:^|/)(Databin/Client/(?:Actor/heroSkin|Actor/hero|Actor/ResSkinSeniorLabelCfg|Actor/ResAwakenBattleEffect|Actor/ResAwakenBattleSound|Actor/SkinWakeCondition|Actor/herowake|Actor/ResComponentPrefabReplace|Actor/ResComponentAnimReplace|Actor/ResComponentMeshReplace|Actor/BattleEffect|Sound/[^/]+|Huanhua/ResSkinExclusiveBattleEffectCfg|Motion/ResSkinMotionBaseCfg|Global/DLCConfig|Global/DLCConfigRegion|Global/HeadID|Global/HeadImage|Shop/HeroSkinShop|Shop/SkinPromotion)\.bytes|AssetRefs/Hero/\d+_AssetRef\.bytes|Prefab_Characters/Actor_\d+_Infos\.pkg\.bytes|Ages/Prefab_Characters/Prefab_Hero/Actor_\d+_Actions\.pkg\.bytes|Languages/(?:VN|EN)_Garena_VN/(?:languageMap|languageMap_Xls|lanMapIncremental)\.txt)$""",
@@ -756,6 +770,7 @@ class ModStudioRepository(
 
         fun isRelevantArchivePath(archivePath: String, includeBundles: Boolean = false): Boolean {
             val clean = archivePath.trimStart('/').replace('\\', '/')
+            if (clean == "version.txt") return true
             if (SKIN_METADATA_REGEX.containsMatchIn(clean)) return true
             if (includeBundles && FULL_BUNDLE_REGEX.containsMatchIn(clean)) return true
             return false
@@ -765,23 +780,37 @@ class ModStudioRepository(
             rootLabel: String,
             rawRelativePaths: Collection<String>,
         ): Pair<ResolvedResourceTree, Map<String, String>> {
-            var detectedVersion: String? = rootLabel.takeIf { VERSION_SEGMENT.matches(it) }
+            val versions = linkedSetOf<String>()
+            rootLabel.takeIf(VERSION_SEGMENT::matches)?.let(versions::add)
             val normalizedToOriginal = LinkedHashMap<String, String>()
+            val folded = HashSet<String>()
 
             for (original in rawRelativePaths) {
                 val clean = original.trimStart('/').replace('\\', '/')
-                val match = SKIN_METADATA_REGEX.find(clean) ?: FULL_BUNDLE_REGEX.find(clean) ?: continue
-                val rel = match.groupValues[1]
-                if (detectedVersion == null && match.range.first > 0) {
-                    val prefix = clean.substring(0, match.range.first).trimEnd('/')
-                    val lastSegment = prefix.substringAfterLast('/')
-                    if (VERSION_SEGMENT.matches(lastSegment)) {
-                        detectedVersion = lastSegment
+                val resources = RESOURCE_SCOPE.find(clean)
+                val extra = DLC_SCOPE.find(clean)?.groupValues?.get(1)
+                val rel = when {
+                    resources != null -> {
+                        versions.add(resources.groupValues[1])
+                        resources.groupValues[2].takeIf { path ->
+                            path == "version.txt" || ModPackagePaths.classifyPath(path) in setOf(
+                                ModResourceCategory.ASSET_BUNDLE, ModResourceCategory.SOUND, ModResourceCategory.SOUND_DLC,
+                            ) || isRelevantArchivePath(path)
+                        }
                     }
+                    extra != null -> extra.takeIf {
+                        ModPackagePaths.classifyPath(it) in setOf(ModResourceCategory.ASSET_BUNDLE, ModResourceCategory.SOUND, ModResourceCategory.SOUND_DLC)
+                    }
+                    clean == "version.txt" -> clean
+                    else -> (SKIN_METADATA_REGEX.find(clean) ?: FULL_BUNDLE_REGEX.find(clean))?.groupValues?.get(1)
+                } ?: continue
+                require(ModPackagePaths.isSafeRelativePath(rel) && folded.add(rel.lowercase())) {
+                    "Nguồn có đường dẫn không hợp lệ hoặc trùng: $rel"
                 }
                 normalizedToOriginal[rel] = original
             }
-            return ResolvedResourceTree(rootLabel, detectedVersion, normalizedToOriginal.keys.toSet()) to normalizedToOriginal
+            require(versions.size <= 1) { "Nguồn chứa nhiều phiên bản Resources: ${versions.joinToString()}" }
+            return ResolvedResourceTree(rootLabel, versions.singleOrNull(), normalizedToOriginal.keys.toSet()) to normalizedToOriginal
         }
     }
 }

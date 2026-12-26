@@ -6,6 +6,7 @@ import com.lunarmod.resourcekit.AovZstdEnvelope
 import com.lunarmod.resourcekit.ModPackageInspector
 import com.lunarmod.resourcekit.ModPackagePaths
 import com.lunarmod.resourcekit.ModResourceCategory
+import com.lunarmod.resourcekit.SkinPackageKind
 import com.lunarmod.resourcekit.VerifiedModPayload
 import java.io.File
 import java.security.MessageDigest
@@ -258,6 +259,17 @@ internal object PackageCompatibilityChecker {
                 if (manifest.resourceVersion.isBlank() || !DestinationPolicy.isVersionDirName(manifest.resourceVersion)) {
                     manifestIssues.add("resourceVersion trong manifest không hợp lệ: \"${manifest.resourceVersion}\".")
                 }
+                manifest.generation?.let { generation ->
+                    if (generation.kind !in SkinPackageKind.entries) {
+                        manifestIssues.add("Phân loại gói Studio trong manifest không hợp lệ.")
+                    }
+                    val revision = generation.resourceRevision
+                    if (revision != null &&
+                        (!DestinationPolicy.isVersionDirName(revision) || revision.substringBeforeLast('.') != manifest.resourceVersion)
+                    ) {
+                        manifestIssues.add("Bản vá tài nguyên trong manifest không khớp cây Resources.")
+                    }
+                }
                 val specPaths = manifest.entries.map { it.path }
                 if (specPaths.size != specPaths.toSet().size) {
                     manifestIssues.add("manifest.json chứa đường dẫn trùng lặp.")
@@ -457,6 +469,13 @@ internal object PackageCompatibilityChecker {
         }
         checks.add(
             when {
+                manifest?.generation?.let { !it.dependenciesComplete || it.kind == SkinPackageKind.INCOMPLETE_PACKAGE } == true ->
+                    CompatibilityCheckItem(
+                        id = "DEPENDENCIES",
+                        title = "Phụ thuộc & tệp đi kèm",
+                        severity = CompatibilitySeverity.BLOCKING,
+                        summary = "Bản xuất Studio có phụ thuộc chưa xác minh. Xem dependency-evidence.json.",
+                    )
                 missingDeps.isNotEmpty() -> CompatibilityCheckItem(
                     id = "DEPENDENCIES",
                     title = "Phụ thuộc & tệp đi kèm",
@@ -610,6 +629,7 @@ internal object PackageCompatibilityChecker {
             canSuggestMix = canSuggestMix,
             archiveTargetPackage = manifest?.targetPackage,
             payloadPaths = payloadEntries.map { it.archivePath },
+            archiveResourceRevision = manifest?.generation?.resourceRevision,
         )
     }
 

@@ -87,6 +87,7 @@ data class VersionedModManifest(
     val extraDirectory: String? = null,
     val provenance: String = "LunarMod resource build",
     val entries: List<VersionedModEntrySpec> = emptyList(),
+    val generation: SkinGenerationManifest? = null,
 )
 
 data class ModPackageInspectionReport(
@@ -684,8 +685,13 @@ object ModPackageBuilder {
         provenance: String = "LunarMod resource build",
         exportFormat: ModPackExportFormat = ModPackExportFormat.VERSIONED_WITH_MANIFEST,
         stagedPayloads: Map<String, Path> = emptyMap(),
+        generation: SkinGenerationManifest? = null,
+        expectedPayloadHashes: Map<String, String> = emptyMap(),
     ): BuiltModPackage {
         if (title.isBlank()) throw ResourceFormatException("Package title is required")
+        require(exportFormat != ModPackExportFormat.RAW_RESOURCES_ONLY || generation?.dependenciesComplete != false) {
+            "A package with unverified dependencies needs its manifest"
+        }
         if (!RESOURCE_VERSION.matches(resourceVersion)) {
             throw ResourceFormatException("Invalid resourceVersion format: $resourceVersion")
         }
@@ -708,6 +714,7 @@ object ModPackageBuilder {
         skinMappings.forEach { heroIds.add(it.heroId) }
 
         val sortedPayloads = sources.toSortedMap()
+        require(sortedPayloads.keys.containsAll(expectedPayloadHashes.keys)) { "Missing verified payload" }
         for ((path, source) in sortedPayloads) {
             if (!ModPackagePaths.isSafeRelativePath(path) || path.equals("manifest.json", ignoreCase = true)) {
                 throw ResourceFormatException("Unsafe or reserved package path: $path")
@@ -724,6 +731,9 @@ object ModPackageBuilder {
             }
             ModPackagePaths.detectHeroId(path)?.let { heroIds.add(it) }
             val checksum = source.open().use { inspectContent(it, source.size) }
+            require(expectedPayloadHashes[path]?.let { it == checksum.first } != false) {
+                "Payload changed after dependency verification: $path"
+            }
             expectedCrc[path] = checksum.second
             entrySpecs.add(
                 VersionedModEntrySpec(
@@ -747,6 +757,7 @@ object ModPackageBuilder {
             extraDirectory = extraDirectory,
             provenance = provenance,
             entries = entrySpecs,
+            generation = generation,
         )
         val manifestBytes = (gsonPretty.toJson(manifest) + "\n").toByteArray(Charsets.UTF_8)
 
@@ -845,6 +856,9 @@ object ModPackMerger {
                 throw ResourceFormatException(
                     "Gói ${r.archiveName} không an toàn để trộn (mã hóa=${r.encryptedEntryCount}, lỗi=${r.safetyIssues.joinToString("; ")})",
                 )
+            }
+            if (r.manifest?.generation?.let { !it.dependenciesComplete || it.kind == SkinPackageKind.INCOMPLETE_PACKAGE } == true) {
+                throw ResourceFormatException("Gói ${r.archiveName} có phụ thuộc chưa xác minh.")
             }
             path to r
         }

@@ -29,6 +29,8 @@ import com.lunarmod.app.feature.installer.classifyOsErrno
 import org.junit.Assert.assertNull
 import com.lunarmod.resourcekit.ModPackExportFormat
 import com.lunarmod.resourcekit.ModPackageBuilder
+import com.lunarmod.resourcekit.SkinGenerationManifest
+import com.lunarmod.resourcekit.SkinPackageKind
 import com.lunarmod.resourcekit.VersionedSkinMapping
 import java.io.File
 import java.io.FileOutputStream
@@ -621,6 +623,21 @@ class UnifiedPackageInstallerTest {
         assertTrue(reportOk.packageVerified)
         assertEquals(1, reportOk.protectedInnerEntryCount)
         assertTrue(reportOk.missingDependencies.any { it.contains("Actor_150") })
+
+        val research = ModPackageBuilder.buildVersionedPack(
+            temp.root.toPath().resolve("research.zip"), "Studio reference", "1.64.1",
+            mapOf("Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes" to byteArrayOf(1, 2, 3)),
+            generation = SkinGenerationManifest(SkinPackageKind.REFERENCE_ONLY, false, "1.64.1.15"),
+        )
+        val researchReport = PackageCompatibilityChecker.check(
+            research.outputZip.toFile(),
+            entry.copy(fileName = "research.zip", sha256 = research.archiveSha256, sizeBytes = research.archiveBytes),
+            "1.64.1", emptyList(), session, backupDir,
+        )
+        assertTrue(researchReport.packageVerified)
+        assertFalse(researchReport.canInstall)
+        assertEquals("1.64.1.15", researchReport.archiveResourceRevision)
+        assertEquals(CompatibilitySeverity.BLOCKING, researchReport.checks.first { it.id == "DEPENDENCIES" }.severity)
 
         // Version mismatch surfaces WARNING without falsely crashing.
         val reportMismatch = PackageCompatibilityChecker.check(goodZip, entry, "1.65.1", emptyList(), session, backupDir)
