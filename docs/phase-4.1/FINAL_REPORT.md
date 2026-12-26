@@ -8,7 +8,7 @@
 | G4 Multi-component Resource | PARTIAL | Đã kiểm ba bảng bank và framing Motion/Battle Effect. 2.970 row bank trong lượt đọc mới đều có một thành phần. Schema row đa thành phần và các trường lồng nhau còn thiếu mẫu. [Đối chiếu Nakroth](NAKROTH_15009_DEPENDENCIES.md). |
 | G5 Package Generation | VERIFIED | Builder tạo được bốn loại gói trên fixture và kết quả `REFERENCE_ONLY` trên Nakroth. Manifest và CRC32/SHA-256 được kiểm sau khi ghi. [Kết quả](EXPERIMENT_RESULTS.md). |
 | G6 Deterministic Output | VERIFIED | Hai lượt sinh ZIP độc lập khớp SHA-256 và JSON trên cả fixture và Nakroth trong cùng toolchain. [Kết quả](EXPERIMENT_RESULTS.md). |
-| G7 Dependency Completeness | PARTIAL | Nakroth đã đối chiếu sáu Wwise Event và một số nhánh tới media nhúng. Closure còn thiếu các nhánh audio gián tiếp và catalog object đồ họa cùng patch. [Đối chiếu Nakroth](NAKROTH_15009_DEPENDENCIES.md). |
+| G7 Dependency Completeness | PARTIAL | Đã đối chiếu tất cả nhánh phát của sáu Wwise Event trên bốn bank theo hai locale, gồm playlist, state group và media nhúng. Closure còn thiếu catalog object đồ họa đúng patch. [Đối chiếu Nakroth](NAKROTH_15009_DEPENDENCIES.md). |
 | G8 Studio Integration | VERIFIED | Studio trên Android API 34 nhập baseline qua DocumentsUI, sinh ZIP, hiển thị đồ thị và diff, xuất ZIP cùng hai JSON qua SAF. App đọc lại bản xuất và báo đúng cổng phụ thuộc. [Evidence Android](../../evidence/phase-4.1/studio-android-runtime.json). |
 | G9 Installer Regression | VERIFIED | 34 test App qua. Gói nghiên cứu đạt tính toàn vẹn nhưng dừng ở cổng `DEPENDENCIES`. Các ca cài, đọc lại, rollback và restore hiện có tiếp tục qua. |
 | G10 Game Compatibility | BLOCKED | Chưa có đích game được phép ghi hoặc evidence game nạp gói. Không chạy giao dịch game. |

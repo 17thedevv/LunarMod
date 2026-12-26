@@ -9,6 +9,7 @@ import json
 from pathlib import Path
 import re
 import struct
+import subprocess
 
 import UnityPy
 import zstandard
@@ -39,6 +40,10 @@ BANK_FILES = (
 TABLE_FILES = (
     "Actor/BattleEffect.bytes", "Huanhua/ResSkinExclusiveBattleEffectCfg.bytes", "Motion/ResSkinMotionBaseCfg.bytes",
     "Sound/ACHeroBank.bytes", "Sound/BattleBank.bytes", "Sound/LobbyBank.bytes",
+)
+DLC_CATALOG_TABLES = (
+    "DLCConfig", "DLCConfigRegion", "DLCConfigMajorType", "DLCDisplayConfig",
+    "DLCDisplayConfigRegion", "DLCTimingConfig", "DeviceDLCConfig", "DownloadPackageConfig",
 )
 
 
@@ -143,7 +148,7 @@ def bank_index(raw, event_names):
     }
 
 
-def table_index(raw, path, decoder):
+def unwrap_databin(raw, decoder):
     if raw.startswith(b"\x22\x4a\x00\xef"):
         expected, = struct.unpack_from("<I", raw, 4)
         if not 0 < expected <= MAX_FILE_BYTES:
@@ -151,8 +156,12 @@ def table_index(raw, path, decoder):
         data = decoder.decompress(raw[8:], max_output_size=expected)
         if len(data) != expected:
             raise ValueError("Wrong Databin decoded size")
-    else:
-        data = raw
+        return data
+    return raw
+
+
+def table_index(raw, path, decoder):
+    data = unwrap_databin(raw, decoder)
     if (len(data) < MSES_HEADER_BYTES or data[:8] != b"MSES\x07\x00\x00\x00"
             or struct.unpack_from("<I", data, 132)[0] != MSES_HEADER_BYTES):
         raise ValueError(f"Unsupported Databin: {path}")
@@ -271,18 +280,73 @@ def inspect(root, graph, dictionary):
     }
 
 
+def inspect_catalog_followup(root, graph, dictionary, unity_tool):
+    marker = read_file(root, RESOURCES + "version.txt")
+    if marker.decode("ascii").strip() != REVISION or graph["version"] != REVISION.split("|")[0] or graph["skinId"] != SKIN_ID:
+        raise ValueError("Inputs are not the requested Nakroth revision")
+    keys = {node["key"]["logicalPath"] for node in graph["nodes"]
+            if node["key"]["kind"] in {"PREFAB", "SKILL_EFFECT", "RESOURCE_REFERENCE"}}
+    decoder = zstandard.ZstdDecompressor(dict_data=zstandard.ZstdCompressionDict(dictionary))
+    rows = []
+    for name in DLC_CATALOG_TABLES:
+        path = RESOURCES + f"Databin/Client/Global/{name}.bytes"
+        raw = read_file(root, path)
+        row = {"path": path, "sha256": digest(raw), "bytes": len(raw)}
+        if raw.startswith(b"\x22\x4a\x67"):
+            row["status"] = "PROTECTED_MARKER"
+        else:
+            decoded = unwrap_databin(raw, decoder)
+            table = table_index(decoded, path, decoder)
+            row.update(status="MSES_FRAMING_VERIFIED", rowCount=table["rows"],
+                       literalKeyHits=sorted(key for key in keys if key.encode("utf-8") in decoded))
+        rows.append(row)
+
+    containers = []
+    for path in (
+        RESOURCES + "Android", RESOURCES + "assetbundle/resourceverificationinfosetall.assetbundle",
+        RESOURCES + "assetbundle/prefab_hero/componentinfos.assetbundle",
+    ):
+        raw = read_file(root, path)
+        row = {"path": path, "sha256": digest(raw), "bytes": len(raw), **unity_index(raw, keys)}
+        if unity_tool is not None:
+            result = subprocess.run([str(unity_tool), "archive", "list", str(root / path)], capture_output=True,
+                                    timeout=60, check=False)
+            message = (result.stdout + result.stderr).lower()
+            if b"overflowexception" in message:
+                status = "METADATA_OVERFLOW"
+            elif b"beyond the end of the stream" in message:
+                status = "METADATA_TRUNCATED_OR_UNSUPPORTED"
+            else:
+                status = "LISTED" if result.returncode == 0 else "UNSUPPORTED"
+            row["unityDataTool"] = {"exitCode": result.returncode, "status": status}
+        containers.append(row)
+    return {
+        "schemaVersion": 1, "marker": REVISION, "markerSha256": digest(marker),
+        "logicalGraphicsKeyCount": len(keys), "unityPyVersion": UnityPy.__version__,
+        "zstandardVersion": zstandard.__version__,
+        "unityDataToolSha256": digest(unity_tool.read_bytes()) if unity_tool is not None else None,
+        "tables": rows, "containers": containers,
+    }
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("snapshot", type=Path)
     parser.add_argument("--graph", required=True, type=Path)
     parser.add_argument("--dictionary", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--catalog-followup", action="store_true")
+    parser.add_argument("--unity-data-tool", type=Path)
     args = parser.parse_args()
     root = args.snapshot.resolve(strict=True)
     if args.output.resolve().is_relative_to(root):
         parser.error("Choose an evidence destination outside the snapshot")
     graph_json = args.graph.read_text(encoding="utf-8")
     graph, = json.loads(graph_json)["graphs"]
-    report = inspect(root, graph, args.dictionary.read_bytes())
+    if args.catalog_followup:
+        unity_tool = args.unity_data_tool.resolve(strict=True) if args.unity_data_tool else None
+        report = inspect_catalog_followup(root, graph, args.dictionary.read_bytes(), unity_tool)
+    else:
+        report = inspect(root, graph, args.dictionary.read_bytes())
     report["sourceGraphSha256"] = digest(graph_json.encode("utf-8"))
     args.output.write_bytes((json.dumps(report, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))

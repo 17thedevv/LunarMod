@@ -1,0 +1,1130 @@
+{
+  "schemaVersion": 1,
+  "marker": "1.64.1.15|1823833",
+  "markerSha256": "1dcaa4c07018316f4dab8de6b38189d8003ce7c8d60a4a336e8ab5e33a6e341e",
+  "wwiserCommit": "9412b38be555cc16c37e455f8393539de4013548",
+  "initBanks": {
+    "Resources/1.64.1/Sound/Android/Init.bnk": {
+      "sha256": "5bfd550b302c448bab8a271255a3f201da843b8e5490751b1cc121585adca489",
+      "groups": [
+        141240088,
+        245380697,
+        288530323,
+        502284063,
+        752163877,
+        822934739,
+        861932166,
+        871460323,
+        1125918920,
+        1562070082,
+        1803106743,
+        1805391717,
+        1861014819,
+        1952375463,
+        2118335768,
+        2124001824,
+        2304685886,
+        2455794913,
+        2686562917,
+        2910527622,
+        3049745302,
+        3066061883,
+        3070427600,
+        3096335247,
+        3138243585,
+        3321208044,
+        3412559085,
+        3550238235,
+        3575376536,
+        3605504607,
+        3833111432,
+        3967079524,
+        3991942870,
+        4176762650,
+        4182936882
+      ]
+    },
+    "Extra/2022.V3/Sound_DLC/Android/Init.bnk": {
+      "sha256": "359c381316ff1aa1790bd1691b689270807af3b5ab8b7f8045b1036099b9aa83",
+      "groups": [
+        141240088,
+        245380697,
+        288530323,
+        502284063,
+        752163877,
+        822934739,
+        861932166,
+        871460323,
+        1125918920,
+        1562070082,
+        1803106743,
+        1805391717,
+        1861014819,
+        1952375463,
+        2118335768,
+        2124001824,
+        2304685886,
+        2455794913,
+        2686562917,
+        2910527622,
+        3049745302,
+        3066061883,
+        3070427600,
+        3096335247,
+        3138243585,
+        3321208044,
+        3412559085,
+        3550238235,
+        3575376536,
+        3605504607,
+        3833111432,
+        3967079524,
+        3991942870,
+        4176762650,
+        4182936882
+      ]
+    }
+  },
+  "traces": [
+    {
+      "path": "Extra/2022.V3/Sound_DLC/Android/Vietnamese/Hero_HanXin_Skin_15009_VO.bnk",
+      "sha256": "9cc383bc70f408f716a683a2857e294664521497e33483154000428fffe0e762",
+      "events": [
+        {
+          "event": "Play_Back_Nakroth_Skin9",
+          "shortId": 3700758248,
+          "actions": [
+            {
+              "actionId": 956842522,
+              "type": "CAkActionPlay",
+              "targetId": 720131915,
+              "nodes": [
+                {
+                  "objectId": 720131915,
+                  "type": "CAkSound",
+                  "pluginId": 262145,
+                  "mediaId": 231799714,
+                  "streamType": 0,
+                  "memorySize": 63696,
+                  "status": "EMBEDDED_MEDIA_VERIFIED"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "event": "Play_Back_Nakroth_Skin9_Down",
+          "shortId": 2120501719,
+          "actions": [
+            {
+              "actionId": 732205008,
+              "type": "CAkActionPlay",
+              "targetId": 698394610,
+              "nodes": [
+                {
+                  "objectId": 698394610,
+                  "type": "CAkSound",
+                  "pluginId": 262145,
+                  "mediaId": 231799714,
+                  "streamType": 0,
+                  "memorySize": 63696,
+                  "status": "EMBEDDED_MEDIA_VERIFIED"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "event": "Play_HanXin_Voice_Move_Skin9",
+          "shortId": 396999060,
+          "actions": [
+            {
+              "actionId": 508815409,
+              "type": "CAkActionPlay",
+              "targetId": 734181205,
+              "nodes": [
+                {
+                  "objectId": 734181205,
+                  "type": "CAkSwitchCntr",
+                  "groupType": 1,
+                  "groupId": 2124001824,
+                  "defaultValue": 3011204530,
+                  "declaredChildren": [
+                    369497873,
+                    423147947,
+                    568689758,
+                    582661414,
+                    881415096,
+                    913835779,
+                    980881563
+                  ],
+                  "mappings": [
+                    {
+                      "valueId": 748895195,
+                      "children": [
+                        369497873
+                      ]
+                    },
+                    {
+                      "valueId": 1250913367,
+                      "children": [
+                        913835779
+                      ]
+                    },
+                    {
+                      "valueId": 2362736111,
+                      "children": [
+                        568689758
+                      ]
+                    },
+                    {
+                      "valueId": 887867080,
+                      "children": [
+                        582661414
+                      ]
+                    },
+                    {
+                      "valueId": 3011204530,
+                      "children": [
+                        423147947
+                      ]
+                    },
+                    {
+                      "valueId": 1612179606,
+                      "children": [
+                        881415096
+                      ]
+                    },
+                    {
+                      "valueId": 3930018595,
+                      "children": [
+                        980881563
+                      ]
+                    },
+                    {
+                      "valueId": 171628317,
+                      "children": []
+                    }
+                  ],
+                  "declaredInInit": [
+                    "Resources/1.64.1/Sound/Android/Init.bnk",
+                    "Extra/2022.V3/Sound_DLC/Android/Init.bnk"
+                  ]
+                },
+                {
+                  "objectId": 369497873,
+                  "type": "CAkSound",
+                  "pluginId": 6619138,
+                  "status": "GENERATED_SILENCE"
+                },
+                {
+                  "objectId": 423147947,
+                  "type": "CAkRanSeqCntr",
+                  "declaredChildren": [
+                    297671339,
+                    412677050,
+                    651651218,
+                    846072733,
+                    911041364
+                  ],
+                  "playlist": [
+                    651651218,
+                    911041364,
+                    297671339,
+                    412677050,
+                    846072733
+                  ]
+                },
+                {
+                  "objectId": 297671339,
+                  "type": "CAkSound",
+                  "pluginId": 262145,
+                  "mediaId": 366192832,
+                  "streamType": 0,
+                  "memorySize": 24254,
+                  "status": "EMBEDDED_MEDIA_VERIFIED"
+                },
+                {
+                  "objectId": 412677050,
+                  "type": "CAkSound",
+                  "pluginId": 262145,
+                  "mediaId": 130548594,
+                  "streamType": 0,
+                  "memorySize": 16503,
+                  "status": "EMBEDDED_MEDIA_VERIFIED"
+                },
+                {
+                  "objectId": 651651218,
+                  "type": "CAkSound",
+                  "pluginId": 262145,
+                  "mediaId": 878810128,
+                  "streamType": 0,
+                  "memorySize": 15254,
+                  "status": "EMBEDDED_MEDIA_VERIFIED"
+                },
+                {
+                  "objectId": 846072733,
+                  "type": "CAkSound",
+                  "pluginId": 262145,
+                  "mediaId": 338112141,
+                  "streamType": 0,
+                  "memorySize": 32912,
+                  "status": "EMBEDDED_MEDIA_VERIFIED"
+                },
+                {
+                  "objectId": 911041364,
+                  "type": "CAkSound",
+                  "pluginId": 262145,
+                  "mediaId": 386197414,
+                  "streamType": 0,
+                  "memorySize": 28553,
+                  "status": "EMBEDDED_MEDIA_VERIFIED"
+                },
+                {
+                  "objectId": 568689758,
+                  "type": "CAkRanSeqCntr",
+                  "declaredChildren": [
+                    880588671
+                  ],
+                  "playlist": [
+                    880588671
+                  ]
+                },
+                {
+                  "objectId": 880588671,
+                  "type": "CAkSound",
+                  "pluginId": 262145,
+                  "mediaId": 969787868,
+                  "streamType": 0,
+                  "memorySize": 19881,
+                  "status": "EMBEDDED_MEDIA_VERIFIED"
+                },
+                {
+                  "objectId": 582661414,
+                  "type": "CAkRanSeqCntr",
+                  "declaredChildren": [
+                    77303324,
+                    133851217
+                  ],
+                  "playlist": [
+                    77303324,
+                    133851217
+                  ]
+                },
+                {
+                  "objectId": 77303324,
+                  "type": "CAkSound",
+                  "pluginId": 262145,
+                  "mediaId": 957422831,
+                  "streamType": 0,
+                  "memorySize": 16293,
+                  "status": "EMBEDDED_MEDIA_VERIFIED"
+                },
+                {
+                  "objectId": 133851217,
+                  "type": "CAkSound",
+                  "pluginId": 262145,
+                  "mediaId": 418557393,
+                  "streamType": 0,
+                  "memorySize": 27322,
+                  "status": "EMBEDDED_MEDIA_VERIFIED"
+                },
+                {
+                  "objectId": 881415096,
+                  "type": "CAkRanSeqCntr",
+                  "declaredChildren": [
+                    474415341,
+                    573416700,
+                    664092069
+                  ],
+                  "playlist": [
+                    573416700,
+                    664092069,
+                    474415341
+                  ]
+                },
+                {
+                  "objectId": 474415341,
+                  "type": "CAkSound",
+                  "pluginId": 262145,
+                  "mediaId": 573161588,
+                  "streamType": 0,
+                  "memorySize": 5599,
+                  "status": "EMBEDDED_MEDIA_VERIFIED"
+                },
+                {
+                  "objectId": 573416700,
+                  "type": "CAkSound",
+                  "pluginId": 262145,
+                  "mediaId": 400639417,
+                  "streamType": 0,
+                  "memorySize": 12493,
+                  "status": "EMBEDDED_MEDIA_VERIFIED"
+                },
+                {
+                  "objectId": 664092069,
+                  "type": "CAkSound",
+                  "pluginId": 262145,
+                  "mediaId": 793553326,
+                  "streamType": 0,
+                  "memorySize": 5278,
+                  "status": "EMBEDDED_MEDIA_VERIFIED"
+                },
+                {
+                  "objectId": 913835779,
+                  "type": "CAkRanSeqCntr",
+                  "declaredChildren": [
+                    1050942691
+                  ],
+                  "playlist": [
+                    1050942691
+                  ]
+                },
+                {
+                  "objectId": 1050942691,
+                  "type": "CAkSound",
+                  "pluginId": 262145,
+                  "mediaId": 760485413,
+                  "streamType": 0,
+                  "memorySize": 6517,
+                  "status": "EMBEDDED_MEDIA_VERIFIED"
+                },
+                {
+                  "objectId": 980881563,
+                  "type": "CAkRanSeqCntr",
+                  "declaredChildren": [
+                    1056664928
+                  ],
+                  "playlist": [
+                    1056664928
+                  ]
+                },
+                {
+                  "objectId": 1056664928,
+                  "type": "CAkSound",
+                  "pluginId": 262145,
+                  "mediaId": 78266122,
+                  "streamType": 0,
+                  "memorySize": 14583,
+                  "status": "EMBEDDED_MEDIA_VERIFIED"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "event": "Play_Portal_Nakroth_Skin9",
+          "shortId": 4255396815,
+          "actions": [
+            {
+              "actionId": 62518193,
+              "type": "CAkActionPlay",
+              "targetId": 884178876,
+              "nodes": [
+                {
+                  "objectId": 884178876,
+                  "type": "CAkSound",
+                  "pluginId": 262145,
+                  "mediaId": 231799714,
+                  "streamType": 0,
+                  "memorySize": 63696,
+                  "status": "EMBEDDED_MEDIA_VERIFIED"
+                }
+              ]
+            },
+            {
+              "actionId": 498928237,
+              "type": "CAkActionPlay",
+              "targetId": 637554013,
+              "nodes": [
+                {
+                  "objectId": 637554013,
+                  "type": "CAkRanSeqCntr",
+                  "declaredChildren": [
+                    109846545
+                  ],
+                  "playlist": [
+                    109846545
+                  ]
+                },
+                {
+                  "objectId": 109846545,
+                  "type": "CAkSound",
+                  "pluginId": 262145,
+                  "mediaId": 331763124,
+                  "streamType": 0,
+                  "memorySize": 9218,
+                  "status": "EMBEDDED_MEDIA_VERIFIED"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "event": "Play_Portal_Nakroth_Skin9_Down",
+          "shortId": 3893749178,
+          "actions": [
+            {
+              "actionId": 212903922,
+              "type": "CAkActionPlay",
+              "targetId": 629960792,
+              "nodes": [
+                {
+                  "objectId": 629960792,
+                  "type": "CAkSound",
+                  "pluginId": 262145,
+                  "mediaId": 231799714,
+                  "streamType": 0,
+                  "memorySize": 63696,
+                  "status": "EMBEDDED_MEDIA_VERIFIED"
+                }
+              ]
+            },
+            {
+              "actionId": 1066553558,
+              "type": "CAkActionPlay",
+              "targetId": 196320145,
+              "nodes": [
+                {
+                  "objectId": 196320145,
+                  "type": "CAkRanSeqCntr",
+                  "declaredChildren": [
+                    261953373
+                  ],
+                  "playlist": [
+                    261953373
+                  ]
+                },
+                {
+                  "objectId": 261953373,
+                  "type": "CAkSound",
+                  "pluginId": 262145,
+                  "mediaId": 560124548,
+                  "streamType": 0,
+                  "memorySize": 21335,
+                  "status": "EMBEDDED_MEDIA_VERIFIED"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "Extra/2022.V3/Sound_DLC/Android/Vietnamese/Hero_HanXin_Skin_15009_Show.bnk",
+      "sha256": "cd83ff0bd6e64c981f59668b6f9c3026381840fe826cfff7c367e1cf85b6f047",
+      "events": [
+        {
+          "event": "Play_HanXin_Voice_Come_Skin9",
+          "shortId": 290943179,
+          "actions": [
+            {
+              "actionId": 155916055,
+              "type": "CAkActionPlay",
+              "targetId": 733982686,
+              "nodes": [
+                {
+                  "objectId": 733982686,
+                  "type": "CAkRanSeqCntr",
+                  "declaredChildren": [
+                    149730176,
+                    366977180,
+                    903048408
+                  ],
+                  "playlist": [
+                    149730176,
+                    903048408,
+                    366977180
+                  ]
+                },
+                {
+                  "objectId": 149730176,
+                  "type": "CAkSound",
+                  "pluginId": 262145,
+                  "mediaId": 381144785,
+                  "streamType": 0,
+                  "memorySize": 24866,
+                  "status": "EMBEDDED_MEDIA_VERIFIED"
+                },
+                {
+                  "objectId": 366977180,
+                  "type": "CAkSound",
+                  "pluginId": 262145,
+                  "mediaId": 943152792,
+                  "streamType": 0,
+                  "memorySize": 20169,
+                  "status": "EMBEDDED_MEDIA_VERIFIED"
+                },
+                {
+                  "objectId": 903048408,
+                  "type": "CAkSound",
+                  "pluginId": 262145,
+                  "mediaId": 70652287,
+                  "streamType": 0,
+                  "memorySize": 59023,
+                  "status": "EMBEDDED_MEDIA_VERIFIED"
+                }
+              ]
+            },
+            {
+              "actionId": 100757207,
+              "type": "CAkActionPlay",
+              "targetId": 158969137,
+              "nodes": [
+                {
+                  "objectId": 158969137,
+                  "type": "CAkRanSeqCntr",
+                  "declaredChildren": [
+                    306358468
+                  ],
+                  "playlist": [
+                    306358468
+                  ]
+                },
+                {
+                  "objectId": 306358468,
+                  "type": "CAkSound",
+                  "pluginId": 262145,
+                  "mediaId": 37232600,
+                  "streamType": 0,
+                  "memorySize": 382777,
+                  "status": "EMBEDDED_MEDIA_VERIFIED"
+                }
+              ]
+            },
+            {
+              "actionId": 142891725,
+              "type": "CAkActionSetState",
+              "stateGroupId": 1861014819,
+              "stateValueId": 1976881740,
+              "declaredInInit": [
+                "Resources/1.64.1/Sound/Android/Init.bnk",
+                "Extra/2022.V3/Sound_DLC/Android/Init.bnk"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "Extra/2022.V3/Sound_DLC/Android/English(US)/Hero_HanXin_Skin_15009_VO.bnk",
+      "sha256": "4356171ec861661b268d9490fbdfb35d5cf1da99480c6dc39bff12624629130f",
+      "events": [
+        {
+          "event": "Play_Back_Nakroth_Skin9",
+          "shortId": 3700758248,
+          "actions": [
+            {
+              "actionId": 956842522,
+              "type": "CAkActionPlay",
+              "targetId": 720131915,
+              "nodes": [
+                {
+                  "objectId": 720131915,
+                  "type": "CAkSound",
+                  "pluginId": 262145,
+                  "mediaId": 231799714,
+                  "streamType": 0,
+                  "memorySize": 63696,
+                  "status": "EMBEDDED_MEDIA_VERIFIED"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "event": "Play_Back_Nakroth_Skin9_Down",
+          "shortId": 2120501719,
+          "actions": [
+            {
+              "actionId": 732205008,
+              "type": "CAkActionPlay",
+              "targetId": 698394610,
+              "nodes": [
+                {
+                  "objectId": 698394610,
+                  "type": "CAkSound",
+                  "pluginId": 262145,
+                  "mediaId": 231799714,
+                  "streamType": 0,
+                  "memorySize": 63696,
+                  "status": "EMBEDDED_MEDIA_VERIFIED"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "event": "Play_HanXin_Voice_Move_Skin9",
+          "shortId": 396999060,
+          "actions": [
+            {
+              "actionId": 508815409,
+              "type": "CAkActionPlay",
+              "targetId": 734181205,
+              "nodes": [
+                {
+                  "objectId": 734181205,
+                  "type": "CAkSwitchCntr",
+                  "groupType": 1,
+                  "groupId": 2124001824,
+                  "defaultValue": 3011204530,
+                  "declaredChildren": [
+                    369497873,
+                    423147947,
+                    568689758,
+                    582661414,
+                    881415096,
+                    913835779,
+                    980881563
+                  ],
+                  "mappings": [
+                    {
+                      "valueId": 748895195,
+                      "children": [
+                        369497873
+                      ]
+                    },
+                    {
+                      "valueId": 1250913367,
+                      "children": [
+                        913835779
+                      ]
+                    },
+                    {
+                      "valueId": 2362736111,
+                      "children": [
+                        568689758
+                      ]
+                    },
+                    {
+                      "valueId": 887867080,
+                      "children": [
+                        582661414
+                      ]
+                    },
+                    {
+                      "valueId": 3011204530,
+                      "children": [
+                        423147947
+                      ]
+                    },
+                    {
+                      "valueId": 1612179606,
+                      "children": [
+                        881415096
+                      ]
+                    },
+                    {
+                      "valueId": 3930018595,
+                      "children": [
+                        980881563
+                      ]
+                    },
+                    {
+                      "valueId": 171628317,
+                      "children": []
+                    }
+                  ],
+                  "declaredInInit": [
+                    "Resources/1.64.1/Sound/Android/Init.bnk",
+                    "Extra/2022.V3/Sound_DLC/Android/Init.bnk"
+                  ]
+                },
+                {
+                  "objectId": 369497873,
+                  "type": "CAkSound",
+                  "pluginId": 6619138,
+                  "status": "GENERATED_SILENCE"
+                },
+                {
+                  "objectId": 423147947,
+                  "type": "CAkRanSeqCntr",
+                  "declaredChildren": [
+                    297671339,
+                    412677050,
+                    651651218,
+                    846072733,
+                    911041364
+                  ],
+                  "playlist": [
+                    651651218,
+                    911041364,
+                    297671339,
+                    412677050,
+                    846072733
+                  ]
+                },
+                {
+                  "objectId": 297671339,
+                  "type": "CAkSound",
+                  "pluginId": 262145,
+                  "mediaId": 759637115,
+                  "streamType": 0,
+                  "memorySize": 24254,
+                  "status": "EMBEDDED_MEDIA_VERIFIED"
+                },
+                {
+                  "objectId": 412677050,
+                  "type": "CAkSound",
+                  "pluginId": 262145,
+                  "mediaId": 200199109,
+                  "streamType": 0,
+                  "memorySize": 16503,
+                  "status": "EMBEDDED_MEDIA_VERIFIED"
+                },
+                {
+                  "objectId": 651651218,
+                  "type": "CAkSound",
+                  "pluginId": 262145,
+                  "mediaId": 942241802,
+                  "streamType": 0,
+                  "memorySize": 15254,
+                  "status": "EMBEDDED_MEDIA_VERIFIED"
+                },
+                {
+                  "objectId": 846072733,
+                  "type": "CAkSound",
+                  "pluginId": 262145,
+                  "mediaId": 636872000,
+                  "streamType": 0,
+                  "memorySize": 32912,
+                  "status": "EMBEDDED_MEDIA_VERIFIED"
+                },
+                {
+                  "objectId": 911041364,
+                  "type": "CAkSound",
+                  "pluginId": 262145,
+                  "mediaId": 92122642,
+                  "streamType": 0,
+                  "memorySize": 28553,
+                  "status": "EMBEDDED_MEDIA_VERIFIED"
+                },
+                {
+                  "objectId": 568689758,
+                  "type": "CAkRanSeqCntr",
+                  "declaredChildren": [
+                    880588671
+                  ],
+                  "playlist": [
+                    880588671
+                  ]
+                },
+                {
+                  "objectId": 880588671,
+                  "type": "CAkSound",
+                  "pluginId": 262145,
+                  "mediaId": 540424575,
+                  "streamType": 0,
+                  "memorySize": 19881,
+                  "status": "EMBEDDED_MEDIA_VERIFIED"
+                },
+                {
+                  "objectId": 582661414,
+                  "type": "CAkRanSeqCntr",
+                  "declaredChildren": [
+                    77303324,
+                    133851217
+                  ],
+                  "playlist": [
+                    77303324,
+                    133851217
+                  ]
+                },
+                {
+                  "objectId": 77303324,
+                  "type": "CAkSound",
+                  "pluginId": 262145,
+                  "mediaId": 418093045,
+                  "streamType": 0,
+                  "memorySize": 16293,
+                  "status": "EMBEDDED_MEDIA_VERIFIED"
+                },
+                {
+                  "objectId": 133851217,
+                  "type": "CAkSound",
+                  "pluginId": 262145,
+                  "mediaId": 558999329,
+                  "streamType": 0,
+                  "memorySize": 27322,
+                  "status": "EMBEDDED_MEDIA_VERIFIED"
+                },
+                {
+                  "objectId": 881415096,
+                  "type": "CAkRanSeqCntr",
+                  "declaredChildren": [
+                    474415341,
+                    573416700,
+                    664092069
+                  ],
+                  "playlist": [
+                    573416700,
+                    664092069,
+                    474415341
+                  ]
+                },
+                {
+                  "objectId": 474415341,
+                  "type": "CAkSound",
+                  "pluginId": 262145,
+                  "mediaId": 398420016,
+                  "streamType": 0,
+                  "memorySize": 5599,
+                  "status": "EMBEDDED_MEDIA_VERIFIED"
+                },
+                {
+                  "objectId": 573416700,
+                  "type": "CAkSound",
+                  "pluginId": 262145,
+                  "mediaId": 78068027,
+                  "streamType": 0,
+                  "memorySize": 12493,
+                  "status": "EMBEDDED_MEDIA_VERIFIED"
+                },
+                {
+                  "objectId": 664092069,
+                  "type": "CAkSound",
+                  "pluginId": 262145,
+                  "mediaId": 308023696,
+                  "streamType": 0,
+                  "memorySize": 5278,
+                  "status": "EMBEDDED_MEDIA_VERIFIED"
+                },
+                {
+                  "objectId": 913835779,
+                  "type": "CAkRanSeqCntr",
+                  "declaredChildren": [
+                    1050942691
+                  ],
+                  "playlist": [
+                    1050942691
+                  ]
+                },
+                {
+                  "objectId": 1050942691,
+                  "type": "CAkSound",
+                  "pluginId": 262145,
+                  "mediaId": 167826025,
+                  "streamType": 0,
+                  "memorySize": 6517,
+                  "status": "EMBEDDED_MEDIA_VERIFIED"
+                },
+                {
+                  "objectId": 980881563,
+                  "type": "CAkRanSeqCntr",
+                  "declaredChildren": [
+                    1056664928
+                  ],
+                  "playlist": [
+                    1056664928
+                  ]
+                },
+                {
+                  "objectId": 1056664928,
+                  "type": "CAkSound",
+                  "pluginId": 262145,
+                  "mediaId": 660575475,
+                  "streamType": 0,
+                  "memorySize": 14583,
+                  "status": "EMBEDDED_MEDIA_VERIFIED"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "event": "Play_Portal_Nakroth_Skin9",
+          "shortId": 4255396815,
+          "actions": [
+            {
+              "actionId": 62518193,
+              "type": "CAkActionPlay",
+              "targetId": 884178876,
+              "nodes": [
+                {
+                  "objectId": 884178876,
+                  "type": "CAkSound",
+                  "pluginId": 262145,
+                  "mediaId": 231799714,
+                  "streamType": 0,
+                  "memorySize": 63696,
+                  "status": "EMBEDDED_MEDIA_VERIFIED"
+                }
+              ]
+            },
+            {
+              "actionId": 498928237,
+              "type": "CAkActionPlay",
+              "targetId": 637554013,
+              "nodes": [
+                {
+                  "objectId": 637554013,
+                  "type": "CAkRanSeqCntr",
+                  "declaredChildren": [
+                    109846545
+                  ],
+                  "playlist": [
+                    109846545
+                  ]
+                },
+                {
+                  "objectId": 109846545,
+                  "type": "CAkSound",
+                  "pluginId": 262145,
+                  "mediaId": 20639723,
+                  "streamType": 0,
+                  "memorySize": 9218,
+                  "status": "EMBEDDED_MEDIA_VERIFIED"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "event": "Play_Portal_Nakroth_Skin9_Down",
+          "shortId": 3893749178,
+          "actions": [
+            {
+              "actionId": 212903922,
+              "type": "CAkActionPlay",
+              "targetId": 629960792,
+              "nodes": [
+                {
+                  "objectId": 629960792,
+                  "type": "CAkSound",
+                  "pluginId": 262145,
+                  "mediaId": 231799714,
+                  "streamType": 0,
+                  "memorySize": 63696,
+                  "status": "EMBEDDED_MEDIA_VERIFIED"
+                }
+              ]
+            },
+            {
+              "actionId": 1066553558,
+              "type": "CAkActionPlay",
+              "targetId": 196320145,
+              "nodes": [
+                {
+                  "objectId": 196320145,
+                  "type": "CAkRanSeqCntr",
+                  "declaredChildren": [
+                    261953373
+                  ],
+                  "playlist": [
+                    261953373
+                  ]
+                },
+                {
+                  "objectId": 261953373,
+                  "type": "CAkSound",
+                  "pluginId": 262145,
+                  "mediaId": 516185188,
+                  "streamType": 0,
+                  "memorySize": 21335,
+                  "status": "EMBEDDED_MEDIA_VERIFIED"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "Extra/2022.V3/Sound_DLC/Android/English(US)/Hero_HanXin_Skin_15009_Show.bnk",
+      "sha256": "b0a209849a4f119da395035089a10358dd9f2aa64858cc82852d674716b11d3f",
+      "events": [
+        {
+          "event": "Play_HanXin_Voice_Come_Skin9",
+          "shortId": 290943179,
+          "actions": [
+            {
+              "actionId": 155916055,
+              "type": "CAkActionPlay",
+              "targetId": 733982686,
+              "nodes": [
+                {
+                  "objectId": 733982686,
+                  "type": "CAkRanSeqCntr",
+                  "declaredChildren": [
+                    149730176,
+                    366977180,
+                    903048408
+                  ],
+                  "playlist": [
+                    149730176,
+                    903048408,
+                    366977180
+                  ]
+                },
+                {
+                  "objectId": 149730176,
+                  "type": "CAkSound",
+                  "pluginId": 262145,
+                  "mediaId": 184075865,
+                  "streamType": 0,
+                  "memorySize": 24866,
+                  "status": "EMBEDDED_MEDIA_VERIFIED"
+                },
+                {
+                  "objectId": 366977180,
+                  "type": "CAkSound",
+                  "pluginId": 262145,
+                  "mediaId": 61613940,
+                  "streamType": 0,
+                  "memorySize": 20169,
+                  "status": "EMBEDDED_MEDIA_VERIFIED"
+                },
+                {
+                  "objectId": 903048408,
+                  "type": "CAkSound",
+                  "pluginId": 262145,
+                  "mediaId": 300413347,
+                  "streamType": 0,
+                  "memorySize": 59023,
+                  "status": "EMBEDDED_MEDIA_VERIFIED"
+                }
+              ]
+            },
+            {
+              "actionId": 100757207,
+              "type": "CAkActionPlay",
+              "targetId": 158969137,
+              "nodes": [
+                {
+                  "objectId": 158969137,
+                  "type": "CAkRanSeqCntr",
+                  "declaredChildren": [
+                    306358468
+                  ],
+                  "playlist": [
+                    306358468
+                  ]
+                },
+                {
+                  "objectId": 306358468,
+                  "type": "CAkSound",
+                  "pluginId": 262145,
+                  "mediaId": 37232600,
+                  "streamType": 0,
+                  "memorySize": 382777,
+                  "status": "EMBEDDED_MEDIA_VERIFIED"
+                }
+              ]
+            },
+            {
+              "actionId": 142891725,
+              "type": "CAkActionSetState",
+              "stateGroupId": 1861014819,
+              "stateValueId": 1976881740,
+              "declaredInInit": [
+                "Resources/1.64.1/Sound/Android/Init.bnk",
+                "Extra/2022.V3/Sound_DLC/Android/Init.bnk"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
