@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "device": "Pixel_8_API_34 emulator",
+  "deviceModel": "sdk_gphone64_x86_64",
+  "api": 34,
+  "instrumentation": "com.lunarmod.app.ReferenceResourceRuntimeTest",
+  "result": "OK (1 test)",
+  "target": "LunarMod-owned app-private workspace via a test PackageFileSession",
+  "fixture": "LunarMod-authored BinaryX reference, 2x2 PNG, 8 kHz PCM WAV and patch marker",
+  "apkArtifacts": {
+    "app/build/outputs/apk/debug/app-debug.apk": {
+      "bytes": 29152172,
+      "sha256": "6c6189f79e85a8794d55300a0fd028b1f223e1b4570df93c7f42398701256455"
+    },
+    "app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk": {
+      "bytes": 1253531,
+      "sha256": "51ea4bcafab2060660d06bef2b160ffab6ffde276ec6b24029bd1bce2d94657c"
+    },
+    "studio/build/outputs/apk/debug/studio-debug.apk": {
+      "bytes": 15618918,
+      "sha256": "f964eb535a1077eec612bbe3d8f5ab71b115acf79a02d148e9482f064fb36d4d"
+    }
+  },
+  "operations": [
+    "TARGET_HASH_MISMATCH packageVerified=true canInstall=false",
+    "TARGET_REVISION_MISMATCH packageVerified=true canInstall=false",
+    "DEPENDENCY_CHANGED_DURING_INSTALL rollbackVerified=true",
+    "TRANSACTION_VERIFIED archiveSha256=6821a19af194d5133ea6eb1d59829ab8c8beb66716d1aa64d1fd68b2957f4b27 installedSha256=065382cbba5a180b7b8eb6b2a61ac031c1da755c294c11ff658f39e677c09fcf",
+    "RUNTIME_LOAD key=prefab_skill_effects/hero_skill_effects/150_fixture/15009/local pixel=ffff00ff pcmBytes=320",
+    "RESTORE_VERIFIED referenceSha256=88c664541ffd839446607d01ae9cf30725a33758c67600e42d44c440672f1573 baselineFiles=4 zipFiles=1"
+  ],
+  "logs": [
+    "12-27 03:30:23.683  5102  5127 I LunarModPhase42: TARGET_HASH_MISMATCH packageVerified=true canInstall=false",
+    "12-27 03:30:23.699  5102  5127 I LunarModPhase42: TARGET_REVISION_MISMATCH packageVerified=true canInstall=false",
+    "12-27 03:30:23.775  5102  5127 I LunarModPhase42: DEPENDENCY_CHANGED_DURING_INSTALL rollbackVerified=true",
+    "12-27 03:30:23.830  5102  5127 I LunarModPhase42: TRANSACTION_VERIFIED archiveSha256=6821a19af194d5133ea6eb1d59829ab8c8beb66716d1aa64d1fd68b2957f4b27 installedSha256=065382cbba5a180b7b8eb6b2a61ac031c1da755c294c11ff658f39e677c09fcf",
+    "12-27 03:30:23.862  5102  5127 I LunarModPhase42: RUNTIME_LOAD key=prefab_skill_effects/hero_skill_effects/150_fixture/15009/local pixel=ffff00ff pcmBytes=320",
+    "12-27 03:30:23.883  5102  5127 I LunarModPhase42: RESTORE_VERIFIED referenceSha256=88c664541ffd839446607d01ae9cf30725a33758c67600e42d44c440672f1573 baselineFiles=4 zipFiles=1"
+  ],
+  "gameRuntime": "BLOCKED"
+}

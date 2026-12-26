@@ -8,7 +8,12 @@ import java.nio.file.Path
 enum class SkinPackageKind { REFERENCE_ONLY, RESOURCE_OVERLAY, FULL_RESOURCE_PACKAGE, INCOMPLETE_PACKAGE }
 enum class SkinPackageFileChange { ADDED, CHANGED, UNCHANGED, BASELINE_UNVERIFIED }
 
-data class SkinGenerationManifest(val kind: SkinPackageKind, val dependenciesComplete: Boolean, val resourceRevision: String? = null)
+data class SkinGenerationManifest(
+    val kind: SkinPackageKind,
+    val dependenciesComplete: Boolean,
+    val resourceRevision: String? = null,
+    val closure: List<SkinClosureFile>? = null,
+)
 data class SkinPackageFile(val path: String, val change: SkinPackageFileChange, val sha256: String, val crc32: Long)
 
 data class SkinGenerationEvidence(
@@ -22,6 +27,7 @@ data class SkinGenerationEvidence(
     val files: List<SkinPackageFile>,
     val semanticDiff: List<TransformDiffEntry>,
     val issues: List<String>,
+    val closure: SkinPackageClosure,
 ) {
     fun encode(): String = GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(this) + "\n"
 }
@@ -108,33 +114,28 @@ object SkinGenerationEngine {
             val paths = plan.outputFiles.keys.filter { path -> ModPackagePaths.detectHeroId(path)?.let { it == task.heroId } ?: true }
             val report = OverlayDependencyInspector.inspectFiles(
                 paths, plan.resourceVersion, dictionary, setOf(task.targetSkinId), setOf(task.sourceSkinId), readBaseline,
-                plan.outputFiles::getValue,
+                requireStockAudioTables = false, readOutput = plan.outputFiles::getValue,
             )
             val issues = plan.warnings + bindings.filter { it.version == resourceVersion && !matchesScope(it.physicalPath) }
                 .map { "Dependency mapping outside the package scope: ${it.physicalPath}" }
             resolve(task.targetSkinId, resourceVersion, report, scopedBindings, graphInventory, issues)
         }
-        val complete = graphs.all(SkinDependencyGraph::complete)
-        val physical = inventory.suppliedFiles.keys
-        val mapped = graphs.flatMap { it.nodes }.filter { it.status == SkinDependencyStatus.RESOLVED && it.physicalPath != null }
-        val used = mapped.mapNotNull { it.physicalPath }.toSet()
-        val unmapped = physical - used
-        val kind = when {
-            physical.isEmpty() -> SkinPackageKind.REFERENCE_ONLY
-            !complete || unmapped.isNotEmpty() -> SkinPackageKind.INCOMPLETE_PACKAGE
-            used.isNotEmpty() && allPaths.containsAll(used) -> SkinPackageKind.FULL_RESOURCE_PACKAGE
-            else -> SkinPackageKind.RESOURCE_OVERLAY
-        }
-        val completePackage = complete && unmapped.isEmpty()
-        val effectiveFormat = if (completePackage) format else ModPackExportFormat.VERSIONED_WITH_MANIFEST
-        val mappingHashes = mapped.filter { it.supplied }.associate { checkNotNull(it.physicalPath) to checkNotNull(it.sha256) }
+        val closure = PackageDependencyClosure.classify(graphs, inventory.suppliedFiles.keys)
+        val targetDependent = closure.files.any { it.source == SkinDependencySource.TARGET_BASELINE }
+        val effectiveFormat = if (closure.complete && !targetDependent && resourceVersion == plan.resourceVersion) {
+            format
+        } else ModPackExportFormat.VERSIONED_WITH_MANIFEST
+        val mappingHashes = closure.files.filter { it.source == SkinDependencySource.PACKAGE }.associate { it.path to it.sha256 }
         val packageZip = ModPackageBuilder.buildVersionedPack(
             output, title, plan.resourceVersion, plan.outputFiles,
             skinMappings = plan.tasks.sortedBy { it.sourceSkinId }.map { VersionedSkinMapping(it.heroId, it.sourceSkinId, it.targetSkinId) },
             extraDirectory = extraDirectory,
             exportFormat = effectiveFormat,
             stagedPayloads = inventory.suppliedFiles,
-            generation = SkinGenerationManifest(kind, completePackage, resourceVersion.takeIf { it != plan.resourceVersion }),
+            generation = SkinGenerationManifest(
+                closure.kind, closure.complete, resourceVersion.takeIf { it != plan.resourceVersion },
+                closure.files.takeIf { closure.complete },
+            ),
             expectedPayloadHashes = mappingHashes,
         )
         val inspection = ModPackageInspector.inspectZip(output, plan.resourceVersion)
@@ -152,13 +153,13 @@ object SkinGenerationEngine {
             }
         }
         val issues = (plan.warnings + graphs.flatMap { it.issues } +
-            unmapped.sorted().map { "No verified dependency mapping: $it" }).distinct().sorted()
+            closure.unmappedPayloads.map { "No verified dependency mapping: $it" }).distinct().sorted()
         val evidence = SkinGenerationEvidence(
-            layoutVersion = plan.resourceVersion, resourceVersion = resourceVersion, kind = kind,
-            dependenciesComplete = completePackage, archiveSha256 = packageZip.archiveSha256,
+            layoutVersion = plan.resourceVersion, resourceVersion = resourceVersion, kind = closure.kind,
+            dependenciesComplete = closure.complete, archiveSha256 = packageZip.archiveSha256,
             graphs = graphs, files = files,
             semanticDiff = plan.diffs.sortedWith(compareBy({ it.resourcePath }, { it.fieldPath }, { it.before }, { it.after })),
-            issues = issues,
+            issues = issues, closure = closure,
         )
         return GeneratedSkinPackage(packageZip, inspection, evidence)
     }

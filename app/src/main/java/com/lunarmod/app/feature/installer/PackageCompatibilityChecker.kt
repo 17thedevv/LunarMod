@@ -6,6 +6,9 @@ import com.lunarmod.resourcekit.AovZstdEnvelope
 import com.lunarmod.resourcekit.ModPackageInspector
 import com.lunarmod.resourcekit.ModPackagePaths
 import com.lunarmod.resourcekit.ModResourceCategory
+import com.lunarmod.resourcekit.PackageDependencyClosure
+import com.lunarmod.resourcekit.SkinClosureFile
+import com.lunarmod.resourcekit.SkinDependencySource
 import com.lunarmod.resourcekit.SkinPackageKind
 import com.lunarmod.resourcekit.VerifiedModPayload
 import java.io.File
@@ -260,9 +263,8 @@ internal object PackageCompatibilityChecker {
                     manifestIssues.add("resourceVersion trong manifest không hợp lệ: \"${manifest.resourceVersion}\".")
                 }
                 manifest.generation?.let { generation ->
-                    if (generation.kind !in SkinPackageKind.entries) {
-                        manifestIssues.add("Phân loại gói Studio trong manifest không hợp lệ.")
-                    }
+                    runCatching { PackageDependencyClosure.validateManifest(manifest) }
+                        .onFailure { manifestIssues.add(it.message ?: "Danh sách phụ thuộc trong manifest không hợp lệ.") }
                     val revision = generation.resourceRevision
                     if (revision != null &&
                         (!DestinationPolicy.isVersionDirName(revision) || revision.substringBeforeLast('.') != manifest.resourceVersion)
@@ -443,7 +445,8 @@ internal object PackageCompatibilityChecker {
             payloadEntries.size >= 100
 
         val depNotes = ArrayList<String>()
-        if (!isRestoreLike && detectedHeroes.isNotEmpty()) {
+        val generation = manifest?.generation
+        if (generation == null && !isRestoreLike && detectedHeroes.isNotEmpty()) {
             if (!hasHeroSkinTable && manifest?.skinMappings?.isNotEmpty() == true) {
                 missingDeps.add("Databin/Client/Actor/heroSkin.bytes")
             }
@@ -467,14 +470,37 @@ internal object PackageCompatibilityChecker {
                 depNotes.add("Có kèm dữ liệu âm thanh (${(inspected.categoryCounts[ModResourceCategory.SOUND] ?: 0) + (inspected.categoryCounts[ModResourceCategory.SOUND_DLC] ?: 0)} tệp).")
             }
         }
+        val residentFiles = if (manifestIssues.isEmpty()) {
+            generation?.closure.orEmpty().filter { it.source == SkinDependencySource.TARGET_BASELINE }
+        } else emptyList()
+        val closureCheck = generation?.takeIf { manifestIssues.isEmpty() && integrityIssues.isEmpty() && structureIssues.isEmpty() }
+        val residentIssues = if (closureCheck?.closure != null) {
+            verifyTargetDependencies(residentFiles, session, backupRoot, detectedVersion, closureCheck.resourceRevision)
+        } else emptyMap()
+        missingDeps.addAll(residentIssues.keys)
         checks.add(
             when {
-                manifest?.generation?.let { !it.dependenciesComplete || it.kind == SkinPackageKind.INCOMPLETE_PACKAGE } == true ->
+                generation != null && (!generation.dependenciesComplete ||
+                    generation.kind == SkinPackageKind.INCOMPLETE_PACKAGE || generation.closure.isNullOrEmpty()) ->
                     CompatibilityCheckItem(
                         id = "DEPENDENCIES",
                         title = "Phụ thuộc & tệp đi kèm",
                         severity = CompatibilitySeverity.BLOCKING,
                         summary = "Bản xuất Studio có phụ thuộc chưa xác minh. Xem dependency-evidence.json.",
+                    )
+                residentIssues.isNotEmpty() -> CompatibilityCheckItem(
+                    id = "DEPENDENCIES",
+                    title = "Tài nguyên tại đích",
+                    severity = CompatibilitySeverity.BLOCKING,
+                    summary = "${residentIssues.size} phụ thuộc chưa khớp bản nền đích.",
+                    details = residentIssues.entries.map { (path, issue) -> "$path · $issue" },
+                )
+                generation != null && manifestIssues.isEmpty() && structureIssues.isEmpty() && integrityIssues.isEmpty() ->
+                    CompatibilityCheckItem(
+                        id = "DEPENDENCIES",
+                        title = "Tài nguyên của gói và đích",
+                        severity = CompatibilitySeverity.OK,
+                        summary = "Đã đối chiếu ${residentFiles.size} tệp tại đích và ${generation.closure.orEmpty().size - residentFiles.size} tệp trong ZIP.",
                     )
                 missingDeps.isNotEmpty() -> CompatibilityCheckItem(
                     id = "DEPENDENCIES",
@@ -630,7 +656,55 @@ internal object PackageCompatibilityChecker {
             archiveTargetPackage = manifest?.targetPackage,
             payloadPaths = payloadEntries.map { it.archivePath },
             archiveResourceRevision = manifest?.generation?.resourceRevision,
+            residentDependencies = residentFiles,
         )
+    }
+
+    internal fun verifyTargetDependencies(
+        files: List<SkinClosureFile>,
+        session: PackageFileSession?,
+        scratchRoot: File,
+        layout: String,
+        revision: String?,
+    ): Map<String, String> {
+        val marker = "Resources/$layout/version.txt"
+        val needsMarker = revision != null
+        if (files.isEmpty() && !needsMarker) return emptyMap()
+        if (session == null) {
+            return (files.map { it.path } + listOfNotNull(marker.takeIf { needsMarker })).associateWith { "Chưa có phiên đọc đích." }
+        }
+        val issues = linkedMapOf<String, String>()
+        val scratch = runCatching {
+            check(scratchRoot.isDirectory || scratchRoot.mkdirs() || scratchRoot.isDirectory)
+            File.createTempFile("dependency-", ".tmp", scratchRoot)
+        }.getOrNull() ?: return (files.map { it.path } + listOfNotNull(marker.takeIf { needsMarker }))
+            .associateWith { "Không tạo được tệp tạm để đọc và băm." }
+        try {
+            if (revision != null) {
+                val problem = runCatching {
+                    session.readToFile(marker, scratch, 128)
+                    val fields = scratch.readText(Charsets.US_ASCII).trim().split('|')
+                    if (fields.size == 2 && fields[0] == revision && fields[1].all(Char::isDigit) && fields[1].isNotEmpty()) {
+                        null
+                    } else "Bản vá tài nguyên tại đích khác $revision."
+                }.getOrElse { "Không đọc được dấu bản vá $revision tại đích." }
+                if (problem != null) issues[marker] = problem
+            }
+            for (file in files) {
+                val problem = runCatching {
+                    if (!session.exists(file.path)) {
+                        "Thiếu tệp."
+                    } else {
+                        session.readToFile(file.path, scratch, VerifiedModPayload.MAX_BYTES)
+                        if (VerifiedModPayload.sha256(scratch.toPath()) == file.sha256) null else "SHA-256 tại đích khác catalog."
+                    }
+                }.getOrElse { error -> error.message ?: "Không đọc được tệp." }
+                if (problem != null) issues[file.path] = problem
+            }
+        } finally {
+            scratch.delete()
+        }
+        return issues
     }
 
     private fun versionsMatch(a: String, b: String): Boolean {

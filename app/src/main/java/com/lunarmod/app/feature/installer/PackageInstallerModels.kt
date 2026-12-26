@@ -2,6 +2,7 @@ package com.lunarmod.app.feature.installer
 
 import com.lunarmod.resourcekit.ModResourceCategory
 import com.lunarmod.resourcekit.OverlayDependencyReport
+import com.lunarmod.resourcekit.SkinClosureFile
 import com.lunarmod.resourcekit.VerifiedModPayload
 import java.io.Closeable
 import java.io.File
@@ -207,6 +208,7 @@ data class PackageCompatibilityReport(
     val overlayDependencies: OverlayDependencyReport? = null,
     val checkedAudioBanks: Map<String, List<String>> = emptyMap(),
     val archiveResourceRevision: String? = null,
+    val residentDependencies: List<SkinClosureFile> = emptyList(),
 ) {
     val packageVerified: Boolean
         get() = listOf("STRUCTURE", "MANIFEST", "INTEGRITY").all { id ->

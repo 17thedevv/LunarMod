@@ -760,6 +760,7 @@ object ModPackageBuilder {
             generation = generation,
         )
         val manifestBytes = (gsonPretty.toJson(manifest) + "\n").toByteArray(Charsets.UTF_8)
+        PackageDependencyClosure.validateManifest(manifest)
 
         Files.createDirectories(outputZip.toAbsolutePath().normalize().parent)
         val tempFile = outputZip.resolveSibling(".${outputZip.fileName}.${UUID.randomUUID()}.tmp")
@@ -859,6 +860,9 @@ object ModPackMerger {
             }
             if (r.manifest?.generation?.let { !it.dependenciesComplete || it.kind == SkinPackageKind.INCOMPLETE_PACKAGE } == true) {
                 throw ResourceFormatException("Gói ${r.archiveName} có phụ thuộc chưa xác minh.")
+            }
+            if (r.manifest?.generation?.closure.orEmpty().any { it.source == SkinDependencySource.TARGET_BASELINE }) {
+                throw ResourceFormatException("Gói ${r.archiveName} phụ thuộc vào bản nền. Cần sinh lại closure cho gói ghép trong Studio.")
             }
             path to r
         }

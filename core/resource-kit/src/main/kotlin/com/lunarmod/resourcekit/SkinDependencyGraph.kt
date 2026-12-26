@@ -13,6 +13,7 @@ enum class SkinDependencyKind {
 }
 
 enum class SkinDependencyStatus { RESOLVED, MISSING, AMBIGUOUS, VERSION_MISMATCH, PROTECTED, UNSUPPORTED, UNVERIFIED }
+enum class SkinDependencySource { PACKAGE, TARGET_BASELINE }
 
 data class SkinDependencyKey(val kind: SkinDependencyKind, val logicalPath: String) {
     init {
@@ -55,6 +56,9 @@ data class SkinResourceInventory(
 ) {
     internal fun digest(path: String): String? =
         generatedHashes[path] ?: suppliedFiles[path]?.let(VerifiedModPayload::sha256) ?: baselineHash(path)
+
+    internal fun source(path: String): SkinDependencySource =
+        if (path in suppliedFiles || path in generatedHashes) SkinDependencySource.PACKAGE else SkinDependencySource.TARGET_BASELINE
 }
 
 data class SkinDependencyNode(
@@ -68,6 +72,7 @@ data class SkinDependencyNode(
     val candidates: List<String> = emptyList(),
     val detail: String? = null,
     val supplied: Boolean = false,
+    val fulfilledBy: SkinDependencySource? = null,
 )
 
 data class SkinDependencyEdge(val from: SkinDependencyKey, val to: SkinDependencyKey)
@@ -162,31 +167,49 @@ object SkinDependencyResolver {
             }
         }
         references.forEach { addLink(skin, it.key, it.origin) }
-        val root = catalog[skin].orEmpty().singleOrNull { it.version == version }
-        val closureAttested = root != null && root.status == SkinDependencyStatus.RESOLVED &&
-            root.dependenciesComplete && root.dependencies.isNotEmpty() && digest(root.physicalPath) == root.sha256
+        val roots = catalog[skin].orEmpty()
+        val matchingRoots = roots.filter { it.version == version }
+        val root = matchingRoots.singleOrNull()
+        val rootStatus = when {
+            roots.isEmpty() -> SkinDependencyStatus.UNVERIFIED
+            matchingRoots.isEmpty() -> SkinDependencyStatus.VERSION_MISMATCH
+            root == null -> SkinDependencyStatus.AMBIGUOUS
+            root.status != SkinDependencyStatus.RESOLVED -> root.status
+            digest(root.physicalPath) == null && inventory.baselineComplete && root.physicalPath !in inventory.baselinePaths ->
+                SkinDependencyStatus.MISSING
+            !root.dependenciesComplete || root.dependencies.none { it.kind != SkinDependencyKind.SKIN && it.kind != SkinDependencyKind.HERO } ||
+                digest(root.physicalPath) != root.sha256 -> SkinDependencyStatus.UNVERIFIED
+            else -> SkinDependencyStatus.RESOLVED
+        }
+        val closureAttested = rootStatus == SkinDependencyStatus.RESOLVED
         if (closureAttested) {
             checkNotNull(root)
             val origin = SkinDependencyOrigin(root.physicalPath, root.evidence)
             origins.getValue(skin).add(origin)
             root.dependencies.forEach { addLink(skin, it, origin) }
         }
+        nodes[skin] = SkinDependencyNode(
+            skin, rootStatus, version, emptyList(), root?.physicalPath, root?.objectId, root?.sha256,
+            detail = if (closureAttested) null else "No matching, complete skin closure for the selected baseline",
+            supplied = root?.let { inventory.source(it.physicalPath) == SkinDependencySource.PACKAGE } == true,
+            fulfilledBy = root?.takeIf { closureAttested }?.let { inventory.source(it.physicalPath) },
+        )
         while (queue.isNotEmpty()) {
             val key = queue.removeFirst()
             val candidates = catalog[key].orEmpty()
             val matching = candidates.filter { it.version == version }
             val binding = matching.singleOrNull()
+            val actual = binding?.takeIf { it.status == SkinDependencyStatus.RESOLVED }?.let { digest(it.physicalPath) }
             val status = when {
                 candidates.isEmpty() -> SkinDependencyStatus.UNVERIFIED
                 matching.isEmpty() -> SkinDependencyStatus.VERSION_MISMATCH
                 binding == null -> SkinDependencyStatus.AMBIGUOUS
                 binding.status != SkinDependencyStatus.RESOLVED -> binding.status
                 else -> {
-                    val digest = digest(binding.physicalPath)
                     when {
-                        digest == null && inventory.baselineComplete && binding.physicalPath !in inventory.baselinePaths ->
+                        actual == null && inventory.baselineComplete && binding.physicalPath !in inventory.baselinePaths ->
                             SkinDependencyStatus.MISSING
-                        digest != binding.sha256 || !binding.dependenciesComplete -> SkinDependencyStatus.UNVERIFIED
+                        actual != binding.sha256 || !binding.dependenciesComplete -> SkinDependencyStatus.UNVERIFIED
                         else -> SkinDependencyStatus.RESOLVED
                     }
                 }
@@ -203,11 +226,15 @@ object SkinDependencyResolver {
                     candidates.isEmpty() -> "No exact typed mapping"
                     matching.isEmpty() -> "Mapped for a different resource revision"
                     binding == null -> "Multiple mappings for this resource revision"
+                    binding.status != SkinDependencyStatus.RESOLVED -> "Catalog reports ${binding.status}"
+                    status == SkinDependencyStatus.MISSING -> "Required path is absent from the target inventory"
+                    actual == null -> "Target path could not be verified"
+                    actual != binding.sha256 -> "Selected resource bytes differ from the catalog SHA-256"
                     !binding.dependenciesComplete -> "Direct dependency list not verified"
-                    status == SkinDependencyStatus.UNVERIFIED -> "Physical bytes absent or SHA-256 differs from mapping"
                     else -> null
                 },
                 binding?.physicalPath?.let { it in inventory.suppliedFiles || it in inventory.generatedHashes } == true,
+                binding?.takeIf { status == SkinDependencyStatus.RESOLVED }?.let { inventory.source(it.physicalPath) },
             )
         }
         return SkinDependencyGraph(

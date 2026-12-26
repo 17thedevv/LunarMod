@@ -43,6 +43,7 @@ import com.lunarmod.resourcekit.ModArchiveFormat
 import com.lunarmod.resourcekit.SkinDependencyBinding
 import com.lunarmod.resourcekit.SkinDependencyCatalog
 import com.lunarmod.resourcekit.SkinDependencyStatus
+import com.lunarmod.resourcekit.SkinDependencySource
 import com.lunarmod.resourcekit.SkinGenerationEvidence
 import com.lunarmod.resourcekit.SkinResourceProfile
 import com.lunarmod.visual.AovHeroDirectory
@@ -731,6 +732,7 @@ private fun GenerationDependenciesDialog(evidence: SkinGenerationEvidence, onDis
                 modifier = Modifier.heightIn(max = 510.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
+                item { Text(evidence.closure.reason, style = MaterialTheme.typography.bodySmall) }
                 for (graph in evidence.graphs) {
                     val needsEvidence = graph.nodes.filter { it.status != SkinDependencyStatus.RESOLVED }
                     val edges = graph.edges.groupBy { it.from }
@@ -743,6 +745,13 @@ private fun GenerationDependenciesDialog(evidence: SkinGenerationEvidence, onDis
                             Text("${node.key.kind} · ${node.status}", style = MaterialTheme.typography.labelMedium)
                             Text(node.key.logicalPath, style = MaterialTheme.typography.bodySmall)
                             node.physicalPath?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
+                            val location = when (node.fulfilledBy) {
+                                SkinDependencySource.PACKAGE -> "Trong ZIP"
+                                SkinDependencySource.TARGET_BASELINE -> "Trong bản nền"
+                                null -> null
+                            }
+                            location?.let { Text(it, style = MaterialTheme.typography.labelSmall) }
+                            node.detail?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
                             edges[node.key].orEmpty().forEach {
                                 Text("→ ${it.to.logicalPath}", style = MaterialTheme.typography.bodySmall)
                             }

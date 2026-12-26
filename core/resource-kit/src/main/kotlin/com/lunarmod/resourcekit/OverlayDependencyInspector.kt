@@ -55,6 +55,7 @@ object OverlayDependencyInspector {
         targetSkinIds: Set<Int>,
         outputSkinIds: Set<Int> = targetSkinIds,
         readBaseline: (String) -> ByteArray?,
+        requireStockAudioTables: Boolean = true,
         readOutput: (String) -> ByteArray,
     ): OverlayDependencyReport {
         val compared = mutableListOf<String>()
@@ -124,7 +125,7 @@ object OverlayDependencyInspector {
                 continue
             }
             if (stock == null) {
-                issues.add("$path: thiếu bảng âm thanh tại đích")
+                if (requireStockAudioTables) issues.add("$path: thiếu bảng âm thanh tại đích")
                 continue
             }
             try {

@@ -137,23 +137,45 @@ class SkinGenerationEngineTest {
         val stockAudio = SkinSoundDatabin.transformablePaths.filter { it.contains("/Sound/") }.associate { path ->
             prefix + path to emptyDatabin()
         }
-        fun build(name: String, supplied: Map<String, Path>, catalog: List<SkinDependencyBinding>, baseline: Map<String, Path> = emptyMap()): GeneratedSkinPackage {
+        fun build(
+            name: String,
+            supplied: Map<String, Path>,
+            catalog: List<SkinDependencyBinding>,
+            baseline: Map<String, Path> = emptyMap(),
+            format: ModPackExportFormat = ModPackExportFormat.VERSIONED_WITH_MANIFEST,
+        ): GeneratedSkinPackage {
             return SkinGenerationEngine.build(
                 temp.root.toPath().resolve("$name.zip"), "LunarMod authored fixture", plan, patch, null, null,
                 SkinResourceInventory(supplied, baseline.keys + assetRef, true, baselineHash = { path ->
                     if (path == assetRef) VerifiedModPayload.sha256(before) else baseline[path]?.let(VerifiedModPayload::sha256)
                 }),
-                catalog,
+                catalog, format,
             ) { path -> if (path == assetRef) before else stockAudio[path] }
         }
 
         val referenceOnly = build("reference", emptyMap(), emptyList())
+        val residentOnly = build("resident-reference", emptyMap(), bindings, resident, ModPackExportFormat.RAW_RESOURCES_ONLY)
+        val absent = build("dangling", emptyMap(), bindings, resident - destination(modelKey))
+        val wrongPatch = build(
+            "wrong-patch", emptyMap(), bindings.map {
+                if (it.key == modelKey) it.copy(version = "1.64.1.99") else it
+            }, resident,
+        )
         val incomplete = build("incomplete", resident, emptyList())
         val overlay = build("overlay", resident.filterKeys { it == destination(effectKey) }, bindings, resident)
         val full = build("full", resident, bindings)
         val repeat = build("full-repeat", resident.toList().reversed().toMap(), bindings.reversed())
         assertEquals(SkinPackageKind.REFERENCE_ONLY, referenceOnly.evidence.kind)
         assertFalse(referenceOnly.evidence.dependenciesComplete)
+        assertEquals(SkinPackageKind.REFERENCE_ONLY, residentOnly.evidence.kind)
+        assertTrue(residentOnly.evidence.dependenciesComplete)
+        assertEquals(ModPackExportFormat.VERSIONED_WITH_MANIFEST, residentOnly.archive.exportFormat)
+        assertEquals(resident.keys, residentOnly.archive.manifest.generation?.closure.orEmpty()
+            .filter { it.source == SkinDependencySource.TARGET_BASELINE }.map { it.path }.toSet())
+        assertEquals(SkinPackageKind.INCOMPLETE_PACKAGE, absent.evidence.kind)
+        assertTrue(absent.evidence.closure.unresolved.any { it.key == modelKey && it.status == SkinDependencyStatus.MISSING })
+        assertEquals(SkinPackageKind.INCOMPLETE_PACKAGE, wrongPatch.evidence.kind)
+        assertTrue(wrongPatch.evidence.closure.unresolved.any { it.key == modelKey && it.status == SkinDependencyStatus.VERSION_MISMATCH })
         assertEquals(SkinPackageKind.INCOMPLETE_PACKAGE, incomplete.evidence.kind)
         assertEquals(SkinPackageKind.RESOURCE_OVERLAY, overlay.evidence.kind)
         assertEquals(SkinPackageKind.FULL_RESOURCE_PACKAGE, full.evidence.kind)
@@ -171,6 +193,7 @@ class SkinGenerationEngineTest {
             Files.copy(referenceOnly.archive.outputZip, out.resolve("lunarmod-authored-reference.zip"), java.nio.file.StandardCopyOption.REPLACE_EXISTING)
             Files.write(out.resolve("lunarmod-authored-baseline.zip"), nestedZip(mapOf(assetRef to before)))
             Files.writeString(out.resolve("authored-fixture.json"), full.evidence.encode())
+            Files.writeString(out.resolve("reference-only-closure.json"), residentOnly.evidence.encode())
         }
     }
 

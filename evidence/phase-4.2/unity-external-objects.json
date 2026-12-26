@@ -1,0 +1,289 @@
+{
+  "schemaVersion": 1,
+  "graph": {
+    "address": "assets/scriptableobjects/assetbundleroot.asset",
+    "status": "RESOLVED",
+    "rootObject": [
+      "assetbundleroot",
+      "CAB-5517a8443de6a245273cde3dab2ff2c6",
+      -4813261615847818906
+    ],
+    "complete": false,
+    "nodes": [
+      {
+        "id": [
+          "assetbundleroot",
+          "CAB-5517a8443de6a245273cde3dab2ff2c6",
+          -4813261615847818906
+        ],
+        "type": "MonoBehaviour",
+        "name": "AssetBundleRoot"
+      },
+      {
+        "id": [
+          "assetbundleroot",
+          "CAB-5517a8443de6a245273cde3dab2ff2c6",
+          -7803170901945137961
+        ],
+        "type": "MonoScript",
+        "name": "DirectScriptableObjectReference"
+      },
+      {
+        "id": [
+          "serializationdemo",
+          "CAB-4dd5a7756b8eec0a7cfa24b2148695e5",
+          -19156962827397020
+        ],
+        "type": "MonoBehaviour",
+        "name": "SerializationDemo"
+      },
+      {
+        "id": [
+          "serializationdemo",
+          "CAB-4dd5a7756b8eec0a7cfa24b2148695e5",
+          -7195426477521346865
+        ],
+        "type": "MonoScript",
+        "name": "SerializationDemo"
+      }
+    ],
+    "edges": [
+      {
+        "from": [
+          "assetbundleroot",
+          "CAB-5517a8443de6a245273cde3dab2ff2c6",
+          -4813261615847818906
+        ],
+        "field": "m_Script",
+        "status": "RESOLVED",
+        "to": [
+          "assetbundleroot",
+          "CAB-5517a8443de6a245273cde3dab2ff2c6",
+          -7803170901945137961
+        ]
+      },
+      {
+        "from": [
+          "assetbundleroot",
+          "CAB-5517a8443de6a245273cde3dab2ff2c6",
+          -4813261615847818906
+        ],
+        "field": "preload",
+        "status": "RESOLVED",
+        "to": [
+          "assetbundleroot",
+          "CAB-5517a8443de6a245273cde3dab2ff2c6",
+          -7803170901945137961
+        ]
+      },
+      {
+        "from": [
+          "assetbundleroot",
+          "CAB-5517a8443de6a245273cde3dab2ff2c6",
+          -4813261615847818906
+        ],
+        "field": "preload",
+        "status": "RESOLVED",
+        "to": [
+          "assetbundleroot",
+          "CAB-5517a8443de6a245273cde3dab2ff2c6",
+          -4813261615847818906
+        ]
+      },
+      {
+        "from": [
+          "assetbundleroot",
+          "CAB-5517a8443de6a245273cde3dab2ff2c6",
+          -4813261615847818906
+        ],
+        "field": "preload",
+        "status": "EXTERNAL_NOT_SUPPLIED",
+        "to": [
+          null,
+          "CAB-91394eac0782dad813abb0f492c40862",
+          -602721743313719314
+        ]
+      },
+      {
+        "from": [
+          "assetbundleroot",
+          "CAB-5517a8443de6a245273cde3dab2ff2c6",
+          -4813261615847818906
+        ],
+        "field": "preload",
+        "status": "EXTERNAL_NOT_SUPPLIED",
+        "to": [
+          null,
+          "CAB-6c853735d629fe5d8a1de1ebdea9d1e5",
+          -8719381431546751509
+        ]
+      },
+      {
+        "from": [
+          "assetbundleroot",
+          "CAB-5517a8443de6a245273cde3dab2ff2c6",
+          -4813261615847818906
+        ],
+        "field": "preload",
+        "status": "RESOLVED",
+        "to": [
+          "serializationdemo",
+          "CAB-4dd5a7756b8eec0a7cfa24b2148695e5",
+          -19156962827397020
+        ]
+      },
+      {
+        "from": [
+          "assetbundleroot",
+          "CAB-5517a8443de6a245273cde3dab2ff2c6",
+          -4813261615847818906
+        ],
+        "field": "preload",
+        "status": "EXTERNAL_NOT_SUPPLIED",
+        "to": [
+          null,
+          "CAB-307ee220c144a777b26a8e033796e7b5",
+          -6737131673015827590
+        ]
+      },
+      {
+        "from": [
+          "assetbundleroot",
+          "CAB-5517a8443de6a245273cde3dab2ff2c6",
+          -4813261615847818906
+        ],
+        "field": "references.Array[0].value",
+        "status": "EXTERNAL_NOT_SUPPLIED",
+        "to": [
+          null,
+          "CAB-91394eac0782dad813abb0f492c40862",
+          -602721743313719314
+        ]
+      },
+      {
+        "from": [
+          "assetbundleroot",
+          "CAB-5517a8443de6a245273cde3dab2ff2c6",
+          -4813261615847818906
+        ],
+        "field": "references.Array[1].value",
+        "status": "EXTERNAL_NOT_SUPPLIED",
+        "to": [
+          null,
+          "CAB-6c853735d629fe5d8a1de1ebdea9d1e5",
+          -8719381431546751509
+        ]
+      },
+      {
+        "from": [
+          "assetbundleroot",
+          "CAB-5517a8443de6a245273cde3dab2ff2c6",
+          -4813261615847818906
+        ],
+        "field": "references.Array[2].value",
+        "status": "RESOLVED",
+        "to": [
+          "serializationdemo",
+          "CAB-4dd5a7756b8eec0a7cfa24b2148695e5",
+          -19156962827397020
+        ]
+      },
+      {
+        "from": [
+          "assetbundleroot",
+          "CAB-5517a8443de6a245273cde3dab2ff2c6",
+          -4813261615847818906
+        ],
+        "field": "references.Array[3].value",
+        "status": "EXTERNAL_NOT_SUPPLIED",
+        "to": [
+          null,
+          "CAB-307ee220c144a777b26a8e033796e7b5",
+          -6737131673015827590
+        ]
+      },
+      {
+        "from": [
+          "serializationdemo",
+          "CAB-4dd5a7756b8eec0a7cfa24b2148695e5",
+          -19156962827397020
+        ],
+        "field": "m_Script",
+        "status": "RESOLVED",
+        "to": [
+          "serializationdemo",
+          "CAB-4dd5a7756b8eec0a7cfa24b2148695e5",
+          -7195426477521346865
+        ]
+      },
+      {
+        "from": [
+          "serializationdemo",
+          "CAB-4dd5a7756b8eec0a7cfa24b2148695e5",
+          -19156962827397020
+        ],
+        "field": "preload",
+        "status": "RESOLVED",
+        "to": [
+          "serializationdemo",
+          "CAB-4dd5a7756b8eec0a7cfa24b2148695e5",
+          -19156962827397020
+        ]
+      },
+      {
+        "from": [
+          "serializationdemo",
+          "CAB-4dd5a7756b8eec0a7cfa24b2148695e5",
+          -19156962827397020
+        ],
+        "field": "preload",
+        "status": "RESOLVED",
+        "to": [
+          "serializationdemo",
+          "CAB-4dd5a7756b8eec0a7cfa24b2148695e5",
+          -7195426477521346865
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "bundle": "assetbundleroot",
+      "sha256": "c64fd4205c40129573ba7860944f79f834a957568d495b9fbed3c65fc752127d"
+    },
+    {
+      "bundle": "serializationdemo",
+      "sha256": "1087b84ce6e9f710aae7feb94a471704c6183706cfd56fa31b74baab87d5a9b9"
+    }
+  ],
+  "withoutSerializationDemo": [
+    {
+      "from": [
+        "assetbundleroot",
+        "CAB-5517a8443de6a245273cde3dab2ff2c6",
+        -4813261615847818906
+      ],
+      "field": "preload",
+      "status": "EXTERNAL_NOT_SUPPLIED",
+      "to": [
+        null,
+        "CAB-4dd5a7756b8eec0a7cfa24b2148695e5",
+        -19156962827397020
+      ]
+    },
+    {
+      "from": [
+        "assetbundleroot",
+        "CAB-5517a8443de6a245273cde3dab2ff2c6",
+        -4813261615847818906
+      ],
+      "field": "references.Array[2].value",
+      "status": "EXTERNAL_NOT_SUPPLIED",
+      "to": [
+        null,
+        "CAB-4dd5a7756b8eec0a7cfa24b2148695e5",
+        -19156962827397020
+      ]
+    }
+  ]
+}

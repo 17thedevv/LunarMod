@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "resourceVersion": "1.64.1.15",
+  "archiveSha256": "54f8056fbb3bd4498a04e0b0390cb4b2243876959dc09df24dd6f6447fd7e5fa",
+  "kind": "REFERENCE_ONLY",
+  "dependenciesComplete": false,
+  "classificationReason": "Gói tham chiếu đang thiếu bằng chứng phụ thuộc.",
+  "nodeStatusCounts": {
+    "RESOLVED": 1,
+    "UNVERIFIED": 229
+  },
+  "unresolvedByKind": {
+    "PREFAB": 134,
+    "RESOURCE_REFERENCE": 7,
+    "SKILL_EFFECT": 78,
+    "SKIN": 1,
+    "SOUND_BANK": 3,
+    "SOUND_EVENT": 6
+  },
+  "prefabKeysVerifiedInStockActorInfo": [
+    "Prefab_Characters/Prefab_Hero/150_HanXin/15010_HanXin_LOD1",
+    "Prefab_Characters/Prefab_Hero/150_HanXin/15010_HanXin_LOD2",
+    "Prefab_Characters/Prefab_Hero/150_HanXin/15010_HanXin_LOD3",
+    "Prefab_Characters/Prefab_Hero/150_HanXin/15010_HanXin_Show1",
+    "Prefab_Characters/Prefab_Hero/150_HanXin/15010_HanXin_Show2",
+    "Prefab_Characters/Prefab_Hero/150_HanXin/15010_HanXin_Show3"
+  ],
+  "missingGraphicsEvidence": [
+    "exact container address to scoped prefab PathID",
+    "prefab Renderer/Mesh/Material/Texture2D object links",
+    "rig/animation and VFX object links",
+    "cross-bundle preloads and stream files"
+  ],
+  "audioEvidence": {
+    "eventTraces": 12,
+    "bankAndLocaleScopes": 4,
+    "scope": "Six selected events, playback metadata and embedded media in Vietnamese and English(US)."
+  },
+  "blockedContainerSources": [
+    "../phase-4.1/nakroth-15009-graphics-source-audit.json",
+    "../phase-4.1/nakroth-15009-catalog-followup.json"
+  ],
+  "realGameRuntime": "BLOCKED",
+  "fullPackage": "BLOCKED"
+}

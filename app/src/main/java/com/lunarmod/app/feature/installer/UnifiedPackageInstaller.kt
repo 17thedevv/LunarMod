@@ -555,6 +555,13 @@ class UnifiedPackageInstaller internal constructor(
                                 "Kiểm tra SHA-256/CRC32 sau khi cài không khớp tại ${record.relativePath}."
                             }
                         }
+                        val changedDependencies = PackageCompatibilityChecker.verifyTargetDependencies(
+                            compatReport?.residentDependencies.orEmpty(), session, verifyDir,
+                            compatReport?.detectedVersion ?: pack.resourceVersion, compatReport?.archiveResourceRevision,
+                        )
+                        check(changedDependencies.isEmpty()) {
+                            "Phụ thuộc đổi trong lúc cài: ${changedDependencies.keys.joinToString()}."
+                        }
                         if (profile != null) gameTarget.requireUnchangedTarget(profile, session, verifyDir)
 
                         val completed = pendingRecord.copy(state = TransactionState.INSTALLED)
