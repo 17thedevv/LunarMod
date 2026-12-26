@@ -128,7 +128,7 @@ class PackageTransferService(context: Context) : IPackageTransfer.Stub() {
         } catch (failure: ErrnoException) {
             val classified = classifyOsErrno(failure.errno, actualUid, normalized)
             throw IllegalStateException(
-                "[${classified.controlLayer.name}:${classified.category.name}] $operation: ${classified.message}",
+                "[${classified.controlLayer.name}:${classified.category.name}:${failure.errno}] $operation: ${failure.message} (${classified.message})",
             )
         }
     }
@@ -351,9 +351,11 @@ class PackageTransferService(context: Context) : IPackageTransfer.Stub() {
         destinationRelPath: String,
         relativePath: String,
         destinationFd: ParcelFileDescriptor,
+        maxBytes: Long,
     ) {
         ParcelFileDescriptor.AutoCloseOutputStream(destinationFd).use { output ->
             guarded("Đọc tệp", expectedUid, destinationRelPath) { _, normalized ->
+                require(maxBytes in 1..VerifiedModPayload.MAX_BYTES) { "Giới hạn đọc không hợp lệ." }
                 val destination = verifyExistingDestinationTree(normalized)
                 val target = resolveSafeFile(destination, relativePath)
                 verifyParentTree(destination, relativePath)
@@ -369,7 +371,7 @@ class PackageTransferService(context: Context) : IPackageTransfer.Stub() {
                         )
                     }
                     ParcelFileDescriptor.AutoCloseInputStream(ParcelFileDescriptor.dup(fd)).use { input ->
-                        VerifiedModPayload.copyBounded(input, output, VerifiedModPayload.MAX_BYTES)
+                        VerifiedModPayload.copyBounded(input, output, maxBytes)
                     }
                 } finally {
                     Os.close(fd)
@@ -731,7 +733,7 @@ internal class ShizukuPackageClient(private val context: Context) {
             .tag(sessionTag)
             .processNameSuffix("pkg_transfer_$expectedUid")
             .daemon(false)
-            .version(4)
+            .version(5)
         val deferred = CompletableDeferred<IPackageTransfer>()
         val connection = object : ServiceConnection {
             override fun onServiceConnected(name: ComponentName, binder: IBinder) {
@@ -833,11 +835,14 @@ internal class ShizukuPackageClient(private val context: Context) {
                 block()
             } catch (e: Exception) {
                 val raw = e.message.orEmpty()
-                val tagged = Regex("^\\[([A-Z_]+):([A-Z_]+)]\\s*(.*)$").find(raw)
+                val tagged = Regex("^\\[([A-Z_]+):([A-Z_]+)(?::(\\d+))?]\\s*(.*)$").find(raw)
                 if (tagged != null) {
                     val layer = ControlLayer.entries.firstOrNull { it.name == tagged.groupValues[1] } ?: ControlLayer.INTERNAL_POLICY
                     val cat = AccessErrorCategory.entries.firstOrNull { it.name == tagged.groupValues[2] } ?: AccessErrorCategory.IMPLEMENTATION
-                    throw AccessBackendException(cat, tagged.groupValues[3].ifBlank { raw }, layer, cause = e)
+                    throw AccessBackendException(
+                        cat, tagged.groupValues[4].ifBlank { raw }, layer,
+                        errno = tagged.groupValues[3].toIntOrNull(), cause = e,
+                    )
                 }
                 if (!service.asBinder().pingBinder()) onFatalError()
                 throw e
@@ -848,13 +853,13 @@ internal class ShizukuPackageClient(private val context: Context) {
             service.fileExists(expectedUid, destinationRelPath, relativePath)
         }
 
-        override fun readToFile(relativePath: String, destination: File): Long = call {
+        override fun readToFile(relativePath: String, destination: File, maxBytes: Long): Long = call {
             destination.parentFile?.mkdirs()
             ParcelFileDescriptor.open(
                 destination,
                 ParcelFileDescriptor.MODE_CREATE or ParcelFileDescriptor.MODE_TRUNCATE or ParcelFileDescriptor.MODE_WRITE_ONLY,
             ).use { pfd ->
-                service.readFileToFd(expectedUid, destinationRelPath, relativePath, pfd)
+                service.readFileToFd(expectedUid, destinationRelPath, relativePath, pfd, maxBytes)
             }
             destination.length()
         }

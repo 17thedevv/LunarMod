@@ -51,6 +51,16 @@ object SkinSoundDatabin {
 
     private data class Row(val key: Int, val skin: Int, val skinOffset: Int, val label: String, val data: ByteArray)
 
+    internal fun readSkinLinks(path: String, raw: ByteArray, skinIds: Set<Int>): List<Pair<Boolean, String>> {
+        val table = path.substringAfterLast('/')
+        require(table in bankTables || table in eventTables) { "Unsupported audio table: $path" }
+        val isBank = table in bankTables
+        return DatabinRows.parse(raw).rows.mapNotNull { row ->
+            val parsed = parseRow(path, row) ?: return@mapNotNull null
+            if (parsed.skin in skinIds) isBank to parsed.label else null
+        }.distinct()
+    }
+
     /** Rebases only records whose key and explicit skin field agree with the observed table layout. */
     fun rebase(path: String, raw: ByteArray, tasks: List<SkinTransformTask>): Result {
         require(path in transformablePaths) { "Unsupported skin Databin: $path" }

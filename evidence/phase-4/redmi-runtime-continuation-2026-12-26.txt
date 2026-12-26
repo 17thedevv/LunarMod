@@ -1,0 +1,66 @@
+Redmi 22081212C, Android 15, 2026-12-26 (UTC+07)
+Debug APK SHA-256 b78d1283b948eb3153be190de52afb885bd57e15234a964dddc8bf95b5ab2f0e
+adb install -r app/build/outputs/apk/debug/app-debug.apk -> Success
+
+$ adb shell id
+uid=2000(shell) gid=2000(shell) groups=2000(shell),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs) context=u:r:shell:s0
+$ adb shell dumpsys package com.garena.game.kgvn | filter versionName/versionCode
+versionCode=181013064 minSdk=21 targetSdk=36
+versionName=1.64.1.14
+$ adb shell cat <game-root>/Resources/1.64.1/version.txt
+1.64.1.15|1823833
+$ adb shell sha256sum <game-root>/<three baseline files>
+1dcaa4c07018316f4dab8de6b38189d8003ce7c8d60a4a336e8ab5e33a6e341e  /storage/emulated/0/Android/data/com.garena.game.kgvn/files/Resources/1.64.1/version.txt
+
+e61bfd8a2876414bd7a55f892bd61089285afde366d95b3c8391acade5122865  /storage/emulated/0/Android/data/com.garena.game.kgvn/files/Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes
+
+c61431d2f7a7d01f95acb2917e03c9763da39fdae532615c70e6042e1539a57c  /storage/emulated/0/Android/data/com.garena.game.kgvn/files/Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes
+$ adb shell sha256sum <game-root>/Extra/2022.V3/Sound_DLC/<five exact bank files>
+02c7b74f2504efa1f34f32f567f56e8683cd01a2aa19ac7343ffefd6da2b86d4  /storage/emulated/0/Android/data/com.garena.game.kgvn/files/Extra/2022.V3/Sound_DLC/Android/Hero_HanXin_Skin_15009_SFX.bnk
+
+9cc383bc70f408f716a683a2857e294664521497e33483154000428fffe0e762  /storage/emulated/0/Android/data/com.garena.game.kgvn/files/Extra/2022.V3/Sound_DLC/Android/Vietnamese/Hero_HanXin_Skin_15009_VO.bnk
+
+4356171ec861661b268d9490fbdfb35d5cf1da99480c6dc39bff12624629130f  /storage/emulated/0/Android/data/com.garena.game.kgvn/files/Extra/2022.V3/Sound_DLC/Android/English(US)/Hero_HanXin_Skin_15009_VO.bnk
+
+cd83ff0bd6e64c981f59668b6f9c3026381840fe826cfff7c367e1cf85b6f047  /storage/emulated/0/Android/data/com.garena.game.kgvn/files/Extra/2022.V3/Sound_DLC/Android/Vietnamese/Hero_HanXin_Skin_15009_Show.bnk
+
+b0a209849a4f119da395035089a10358dd9f2aa64858cc82852d674716b11d3f  /storage/emulated/0/Android/data/com.garena.game.kgvn/files/Extra/2022.V3/Sound_DLC/Android/English(US)/Hero_HanXin_Skin_15009_Show.bnk
+
+$ adb shell run-as com.lunarmod.app ls -ld <game-root>
+ls: /storage/emulated/0/Android/data/com.garena.game.kgvn/files: Permission denied
+$ adb shell getenforce
+Enforcing
+No SELinux audit attribution established.
+
+$ adb logcat -d -s LunarModAdbInstaller:V *:S (selected current APK records)
+12-26 23:12:12.798 16870 19621 I LunarModAdbInstaller: CHECK pack=phase4-reference sha256=ad0808369c9ba823697f6fa8a6bfa0f28e65344fd3c1c55c820d2a43ec36582e version=1.64.1 targetGame=1.64.1 entries=2 packageVerified=true canInstall=false conflicts=0 preExisting=2 missingDeps=0 protectedInner=0 canSuggestMix=false
+12-26 23:12:12.798 16870 19621 I LunarModAdbInstaller: CHECK_ITEM id=STRUCTURE severity=OK summary=2 tệp hợp lệ dưới Resources/1.64.1/.
+12-26 23:12:12.798 16870 19621 I LunarModAdbInstaller: CHECK_ITEM id=VERSION severity=OK summary=Đã kiểm tra định danh phiên bản tài nguyên 1.64.1.
+12-26 23:12:12.798 16870 19621 I LunarModAdbInstaller: CHECK_ITEM id=MANIFEST severity=OK summary=Gói Resources/ thuần (không kèm manifest.json); xác minh toàn vẹn bằng CRC32 ZIP và SHA-256 Kho.
+12-26 23:12:12.798 16870 19621 I LunarModAdbInstaller: CHECK_ITEM id=INTEGRITY severity=OK summary=Đạt 100% · 2 tệp khớp CRC32.
+12-26 23:12:12.798 16870 19621 I LunarModAdbInstaller: CHECK_ITEM id=DEPENDENCIES severity=OK summary=Đã tìm thấy tệp đi kèm theo quy tắc tên cho 1 tướng.
+12-26 23:12:12.798 16870 19621 I LunarModAdbInstaller: CHECK_ITEM id=CONFLICTS severity=OK summary=Không xung đột với gói đang cài · sẽ tự sao lưu 2 tệp gốc có sẵn tại đích.
+12-26 23:12:12.798 16870 19621 I LunarModAdbInstaller: CHECK_ITEM id=RESTORE severity=OK summary=Đã kết nối đích qua Shizuku để đối chiếu tệp và dung lượng sao lưu.
+12-26 23:12:12.798 16870 19621 I LunarModAdbInstaller: CHECK_ITEM id=GAME_TARGET severity=OK summary=Đã đối chiếu đích và bản vá 1.64.1.15 từ version.txt.
+12-26 23:12:12.798 16870 19621 I LunarModAdbInstaller: CHECK_ITEM id=GAME_AUTHORIZATION severity=BLOCKING summary=Chưa có hồ sơ xác nhận quyền sửa đổi cho gói và bản client này.
+12-26 23:12:12.798 16870 19621 I LunarModAdbInstaller: CHECK_ITEM id=GAME_REFERENCE_ANALYSIS severity=WARNING summary=Đã đối chiếu 2 tệp cấu hình. 71 khóa mới, 148 khóa đổi vị trí. Cần đối chiếu object và bank vật lý cho các khóa liên quan.
+12-26 23:12:12.798 16870 19621 I LunarModAdbInstaller: GAME_INFO package=com.garena.game.kgvn versionName=1.64.1.14 versionCode=181013064 resourceRoot=Android/data/com.garena.game.kgvn/files backend=SHIZUKU executor=SHIZUKU uid=2000 extra=[2022.V3] layer=NONE errorCategory=NONE errno=null msg=null
+12-26 23:12:12.798 16870 19621 I LunarModAdbInstaller: GAME_RESOURCE directory=1.64.1 patch=1.64.1.15 revision=1823833 sha256=1dcaa4c07018316f4dab8de6b38189d8003ce7c8d60a4a336e8ab5e33a6e341e issue=null
+12-26 23:12:12.798 16870 19621 I LunarModAdbInstaller: GAME_REFERENCES compared=2 introduced=71 retargeted=148 stockAudio=10 supplied=0 issues=0
+12-26 23:12:12.799 16870 19621 I LunarModAdbInstaller: GAME_STOCK_AUDIO kind=AUDIO_BANK key=Hero_HanXin_Skin_15009_SFX source=Resources/1.64.1/Databin/Client/Sound/BattleBank.bytes
+12-26 23:12:12.799 16870 19621 I LunarModAdbInstaller: GAME_STOCK_AUDIO kind=AUDIO_BANK key=Hero_HanXin_Skin_15009_VO source=Resources/1.64.1/Databin/Client/Sound/BattleBank.bytes
+12-26 23:12:12.799 16870 19621 I LunarModAdbInstaller: GAME_STOCK_AUDIO kind=AUDIO_EVENT key=Play_HanXin_TiaoXin_Skin9 source=Resources/1.64.1/Databin/Client/Sound/ChatSound.bytes
+12-26 23:12:12.799 16870 19621 I LunarModAdbInstaller: GAME_STOCK_AUDIO kind=AUDIO_EVENT key=Play_HanXin_Voice_Move_Skin9 source=Resources/1.64.1/Databin/Client/Sound/HeroSound.bytes
+12-26 23:12:12.799 16870 19621 I LunarModAdbInstaller: GAME_STOCK_AUDIO kind=AUDIO_EVENT key=Play_Portal_Nakroth_Skin9 source=Resources/1.64.1/Databin/Client/Sound/HeroSound.bytes
+12-26 23:12:12.799 16870 19621 I LunarModAdbInstaller: GAME_STOCK_AUDIO kind=AUDIO_EVENT key=Play_Back_Nakroth_Skin9 source=Resources/1.64.1/Databin/Client/Sound/HeroSound.bytes
+12-26 23:12:12.799 16870 19621 I LunarModAdbInstaller: GAME_STOCK_AUDIO kind=AUDIO_EVENT key=Play_Portal_Nakroth_Skin9_Down source=Resources/1.64.1/Databin/Client/Sound/HeroSound.bytes
+12-26 23:12:12.799 16870 19621 I LunarModAdbInstaller: GAME_STOCK_AUDIO kind=AUDIO_EVENT key=Play_Back_Nakroth_Skin9_Down source=Resources/1.64.1/Databin/Client/Sound/HeroSound.bytes
+12-26 23:12:12.799 16870 19621 I LunarModAdbInstaller: GAME_STOCK_AUDIO kind=AUDIO_BANK key=Hero_HanXin_Skin_15009_Show source=Resources/1.64.1/Databin/Client/Sound/LobbyBank.bytes
+12-26 23:12:12.800 16870 19621 I LunarModAdbInstaller: GAME_STOCK_AUDIO kind=AUDIO_EVENT key=Play_HanXin_Voice_Come_Skin9 source=Resources/1.64.1/Databin/Client/Sound/LobbySound.bytes
+12-26 23:12:12.800 16870 19621 I LunarModAdbInstaller: GAME_BANK_FILES label=Hero_HanXin_Skin_15009_SFX present=[Extra/2022.V3/Sound_DLC/Android/Hero_HanXin_Skin_15009_SFX.bnk]
+12-26 23:12:12.800 16870 19621 I LunarModAdbInstaller: GAME_BANK_FILES label=Hero_HanXin_Skin_15009_VO present=[Extra/2022.V3/Sound_DLC/Android/Vietnamese/Hero_HanXin_Skin_15009_VO.bnk, Extra/2022.V3/Sound_DLC/Android/English(US)/Hero_HanXin_Skin_15009_VO.bnk]
+12-26 23:12:12.800 16870 19621 I LunarModAdbInstaller: GAME_BANK_FILES label=Hero_HanXin_Skin_15009_Show present=[Extra/2022.V3/Sound_DLC/Android/Vietnamese/Hero_HanXin_Skin_15009_Show.bnk, Extra/2022.V3/Sound_DLC/Android/English(US)/Hero_HanXin_Skin_15009_Show.bnk]
+12-26 23:12:29.549 16870 19621 I LunarModAdbInstaller: GAME_INFO package=com.garena.game.kgvn versionName=1.64.1.14 versionCode=181013064 resourceRoot=Android/data/com.garena.game.kgvn/files backend=SAF executor=null uid=null extra=[] layer=OS_PROTECTION errorCategory=SCOPED_STORAGE errno=null msg=[Cơ chế bảo vệ hệ điều hành · Giới hạn Scoped Storage của Android] ACTION_OPEN_DOCUMENT_TREE trên Android 11 trở lên không cấp quyền mới cho thư mục Android/data hoặc Android/obb.
+12-26 23:12:30.817 16870 19621 I LunarModAdbInstaller: GAME_INFO package=com.garena.game.kgvn versionName=1.64.1.14 versionCode=181013064 resourceRoot=Android/data/com.garena.game.kgvn/files backend=WIRELESS_ADB executor=SHIZUKU uid=2000 extra=[2022.V3] layer=NONE errorCategory=NONE errno=null msg=null
+12-26 23:12:30.817 16870 19621 I LunarModAdbInstaller: GAME_RESOURCE directory=1.64.1 patch=1.64.1.15 revision=1823833 sha256=1dcaa4c07018316f4dab8de6b38189d8003ce7c8d60a4a336e8ab5e33a6e341e issue=null
+12-26 23:12:31.805 16870 19621 I LunarModAdbInstaller: GAME_INFO package=com.garena.game.kgvn versionName=1.64.1.14 versionCode=181013064 resourceRoot=Android/data/com.garena.game.kgvn/files backend=ROOT executor=null uid=null extra=[] layer=BACKEND_ACCESS errorCategory=PERMISSION errno=null msg=[Quyền truy cập backend · Chưa cấp quyền cho backend] Chưa có dịch vụ Shizuku chạy với Root (UID 0). Trạng thái hiện tại: SHELL.

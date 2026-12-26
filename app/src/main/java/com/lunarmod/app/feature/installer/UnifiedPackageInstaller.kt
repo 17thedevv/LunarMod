@@ -4,6 +4,7 @@ import android.content.Context
 import android.net.Uri
 import androidx.core.net.toUri
 import com.google.gson.GsonBuilder
+import com.google.gson.Strictness
 import com.google.gson.reflect.TypeToken
 import com.lunarmod.app.BuildConfig
 import com.lunarmod.app.data.ModHubRepository
@@ -13,9 +14,15 @@ import com.lunarmod.app.feature.fileaccess.SHIZUKU_SHELL_UID
 import com.lunarmod.app.feature.fileaccess.ShizukuStatus
 import com.lunarmod.app.feature.fileaccess.shizukuStatus
 import com.lunarmod.resourcekit.ModPackagePaths
+import com.lunarmod.resourcekit.OverlayDependencyInspector
+import com.lunarmod.resourcekit.OverlayReferenceKind
 import com.lunarmod.resourcekit.VerifiedModFile
 import java.io.File
+import java.io.FileOutputStream
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption
 import java.security.MessageDigest
+import java.util.Locale
 import java.util.UUID
 import java.util.zip.CRC32
 import kotlinx.coroutines.Dispatchers
@@ -108,6 +115,7 @@ class UnifiedPackageInstaller internal constructor(
     private val safSharedPathProvider: () -> String? = { null },
     private val primarySafPathProvider: (String) -> String? = { null },
     private val gameTarget: GameResourceTarget = GameResourceTarget(),
+    private val loadDictionary: suspend () -> ByteArray? = { null },
 ) {
     private constructor(
         app: Context,
@@ -153,6 +161,7 @@ class UnifiedPackageInstaller internal constructor(
         },
         primarySafPathProvider = { SafDestinationValidator.toSharedRelativePath(it.toUri()) },
         gameTarget = GameResourceTarget.forDevice(app),
+        loadDictionary = { repository.loadOptionalDictionary()?.second },
     )
 
     constructor(context: Context, repository: ModHubRepository) : this(
@@ -178,7 +187,7 @@ class UnifiedPackageInstaller internal constructor(
     )
     private val backupsDir: File get() = File(installerRoot, "backups")
     private val recordsFile: File get() = File(installerRoot, "installed-packs.json")
-    private val gson = GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create()
+    private val gson = GsonBuilder().setStrictness(Strictness.STRICT).setPrettyPrinting().disableHtmlEscaping().create()
     private val listType = object : TypeToken<List<InstalledPackRecord>>() {}.type
 
     var preferredBackend: AccessBackend
@@ -305,27 +314,39 @@ class UnifiedPackageInstaller internal constructor(
         readRecords().sortedByDescending { it.installedAtEpochMs }
     }
 
+    internal suspend fun inspectGameResources(backend: AccessBackend): GameResourceInventory = withContext(Dispatchers.IO) {
+        try {
+            openGameReadSession(backend).use { gameTarget.inventory(backend, it, cacheRoot) }
+        } catch (failure: AccessBackendException) {
+            gameTarget.inventory(backend, null, cacheRoot, failure)
+        }
+    }
+
     suspend fun checkCompatibility(
         pack: VaultPackEntry,
         backendOverride: AccessBackend? = null,
         targetGameVersion: String? = null,
         gameTargetOnly: Boolean = false,
+        dictionaryOverride: ByteArray? = null,
+        targetSkinId: Int? = null,
     ): PackageCompatibilityReport = withContext(Dispatchers.IO) {
         val archive = resolveVaultArchive?.invoke(pack)
             ?: error("Không tìm thấy tệp lưu trữ gốc của gói ${pack.title} để kiểm tra tương thích.")
         val backend = backendOverride ?: config.preferredBackend
         val activeInstalled = readRecords()
         val selectedScope = destinations.resolve(backend)?.scopeKey
-        val explicitGameProbe = gameTargetOnly && (backend == AccessBackend.SHIZUKU || backend == AccessBackend.ROOT)
-        val scope = if (explicitGameProbe) GameResourceTarget.RESOURCE_ROOT else selectedScope
+        val scope = if (gameTargetOnly && backend != AccessBackend.SAF) GameResourceTarget.RESOURCE_ROOT else selectedScope
         val gameScope = gameScope(scope)
-        val session = if (scope != null && (!gameTargetOnly || gameScope != null)) {
-            try {
+        var accessFailure: AccessBackendException? = null
+        val session = try {
+            if (gameTargetOnly) openGameReadSession(backend)
+            else if (scope != null) {
                 openSessionFor(backend, scope, SessionAccessMode.READ_ONLY)
-            } catch (_: AccessBackendException) {
-                null
-            }
-        } else null
+            } else null
+        } catch (failure: AccessBackendException) {
+            accessFailure = failure
+            null
+        }
         session.use {
             val report = PackageCompatibilityChecker.check(
                 archiveFile = archive,
@@ -335,9 +356,57 @@ class UnifiedPackageInstaller internal constructor(
                 session = session,
                 backupRoot = backupsDir,
             )
-            if (gameScope == null && !gameTargetOnly) report
-            else gameTarget.assess(report, gameScope ?: GameResourceTarget.RESOURCE_ROOT, session, cacheRoot)
+            if (gameScope == null && !gameTargetOnly) return@withContext report
+            val assessed = gameTarget.assess(
+                report, gameScope ?: GameResourceTarget.RESOURCE_ROOT, session, cacheRoot, backend, accessFailure,
+            )
+            if (session == null || !report.packageVerified) return@withContext assessed
+            val skinIds = (pack.skinMappings.map { it.targetSkinId } + listOfNotNull(targetSkinId)).toSet()
+            try {
+                val dependencies = OverlayDependencyInspector.inspect(
+                    archive, report.payloadPaths, report.detectedVersion, dictionaryOverride ?: loadDictionary(), skinIds,
+                ) { path ->
+                    GameResourceTarget.readResourceFile(session, path, cacheRoot, OverlayDependencyInspector.MAX_METADATA_BYTES)
+                }
+                val bankLabels = (dependencies.stockAudioReferences + dependencies.introducedReferences)
+                    .filter { it.kind == OverlayReferenceKind.AUDIO_BANK }.map { it.key }.distinct()
+                val bankLocations = gameTarget.findAudioBanks(
+                    session, report.detectedVersion, assessed.gameInventory?.extraDirectories.orEmpty(), bankLabels,
+                )
+                val dependencyItem = CompatibilityCheckItem(
+                    id = "GAME_REFERENCE_ANALYSIS",
+                    title = "Tham chiếu tài nguyên",
+                    severity = CompatibilitySeverity.WARNING,
+                    summary = "Đã đối chiếu ${dependencies.comparedFiles.size} tệp cấu hình. " +
+                        "${dependencies.introducedReferences.size} khóa mới, ${dependencies.retargetedReferences.size} khóa đổi vị trí. " +
+                        "Cần đối chiếu object và bank vật lý cho các khóa liên quan.",
+                    details = dependencies.issues,
+                )
+                assessed.copy(
+                    checks = assessed.checks + dependencyItem,
+                    overlayDependencies = dependencies,
+                    checkedAudioBanks = bankLocations,
+                )
+            } catch (failure: AccessBackendException) {
+                assessed.copy(checks = assessed.checks + CompatibilityCheckItem(
+                    "GAME_REFERENCE_ANALYSIS", "Tham chiếu tài nguyên", CompatibilitySeverity.WARNING,
+                    failure.message.orEmpty(), listOf("${failure.controlLayer.name}/${failure.category.name} errno=${failure.errno}"),
+                ))
+            }
         }
+    }
+
+    private suspend fun openGameReadSession(backend: AccessBackend): PackageFileSession {
+        val scope = if (backend == AccessBackend.SAF) {
+            destinations.resolve(backend)?.scopeKey?.takeIf { gameScope(it) == GameResourceTarget.RESOURCE_ROOT }
+                ?: run {
+                    val probe = probeDestination(backend, GameResourceTarget.RESOURCE_ROOT, verifyWrite = false)
+                    throw AccessBackendException(probe.errorCategory, probe.message, probe.controlLayer, probe.errno)
+                }
+        } else {
+            GameResourceTarget.RESOURCE_ROOT
+        }
+        return openSessionFor(backend, scope, SessionAccessMode.READ_ONLY)
     }
 
     suspend fun install(
@@ -354,6 +423,7 @@ class UnifiedPackageInstaller internal constructor(
             val stageDir = File(cacheRoot, "stage-$txId").apply { mkdirs() }
             val verifyDir = File(cacheRoot, "verify-$txId").apply { mkdirs() }
             val txBackupDir = File(backupsDir, txId).apply { mkdirs() }
+            var journaled = false
 
             try {
                 onStage(InstallStage.VERIFYING_ACCESS)
@@ -464,6 +534,7 @@ class UnifiedPackageInstaller internal constructor(
                         state = TransactionState.IN_PROGRESS,
                     )
                     upsertRecord(pendingRecord)
+                    journaled = true
 
                     val writtenRecords = ArrayList<InstalledFileRecord>()
                     try {
@@ -484,6 +555,7 @@ class UnifiedPackageInstaller internal constructor(
                                 "Kiểm tra SHA-256/CRC32 sau khi cài không khớp tại ${record.relativePath}."
                             }
                         }
+                        if (profile != null) gameTarget.requireUnchangedTarget(profile, session, verifyDir)
 
                         val completed = pendingRecord.copy(state = TransactionState.INSTALLED)
                         upsertRecord(completed)
@@ -491,11 +563,12 @@ class UnifiedPackageInstaller internal constructor(
                     } catch (installFailure: Exception) {
                         onStage(InstallStage.ROLLING_BACK)
                         val rollbackError = runCatching {
+                            if (profile != null) gameTarget.requireUnchangedTarget(profile, session, verifyDir)
                             rollbackWrittenFiles(session, writtenRecords, txBackupDir, verifyDir)
                         }.exceptionOrNull()
                         if (rollbackError == null) {
                             removeRecord(txId)
-                            txBackupDir.deleteRecursively()
+                            journaled = false
                             throw IllegalStateException(
                                 "Cài đặt thất bại và đã tự động hoàn tác nguyên trạng: ${installFailure.message}",
                                 installFailure,
@@ -510,7 +583,7 @@ class UnifiedPackageInstaller internal constructor(
                     }
                 }
             } catch (earlyFailure: Exception) {
-                if (readRecords().none { it.transactionId == txId }) {
+                if (!journaled) {
                     txBackupDir.deleteRecursively()
                 }
                 throw earlyFailure
@@ -573,8 +646,17 @@ class UnifiedPackageInstaller internal constructor(
         onStage: (InstallStage) -> Unit = {},
     ): RestoreOutcome = withContext(Dispatchers.IO) {
         operationLock.withLock {
-            val record = readRecords().firstOrNull { it.transactionId == transactionId }
+            val records = readRecords()
+            val record = records.firstOrNull { it.transactionId == transactionId }
                 ?: error("Không tìm thấy bản ghi cài đặt $transactionId để khôi phục.")
+            val paths = record.files.map { it.relativePath.lowercase(Locale.ROOT) }.toSet()
+            val scope = comparableScope(record)
+            val overlappingNewer = records.takeWhile { it.transactionId != transactionId }.firstOrNull { newer ->
+                comparableScope(newer) == scope && newer.files.any { it.relativePath.lowercase(Locale.ROOT) in paths }
+            }
+            check(overlappingNewer == null) {
+                "Khôi phục gói mới hơn ${overlappingNewer?.packTitle} trước vì ghi cùng tệp tại đích."
+            }
             val txBackupDir = File(backupsDir, record.transactionId)
             val verifyDir = File(cacheRoot, "verify-restore-${UUID.randomUUID()}").apply { mkdirs() }
             try {
@@ -619,6 +701,7 @@ class UnifiedPackageInstaller internal constructor(
                             }
                         }
                     }
+                    if (profile != null) gameTarget.requireUnchangedTarget(profile, session, verifyDir)
                     // Preserve backups until post-restore verification completes 100%.
                     removeRecord(record.transactionId)
                     txBackupDir.deleteRecursively()
@@ -682,6 +765,12 @@ class UnifiedPackageInstaller internal constructor(
         return primarySafPathProvider(scope) ?: "SAF/$label"
     }
 
+    private fun comparableScope(record: InstalledPackRecord): String {
+        val key = record.destinationKey
+        return if (key.startsWith("content://")) primarySafPathProvider(key)?.lowercase(Locale.ROOT) ?: key
+        else destinations.normalizeTransactionDestination(record.backend, key).lowercase(Locale.ROOT)
+    }
+
     private fun verifiedBackupFile(directory: File, item: InstalledFileRecord): File {
         val name = checkNotNull(item.backupFileName)
         check(ModPackagePaths.isSafeRelativePath(name) && '/' !in name) { "Tham chiếu sao lưu không hợp lệ." }
@@ -724,10 +813,16 @@ class UnifiedPackageInstaller internal constructor(
     }
 
     private fun readRecords(): List<InstalledPackRecord> {
-        if (!recordsFile.isFile) return emptyList()
-        return runCatching {
-            gson.fromJson<List<InstalledPackRecord>>(recordsFile.readText(Charsets.UTF_8), listType).orEmpty()
-        }.getOrDefault(emptyList())
+        if (!recordsFile.exists()) return emptyList()
+        return try {
+            checkNotNull(gson.fromJson<List<InstalledPackRecord>>(recordsFile.readText(Charsets.UTF_8), listType))
+        } catch (failure: Exception) {
+            throw AccessBackendException(
+                AccessErrorCategory.IMPLEMENTATION,
+                "Không đọc được sổ giao dịch cài đặt.",
+                cause = failure,
+            )
+        }
     }
 
     private fun upsertRecord(record: InstalledPackRecord) {
@@ -745,11 +840,11 @@ class UnifiedPackageInstaller internal constructor(
         installerRoot.mkdirs()
         val tmp = File(installerRoot, ".installed-packs-${UUID.randomUUID()}.tmp")
         try {
-            tmp.writeText(gson.toJson(records), Charsets.UTF_8)
-            if (!tmp.renameTo(recordsFile)) {
-                tmp.copyTo(recordsFile, overwrite = true)
-                tmp.delete()
+            FileOutputStream(tmp).use { output ->
+                output.write(gson.toJson(records).toByteArray(Charsets.UTF_8))
+                output.fd.sync()
             }
+            Files.move(tmp.toPath(), recordsFile.toPath(), StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING)
         } finally {
             if (tmp.exists()) tmp.delete()
         }

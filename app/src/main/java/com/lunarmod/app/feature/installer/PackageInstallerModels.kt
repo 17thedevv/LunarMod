@@ -1,6 +1,8 @@
 package com.lunarmod.app.feature.installer
 
 import com.lunarmod.resourcekit.ModResourceCategory
+import com.lunarmod.resourcekit.OverlayDependencyReport
+import com.lunarmod.resourcekit.VerifiedModPayload
 import java.io.Closeable
 import java.io.File
 
@@ -157,6 +159,28 @@ data class ConflictingFileEntry(
     val ownedByPackTitle: String,
 )
 
+data class GameResourceMarker(
+    val directory: String,
+    val patchVersion: String?,
+    val revision: String?,
+    val sha256: String?,
+    val issue: String? = null,
+)
+
+data class GameResourceInventory(
+    val clientVersion: String?,
+    val clientVersionCode: Long?,
+    val requestedBackend: AccessBackend,
+    val executorBackend: AccessBackend?,
+    val executorUid: Int?,
+    val resourceMarkers: List<GameResourceMarker> = emptyList(),
+    val extraDirectories: List<String> = emptyList(),
+    val controlLayer: ControlLayer = ControlLayer.NONE,
+    val errorCategory: AccessErrorCategory = AccessErrorCategory.NONE,
+    val errno: Int? = null,
+    val accessMessage: String? = null,
+)
+
 data class PackageCompatibilityReport(
     val packId: String,
     val packTitle: String,
@@ -179,6 +203,9 @@ data class PackageCompatibilityReport(
     val canSuggestMix: Boolean,
     val archiveTargetPackage: String? = null,
     val payloadPaths: List<String> = emptyList(),
+    val gameInventory: GameResourceInventory? = null,
+    val overlayDependencies: OverlayDependencyReport? = null,
+    val checkedAudioBanks: Map<String, List<String>> = emptyMap(),
 ) {
     val packageVerified: Boolean
         get() = listOf("STRUCTURE", "MANIFEST", "INTEGRITY").all { id ->
@@ -219,7 +246,7 @@ internal interface PackageFileSession : Closeable {
     val destinationLabel: String
 
     fun exists(relativePath: String): Boolean
-    fun readToFile(relativePath: String, destination: File): Long
+    fun readToFile(relativePath: String, destination: File, maxBytes: Long = VerifiedModPayload.MAX_BYTES): Long
     fun writeFromFile(relativePath: String, source: File, expectedBytes: Long)
     fun deleteAndPrune(relativePath: String): Boolean
     fun detectedResourceVersions(): List<String> = emptyList()

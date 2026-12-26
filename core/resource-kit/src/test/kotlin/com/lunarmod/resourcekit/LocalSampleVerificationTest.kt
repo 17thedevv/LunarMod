@@ -18,6 +18,37 @@ import org.junit.rules.TemporaryFolder
  * Never mutates external inputs and skips automatically when `-Dlunarmod.verifyLocalSamples=true` is not set.
  */
 class LocalSampleVerificationTest {
+    @Test
+    fun verifyNakrothOverlayReferencesAgainstRecordedBaseline() {
+        val dictionary = Files.readAllBytes(requireLocalVerification())
+        val archive = java.io.File(
+            "D:/Games/LunarMod-Lab/artifacts/skin-15009-1.64.1/LunarMod-15009-1.64.1-reference-trial.zip",
+        )
+        assumeTrue("Nakroth reference archive not present", archive.isFile)
+        val paths = ModPackageInspector.inspectZip(archive.toPath()).entries.map { it.archivePath }
+        val liveCopy = System.getProperty("lunarmod.localResourceTree").orEmpty().takeIf { it.isNotBlank() }
+            ?.let { java.io.File(it) }
+        val baseline = liveCopy ?: java.io.File(archive.parentFile, "input")
+        val report = OverlayDependencyInspector.inspect(
+            archive, paths, "1.64.1", dictionary, if (liveCopy == null) emptySet() else setOf(15009),
+        ) { path -> java.io.File(baseline, path).takeIf { it.isFile }?.readBytes() }
+        assertEquals(report.issues.joinToString("\n"), 2, report.comparedFiles.size)
+        assertTrue(report.suppliedBundleAndAudioFiles.isEmpty())
+        assertTrue(report.introducedReferences.any {
+            it.kind == OverlayReferenceKind.EFFECT_PREFAB &&
+                it.key == "prefab_skill_effects/hero_skill_effects/150_hanxin/15009/hanxin_hurt_01"
+        })
+        // The prefab key already exists in stock SkinPrefab and is retargeted to base fields.
+        assertTrue(report.retargetedReferences.any {
+            it.kind == OverlayReferenceKind.CHARACTER_PREFAB &&
+                it.key == "Prefab_Characters/Prefab_Hero/150_HanXin/15010_HanXin_LOD1"
+        })
+        println("NAKROTH_REFERENCE_DIFF compared=${report.comparedFiles.size} introduced=${report.introducedReferences.size} retargeted=${report.retargetedReferences.size} supplied=${report.suppliedBundleAndAudioFiles.size}")
+        report.introducedReferences.forEach { println("OVERLAY_REFERENCE ${it.kind} ${it.key}") }
+        report.stockAudioReferences.forEach { println("STOCK_AUDIO ${it.kind} ${it.key}") }
+        report.issues.forEach { println("REFERENCE_ISSUE $it") }
+    }
+
     @get:Rule val temp = TemporaryFolder()
 
     @Test

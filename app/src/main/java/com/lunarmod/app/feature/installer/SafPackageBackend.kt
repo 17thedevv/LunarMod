@@ -197,7 +197,8 @@ internal class SafPackageFileSession(
         !node.directory
     }
 
-    override fun readToFile(relativePath: String, destination: File): Long = wrapSafError("Đọc tệp") {
+    override fun readToFile(relativePath: String, destination: File, maxBytes: Long): Long = wrapSafError("Đọc tệp") {
+        require(maxBytes in 1..VerifiedModPayload.MAX_BYTES) { "Giới hạn đọc không hợp lệ." }
         val node = findNode(relativePath)?.takeUnless { it.directory }
             ?: throw AccessBackendException(AccessErrorCategory.FILESYSTEM, "Không tìm thấy tệp SAF: $relativePath", ControlLayer.OS_PROTECTION)
         destination.parentFile?.mkdirs()
@@ -206,7 +207,7 @@ internal class SafPackageFileSession(
             ?: throw AccessBackendException(AccessErrorCategory.FILESYSTEM, "Không mở được tệp SAF để đọc: $relativePath", ControlLayer.OS_PROTECTION)
         input.use { stream ->
             destination.outputStream().use { out ->
-                VerifiedModPayload.copyBounded(stream, out, VerifiedModPayload.MAX_BYTES)
+                VerifiedModPayload.copyBounded(stream, out, maxBytes)
             }
         }
     }

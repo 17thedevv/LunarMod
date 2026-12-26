@@ -1,0 +1,20 @@
+Android API 34 emulator, 2026-12-26 (UTC+07)
+SAF grant from Android DocumentsUI for a LunarMod-owned test directory
+Destination /sdcard/Documents/LunarMod-Phase4-Nakroth-20261226
+Archive SHA-256 ad0808369c9ba823697f6fa8a6bfa0f28e65344fd3c1c55c820d2a43ec36582e
+Stock copies and ZIP are the same real sample assessed in the Redmi evidence.
+
+Initial SHA-256 (recorded before INSTALL)
+e61bfd8a2876414bd7a55f892bd61089285afde366d95b3c8391acade5122865  /sdcard/Documents/LunarMod-Phase4-Nakroth-20261226/Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes
+c61431d2f7a7d01f95acb2917e03c9763da39fdae532615c70e6042e1539a57c  /sdcard/Documents/LunarMod-Phase4-Nakroth-20261226/Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes
+
+12-26 23:15:08.777  2295  2965 I LunarModAdbInstaller: INSTALL_OK tx=tx-10503a77-e pack=phase4-continuation-nakroth backend=SAF uid=null files=2 backedUp=2 created=0 dest=Documents/LunarMod-Phase4-Nakroth-20261226 compatChecks=7
+Installed SHA-256 (independently matched both ZIP payload entries)
+b23187f5345716280d5ca507711c7ac998a33f6426d5a60d324847f31f066097  /sdcard/Documents/LunarMod-Phase4-Nakroth-20261226/Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes
+185ab932504bf70277be25aa78a737b65ef3a40a2d03548474f74a60434581a6  /sdcard/Documents/LunarMod-Phase4-Nakroth-20261226/Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes
+12-26 23:15:35.824  2295  2965 I LunarModAdbInstaller: VERIFY_PASS tx=tx-10503a77-e backend=SAF uid=null verified=2 missing=0 mismatched=0
+
+12-26 23:15:37.083  2295  2965 I LunarModAdbInstaller: RESTORE_OK tx=tx-10503a77-e backend=SAF uid=null restoredBackups=2 deletedNew=0
+Restored SHA-256 (matched both initial files)
+e61bfd8a2876414bd7a55f892bd61089285afde366d95b3c8391acade5122865  /sdcard/Documents/LunarMod-Phase4-Nakroth-20261226/Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes
+c61431d2f7a7d01f95acb2917e03c9763da39fdae532615c70e6042e1539a57c  /sdcard/Documents/LunarMod-Phase4-Nakroth-20261226/Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes

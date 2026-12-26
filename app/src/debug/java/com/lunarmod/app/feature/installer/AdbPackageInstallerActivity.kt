@@ -61,19 +61,42 @@ class AdbPackageInstallerActivity : Activity() {
                         )
                     }
                     "GAME_INFO" -> {
-                        val client = GameClientBuild.detect(this@AdbPackageInstallerActivity)
-                        Log.i(TAG, "GAME_INFO package=${GameResourceTarget.PACKAGE_NAME} installed=${client != null} versionName=${client?.versionName} versionCode=${client?.versionCode} resourceRoot=${GameResourceTarget.RESOURCE_ROOT}")
+                        val targetBackend = backendExtra ?: AccessBackend.SHIZUKU
+                        logGameInventory(installer.inspectGameResources(targetBackend))
                     }
                     "CHECK", "GAME_CHECK" -> {
                         val pack = resolvePack(repo)
                         val targetBackend = backendExtra ?: installer.preferredBackend
-                        val report = installer.checkCompatibility(pack, targetBackend, detectedGameVersion, gameTargetOnly = op == "GAME_CHECK")
+                        val dictionary = intent.getStringExtra("zstdDictionaryPath")?.let { path ->
+                            val file = File(path)
+                            require(file.isFile && file.length() in 1..1024L * 1024) { "Zstandard dictionary không hợp lệ." }
+                            file.readBytes()
+                        }
+                        val report = installer.checkCompatibility(
+                            pack, targetBackend, detectedGameVersion, gameTargetOnly = op == "GAME_CHECK",
+                            dictionaryOverride = dictionary,
+                            targetSkinId = intent.getIntExtra("skinId", 0).takeIf { it > 0 },
+                        )
                         Log.i(
                             TAG,
                             "CHECK pack=${report.packTitle} sha256=${report.packSha256} version=${report.detectedVersion} targetGame=${report.targetVersion} entries=${report.entryCount} packageVerified=${report.packageVerified} canInstall=${report.canInstall} conflicts=${report.conflictsWithInstalled.size} preExisting=${report.preExistingDestinationFiles.size} missingDeps=${report.missingDependencies.size} protectedInner=${report.protectedInnerEntryCount} canSuggestMix=${report.canSuggestMix}",
                         )
                         report.checks.forEach { item ->
                             Log.i(TAG, "CHECK_ITEM id=${item.id} severity=${item.severity} summary=${item.summary}")
+                        }
+                        report.gameInventory?.let(::logGameInventory)
+                        report.overlayDependencies?.let { dependencies ->
+                            Log.i(TAG, "GAME_REFERENCES compared=${dependencies.comparedFiles.size} introduced=${dependencies.introducedReferences.size} retargeted=${dependencies.retargetedReferences.size} stockAudio=${dependencies.stockAudioReferences.size} supplied=${dependencies.suppliedBundleAndAudioFiles.size} issues=${dependencies.issues.size}")
+                            dependencies.introducedReferences.forEach { ref ->
+                                Log.i(TAG, "GAME_REFERENCE kind=${ref.kind} key=${ref.key} source=${ref.sourcePath}")
+                            }
+                            dependencies.stockAudioReferences.forEach { ref ->
+                                Log.i(TAG, "GAME_STOCK_AUDIO kind=${ref.kind} key=${ref.key} source=${ref.sourcePath}")
+                            }
+                            dependencies.issues.forEach { Log.w(TAG, "GAME_REFERENCE_ISSUE $it") }
+                        }
+                        report.checkedAudioBanks.forEach { (label, paths) ->
+                            Log.i(TAG, "GAME_BANK_FILES label=$label present=$paths")
                         }
                     }
                     "LIST" -> {
@@ -153,6 +176,16 @@ class AdbPackageInstallerActivity : Activity() {
                 }
             }
             runOnUiThread { finish() }
+        }
+    }
+
+    private fun logGameInventory(inventory: GameResourceInventory) {
+        Log.i(
+            TAG,
+            "GAME_INFO package=${GameResourceTarget.PACKAGE_NAME} versionName=${inventory.clientVersion} versionCode=${inventory.clientVersionCode} resourceRoot=${GameResourceTarget.RESOURCE_ROOT} backend=${inventory.requestedBackend} executor=${inventory.executorBackend} uid=${inventory.executorUid} extra=${inventory.extraDirectories} layer=${inventory.controlLayer} errorCategory=${inventory.errorCategory} errno=${inventory.errno} msg=${inventory.accessMessage}",
+        )
+        inventory.resourceMarkers.forEach { marker ->
+            Log.i(TAG, "GAME_RESOURCE directory=${marker.directory} patch=${marker.patchVersion} revision=${marker.revision} sha256=${marker.sha256} issue=${marker.issue}")
         }
     }
 

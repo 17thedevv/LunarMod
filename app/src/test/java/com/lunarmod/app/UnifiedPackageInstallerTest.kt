@@ -69,9 +69,10 @@ class UnifiedPackageInstallerTest {
 
         override fun exists(relativePath: String): Boolean = File(rootDir, relativePath).isFile
 
-        override fun readToFile(relativePath: String, destination: File): Long {
+        override fun readToFile(relativePath: String, destination: File, maxBytes: Long): Long {
             val src = File(rootDir, relativePath)
             check(src.isFile) { "Missing $relativePath" }
+            require(src.length() <= maxBytes) { "Resource data exceeds the size limit" }
             destination.parentFile?.mkdirs()
             src.copyTo(destination, overwrite = true)
             return destination.length()
@@ -262,7 +263,7 @@ class UnifiedPackageInstallerTest {
         val zip2 = buildPack("Pack 2", 190, mapOf(relB to "mod-heroskin-2".encodeToByteArray(), relC to "bundle-190".encodeToByteArray()))
         val pack2 = repo.importZipToVault(zip2.name, { zip2.inputStream() })
 
-        okInstaller.install(pack1)
+        val firstInstall = okInstaller.install(pack1)
         assertEquals("mod-heroskin-1", File(destRoot, relB).readText())
 
         val conflictErr = runCatching { okInstaller.install(pack2, allowConflictOverwrite = false) }.exceptionOrNull()
@@ -277,6 +278,9 @@ class UnifiedPackageInstallerTest {
         okInstaller.install(pack2, allowConflictOverwrite = true)
         assertEquals("mod-heroskin-2", File(destRoot, relB).readText())
         assertEquals(2, okInstaller.loadInstalledPacks().size)
+        val unorderedRestore = runCatching { okInstaller.restoreInstalled(firstInstall.record.transactionId) }.exceptionOrNull()
+        assertTrue(unorderedRestore?.message.orEmpty().contains("Pack 2"))
+        assertEquals("mod-heroskin-2", File(destRoot, relB).readText())
 
         val restoredAll = okInstaller.restoreAll()
         assertEquals(2, restoredAll.size)
@@ -541,6 +545,12 @@ class UnifiedPackageInstallerTest {
         assertTrue(installer.loadInstalledPacks().isEmpty())
         File(originals, dependency).copyTo(File(destination, dependency))
 
+        val readiness = installer.checkCompatibility(pack, gameTargetOnly = true)
+        assertTrue(readiness.packageVerified)
+        assertTrue(readiness.canInstall)
+        assertEquals("1.64.1.15", readiness.gameInventory?.resourceMarkers?.single()?.patchVersion)
+        assertEquals(profile.resourceMarkerSha256, readiness.gameInventory?.resourceMarkers?.single()?.sha256)
+
         val outcome = installer.install(pack)
         assertEquals(2, outcome.backedUpFileCount)
         assertEquals(0, outcome.createdFileCount)
@@ -552,6 +562,24 @@ class UnifiedPackageInstallerTest {
         detectedClient = client
         val restored = installer.restoreInstalled(outcome.record.transactionId)
         assertEquals(2, restored.restoredBackupCount)
+        assertTrue(installer.loadInstalledPacks().isEmpty())
+        for ((path, sha) in profile.originalFiles) {
+            assertEquals(sha, UnifiedPackageInstaller.checksumFile(File(destination, path)).first)
+        }
+
+        // A patch change after writes prevents an unsafe rollback over a different game baseline.
+        val patchChanged = runCatching {
+            installer.install(pack, onStage = { stage ->
+                if (stage == InstallStage.VERIFYING) marker.writeText("1.64.1.16|1823834")
+            })
+        }.exceptionOrNull()
+        assertNotNull(patchChanged)
+        val pending = installer.loadInstalledPacks().single()
+        assertEquals(TransactionState.ROLLBACK_FAILED, pending.state)
+        assertTrue(File(installerRoot, "backups/${pending.transactionId}/bak-0.bin").isFile)
+
+        marker.writeText("1.64.1.15|1823833")
+        assertEquals(2, installer.restoreInstalled(pending.transactionId).restoredBackupCount)
         assertTrue(installer.loadInstalledPacks().isEmpty())
         for ((path, sha) in profile.originalFiles) {
             assertEquals(sha, UnifiedPackageInstaller.checksumFile(File(destination, path)).first)

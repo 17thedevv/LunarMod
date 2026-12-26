@@ -1,7 +1,10 @@
 package com.lunarmod.resourcekit
 
 import java.io.ByteArrayInputStream
-import java.util.zip.ZipInputStream
+import java.io.InputStream
+import java.nio.file.Files
+import java.util.zip.CRC32
+import java.util.zip.ZipFile
 import javax.xml.parsers.DocumentBuilderFactory
 import org.w3c.dom.Element
 
@@ -89,6 +92,7 @@ data class HeroResourceIndex(
 object PrefabReferenceIndexer {
     private const val MAX_ZIP_ENTRIES = 1_000
     private const val MAX_MEMBER_BYTES = 8 * 1024 * 1024
+    private const val MAX_NESTED_METADATA_BYTES = 64 * 1024 * 1024
 
     /**
      * Parses Unity text `.assetbundle.manifest` (`Assets:` list) and indexes paths
@@ -318,24 +322,42 @@ object PrefabReferenceIndexer {
     internal fun readZipMembersSafely(zipBytes: ByteArray): LinkedHashMap<String, ByteArray> {
         val members = LinkedHashMap<String, ByteArray>()
         val seenLower = HashSet<String>()
-        ZipInputStream(ByteArrayInputStream(zipBytes)).use { zis ->
-            var count = 0
-            while (true) {
-                val entry = zis.nextEntry ?: break
-                if (++count > MAX_ZIP_ENTRIES) {
+        // The reference ActorInfo uses ZIP64 data descriptors for small members. The central
+        // directory supplies the sizes without relying on ZipInputStream's descriptor detection.
+        val archive = Files.createTempFile("lunarmod-metadata-", ".zip")
+        try {
+            Files.write(archive, zipBytes)
+            ZipFile(archive.toFile()).use { zip ->
+                if (zip.size() > MAX_ZIP_ENTRIES) {
                     throw ResourceFormatException("Nested ZIP exceeds entry limit $MAX_ZIP_ENTRIES")
                 }
-                if (entry.isDirectory) continue
-                val name = entry.name
-                if (!ModPackagePaths.isSafeRelativePath(name)) {
-                    throw ResourceFormatException("Unsafe ZIP member path: $name")
+                var total = 0
+                val entries = zip.entries()
+                while (entries.hasMoreElements()) {
+                    val entry = entries.nextElement()
+                    if (entry.isDirectory) continue
+                    val name = entry.name
+                    if (!ModPackagePaths.isSafeRelativePath(name)) {
+                        throw ResourceFormatException("Unsafe ZIP member path: $name")
+                    }
+                    if (!seenLower.add(name.lowercase())) {
+                        throw ResourceFormatException("Duplicate normalized ZIP member path: $name")
+                    }
+                    val limit = minOf(MAX_MEMBER_BYTES, MAX_NESTED_METADATA_BYTES - total)
+                    if (entry.size !in 0..limit.toLong()) {
+                        throw ResourceFormatException("Nested ZIP size limit at $name")
+                    }
+                    val content = zip.getInputStream(entry).use { readBoundedStream(it, limit) }
+                    val crc = CRC32().apply { update(content) }.value
+                    if (content.size.toLong() != entry.size || crc != entry.crc) {
+                        throw ResourceFormatException("Nested ZIP size or CRC mismatch at $name")
+                    }
+                    total += content.size
+                    members[name] = content
                 }
-                if (!seenLower.add(name.lowercase())) {
-                    throw ResourceFormatException("Duplicate normalized ZIP member path: $name")
-                }
-                val content = readBoundedStream(zis, MAX_MEMBER_BYTES)
-                members[name] = content
             }
+        } finally {
+            Files.deleteIfExists(archive)
         }
         return members
     }
@@ -371,7 +393,7 @@ object PrefabReferenceIndexer {
         return refs to sounds
     }
 
-    private fun readBoundedStream(input: ZipInputStream, maxBytes: Int): ByteArray {
+    private fun readBoundedStream(input: InputStream, maxBytes: Int): ByteArray {
         val out = java.io.ByteArrayOutputStream()
         val buf = ByteArray(16 * 1024)
         var total = 0
