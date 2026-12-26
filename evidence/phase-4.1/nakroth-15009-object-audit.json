@@ -1,0 +1,551 @@
+{
+  "schemaVersion": 1,
+  "skinId": 15009,
+  "marker": "1.64.1.15|1823833",
+  "markerSha256": "1dcaa4c07018316f4dab8de6b38189d8003ce7c8d60a4a336e8ab5e33a6e341e",
+  "unityPyVersion": "1.25.4",
+  "zstandardVersion": "0.25.0",
+  "logicalGraphicsKeyCount": 219,
+  "queriedAudioEvents": [
+    "Play_Back_Nakroth_Skin9",
+    "Play_Back_Nakroth_Skin9_Down",
+    "Play_HanXin_Voice_Come_Skin9",
+    "Play_HanXin_Voice_Move_Skin9",
+    "Play_Portal_Nakroth_Skin9",
+    "Play_Portal_Nakroth_Skin9_Down"
+  ],
+  "tables": [
+    {
+      "path": "Resources/1.64.1/Databin/Client/Actor/BattleEffect.bytes",
+      "bytes": 14212,
+      "sha256": "3be7c903fafabf906dabded927c56bf5e27c255b6242b79257e97b3fde4769b4",
+      "rows": 1498,
+      "componentCounts": {},
+      "observedSkinRows": []
+    },
+    {
+      "path": "Resources/1.64.1/Databin/Client/Huanhua/ResSkinExclusiveBattleEffectCfg.bytes",
+      "bytes": 1673,
+      "sha256": "861bc7be2994300f563f9ea552bc70313635de19ad94ab672b0a8a8d258fa094",
+      "rows": 208,
+      "componentCounts": {},
+      "observedSkinRows": [
+        {
+          "rowKey": 15009,
+          "rowBytes": 88
+        }
+      ]
+    },
+    {
+      "path": "Resources/1.64.1/Databin/Client/Motion/ResSkinMotionBaseCfg.bytes",
+      "bytes": 6938,
+      "sha256": "84edcd199dcb656eeddf1a670a728f9576041d44b3d00bbbe7fd8dc3c4263f9b",
+      "rows": 413,
+      "componentCounts": {},
+      "observedSkinRows": []
+    },
+    {
+      "path": "Resources/1.64.1/Databin/Client/Sound/ACHeroBank.bytes",
+      "bytes": 1471,
+      "sha256": "65e2f1231be7536bda34816a4b1aa42d3c419dd04c3cfbea5b80f92c89914d02",
+      "rows": 118,
+      "componentCounts": {
+        "1": 118
+      },
+      "observedSkinRows": []
+    },
+    {
+      "path": "Resources/1.64.1/Databin/Client/Sound/BattleBank.bytes",
+      "bytes": 131483,
+      "sha256": "4d2b0cf97aa827ffeb8911af72801a10cc58461cd73fb80ac8652e9d26135462",
+      "rows": 1889,
+      "componentCounts": {
+        "1": 1889
+      },
+      "observedSkinRows": [
+        {
+          "rowKey": 1500920,
+          "label": "Hero_HanXin_Skin_15009_SFX"
+        },
+        {
+          "rowKey": 1500921,
+          "label": "Hero_HanXin_Skin_15009_VO"
+        }
+      ]
+    },
+    {
+      "path": "Resources/1.64.1/Databin/Client/Sound/LobbyBank.bytes",
+      "bytes": 69450,
+      "sha256": "1dc15b291219f5679ccd4ab6cfabbf30c8b310d3c716504d1d3befc068d8d4f8",
+      "rows": 963,
+      "componentCounts": {
+        "1": 963
+      },
+      "observedSkinRows": [
+        {
+          "rowKey": 1500900,
+          "label": "Hero_HanXin_Skin_15009_Show"
+        }
+      ]
+    }
+  ],
+  "banks": [
+    {
+      "path": "Extra/2022.V3/Sound_DLC/Android/Hero_HanXin_Skin_15009_SFX.bnk",
+      "bytes": 345802,
+      "sha256": "02c7b74f2504efa1f34f32f567f56e8683cd01a2aa19ac7343ffefd6da2b86d4",
+      "version": 135,
+      "bankId": 1822093036,
+      "chunks": {
+        "BKHD": 28,
+        "DIDX": 348,
+        "DATA": 335439,
+        "HIRC": 9955
+      },
+      "hircObjectCount": 203,
+      "hircEventCount": 42,
+      "embeddedMediaIndexCount": 29,
+      "matchedEvents": [],
+      "matchesTypedBankLabelAndId": true
+    },
+    {
+      "path": "Extra/2022.V3/Sound_DLC/Android/Vietnamese/Hero_HanXin_Skin_15009_VO.bnk",
+      "bytes": 583272,
+      "sha256": "9cc383bc70f408f716a683a2857e294664521497e33483154000428fffe0e762",
+      "version": 135,
+      "bankId": 3965566766,
+      "chunks": {
+        "BKHD": 32,
+        "DIDX": 456,
+        "DATA": 574901,
+        "HIRC": 7851
+      },
+      "hircObjectCount": 134,
+      "hircEventCount": 18,
+      "embeddedMediaIndexCount": 38,
+      "matchedEvents": [
+        {
+          "name": "Play_Back_Nakroth_Skin9",
+          "shortId": 3700758248,
+          "actions": [
+            {
+              "actionId": 956842522,
+              "actionPresent": true,
+              "actionType": 1027,
+              "targetId": 720131915,
+              "targetHircType": 2,
+              "mediaId": 231799714,
+              "streamType": 0,
+              "embeddedIndexMatch": true
+            }
+          ]
+        },
+        {
+          "name": "Play_Back_Nakroth_Skin9_Down",
+          "shortId": 2120501719,
+          "actions": [
+            {
+              "actionId": 732205008,
+              "actionPresent": true,
+              "actionType": 1027,
+              "targetId": 698394610,
+              "targetHircType": 2,
+              "mediaId": 231799714,
+              "streamType": 0,
+              "embeddedIndexMatch": true
+            }
+          ]
+        },
+        {
+          "name": "Play_HanXin_Voice_Move_Skin9",
+          "shortId": 396999060,
+          "actions": [
+            {
+              "actionId": 508815409,
+              "actionPresent": true,
+              "actionType": 1027,
+              "targetId": 734181205,
+              "targetHircType": 6
+            }
+          ]
+        },
+        {
+          "name": "Play_Portal_Nakroth_Skin9",
+          "shortId": 4255396815,
+          "actions": [
+            {
+              "actionId": 62518193,
+              "actionPresent": true,
+              "actionType": 1027,
+              "targetId": 884178876,
+              "targetHircType": 2,
+              "mediaId": 231799714,
+              "streamType": 0,
+              "embeddedIndexMatch": true
+            },
+            {
+              "actionId": 498928237,
+              "actionPresent": true,
+              "actionType": 1027,
+              "targetId": 637554013,
+              "targetHircType": 5
+            }
+          ]
+        },
+        {
+          "name": "Play_Portal_Nakroth_Skin9_Down",
+          "shortId": 3893749178,
+          "actions": [
+            {
+              "actionId": 212903922,
+              "actionPresent": true,
+              "actionType": 1027,
+              "targetId": 629960792,
+              "targetHircType": 2,
+              "mediaId": 231799714,
+              "streamType": 0,
+              "embeddedIndexMatch": true
+            },
+            {
+              "actionId": 1066553558,
+              "actionPresent": true,
+              "actionType": 1027,
+              "targetId": 196320145,
+              "targetHircType": 5
+            }
+          ]
+        }
+      ],
+      "matchesTypedBankLabelAndId": true
+    },
+    {
+      "path": "Extra/2022.V3/Sound_DLC/Android/Vietnamese/Hero_HanXin_Skin_15009_Show.bnk",
+      "bytes": 598635,
+      "sha256": "cd83ff0bd6e64c981f59668b6f9c3026381840fe826cfff7c367e1cf85b6f047",
+      "version": 135,
+      "bankId": 4073495884,
+      "chunks": {
+        "BKHD": 20,
+        "DIDX": 84,
+        "DATA": 596600,
+        "HIRC": 1899
+      },
+      "hircObjectCount": 40,
+      "hircEventCount": 9,
+      "embeddedMediaIndexCount": 7,
+      "matchedEvents": [
+        {
+          "name": "Play_HanXin_Voice_Come_Skin9",
+          "shortId": 290943179,
+          "actions": [
+            {
+              "actionId": 155916055,
+              "actionPresent": true,
+              "actionType": 1027,
+              "targetId": 733982686,
+              "targetHircType": 5
+            },
+            {
+              "actionId": 100757207,
+              "actionPresent": true,
+              "actionType": 1027,
+              "targetId": 158969137,
+              "targetHircType": 5
+            },
+            {
+              "actionId": 142891725,
+              "actionPresent": true,
+              "actionType": 4612,
+              "targetId": 1976881740,
+              "targetHircType": null
+            }
+          ]
+        }
+      ],
+      "matchesTypedBankLabelAndId": true
+    },
+    {
+      "path": "Extra/2022.V3/Sound_DLC/Android/English(US)/Hero_HanXin_Skin_15009_VO.bnk",
+      "bytes": 583268,
+      "sha256": "4356171ec861661b268d9490fbdfb35d5cf1da99480c6dc39bff12624629130f",
+      "version": 135,
+      "bankId": 3965566766,
+      "chunks": {
+        "BKHD": 32,
+        "DIDX": 456,
+        "DATA": 574897,
+        "HIRC": 7851
+      },
+      "hircObjectCount": 134,
+      "hircEventCount": 18,
+      "embeddedMediaIndexCount": 38,
+      "matchedEvents": [
+        {
+          "name": "Play_Back_Nakroth_Skin9",
+          "shortId": 3700758248,
+          "actions": [
+            {
+              "actionId": 956842522,
+              "actionPresent": true,
+              "actionType": 1027,
+              "targetId": 720131915,
+              "targetHircType": 2,
+              "mediaId": 231799714,
+              "streamType": 0,
+              "embeddedIndexMatch": true
+            }
+          ]
+        },
+        {
+          "name": "Play_Back_Nakroth_Skin9_Down",
+          "shortId": 2120501719,
+          "actions": [
+            {
+              "actionId": 732205008,
+              "actionPresent": true,
+              "actionType": 1027,
+              "targetId": 698394610,
+              "targetHircType": 2,
+              "mediaId": 231799714,
+              "streamType": 0,
+              "embeddedIndexMatch": true
+            }
+          ]
+        },
+        {
+          "name": "Play_HanXin_Voice_Move_Skin9",
+          "shortId": 396999060,
+          "actions": [
+            {
+              "actionId": 508815409,
+              "actionPresent": true,
+              "actionType": 1027,
+              "targetId": 734181205,
+              "targetHircType": 6
+            }
+          ]
+        },
+        {
+          "name": "Play_Portal_Nakroth_Skin9",
+          "shortId": 4255396815,
+          "actions": [
+            {
+              "actionId": 62518193,
+              "actionPresent": true,
+              "actionType": 1027,
+              "targetId": 884178876,
+              "targetHircType": 2,
+              "mediaId": 231799714,
+              "streamType": 0,
+              "embeddedIndexMatch": true
+            },
+            {
+              "actionId": 498928237,
+              "actionPresent": true,
+              "actionType": 1027,
+              "targetId": 637554013,
+              "targetHircType": 5
+            }
+          ]
+        },
+        {
+          "name": "Play_Portal_Nakroth_Skin9_Down",
+          "shortId": 3893749178,
+          "actions": [
+            {
+              "actionId": 212903922,
+              "actionPresent": true,
+              "actionType": 1027,
+              "targetId": 629960792,
+              "targetHircType": 2,
+              "mediaId": 231799714,
+              "streamType": 0,
+              "embeddedIndexMatch": true
+            },
+            {
+              "actionId": 1066553558,
+              "actionPresent": true,
+              "actionType": 1027,
+              "targetId": 196320145,
+              "targetHircType": 5
+            }
+          ]
+        }
+      ],
+      "matchesTypedBankLabelAndId": true
+    },
+    {
+      "path": "Extra/2022.V3/Sound_DLC/Android/English(US)/Hero_HanXin_Skin_15009_Show.bnk",
+      "bytes": 598635,
+      "sha256": "b0a209849a4f119da395035089a10358dd9f2aa64858cc82852d674716b11d3f",
+      "version": 135,
+      "bankId": 4073495884,
+      "chunks": {
+        "BKHD": 20,
+        "DIDX": 84,
+        "DATA": 596600,
+        "HIRC": 1899
+      },
+      "hircObjectCount": 40,
+      "hircEventCount": 9,
+      "embeddedMediaIndexCount": 7,
+      "matchedEvents": [
+        {
+          "name": "Play_HanXin_Voice_Come_Skin9",
+          "shortId": 290943179,
+          "actions": [
+            {
+              "actionId": 155916055,
+              "actionPresent": true,
+              "actionType": 1027,
+              "targetId": 733982686,
+              "targetHircType": 5
+            },
+            {
+              "actionId": 100757207,
+              "actionPresent": true,
+              "actionType": 1027,
+              "targetId": 158969137,
+              "targetHircType": 5
+            },
+            {
+              "actionId": 142891725,
+              "actionPresent": true,
+              "actionType": 4612,
+              "targetId": 1976881740,
+              "targetHircType": null
+            }
+          ]
+        }
+      ],
+      "matchesTypedBankLabelAndId": true
+    }
+  ],
+  "catalogFiles": [
+    {
+      "path": "Resources/1.64.1/filelist.json",
+      "bytes": 1045,
+      "sha256": "7e07398eac5603d2440fc21845570d3c45b3bf52470bcce9abaeb5e346c0a811",
+      "exactLogicalKeys": [],
+      "declaredVersions": [
+        "1.64.1.15"
+      ]
+    },
+    {
+      "path": "Resources/1.64.1/Android.manifest",
+      "bytes": 182,
+      "sha256": "71585ed7a546a6de304260f612198695f3de70d309f127a0d06bcbf357ddcc77",
+      "exactLogicalKeys": [],
+      "linkedBundles": [
+        "assetbundle/resourceverificationinfosetall.assetbundle"
+      ]
+    },
+    {
+      "path": "Resources/1.64.1/apollo_reslist.flist",
+      "bytes": 1924212,
+      "sha256": "b14b834929efba28611e24ac52839d7c1ba71b3384569ffe76a6f500f28e6863",
+      "exactLogicalKeys": [],
+      "status": "OPAQUE_NO_OBJECT_SCHEMA"
+    },
+    {
+      "path": "Resources/1.64.1/filelistcheck.res",
+      "bytes": 346101,
+      "sha256": "a27e83d80af2ce75e270f5de9928d9ff1271761453226103adf79ca9cf9a5ec5",
+      "exactLogicalKeys": [],
+      "status": "OPAQUE_NO_OBJECT_SCHEMA"
+    },
+    {
+      "path": "Resources/1.64.1/assetbundle/skill_commoneffect4.assetbundle.manifest",
+      "bytes": 11300,
+      "sha256": "b747bbf78d755ffa6dd4413721d51ba8af9e1a48440e8e30713f63b277a088b2",
+      "exactLogicalKeys": [],
+      "linkedBundles": []
+    },
+    {
+      "path": "Resources/1.64.1/Config/LocalizedPrefab.txt",
+      "bytes": 2136,
+      "sha256": "adb5c665effa732f0a95d3e9449a3a7ca18e8c0458a07abbb34ce723820facd6",
+      "exactLogicalKeys": [],
+      "status": "PROTECTED_MARKER"
+    },
+    {
+      "path": "Extra/2022.V3/CurrentDLCFilesName.txt",
+      "bytes": 2261,
+      "sha256": "7ca0e012ba24f7367d5a9679de9ac7febef7c8cb53e726dd7beca5bda7a0777e",
+      "exactLogicalKeys": [],
+      "revision": "1823833",
+      "itemCount": 271,
+      "numericItems": true
+    },
+    {
+      "path": "Extra/2022.V3/LastDLCFilesName.txt",
+      "bytes": 24752,
+      "sha256": "4e52cb588068a602302ebbb64416a3ec61892427cd9bb20a8d8a9d81f48f9a5f",
+      "exactLogicalKeys": [],
+      "revision": "1823833",
+      "itemCount": 2809,
+      "numericItems": true
+    },
+    {
+      "path": "Extra/2022.V3/dlc_crclist.txt",
+      "bytes": 1074140,
+      "sha256": "74b23f5b82eb73a0139c822f80837c92a8bf16809d568f5038ee7b70012b4d38",
+      "exactLogicalKeys": [],
+      "itemCount": 34228,
+      "numericPairs": true
+    }
+  ],
+  "unityCandidates": [
+    {
+      "path": "Resources/1.64.1/Android",
+      "bytes": 1681,
+      "sha256": "475ac88329d479d692966bdedcd9bcaca4c54c3d4e111c748c1b4a7a698e18ba",
+      "status": "UNSUPPORTED"
+    },
+    {
+      "path": "Resources/1.64.1/assetbundle/resourceverificationinfosetall.assetbundle",
+      "bytes": 40000,
+      "sha256": "3a8ab77d8d30d8147b09938ccd140b14c29679fb5fcf979bf3b34134e42c238e",
+      "status": "NO_SERIALIZED_OBJECTS",
+      "containerKeyCount": 0,
+      "exactEntries": []
+    },
+    {
+      "path": "Extra/2022.V3/assetbundle/battle/skin/15010_hanxin_battle_low.assetbundle",
+      "bytes": 684232,
+      "sha256": "8d2159debdaa23354bf20545a0b22f445bfc03779a4c9feecbbc97c125299086",
+      "status": "PROTECTED"
+    },
+    {
+      "path": "Extra/2022.V3/assetbundle/battle/skin/15010_hanxin_battle_low_raw_h.assetbundle",
+      "bytes": 1662904,
+      "sha256": "1ae5732be19310dc31edf71c78d6e8228a97ee9c52a081e8829bbc7c1a1706ab",
+      "status": "PROTECTED"
+    },
+    {
+      "path": "Extra/2022.V3/assetbundle/battle/skin/15010_hanxin_battle_low_raw_mat.assetbundle",
+      "bytes": 7746,
+      "sha256": "65439275b521057c97eef4b2ef0f1453b336201dc8d1c81e49f57b0adc37ad34",
+      "status": "PROTECTED"
+    },
+    {
+      "path": "Extra/2022.V3/assetbundle/show/skin/15010_hanxin_show_low.assetbundle",
+      "bytes": 23014,
+      "sha256": "f185e25d74a0a19f3e92bc8e826d83127e0b1dd71a2ad2c91acd8ac4d4d1fa1f",
+      "status": "PROTECTED"
+    },
+    {
+      "path": "Extra/2022.V3/assetbundle/show/skin/15010_hanxin_show_low_raw_h.assetbundle",
+      "bytes": 1999892,
+      "sha256": "2d44dc702af311096438848a14c2fc84b617643decd5a80207f358f71911a379",
+      "status": "PROTECTED"
+    },
+    {
+      "path": "Extra/2022.V3/assetbundle/show/skin/15010_hanxin_show_low_raw_mat.assetbundle",
+      "bytes": 4962,
+      "sha256": "efc2ce87d80f1809a3d72e632676ccffd03da278b1945fd3eef2d7e82c0b95a5",
+      "status": "PROTECTED"
+    }
+  ],
+  "sourceGraphSha256": "dfd203ba9aae9f5dfdda9cc26b8648c909419e11b79700f3f564e83c858d20e0"
+}
