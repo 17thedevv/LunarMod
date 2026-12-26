@@ -1,0 +1,210 @@
+{
+  "schemaVersion": 1,
+  "marker": "1.64.1.15|1823833",
+  "markerSha256": "1dcaa4c07018316f4dab8de6b38189d8003ce7c8d60a4a336e8ab5e33a6e341e",
+  "stockPrefabSeeds": {
+    "marker": "1.64.1.15|1823833",
+    "skinId": 15009,
+    "heroId": 150,
+    "heroSkinSha256": "4735e363b3f7811006103e7ced2face9c9a1ecc99b391ab8688173b2b546829a",
+    "actorInfoSha256": "c61431d2f7a7d01f95acb2917e03c9763da39fdae532615c70e6042e1539a57c",
+    "actorInfoMember": "Prefab_Hero/150_HanXin/150_HanXin_actorinfo.bytes",
+    "slot": {
+      "skinId": 15009,
+      "skinIndex": 9,
+      "matchedElementIndex": 15,
+      "matchedPrefix": "15010_",
+      "confidence": "MATCHED_BY_PREFIX"
+    },
+    "battlePrefabKeys": [
+      "Prefab_Characters/Prefab_Hero/150_HanXin/15010_HanXin_LOD1",
+      "Prefab_Characters/Prefab_Hero/150_HanXin/15010_HanXin_LOD2",
+      "Prefab_Characters/Prefab_Hero/150_HanXin/15010_HanXin_LOD3"
+    ],
+    "lobbyPrefabKeys": [
+      "Prefab_Characters/Prefab_Hero/150_HanXin/15010_HanXin_Show1",
+      "Prefab_Characters/Prefab_Hero/150_HanXin/15010_HanXin_Show2",
+      "Prefab_Characters/Prefab_Hero/150_HanXin/15010_HanXin_Show3"
+    ]
+  },
+  "unityPyVersion": "1.25.4",
+  "unityDataToolSha256": "47494aa135864f620297759fb6f1bf0da716d4a3a7cb43bf7a9daa3b783f9855",
+  "catalogBundleCandidates": [
+    {
+      "path": "Resources/1.64.1/assetbundle/resourcepackerinfosetall.assetbundle",
+      "sha256": "07ad7f37d46cb767d57dbbe913800b42b01ac6df9ea873cd2e6d4bc6ff735d1e",
+      "bytes": 1101347,
+      "status": "UNSUPPORTED",
+      "unityDataTool": {
+        "exitCode": 1,
+        "status": "METADATA_OVERFLOW"
+      }
+    },
+    {
+      "path": "Resources/1.64.1/assetbundle/dlcconfig.assetbundle",
+      "sha256": "1a99f04a3c9765fb037bf1714b8eac359c14ca3c7609140cf9c9677ec552d79b",
+      "bytes": 3146208,
+      "status": "UNSUPPORTED",
+      "unityDataTool": {
+        "exitCode": 1,
+        "status": "METADATA_TRUNCATED_OR_UNSUPPORTED"
+      }
+    }
+  ],
+  "adjacentBundleCandidates": [
+    {
+      "path": "Resources/1.64.1/assetbundle/icon/hero/150_hanxin_icon.assetbundle",
+      "sha256": "c01521f04bc972dd5c7a1529396adb91d80882ec770192ab7b0fca8bb2e3b54f",
+      "bytes": 51728,
+      "status": "PROTECTED"
+    },
+    {
+      "path": "Extra/2022.V3/assetbundle/npc/charbattle_monster_for_heroskin_15009.assetbundle",
+      "sha256": "b0f3ddb60e15f4fd5bc64068feda839fe1129093ab0517cffe890eacc9244d15",
+      "bytes": 10614,
+      "status": "PROTECTED"
+    },
+    {
+      "path": "Extra/2022.V3/assetbundle/npc/charbattle_monster_for_heroskin_15009_raw.assetbundle",
+      "sha256": "3cc4446948ecc9c040ca9cf05b93dc0fb8cb9edb1b9893fcfb43b2c23e408de3",
+      "bytes": 240172,
+      "status": "PROTECTED"
+    },
+    {
+      "path": "Extra/2022.V3/assetbundle/personalbutton/personalbuttoneffect_15009.assetbundle",
+      "sha256": "a295e6efb27ebe4f4610dd3ba111fc6bc7776ca2e1e09d4b865dafa298d1b3a2",
+      "bytes": 60112,
+      "status": "PROTECTED"
+    },
+    {
+      "path": "Extra/2022.V3/assetbundle/personalbutton/personalbuttoneffect_15009_raw.assetbundle",
+      "sha256": "7f8974ab0bddfe81d4cb0e478eabcb5041aa3b358881da26757ab8f0b36dbaf0",
+      "bytes": 106143,
+      "status": "PROTECTED"
+    },
+    {
+      "path": "Extra/2022.V3/assetbundle/personalbutton/personalbuttonsprite_15009.assetbundle",
+      "sha256": "2165308cc755b86b7848ee48b88b4a4107173e2a2d3d028934f7729fb99c187e",
+      "bytes": 10256,
+      "status": "PROTECTED"
+    },
+    {
+      "path": "Extra/2022.V3/assetbundle/uisystem/atlas/dlc/personalbutton_15009.assetbundle",
+      "sha256": "816f4e6e39e41edf6286654d7fe0b5b8da2d1885f47eab72069c77244f6aea88",
+      "bytes": 202508,
+      "status": "PROTECTED"
+    }
+  ],
+  "componentTables": [
+    {
+      "path": "Resources/1.64.1/Databin/Client/Actor/ResComponentPrefabReplace.bytes",
+      "sha256": "8888a55ee3e0ba54b639e85294ee93e9aab9843883c701697b7f1c87e61635ec",
+      "bytes": 760,
+      "status": "PROTECTED_MARKER"
+    },
+    {
+      "path": "Resources/1.64.1/Databin/Client/Actor/ResComponentMeshReplace.bytes",
+      "sha256": "02916db7c6cb399ebe17e899a900ccafe21635765fe2c5442cf0ffd190d96b54",
+      "bytes": 152,
+      "status": "PROTECTED_MARKER"
+    },
+    {
+      "path": "Resources/1.64.1/Databin/Client/Actor/ResComponentAnimReplace.bytes",
+      "sha256": "840e131cfe5e8d0e81dca5691dd0fd3a34478fb1d84b6e0cbbcf9e839382dbc8",
+      "bytes": 598,
+      "status": "MSES_FRAMING_VERIFIED",
+      "rowCount": 44,
+      "literalKeyHits": []
+    }
+  ],
+  "apkSerializedMetadata": {
+    "sha256": "fe4dfbb69b0e0e6c368ef3e5e3637087d1b51615bfc8d432b02d37776a4755e6",
+    "scope": "assets/bin/Data/",
+    "memberCount": 421,
+    "objectTypes": {
+      "Animation": 2,
+      "AnimationClip": 3,
+      "Animator": 2,
+      "AnimatorController": 1,
+      "AudioListener": 1,
+      "Camera": 15,
+      "Canvas": 1,
+      "ComputeShader": 14,
+      "FlareLayer": 13,
+      "GameObject": 43,
+      "LightingSettings": 8,
+      "LightmapSettings": 8,
+      "LineRenderer": 1,
+      "Material": 2,
+      "MeshFilter": 1,
+      "MeshRenderer": 1,
+      "MonoBehaviour": 107,
+      "NavMeshSettings": 8,
+      "ParticleSystem": 1,
+      "ParticleSystemRenderer": 1,
+      "PreloadData": 8,
+      "RectTransform": 1,
+      "RenderSettings": 8,
+      "Shader": 64,
+      "Sprite": 5,
+      "TextAsset": 204,
+      "Texture2D": 23,
+      "Transform": 42
+    },
+    "namedGraphicsCandidates": [],
+    "textAssets": [
+      {
+        "member": "assets/bin/Data/2429321a5c3f53545b8aa18d639fb25e",
+        "pathId": 1,
+        "name": "custom15011",
+        "bytes": 2867,
+        "sha256": "55264d21f0bab20bbedbbb6a8f4ef2544e0062f25673def9a129e488dfbe3816",
+        "literalKeyHits": [],
+        "xmlRoot": "Root",
+        "hasCameraGroups": true
+      },
+      {
+        "member": "assets/bin/Data/66895f71a8305444187f3c1fedaab781",
+        "pathId": 1,
+        "name": "LocalizedPrefab",
+        "bytes": 2115,
+        "sha256": "2e8408af4b3957197d2115f8e27b184d85c0cf15251efd3ed7ae63e83a077650",
+        "literalKeyHits": [],
+        "lineCount": 37
+      },
+      {
+        "member": "assets/bin/Data/a5da8a9fbd2986d41953b6048d0915ee",
+        "pathId": 1,
+        "name": "builtinResConfig",
+        "bytes": 328,
+        "sha256": "a10c0fc1e5db592d5fe34982a10a8d8f16de007c69cf5c1d68fb329275cc24d4",
+        "literalKeyHits": [],
+        "builtinEntries": [
+          "BuiltinRes/gamelet/2693/gamelet2693aovdownloader_bin.zip"
+        ]
+      },
+      {
+        "member": "assets/bin/Data/aba516f721d6560439ddde37bac517a8",
+        "pathId": 1,
+        "name": "custom15010",
+        "bytes": 2867,
+        "sha256": "2719533ec84d53bbff02054a802a9f4050192aeb852ca0af9e411e2cdc14054e",
+        "literalKeyHits": [],
+        "xmlRoot": "Root",
+        "hasCameraGroups": true
+      },
+      {
+        "member": "assets/bin/Data/cf47f2fdbeb03494e98b2dd23d086e3a",
+        "pathId": 1,
+        "name": "Version",
+        "bytes": 294,
+        "sha256": "0c97fef7b665e9b8b376098920c93c26cea15ae20a88fd8002add9c3af50219e",
+        "literalKeyHits": [],
+        "declaredVersions": [
+          "1.64.1"
+        ]
+      }
+    ],
+    "unreadable": []
+  }
+}

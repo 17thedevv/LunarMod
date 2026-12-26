@@ -301,25 +301,12 @@ def inspect_catalog_followup(root, graph, dictionary, unity_tool):
                        literalKeyHits=sorted(key for key in keys if key.encode("utf-8") in decoded))
         rows.append(row)
 
-    containers = []
-    for path in (
-        RESOURCES + "Android", RESOURCES + "assetbundle/resourceverificationinfosetall.assetbundle",
-        RESOURCES + "assetbundle/prefab_hero/componentinfos.assetbundle",
-    ):
-        raw = read_file(root, path)
-        row = {"path": path, "sha256": digest(raw), "bytes": len(raw), **unity_index(raw, keys)}
-        if unity_tool is not None:
-            result = subprocess.run([str(unity_tool), "archive", "list", str(root / path)], capture_output=True,
-                                    timeout=60, check=False)
-            message = (result.stdout + result.stderr).lower()
-            if b"overflowexception" in message:
-                status = "METADATA_OVERFLOW"
-            elif b"beyond the end of the stream" in message:
-                status = "METADATA_TRUNCATED_OR_UNSUPPORTED"
-            else:
-                status = "LISTED" if result.returncode == 0 else "UNSUPPORTED"
-            row["unityDataTool"] = {"exitCode": result.returncode, "status": status}
-        containers.append(row)
+    containers = [
+        probe_unity_archive(root, path, keys, unity_tool) for path in (
+            RESOURCES + "Android", RESOURCES + "assetbundle/resourceverificationinfosetall.assetbundle",
+            RESOURCES + "assetbundle/prefab_hero/componentinfos.assetbundle",
+        )
+    ]
     return {
         "schemaVersion": 1, "marker": REVISION, "markerSha256": digest(marker),
         "logicalGraphicsKeyCount": len(keys), "unityPyVersion": UnityPy.__version__,
@@ -327,6 +314,23 @@ def inspect_catalog_followup(root, graph, dictionary, unity_tool):
         "unityDataToolSha256": digest(unity_tool.read_bytes()) if unity_tool is not None else None,
         "tables": rows, "containers": containers,
     }
+
+
+def probe_unity_archive(root, path, keys, unity_tool=None):
+    raw = read_file(root, path)
+    row = {"path": path, "sha256": digest(raw), "bytes": len(raw), **unity_index(raw, keys)}
+    if unity_tool is not None:
+        result = subprocess.run([str(unity_tool), "archive", "list", str(root / path)], capture_output=True,
+                                timeout=60, check=False)
+        message = (result.stdout + result.stderr).lower()
+        if b"overflowexception" in message:
+            status = "METADATA_OVERFLOW"
+        elif b"beyond the end of the stream" in message:
+            status = "METADATA_TRUNCATED_OR_UNSUPPORTED"
+        else:
+            status = "LISTED" if result.returncode == 0 else "UNSUPPORTED"
+        row["unityDataTool"] = {"exitCode": result.returncode, "status": status}
+    return row
 
 
 if __name__ == "__main__":

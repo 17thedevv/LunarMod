@@ -30,6 +30,21 @@ Kết quả xác minh media ở mức ID và index. Khâu chọn state, cấu h�
 - Lượt rà mới tìm thấy hai manifest trong cây Resources/Extra đã khảo sát. Năm bảng DLC đọc được có framing MSES hợp lệ và 0 khóa đồ họa dạng chuỗi trùng với tập đang xét. Ba bảng còn lại có marker bảo vệ. UnityDataTool v2.7.0 cũng dừng ở bước đọc metadata cho `Android`, `resourceverificationinfosetall.assetbundle` và `componentinfos.assetbundle`. [Kết quả catalog theo từng tệp](../../evidence/phase-4.1/nakroth-15009-catalog-followup.json) · [UnityDataTools v2.7.0](https://github.com/Unity-Technologies/UnityDataTools/releases/tag/v2.7.0).
 - Các kết quả tra công khai không cung cấp object catalog theo đúng build. Tài liệu Unity mô tả cách đối chiếu `m_Container`, preload và PPtr. Wwise parser tham chiếu được dùng để kiểm tra layout metadata v135. [Unity AssetBundle format](https://github.com/Unity-Technologies/UnityDataTools/blob/main/Documentation/assetbundle-format.md) · [Wwiser Short ID](https://github.com/bnnm/wwiser/blob/master/doc/WWISER.md) · [Wwiser parser](https://github.com/bnnm/wwiser/blob/master/wwiser/parser/wparser.py).
 
+## Ưu tiên prefab, model và texture
+
+Lượt đọc tiếp theo ngày 27/12/2026 đối chiếu bản nền Redmi với marker `1.64.1.15|1823833`. Bản ghi `heroSkin` có Skin ID 15009, Hero ID 150 và skin index 9. Resource Kit nối theo tiền tố `15010_` tới `SkinPrefab.Element[15]` của ActorInfo gốc. Bản ghi và ActorInfo có SHA-256 riêng trong evidence. [Kiểm toán nguồn đồ họa](../../evidence/phase-4.1/nakroth-15009-graphics-source-audit.json).
+
+| Thành phần | Mức xác minh |
+| --- | --- |
+| Khóa prefab | **VERIFIED trong cấu hình gốc.** `ArtSkinPrefabLOD` có `15010_HanXin_LOD1`, `LOD2`, `LOD3`. `ArtSkinLobbyShowLOD` có `15010_HanXin_Show1`, `Show2`, `Show3`. |
+| Prefab object và model | **BLOCKED.** Chưa có ánh xạ exact từ sáu khóa tới `m_Container`, SerializedFile hoặc PathID. Hai bundle chỉ mục ứng viên `resourcepackerinfosetall` và `dlcconfig` dừng ở bước đọc metadata trên cả UnityPy và UnityDataTool. Hai bảng thay thế prefab/mesh có marker bảo vệ. Bảng thay thế animation đọc được framing 44 row và không chứa sáu khóa dạng chuỗi. |
+| Texture | **BLOCKED.** Chưa có chuỗi prefab → renderer → material → Texture2D của skin. Bảy bundle icon, NPC và nút cá nhân được kiểm thêm đều báo bảo vệ. Tên của các bundle này chỉ giúp khoanh phạm vi tìm. |
+| Nguồn đóng gói sẵn | Split APK trên Redmi khớp SHA-256 bản sao. Đọc metadata của 421 mục `assets/bin/Data/`, thấy 23 Texture2D, 43 GameObject và 0 Mesh trong scope đó. Không có tên đồ họa ứng viên theo truy vấn. `custom15010` và `custom15011` là XML có nhóm camera. `LocalizedPrefab` trong APK có 37 dòng và 0 khóa khớp, còn `builtinResConfig` liệt kê một gói downloader. APK tự khai báo layout `1.64.1`, và scope này không đại diện toàn bộ DLC của patch `1.64.1.15`. |
+
+Tra cứu tên bundle chỉ mục và các khóa battle/show cũng chưa tìm được catalog công khai cùng phiên bản. Nguồn chính thức mô tả cập nhật giữa mùa qua client. [Thông báo Garena ngày 10/12/2026](https://lienquan.garena.vn/dieu-chinh-giua-mua-pb-vet-nut-thoi-khong-10-12-2026/).
+
+Phần còn thiếu để build gói đầy đủ là catalog hoặc bộ bundle đọc được có quyền sử dụng, cùng patch, nối ít nhất một trong sáu khóa tới prefab object và cung cấp các PPtr từ prefab đến Mesh và Texture2D. Để xét toàn bộ gói còn cần closure của mọi biến thể và phụ thuộc đã khai báo.
+
 ## Tái lập
 
 Chuẩn bị bản sao đọc được theo đúng đường dẫn trong JSON. Các tệp game, BNK và dictionary được giữ cục bộ. Tool tạo JSON metadata, gồm ID, cạnh, kích thước và hash.
@@ -45,6 +60,12 @@ python tools/trace_nakroth_audio.py $snapshot --wwiser $wwiser `
 python tools/inspect_nakroth_dependencies.py $snapshot `
   --graph evidence/phase-4.1/nakroth-redmi-reference.json `
   --dictionary $dictionary --catalog-followup --unity-data-tool $unityDataTool --output $catalogTrace
+.\gradlew.bat "-Dlunarmod.verifyLocalSamples=true" "-Dlunarmod.localResourceTree=$snapshot" `
+  "-Dlunarmod.generationEvidenceDir=$tempEvidence" :core:resource-kit:test `
+  --tests '*recordsNakrothStockPrefabKeysForCatalogSearch'
+python tools/inspect_nakroth_graphics.py $snapshot --apk $publicSplitApk `
+  --seeds "$tempEvidence/nakroth-15009-prefab-seeds.json" `
+  --dictionary $dictionary --unity-data-tool $unityDataTool --output $graphicsTrace
 ```
 
-Năm test kiểm framing, trạng thái vắng, kích thước DIDX, chu trình, nhánh rỗng và nhánh tạo im lặng. Phân tích lặp lại trên cùng snapshot cho JSON trùng byte. [Bundle ứng viên Phase 4](../../evidence/phase-4/redmi-nakroth-dlc-2026-12-26.tsv).
+24 bài Resource Kit và năm bài công cụ Python chạy thành công. Bài đối chiếu khóa prefab cũng chạy riêng trên bản sao mới lấy từ Redmi. Phân tích đồ họa lặp lại cho JSON trùng byte, và việc dùng chung helper giữ kết quả kiểm catalog trước đó. [Bundle ứng viên Phase 4](../../evidence/phase-4/redmi-nakroth-dlc-2026-12-26.tsv).

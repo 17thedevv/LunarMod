@@ -1,5 +1,6 @@
 package com.lunarmod.resourcekit
 
+import com.google.gson.GsonBuilder
 import java.nio.file.Files
 import java.nio.file.Path
 import java.nio.file.Paths
@@ -50,6 +51,43 @@ class LocalSampleVerificationTest {
     }
 
     @get:Rule val temp = TemporaryFolder()
+
+    @Test
+    fun recordsNakrothStockPrefabKeysForCatalogSearch() {
+        val dictionary = Files.readAllBytes(requireLocalVerification())
+        val root = Paths.get(System.getProperty("lunarmod.localResourceTree").orEmpty()).resolve("Resources/1.64.1")
+        val marker = root.resolve("version.txt")
+        assumeTrue("Physical Redmi snapshot is unavailable", Files.isRegularFile(marker))
+        assertEquals("1.64.1.15|1823833", Files.readString(marker).trim())
+        val tablePath = "Databin/Client/Actor/heroSkin.bytes"
+        val actorPath = "Prefab_Characters/Actor_150_Infos.pkg.bytes"
+        val table = MsesHeroSkinTable.parse(AovZstdEnvelope.decode(Files.readAllBytes(root.resolve(tablePath)), dictionary))
+        val skin = checkNotNull(table.findSkin(15009))
+        assertEquals(150, skin.heroId)
+        assertEquals(9, skin.structured?.skinIndex)
+        val index = PrefabReferenceIndexer.indexHero(
+            150, "1.64.1", table, Files.readAllBytes(root.resolve(actorPath)), null, null, dictionary,
+        )
+        val match = index.skinSlotMappings.single { it.skinId == 15009 }
+        assertEquals(SlotMappingConfidence.MATCHED_BY_PREFIX, match.confidence)
+        assertEquals("15010_", match.matchedPrefix)
+        assertEquals(15, match.matchedElementIndex)
+        val slot = index.actorSkinElements.single { it.elementIndex == match.matchedElementIndex }
+        val battle = "Prefab_Characters/Prefab_Hero/150_HanXin/15010_HanXin_LOD1"
+        val lobby = "Prefab_Characters/Prefab_Hero/150_HanXin/15010_HanXin_Show1"
+        assertTrue(battle in slot.prefabLodPaths)
+        assertTrue(lobby in slot.lobbyShowLodPaths)
+        val evidence = mapOf(
+            "marker" to Files.readString(marker).trim(), "skinId" to skin.skinId, "heroId" to skin.heroId,
+            "heroSkinSha256" to VerifiedModPayload.sha256(root.resolve(tablePath)),
+            "actorInfoSha256" to VerifiedModPayload.sha256(root.resolve(actorPath)),
+            "actorInfoMember" to index.actorMemberName, "slot" to match,
+            "battlePrefabKeys" to slot.prefabLodPaths, "lobbyPrefabKeys" to slot.lobbyShowLodPaths,
+        )
+        generationEvidenceDirectory()?.let { out ->
+            Files.writeString(out.resolve("nakroth-15009-prefab-seeds.json"), GsonBuilder().setPrettyPrinting().create().toJson(evidence) + "\n")
+        }
+    }
 
     @Test
     fun generatesReferencePackageAndEvidenceFromRealNakrothBaseline() {
