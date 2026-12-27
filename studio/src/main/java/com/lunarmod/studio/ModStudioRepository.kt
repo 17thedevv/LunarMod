@@ -42,6 +42,8 @@ import java.nio.channels.SeekableByteChannel
 import java.nio.file.Files
 import java.nio.file.Path
 import java.util.UUID
+import java.util.zip.CheckedInputStream
+import java.util.zip.CRC32
 import java.util.zip.Deflater
 import java.util.zip.ZipEntry
 import java.util.zip.ZipFile
@@ -163,11 +165,15 @@ class ModStudioRepository(
                 require(VerifiedModPayload.sha256(original.toPath()) == receipt.baselineSha256) {
                     "Bản gốc không khớp SHA-256 của lượt chỉnh Texture2D."
                 }
+                val crc = CRC32()
                 val payload = StudioOverlay.Folder(edit.name, mapOf(receipt.resourcePath to {
-                    zip.getInputStream(zip.getEntry(receipt.resourcePath))
+                    CheckedInputStream(zip.getInputStream(receipt.payload), crc)
                 }))
-                val staged = stageOverlay(payload, File(work, "overlay").toPath(), receipt.resourceVersion, "2019.V2", MAX_TEXTURE_BUNDLE)
+                val staged = stageOverlay(payload, File(work, "overlay").toPath(), receipt.resourceVersion, "2019.V2", receipt.payload.size)
                 val bundle = staged.getValue(receipt.resourcePath)
+                require(Files.size(bundle) == receipt.payload.size && crc.value == receipt.payload.crc) {
+                    "Bundle Texture2D không khớp kích thước hoặc CRC của ZIP."
+                }
                 val magic = ByteArray(8)
                 DataInputStream(Files.newInputStream(bundle)).use { it.readFully(magic) }
                 require(magic.contentEquals("UnityFS\u0000".encodeToByteArray())) {

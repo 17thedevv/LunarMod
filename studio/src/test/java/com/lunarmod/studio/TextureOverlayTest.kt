@@ -5,6 +5,7 @@ import com.lunarmod.resourcekit.VerifiedModPayload
 import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 import java.io.File
+import java.nio.charset.StandardCharsets
 import java.util.zip.ZipEntry
 import java.util.zip.ZipFile
 import java.util.zip.ZipOutputStream
@@ -24,24 +25,38 @@ class TextureOverlayTest {
     private val original = "UnityFS\u0000test fixture".encodeToByteArray()
     private val edited = "UnityFS\u0000test replacement".encodeToByteArray()
 
-    private fun handoff(sha: String = VerifiedModPayload.sha256(edited), extra: String = "[]"): StudioOverlay.Archive {
+    private fun handoff(
+        sha: String = VerifiedModPayload.sha256(edited),
+        extra: String = "[]",
+        change: (String) -> String = { it },
+        corruptMember: String? = null,
+    ): StudioOverlay.Archive {
         val content = """{
             "schemaVersion":1,"profile":"unityfs-bc1-inline-mip1","resourceVersion":"1.0.0","resourcePath":"$path",
             "inputSha256":"${VerifiedModPayload.sha256(original)}","outputSha256":"$sha",
             "object":{"class":"Texture2D","serializedFile":"CAB-example","pathId":"-1"},
-            "texture":{"name":"Test","format":10,"mipCount":1},"externalDependencies":$extra,
+            "pngSha256":"${"1".repeat(64)}","pixelSha256":"${"2".repeat(64)}","objectCount":2,
+            "texture":{"name":"Test","format":10,"mipCount":1,"width":4,"height":4,
+            "completeImageSize":8,"inlineBytes":8,"stream":null},"externalDependencies":$extra,
             "checks":{"objectIdentity":true,"onlyTargetChanged":true,"decodedPixels":true,"textureMetadata":true,
             "catalogDependenciesAndPreloads":true,"externalReferences":true,"otherBundleMembers":true}
         }""".trimIndent()
         val output = ByteArrayOutputStream()
         ZipOutputStream(output).use { zip ->
-            for ((name, data) in mapOf(TEXTURE_RECEIPT_NAME to content.encodeToByteArray(), path to edited)) {
+            for ((name, data) in mapOf(TEXTURE_RECEIPT_NAME to change(content).encodeToByteArray(), path to edited)) {
                 zip.putNextEntry(ZipEntry(name))
                 zip.write(data)
                 zip.closeEntry()
             }
         }
-        return StudioOverlay.Archive("test.zip") { ByteArrayInputStream(output.toByteArray()) }
+        val bytes = output.toByteArray()
+        if (corruptMember != null) {
+            val zipText = String(bytes, StandardCharsets.ISO_8859_1)
+            val centralHeader = zipText.lastIndexOf(corruptMember) - 46
+            check(centralHeader >= 0 && zipText.startsWith("PK\u0001\u0002", centralHeader))
+            bytes[centralHeader + 16] = (bytes[centralHeader + 16].toInt() xor 1).toByte()
+        }
+        return StudioOverlay.Archive("test.zip") { ByteArrayInputStream(bytes) }
     }
 
     @Test
@@ -69,6 +84,23 @@ class TextureOverlayTest {
         assertThrows(IllegalArgumentException::class.java) { runTest {
             repository.buildTextureOverlay(handoff(extra = "[\"missing-bundle\"]")) { original.inputStream() }
         } }
+    }
+
+    @Test
+    fun rejectsAmbiguousReceiptInvalidProfileAndCorruptZipMetadata() {
+        val repository = ModStudioRepository(temp.newFolder(), temp.newFolder())
+        val cases = listOf(
+            handoff(change = { it.replace("\"mipCount\":1", "\"mipCount\":2,\"mipCount\":1") }),
+            handoff(change = { it.replace("\"inlineBytes\":8", "\"inlineBytes\":16") }),
+            handoff(change = { it.replace("\"pixelSha256\"", "\"notAPixelHash\"") }),
+            handoff(corruptMember = TEXTURE_RECEIPT_NAME),
+            handoff(corruptMember = path),
+        )
+        for (archive in cases) {
+            assertThrows(IllegalArgumentException::class.java) { runTest {
+                repository.buildTextureOverlay(archive) { original.inputStream() }
+            } }
+        }
     }
 
     @Test

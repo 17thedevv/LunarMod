@@ -1,0 +1,86 @@
+{
+  "date": "2026-12-28",
+  "baselineCommit": "bb465a094b62cd6484362d5c4f3ba05387668eb9",
+  "status": {
+    "ASSET_EDITOR_VERIFIED": "VERIFIED",
+    "UNITY_RUNTIME_VERIFIED": "BLOCKED",
+    "PACKAGE_GENERATION_VERIFIED": "VERIFIED",
+    "INSTALL_RESTORE_VERIFIED": "VERIFIED",
+    "AOV_FORMAT_COMPATIBILITY_VERIFIED": "BLOCKED",
+    "AOV_RUNTIME_COMPATIBILITY_VERIFIED": "BLOCKED"
+  },
+  "unity": {
+    "version": "2022.3.62f3 (96770f904ca7)",
+    "exitCode": 1,
+    "stop": "Editor licensing before probe invocation",
+    "log": "unity-editor.log",
+    "inputSha256": {
+      "baseline": "72b6e1e66dbd1af3b541b111d028afab57cb7654e7e66f1141d499967ec52537",
+      "installed": "76730a22ee69540853b5f17e30a350f6ab1f5feca1f06a4dbf0d9d4a33f34a16",
+      "restored": "72b6e1e66dbd1af3b541b111d028afab57cb7654e7e66f1141d499967ec52537"
+    },
+    "images": [],
+    "probe": "experiments/texture-editor/AssetEditorRuntimeProbe.cs",
+    "probeSourceSha256": "d9f7a7121b2c4798766ff6ab36a1b0de9aa62df4ce1784f00ec1b706f4e52729",
+    "compileCheck": "Passed against installed Unity managed assemblies",
+    "hub": "Unity Hub 4.0.4.65535 installed and opened for user sign-in"
+  },
+  "package": {
+    "archiveSha256": "5e316e5aeab9f51d08beb174a861b88054fab31e7f98e05ed5c4066055eb7041",
+    "matchesRedmiTransactionArchive": true,
+    "apkSha256": "cd42894286cad004ca011b923bc46071ccd2b3497225bec291e07d16b21228ba",
+    "apkSignature": "Verified Android v2 via apksigner"
+  },
+  "regression": {
+    "gradle": {
+      "studio": {
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "app": {
+        "tests": 35,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "core/resource-kit": {
+        "tests": 26,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 10
+      }
+    },
+    "pythonAdapter": 3,
+    "pythonResolver": 1,
+    "studioReceipt": {
+      "baselineReproduced": "duplicate JSON keys accepted by bb465a0",
+      "nowRejected": [
+        "duplicate object fields",
+        "inconsistent BC1 payload byte count",
+        "missing pixel hash",
+        "receipt ZIP CRC mismatch",
+        "bundle ZIP CRC mismatch"
+      ]
+    },
+    "upstream": {
+      "sourceCommit": "912296a69679257fd28a2bd6b831100a527361b5",
+      "tested": [
+        "tests/test_etc_encoding.py",
+        "tests/test_browser_cab_identity.py"
+      ],
+      "passed": 6,
+      "scope": "upstream authored fixtures and generated pixels"
+    }
+  },
+  "priorDeviceAndBlenderEvidence": "../asset-editor-prototype/results.json",
+  "aov": {
+    "gameResourceMarker": "1.64.1.15|1823833",
+    "matchingAuthorizedGraphicBundleFound": false,
+    "releaseTag": "latest2.5",
+    "releaseTagCommit": "46dff8a84c6db307714acd52675787ecf9db5eba",
+    "releaseInstallerHotfixSourceCommit": "912296a69679257fd28a2bd6b831100a527361b5",
+    "release": "https://github.com/Alanshown/AOV_UABE_2022/releases/tag/latest2.5"
+  }
+}

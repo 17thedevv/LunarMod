@@ -64,8 +64,8 @@ public static class AssetEditorRuntimeProbe
     private static void SaveReport(string directory, string address, Frame original, Frame edited, Frame restored)
     {
         if (original.pixelSha256 == edited.pixelSha256 || original.pixelSha256 != restored.pixelSha256 ||
-            original.bundleSha256 != restored.bundleSha256 || original.texture != edited.texture ||
-            original.material != edited.material)
+            original.bundleSha256 == edited.bundleSha256 || original.bundleSha256 != restored.bundleSha256 ||
+            !original.HasSameBindings(edited) || !original.HasSameBindings(restored))
             throw new InvalidOperationException("Renderer change, binding or restore did not match the expected probe results.");
         File.WriteAllText(Path.Combine(directory, "unity-runtime.json"), JsonUtility.ToJson(new Report {
             unityVersion = Application.unityVersion, graphics = SystemInfo.graphicsDeviceType.ToString(),
@@ -93,8 +93,14 @@ public static class AssetEditorRuntimeProbe
         var instance = UnityEngine.Object.Instantiate(asset);
         var renderer = instance.GetComponentsInChildren<Renderer>().Single();
         var material = renderer.sharedMaterial;
+        var mesh = renderer is SkinnedMeshRenderer skinned
+            ? skinned.sharedMesh : renderer.GetComponent<MeshFilter>()?.sharedMesh;
+        if (mesh == null || mesh.vertexCount == 0 || mesh.subMeshCount == 0)
+            throw new InvalidOperationException("The renderer did not resolve a mesh with geometry.");
+        if (material == null || material.shader == null || !material.shader.isSupported)
+            throw new InvalidOperationException("The renderer did not resolve a supported material and shader.");
         var texture = material.GetTexture("_MainTex") as Texture2D;
-        if (texture == null || texture.format != TextureFormat.DXT1 || texture.mipmapCount != 1 || !material.shader.isSupported)
+        if (texture == null || texture.format != TextureFormat.DXT1 || texture.mipmapCount != 1)
             throw new InvalidOperationException("The renderer did not resolve the expected supported BC1 texture.");
 
         var cameraObject = new GameObject("ProbeCamera");
@@ -130,6 +136,9 @@ public static class AssetEditorRuntimeProbe
             bundleSha256 = Hash(File.ReadAllBytes(path)), renderSha256 = Hash(png),
             pixelSha256 = Hash(capture.GetRawTextureData()),
             texture = texture.name, material = material.name, shader = material.shader.name,
+            textureWidth = texture.width, textureHeight = texture.height, textureFormat = texture.format.ToString(),
+            mipCount = texture.mipmapCount, mesh = mesh.name, vertices = mesh.vertexCount,
+            subMeshes = mesh.subMeshCount, renderer = renderer.name, rendererType = renderer.GetType().Name,
         };
         RenderTexture.active = previous;
         UnityEngine.Object.DestroyImmediate(capture);
@@ -153,6 +162,15 @@ public static class AssetEditorRuntimeProbe
     [Serializable] private class Frame
     {
         public string renderSha256, pixelSha256, bundleSha256, texture, material, shader;
+        public string textureFormat, mesh, renderer, rendererType;
+        public int textureWidth, textureHeight, mipCount, vertices, subMeshes;
+
+        public bool HasSameBindings(Frame other) =>
+            texture == other.texture && textureFormat == other.textureFormat && mipCount == other.mipCount &&
+            textureWidth == other.textureWidth && textureHeight == other.textureHeight &&
+            material == other.material && shader == other.shader && mesh == other.mesh &&
+            vertices == other.vertices && subMeshes == other.subMeshes &&
+            renderer == other.renderer && rendererType == other.rendererType;
     }
 
     [Serializable] private class Report
