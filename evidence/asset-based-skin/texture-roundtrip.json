@@ -1,0 +1,397 @@
+{
+  "accessDate": "2026-12-27",
+  "scope": "Public UnityDataTools fixtures (no AOV runtime)",
+  "host": {
+    "os": "Windows",
+    "python": "3.13.3"
+  },
+  "codecs": {
+    "etcpak": "0.9.15",
+    "lz4": "4.4.5",
+    "texture2ddecoder": "1.0.6"
+  },
+  "sourceLicense": "https://github.com/Unity-Technologies/UnityDataTools/blob/v2.7.0/LICENSE.md",
+  "nativeLoaderComparison": {
+    "forkCommit": "912296a69679257fd28a2bd6b831100a527361b5",
+    "forkVendoredUnityPy": "1.9.24",
+    "standardUnityPy": "1.25.4",
+    "originals": [
+      {
+        "fixture": "2019.4.0f1",
+        "source": "https://github.com/Unity-Technologies/UnityDataTools/blob/c611c175b295a8c1d394363f644d6610c415d7b0/TestCommon/Data/AssetBundles/2019.4.0f1/assetbundle",
+        "sha256": "5be1e2e5876cce95b2b5169e106a29783efc402ec1fd1f66cb61f8c5bc0cb3a7",
+        "standardObjectCount": 138,
+        "forkOpenStatus": "BLOCKED",
+        "exception": "Invalid UnityFS directory count: 196608"
+      },
+      {
+        "fixture": "2021.3.0f1",
+        "source": "https://github.com/Unity-Technologies/UnityDataTools/blob/c611c175b295a8c1d394363f644d6610c415d7b0/TestCommon/Data/AssetBundles/2021.3.0f1/assetbundle",
+        "sha256": "5c5aa780572505bd798474654b9649c7d6dcfe0fba86ede3d324c43830940290",
+        "standardObjectCount": 138,
+        "forkOpenStatus": "BLOCKED",
+        "exception": "Invalid UnityFS directory count: 196608"
+      },
+      {
+        "fixture": "2022.1.20f1",
+        "source": "https://github.com/Unity-Technologies/UnityDataTools/blob/c611c175b295a8c1d394363f644d6610c415d7b0/TestCommon/Data/AssetBundles/2022.1.20f1/assetbundle",
+        "sha256": "0600f2ee0e5eabec5e3f0f59d5c635ada33d13652c373e43c5541622bffee986",
+        "standardObjectCount": 138,
+        "forkOpenStatus": "BLOCKED",
+        "exception": "Invalid UnityFS directory count: 196608"
+      },
+      {
+        "fixture": "2023.1.0a16",
+        "source": "https://github.com/Unity-Technologies/UnityDataTools/blob/c611c175b295a8c1d394363f644d6610c415d7b0/TestCommon/Data/AssetBundles/2023.1.0a16/assetbundle",
+        "sha256": "3a2a05e39495f19cc034d1717c0964979be84012b22248dbd4f3106524e5cc9a",
+        "standardObjectCount": 138,
+        "forkOpenStatus": "BLOCKED",
+        "exception": "Invalid UnityFS directory count: 196608"
+      },
+      {
+        "fixture": "alienprefab",
+        "source": "https://github.com/Unity-Technologies/UnityDataTools/blob/c611c175b295a8c1d394363f644d6610c415d7b0/TestCommon/Data/LegacyFormats/AssetBundles/alienprefab",
+        "sha256": "b55952144c8923ac3de5b684e062a93c58657da6e9a402b2bf79a89b8a8371cc",
+        "standardObjectCount": 146,
+        "forkOpenStatus": "BLOCKED",
+        "exception": "Invalid UnityFS directory count: 131072"
+      }
+    ],
+    "plainRepackProbes": {
+      "2022.1.20f1": {
+        "none": 196608,
+        "lz4": 959709184
+      },
+      "alienprefab": {
+        "none": 131072,
+        "lz4": 878917174
+      }
+    },
+    "rawSerializedMemberProbe": {
+      "fixtures": [
+        "2022.1.20f1",
+        "alienprefab"
+      ],
+      "result": "BLOCKED",
+      "exception": "'list' object has no attribute 'items' after TypeTree fallback"
+    },
+    "sourceRegressionTests": {
+      "passed": 3,
+      "deselected": 27,
+      "scope": "source-owned test data, no game assets",
+      "selectedBy": "unedited_obj_keeps_skin or renderer_bounds_expand or animation_rejects_nontransform"
+    }
+  },
+  "textureRoundTrip": {
+    "inlineBc1": {
+      "unityPy": "1.25.4",
+      "pillow": "13.0.0",
+      "bundleEngineVersion": "2022.1.20f1",
+      "inputSha256": "0600f2ee0e5eabec5e3f0f59d5c635ada33d13652c373e43c5541622bffee986",
+      "outputSha256": "3bc9c9c177549ed6c0e1afb2a810fe02389ad9c848e16d22238669fa102d4cbc",
+      "target": [
+        "CAB-5d40f7cad7c871cf2ad2af19ac542994",
+        -9023202112035587373,
+        "Texture2D"
+      ],
+      "before": {
+        "name": "Square_Soft_A_Cookie",
+        "width": 256,
+        "height": 256,
+        "format": 10,
+        "mipCount": 1,
+        "completeImageSize": 32768,
+        "inlineBytes": 32768,
+        "stream": {
+          "path": "",
+          "offset": 0,
+          "size": 0
+        }
+      },
+      "after": {
+        "name": "Square_Soft_A_Cookie",
+        "width": 256,
+        "height": 256,
+        "format": 10,
+        "mipCount": 1,
+        "completeImageSize": 32768,
+        "inlineBytes": 32768,
+        "stream": {
+          "path": "",
+          "offset": 0,
+          "size": 0
+        }
+      },
+      "objectCount": 138,
+      "changedObjects": [
+        [
+          "CAB-5d40f7cad7c871cf2ad2af19ac542994",
+          -9023202112035587373,
+          "Texture2D"
+        ]
+      ],
+      "catalogAddress": "assets/assetbundledata/prefab.prefab",
+      "rootObject": [
+        "assetbundle-2022.1.20f1",
+        "CAB-5d40f7cad7c871cf2ad2af19ac542994",
+        -3455002188919363219
+      ],
+      "prefabEdgeCount": 51,
+      "prefabEdgeStates": {
+        "EXTERNAL_NOT_SUPPLIED": 5,
+        "RESOLVED": 46
+      },
+      "selectedGraphEdges": [
+        {
+          "from": [
+            "assetbundle-2022.1.20f1",
+            "CAB-5d40f7cad7c871cf2ad2af19ac542994",
+            -8196865264539994992
+          ],
+          "field": "/m_Controller",
+          "fileId": 0,
+          "pathId": -1399971041133135777,
+          "status": "RESOLVED",
+          "to": [
+            "assetbundle-2022.1.20f1",
+            "CAB-5d40f7cad7c871cf2ad2af19ac542994",
+            -1399971041133135777
+          ]
+        },
+        {
+          "from": [
+            "assetbundle-2022.1.20f1",
+            "CAB-5d40f7cad7c871cf2ad2af19ac542994",
+            -1399971041133135777
+          ],
+          "field": "/m_AnimationClips[0]",
+          "fileId": 0,
+          "pathId": 3275523228701995130,
+          "status": "RESOLVED",
+          "to": [
+            "assetbundle-2022.1.20f1",
+            "CAB-5d40f7cad7c871cf2ad2af19ac542994",
+            3275523228701995130
+          ]
+        }
+      ],
+      "nonSerializedMembers": {
+        "CAB-5d40f7cad7c871cf2ad2af19ac542994.resS": "a8f249c02a8d136dfa08ec1cd3361f953abc940552e700287de75b0495859597",
+        "CAB-5d40f7cad7c871cf2ad2af19ac542994.resource": "224143979980294af434b57acd43be81e7fee97256abd497222267ca24c6ff69"
+      },
+      "meshExport": {
+        "object": [
+          "CAB-5d40f7cad7c871cf2ad2af19ac542994",
+          -7865028809519950684,
+          "Mesh"
+        ],
+        "vertexLines": 228,
+        "faceLines": 372
+      },
+      "tests": {
+        "onlyTargetObjectChanged": true,
+        "pixelDataMatchesAuthoredImage": true,
+        "imageChanged": true,
+        "objectIdentityAndTypesUnchanged": true,
+        "externalTablesUnchanged": true,
+        "nonSerializedMembersUnchanged": true,
+        "prefabEdgesAndPreloadUnchanged": true,
+        "targetPPtrsUnchanged": true,
+        "nameSizeAndFormatPreserved": true,
+        "nonImageTextureFieldsPreserved": true,
+        "mipCountPreserved": true,
+        "streamRoutingPreserved": true,
+        "meshObjContainsGeometry": true
+      },
+      "result": "VERIFIED"
+    },
+    "streamedBc1": {
+      "unityPy": "1.25.4",
+      "pillow": "13.0.0",
+      "bundleEngineVersion": "2017.4.28f1",
+      "inputSha256": "b55952144c8923ac3de5b684e062a93c58657da6e9a402b2bf79a89b8a8371cc",
+      "outputSha256": "2d331b7414a9d75b03315f79239fe33d9e3dbd0f5167b2f34a29c6313d226f7a",
+      "target": [
+        "CAB-c5053efeda8860d7e7b7ce4b4c66705b",
+        -2411383819727723289,
+        "Texture2D"
+      ],
+      "before": {
+        "name": "Grey",
+        "width": 2048,
+        "height": 2048,
+        "format": 10,
+        "mipCount": 12,
+        "completeImageSize": 2796216,
+        "inlineBytes": 0,
+        "stream": {
+          "path": "archive:/CAB-c5053efeda8860d7e7b7ce4b4c66705b/CAB-c5053efeda8860d7e7b7ce4b4c66705b.resS",
+          "offset": 0,
+          "size": 2796216
+        }
+      },
+      "after": {
+        "name": "Grey",
+        "width": 2048,
+        "height": 2048,
+        "format": 10,
+        "mipCount": 10,
+        "completeImageSize": 2796200,
+        "inlineBytes": 2796200,
+        "stream": {
+          "path": "",
+          "offset": 0,
+          "size": 0
+        }
+      },
+      "objectCount": 146,
+      "changedObjects": [
+        [
+          "CAB-c5053efeda8860d7e7b7ce4b4c66705b",
+          -2411383819727723289,
+          "Texture2D"
+        ]
+      ],
+      "catalogAddress": "assets/aliengreyfinal/alienexport002.prefab",
+      "rootObject": [
+        "alienprefab",
+        "CAB-c5053efeda8860d7e7b7ce4b4c66705b",
+        1880847970453804148
+      ],
+      "prefabEdgeCount": 499,
+      "prefabEdgeStates": {
+        "EXTERNAL_NOT_SUPPLIED": 2,
+        "RESOLVED": 497
+      },
+      "selectedGraphEdges": [
+        {
+          "from": [
+            "alienprefab",
+            "CAB-c5053efeda8860d7e7b7ce4b4c66705b",
+            -1531556653876773954
+          ],
+          "field": "/m_SavedProperties/m_TexEnvs[5][1]/m_Texture",
+          "fileId": 0,
+          "pathId": -2411383819727723289,
+          "status": "RESOLVED",
+          "to": [
+            "alienprefab",
+            "CAB-c5053efeda8860d7e7b7ce4b4c66705b",
+            -2411383819727723289
+          ]
+        },
+        {
+          "from": [
+            "alienprefab",
+            "CAB-c5053efeda8860d7e7b7ce4b4c66705b",
+            1084772662558229538
+          ],
+          "field": "/m_Materials[0]",
+          "fileId": 0,
+          "pathId": -1531556653876773954,
+          "status": "RESOLVED",
+          "to": [
+            "alienprefab",
+            "CAB-c5053efeda8860d7e7b7ce4b4c66705b",
+            -1531556653876773954
+          ]
+        },
+        {
+          "from": [
+            "alienprefab",
+            "CAB-c5053efeda8860d7e7b7ce4b4c66705b",
+            1084772662558229538
+          ],
+          "field": "/m_Mesh",
+          "fileId": 0,
+          "pathId": 7446037834339268157,
+          "status": "RESOLVED",
+          "to": [
+            "alienprefab",
+            "CAB-c5053efeda8860d7e7b7ce4b4c66705b",
+            7446037834339268157
+          ]
+        }
+      ],
+      "nonSerializedMembers": {
+        "CAB-c5053efeda8860d7e7b7ce4b4c66705b.resS": "f62918ed6ca4ecd6b0df3439a1d27c8330610fecd5e8d17a81e0f4a2d7f1774e"
+      },
+      "meshExport": {
+        "object": [
+          "CAB-c5053efeda8860d7e7b7ce4b4c66705b",
+          7446037834339268157,
+          "Mesh"
+        ],
+        "vertexLines": 2127,
+        "faceLines": 2792
+      },
+      "tests": {
+        "onlyTargetObjectChanged": true,
+        "pixelDataMatchesAuthoredImage": true,
+        "imageChanged": true,
+        "objectIdentityAndTypesUnchanged": true,
+        "externalTablesUnchanged": true,
+        "nonSerializedMembersUnchanged": true,
+        "prefabEdgesAndPreloadUnchanged": true,
+        "targetPPtrsUnchanged": true,
+        "nameSizeAndFormatPreserved": true,
+        "nonImageTextureFieldsPreserved": true,
+        "mipCountPreserved": false,
+        "streamRoutingPreserved": false,
+        "meshObjContainsGeometry": true
+      },
+      "result": "PARTIAL"
+    }
+  },
+  "independentReader": {
+    "tool": "UnityDataTool 2.7.0",
+    "inlineBc1": {
+      "before": {
+        "tableCounts": {
+          "objects": 138,
+          "refs": 449,
+          "dangling_refs": 3,
+          "preload_dependencies": 1015
+        },
+        "target": [
+          "CAB-5d40f7cad7c871cf2ad2af19ac542994",
+          -9023202112035587373,
+          "Texture2D",
+          "Square_Soft_A_Cookie",
+          32896,
+          2192364274
+        ]
+      },
+      "after": {
+        "tableCounts": {
+          "objects": 138,
+          "refs": 449,
+          "dangling_refs": 3,
+          "preload_dependencies": 1015
+        },
+        "target": [
+          "CAB-5d40f7cad7c871cf2ad2af19ac542994",
+          -9023202112035587373,
+          "Texture2D",
+          "Square_Soft_A_Cookie",
+          32896,
+          3926444222
+        ]
+      },
+      "refsExactlyEqual": true,
+      "preloadsExactlyEqual": true,
+      "changedObjects": [
+        [
+          "CAB-5d40f7cad7c871cf2ad2af19ac542994",
+          -9023202112035587373,
+          "Texture2D"
+        ]
+      ]
+    },
+    "streamedBc1": {
+      "status": "BLOCKED",
+      "serializedFileVersion": 17,
+      "minimumVersion": 19
+    }
+  }
+}
