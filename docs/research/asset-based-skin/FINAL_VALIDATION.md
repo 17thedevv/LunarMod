@@ -1,11 +1,11 @@
 # Asset Editor — Kết quả xác minh
 
-Ngày 28/12/2026. Baseline `bb465a094b62cd6484362d5c4f3ba05387668eb9`. Profile đóng băng ở **UnityFS đọc được, Texture2D BC1 inline, một mip**. [Hướng dẫn prototype](STUDIO_ASSET_EDITOR_PROTOTYPE.md) · [AOV feasibility](AOV_FEASIBILITY_UPDATE.md) · [Evidence lượt kiểm](../../../evidence/asset-editor-validation/results.json).
+Ngày 28/12/2026. Audit baseline `bb465a094b62cd6484362d5c4f3ba05387668eb9`, chạy lại Unity trên checkpoint `43fafd3`. Profile đóng băng ở **UnityFS đọc được, Texture2D BC1 inline, một mip**. [Hướng dẫn prototype](STUDIO_ASSET_EDITOR_PROTOTYPE.md) · [AOV feasibility](AOV_FEASIBILITY_UPDATE.md) · [Evidence lượt kiểm](../../../evidence/asset-editor-validation/results.json).
 
 | Cổng nghiệm thu | Trạng thái | Bằng chứng và phạm vi |
 | --- | --- | --- |
 | `ASSET_EDITOR_VERIFIED` | **VERIFIED** | Regression adapter chạy với mẫu Unity được phép. Chọn bằng `SerializedFile + PathID + class`, xuất và nhập PNG, ghi rồi mở lại. 146 object, chỉ target đổi bytes. Lượt trước đã kiểm GUI và renderer Blender từ output thực. |
-| `UNITY_RUNTIME_VERIFIED` | **BLOCKED** | Editor `2022.3.62f3` khởi động nhưng dừng mã 1 ở licensing trước `AssetBundle.LoadFromFile`. Probe hiện có đã biên dịch lại và ghi được binding Mesh/Material/Renderer/Texture khi chạy thành công. Ba input đã khớp hash, chưa sinh ảnh/log nạp từ Unity. [Log Unity](../../../evidence/asset-editor-validation/unity-editor.log) |
+| `UNITY_RUNTIME_VERIFIED` | **VERIFIED** | Unity Editor `2022.3.62f3` trên Windows/Direct3D 11 nạp và render cả ba bundle. Ảnh bản sửa đổi 3.700 pixel trên khung `256×256`. Ảnh restore trùng từng pixel và trùng cả SHA-256 PNG với bản gốc. [Log Unity](../../../evidence/asset-editor-validation/unity-runtime/editor.log) · [Kết quả probe](../../../evidence/asset-editor-validation/unity-runtime/unity-runtime.json) |
 | `PACKAGE_GENERATION_VERIFIED` | **VERIFIED** | Studio build lại ZIP từ handoff thật, đối chiếu CRC, hồ sơ, SHA bundle gốc và bundle output. ZIP tái tạo khớp SHA-256 `5e316e5aeab9f51d08beb174a861b88054fab31e7f98e05ed5c4066055eb7041` của ZIP đã lưu qua SAF từ Studio. |
 | `INSTALL_RESTORE_VERIFIED` | **VERIFIED** | Regression chính `UnifiedPackageInstaller` cài, verify và restore ZIP Studio thật trên filesystem thử có quyền. Test hiện tại cũng chạy đường rollback lỗi ghi. Giao dịch Redmi Shizuku với cùng SHA ZIP đã ghi ở baseline, có hash sau cài và restore. Lượt này xác minh lại filesystem fixture và artifact. [Giao dịch Redmi trước](../../../evidence/asset-editor-prototype/results.json) |
 | `AOV_FORMAT_COMPATIBILITY_VERIFIED` | **BLOCKED** | Có tài liệu và 6 test nguồn upstream trên dữ liệu nhỏ, thiếu bundle AOV đọc được, quyền sử dụng và ánh xạ object cùng build `1.64.1.15`. [Bảng nguồn](AOV_FEASIBILITY_UPDATE.md) |
@@ -23,11 +23,21 @@ Ngày 28/12/2026. Baseline `bb465a094b62cd6484362d5c4f3ba05387668eb9`. Profile �
 | Rollback và restore | Kiểm lại luồng Installer hiện hữu với lỗi ghi giữa chừng, phát hiện output bị thay đổi và giao dịch ZIP Studio thật. Backup ban đầu vẫn tồn tại qua kiểm tra và restore. [Suite Installer](../../../app/src/test/java/com/lunarmod/app/UnifiedPackageInstallerTest.kt) |
 | Dữ liệu ngoài profile | Adapter từ chối `.resS`, nhiều mip, format khác, PNG sai kích thước hoặc có alpha và đường dẫn không hợp lệ. Studio kiểm các trường có thể xác minh của handoff. Profile và Installer giữ nguyên phạm vi. |
 
-## Gỡ blocker Unity
+## Kết quả Unity sau khi kích hoạt
 
-1. Mở **Unity Hub**, đăng nhập tài khoản Unity. Vào **Settings → Licenses** và xác nhận license đang hoạt động. Nếu Unity Personal chưa tự kích hoạt và tài khoản của bạn đủ điều kiện, chọn **Add license → Get a free personal license** rồi xác nhận trong Hub. Dùng license được cấp qua tổ chức nếu tài khoản dùng gói đó. [Tài liệu kích hoạt](https://docs.unity.com/en-us/hub/manage-license)
-2. Nếu Hub chưa hiện bản `2022.3.62f3`, vào **Installs → Locate**, chọn `C:\Program Files\Unity 2022.3.62f3\Editor\Unity.exe`. Không cần cài lại Editor. [Tài liệu nhận Editor đã cài](https://docs.unity3d.com/es/current/Manual/GettingStartedInstallingHub.html)
-3. Sau khi kích hoạt, chạy lại [probe hiện có](../../../experiments/texture-editor/AssetEditorRuntimeProbe.cs) với ba file đã xác minh ở đúng lượt cài/restore. Kết quả cần `LUNAR_TEXTURE_PROBE_RENDERED`, ba PNG, log và `unity-runtime.json`. Probe yêu cầu Renderer, Mesh, Material, shader và Texture2D giữ binding qua ba lượt. Hash pixel của output phải khác baseline, bản restore phải trùng baseline. SHA file của ba input ghi trong evidence JSON.
+Probe chạy lúc 00:48–00:51 (UTC+07:00) sau khi người dùng kích hoạt Unity Personal. `AssetBundle.LoadFromFile` và `LoadAsset<GameObject>` nạp `assets/aliengreyfinal/alienexport002.prefab` trong cả ba lượt. Mesh `Body` có 2.127 vertex và một submesh. `SkinnedMeshRenderer` dùng material `mat`, shader `Standard` và texture `Grey` (`DXT1/BC1`, `2048×2048`, một mip) tại `_MainTex` trong cả ba lượt. Probe kết thúc mã 0 với `LUNAR_TEXTURE_PROBE_RENDERED`. [Log lần chạy đạt](../../../evidence/asset-editor-validation/unity-runtime/editor.log) · [Log licensing trước khi kích hoạt](../../../evidence/asset-editor-validation/unity-editor.log)
+
+| Đầu vào Unity | SHA-256 bundle | Ảnh Unity và số pixel khác bản gốc |
+| --- | --- | --- |
+| Bản gốc của lượt thử, đã chuẩn bị về BC1 inline | `72b6e1e66dbd1af3b541b111d028afab57cb7654e7e66f1141d499967ec52537` | [baseline.png](../../../evidence/asset-editor-validation/unity-runtime/baseline.png) |
+| Bundle đã cài, đọc lại từ Redmi | `76730a22ee69540853b5f17e30a350f6ab1f5feca1f06a4dbf0d9d4a33f34a16` | [edited.png](../../../evidence/asset-editor-validation/unity-runtime/edited.png), 3.700 pixel khác |
+| Bundle sau khôi phục, đọc lại từ Redmi | `72b6e1e66dbd1af3b541b111d028afab57cb7654e7e66f1141d499967ec52537` | [restored.png](../../../evidence/asset-editor-validation/unity-runtime/restored.png), 0 pixel khác |
+
+SHA-256 của PNG và dữ liệu RGB có trong [JSON của probe](../../../evidence/asset-editor-validation/unity-runtime/unity-runtime.json). Ảnh được render bằng Unity từ prefab `alienprefab` dùng trong bộ test UnityDataTools © 2022 Unity Technologies, theo Unity Companion License. [Nguồn fixture](https://github.com/Unity-Technologies/UnityDataTools/blob/c611c175b295a8c1d394363f644d6610c415d7b0/TestCommon/Data/LegacyFormats/AssetBundles/alienprefab) · [Giấy phép](https://github.com/Unity-Technologies/UnityDataTools/blob/v2.7.0/LICENSE.md)
+
+### Chạy lại probe
+
+Dùng [probe hiện có](../../../experiments/texture-editor/AssetEditorRuntimeProbe.cs) với project Unity tạm và ba bundle theo SHA-256 ở trên. Editor cần giấy phép đang hoạt động và graphics device. [Tài liệu kích hoạt Unity](https://docs.unity.com/en-us/hub/manage-license)
 
 ```powershell
 $validationRoot = Join-Path $env:TEMP 'LunarMod-AssetEditor'

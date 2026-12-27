@@ -14,6 +14,8 @@ Adapter so sánh pixel RGBA đọc lại với pixel đã mã hóa BC1 trước 
 
 ## Kết quả ngày 28/12/2026
 
+**Cập nhật sau khi kích hoạt Unity Personal:** Unity `2022.3.62f3` đã nạp và render cả ba bundle. Bản sửa đổi 3.700 pixel và ảnh sau khôi phục trùng ảnh gốc. Bảng dưới ghi kết quả của lượt prototype trước khi kích hoạt. [Báo cáo và ảnh Unity](FINAL_VALIDATION.md#kết-quả-unity-sau-khi-kích-hoạt)
+
 | Hạng mục | Kết quả |
 | --- | --- |
 | Adapter và ZIP | **VERIFIED** với 146 object trong fixture. Chỉ Texture2D `Grey`, PathID `-2411383819727723289`, đổi bytes. Bảy kiểm tra qua. Sai số lớn nhất so với PNG nguồn là 1 mức mỗi kênh RGB. ZIP xuất chỉ có `Resources/1.0.0/assetbundle/preview.assetbundle`. Đã thử mở, xem, nhập và xuất qua giao diện desktop. APK Studio trên Pixel 8 API 34 đã nhận ZIP và bundle gốc qua SAF, tạo và lưu ZIP có SHA-256 trùng gói đã thử trên Redmi. |

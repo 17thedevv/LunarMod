@@ -1,0 +1,18 @@
+2026-12-28 00:48–00:51 UTC+07:00 | Windows | Unity Editor 2022.3.62f3
+AssetEditorRuntimeProbe.VerifyPublicPrefab | filtered editor log
+[Licensing::Client] Successfully updated license
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Client] Successfully resolved entitlement details
+Initialize engine version: 2022.3.62f3 (96770f904ca7)
+Forcing GfxDevice: Direct3D 11
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 3050 Laptop GPU (ID=0x25a2)
+[Licensing::Client] Successfully resolved entitlement details
+Mono: successfully reloaded assembly
+[Licensing::Client] Successfully resolved entitlement details
+Mono: successfully reloaded assembly
+[Licensing::Client] Successfully resolved entitlement details
+LUNAR_TEXTURE_PROBE_RENDERED
+Exiting batchmode successfully now!
+Exiting without the bug reporter. Application will terminate with return code 0
