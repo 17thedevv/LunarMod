@@ -1,0 +1,310 @@
+{
+  "clientVersion": "1.64.1.14",
+  "marker": "1.64.1.14|1810130",
+  "apkSha256": "fe4dfbb69b0e0e6c368ef3e5e3637087d1b51615bfc8d432b02d37776a4755e6",
+  "inputHashes": {
+    "Ages/Prefab_Characters/Prefab_Hero/Actor_105_Actions.pkg.bytes": "7fd178968a33ce5c16450171b4a65c6eecbc2b0d15a570242b3b464f4b7d75ab",
+    "Ages/Prefab_Characters/Prefab_Hero/Actor_141_Actions.pkg.bytes": "6d05e1756dca390ec983f2ee0922161b21dd8a66cc430e4fd3097420de65382f",
+    "Ages/Prefab_Characters/Prefab_Hero/Actor_150_Actions.pkg.bytes": "69f6289b6dba530a48689b7225a5f284fd2e8828185c0e24b8fe51d1741b84e7",
+    "Ages/Prefab_Characters/Prefab_Hero/Actor_501_Actions.pkg.bytes": "e864c315df62a719fa6578a17d02806d4e3b10586bd9aec4262fb0e8cc12024b",
+    "AssetRefs/Hero/105_AssetRef.bytes": "970410da1fa89a4cae58a0ea841aa9428b898003187a965adc8d83c07f59da6d",
+    "AssetRefs/Hero/141_AssetRef.bytes": "f95bea27dd1da0c360d777892256b3f798421c13ecc23e6e2cb3c223eed9599c",
+    "AssetRefs/Hero/150_AssetRef.bytes": "e61bfd8a2876414bd7a55f892bd61089285afde366d95b3c8391acade5122865",
+    "AssetRefs/Hero/501_AssetRef.bytes": "76d58fe4252818db8007f17b360d6417e4eeacce6ea65f0fdecc8368f4ed0e7f",
+    "Databin/Client/Actor/heroSkin.bytes": "ac7b70cc0a3db5470dfa15662820c1499f76453413cd353ab8aeb677f43d502e",
+    "Databin/Client/Huanhua/ResSkinExclusiveBattleEffectCfg.bytes": "0d005a4bb4e462beacd1aa424aa3b945523022a5e1e3a5dc38b5816e8d5775bc",
+    "Databin/Client/Sound/ACHeroBank.bytes": "65e2f1231be7536bda34816a4b1aa42d3c419dd04c3cfbea5b80f92c89914d02",
+    "Databin/Client/Sound/ACHeroSound.bytes": "a0919401df2c2cd43e0f57bc1b7d4f3fa6f81d83aa90ce6a2b1d9fb0ff4ee9e2",
+    "Databin/Client/Sound/BattleBank.bytes": "34159f6279d5817a2b0ec006eecac1bbc5f24f9fa4ebe01e8deaa0b46f263490",
+    "Databin/Client/Sound/ChatSound.bytes": "8f46c30485796da1ef1c0da5e483f92303580ad519d315ca758f9d5957f9bae1",
+    "Databin/Client/Sound/CoupleSound.bytes": "7b14286eb9f18556815ea9790b2c233c850ea0e334964c43cfe67177f90680fe",
+    "Databin/Client/Sound/HeroSound.bytes": "dff1db106acaecb66472db162dcf0f096225bbd0d677b0b84fd5af9b95097dea",
+    "Databin/Client/Sound/LobbyBank.bytes": "113ade4f62fe7ec0330521b867578dd20b4a9b59c092d170221301de3b03118e",
+    "Databin/Client/Sound/LobbySound.bytes": "c6132dbc62d7dfc2085ff0f3e0439fdb3ca3430dc498dca22592c54053f1b008",
+    "Prefab_Characters/Actor_105_Infos.pkg.bytes": "bfd13cd2b1269679140707baa4223d1fe4af868a40da7c55a01d765f86a71b98",
+    "Prefab_Characters/Actor_141_Infos.pkg.bytes": "50518f8b0c989d5dc280036c8c763fac87e27e9161fbcc9986c241eab3c29bbb",
+    "Prefab_Characters/Actor_150_Infos.pkg.bytes": "c61431d2f7a7d01f95acb2917e03c9763da39fdae532615c70e6042e1539a57c",
+    "Prefab_Characters/Actor_501_Infos.pkg.bytes": "859f4c5d478018f81e230eb10ab1be7061d992d530bdd3ef8e533e011aabfab9",
+    "version.txt": "a9bec3b4a09e86f049cc3d4c694e4fff93490b9509632bf34d7a0958d047a7d6"
+  },
+  "candidates": [
+    {
+      "heroId": 105,
+      "skinId": 10501,
+      "comparedFiles": [
+        "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_105_Actions.pkg.bytes",
+        "Resources/1.64.1/AssetRefs/Hero/105_AssetRef.bytes",
+        "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes"
+      ],
+      "closureComplete": false,
+      "stockActorSlot": {
+        "skinId": 10501,
+        "skinIndex": 1,
+        "matchedElementIndex": 0,
+        "matchedPrefix": "1052_",
+        "confidence": "MATCHED_BY_PREFIX"
+      },
+      "stockActorFields": {
+        "elementIndex": 0,
+        "prefabLodPaths": [
+          "Prefab_Characters/Prefab_Hero/105_LianPo/1052_LianPo_LOD1",
+          "Prefab_Characters/Prefab_Hero/105_LianPo/1052_LianPo_LOD2",
+          "Prefab_Characters/Prefab_Hero/105_LianPo/1052_LianPo_LOD3"
+        ],
+        "lobbyShowLodPaths": [
+          "Prefab_Characters/Prefab_Hero/105_LianPo/1052_LianPo_Show1",
+          "Prefab_Characters/Prefab_Hero/105_LianPo/1052_LianPo_Show3"
+        ],
+        "lobbyCameraPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1051_LianPo_Cam",
+        "fieldNames": [
+          "ArtEnemySkinPrefabLOD",
+          "ArtEnemySkinPrefabLODEx",
+          "ArtSkinLobbyIdleShowLOD",
+          "ArtSkinLobbyShowCamera",
+          "ArtSkinLobbyShowLOD",
+          "ArtSkinPrefabLOD",
+          "ArtSkinPrefabLODEx",
+          "Cam02InterpolateDuration",
+          "LightConfig",
+          "LookAt",
+          "PreloadAnimatorEffects"
+        ]
+      },
+      "filesChanged": 4,
+      "semanticDiffCount": 85,
+      "diffCountsByFile": {
+        "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_105_Actions.pkg.bytes": 56,
+        "Resources/1.64.1/AssetRefs/Hero/105_AssetRef.bytes": 25,
+        "Resources/1.64.1/Databin/Client/Actor/heroSkin.bytes": 1,
+        "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes": 3
+      },
+      "unresolvedKinds": {
+        "PREFAB": 54,
+        "RESOURCE_REFERENCE": 1,
+        "SKILL_EFFECT": 25,
+        "SKIN": 1
+      },
+      "issues": [
+        "Preserved 14 protected (22 4A 67) member(s) untouched in Ages/Prefab_Characters/Prefab_Hero/Actor_105_Actions.pkg.bytes",
+        "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_105_Actions.pkg.bytes: 14 mục Actions chưa đọc được"
+      ]
+    },
+    {
+      "heroId": 141,
+      "skinId": 14114,
+      "comparedFiles": [
+        "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_141_Actions.pkg.bytes",
+        "Resources/1.64.1/AssetRefs/Hero/141_AssetRef.bytes",
+        "Resources/1.64.1/Prefab_Characters/Actor_141_Infos.pkg.bytes"
+      ],
+      "closureComplete": false,
+      "stockActorSlot": {
+        "skinId": 14114,
+        "skinIndex": 14,
+        "matchedElementIndex": 13,
+        "matchedPrefix": "14115_",
+        "confidence": "MATCHED_BY_PREFIX"
+      },
+      "stockActorFields": {
+        "elementIndex": 13,
+        "prefabLodPaths": [
+          "Prefab_Characters/Prefab_Hero/141_DiaoChan/14115_DiaoChan_LOD1",
+          "Prefab_Characters/Prefab_Hero/141_DiaoChan/14115_DiaoChan_LOD2",
+          "Prefab_Characters/Prefab_Hero/141_DiaoChan/14115_DiaoChan_LOD3"
+        ],
+        "lobbyShowLodPaths": [
+          "Prefab_Characters/Prefab_Hero/141_DiaoChan/14115_DiaoChan_Show1",
+          "Prefab_Characters/Prefab_Hero/141_DiaoChan/14115_DiaoChan_Show2",
+          "Prefab_Characters/Prefab_Hero/141_DiaoChan/14115_DiaoChan_Show3"
+        ],
+        "lobbyCameraPath": "Prefab_Characters/Prefab_Hero/141_DiaoChan/1411_DiaoChan_Cam",
+        "fieldNames": [
+          "ArtEnemySkinPrefabLOD",
+          "ArtEnemySkinPrefabLODEx",
+          "ArtSkinLobbyIdleShowLOD",
+          "ArtSkinLobbyShowCamera",
+          "ArtSkinLobbyShowLOD",
+          "ArtSkinPrefabLOD",
+          "ArtSkinPrefabLODEx",
+          "Cam02InterpolateDuration",
+          "LightConfig",
+          "LookAt",
+          "PreloadAnimatorEffects"
+        ]
+      },
+      "filesChanged": 4,
+      "semanticDiffCount": 132,
+      "diffCountsByFile": {
+        "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_141_Actions.pkg.bytes": 82,
+        "Resources/1.64.1/AssetRefs/Hero/141_AssetRef.bytes": 45,
+        "Resources/1.64.1/Databin/Client/Actor/heroSkin.bytes": 1,
+        "Resources/1.64.1/Prefab_Characters/Actor_141_Infos.pkg.bytes": 4
+      },
+      "unresolvedKinds": {
+        "PREFAB": 138,
+        "RESOURCE_REFERENCE": 1,
+        "SKILL_EFFECT": 55,
+        "SKIN": 1
+      },
+      "issues": [
+        "Preserved 4 protected (22 4A 67) member(s) untouched in Ages/Prefab_Characters/Prefab_Hero/Actor_141_Actions.pkg.bytes",
+        "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_141_Actions.pkg.bytes: 4 mục Actions chưa đọc được"
+      ]
+    },
+    {
+      "heroId": 150,
+      "skinId": 15009,
+      "comparedFiles": [
+        "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_150_Actions.pkg.bytes",
+        "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes",
+        "Resources/1.64.1/Databin/Client/Sound/BattleBank.bytes",
+        "Resources/1.64.1/Databin/Client/Sound/ChatSound.bytes",
+        "Resources/1.64.1/Databin/Client/Sound/HeroSound.bytes",
+        "Resources/1.64.1/Databin/Client/Sound/LobbyBank.bytes",
+        "Resources/1.64.1/Databin/Client/Sound/LobbySound.bytes",
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "closureComplete": false,
+      "stockActorSlot": {
+        "skinId": 15009,
+        "skinIndex": 9,
+        "matchedElementIndex": 15,
+        "matchedPrefix": "15010_",
+        "confidence": "MATCHED_BY_PREFIX"
+      },
+      "stockActorFields": {
+        "elementIndex": 15,
+        "prefabLodPaths": [
+          "Prefab_Characters/Prefab_Hero/150_HanXin/15010_HanXin_LOD1",
+          "Prefab_Characters/Prefab_Hero/150_HanXin/15010_HanXin_LOD2",
+          "Prefab_Characters/Prefab_Hero/150_HanXin/15010_HanXin_LOD3"
+        ],
+        "lobbyShowLodPaths": [
+          "Prefab_Characters/Prefab_Hero/150_HanXin/15010_HanXin_Show1",
+          "Prefab_Characters/Prefab_Hero/150_HanXin/15010_HanXin_Show2",
+          "Prefab_Characters/Prefab_Hero/150_HanXin/15010_HanXin_Show3"
+        ],
+        "lobbyCameraPath": "Prefab_Characters/Prefab_Hero/150_HanXin/15010_HanXin_Cam",
+        "lobbyNodePath": "Prefab_Characters/Prefab_Hero/150_HanXin/15010_HanXin_Show1_node",
+        "fieldNames": [
+          "ArtEnemySkinPrefabLOD",
+          "ArtEnemySkinPrefabLODEx",
+          "ArtSkinLobbyIdleShowLOD",
+          "ArtSkinLobbyNode",
+          "ArtSkinLobbyShowCamera",
+          "ArtSkinLobbyShowLOD",
+          "ArtSkinPrefabLOD",
+          "ArtSkinPrefabLODEx",
+          "LightConfig",
+          "LookAt",
+          "MSAA",
+          "PreloadAnimatorEffects",
+          "useNewMecanim"
+        ]
+      },
+      "filesChanged": 10,
+      "semanticDiffCount": 234,
+      "diffCountsByFile": {
+        "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_150_Actions.pkg.bytes": 143,
+        "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes": 71,
+        "Resources/1.64.1/Databin/Client/Actor/heroSkin.bytes": 1,
+        "Resources/1.64.1/Databin/Client/Huanhua/ResSkinExclusiveBattleEffectCfg.bytes": 1,
+        "Resources/1.64.1/Databin/Client/Sound/BattleBank.bytes": 2,
+        "Resources/1.64.1/Databin/Client/Sound/ChatSound.bytes": 1,
+        "Resources/1.64.1/Databin/Client/Sound/HeroSound.bytes": 5,
+        "Resources/1.64.1/Databin/Client/Sound/LobbyBank.bytes": 1,
+        "Resources/1.64.1/Databin/Client/Sound/LobbySound.bytes": 1,
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes": 8
+      },
+      "unresolvedKinds": {
+        "PREFAB": 134,
+        "RESOURCE_REFERENCE": 7,
+        "SKILL_EFFECT": 78,
+        "SKIN": 1,
+        "SOUND_BANK": 3,
+        "SOUND_EVENT": 7
+      },
+      "issues": [
+        "Preserved 2 protected (22 4A 67) member(s) untouched in Ages/Prefab_Characters/Prefab_Hero/Actor_150_Actions.pkg.bytes",
+        "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_150_Actions.pkg.bytes: 2 mục Actions chưa đọc được"
+      ]
+    },
+    {
+      "heroId": 501,
+      "skinId": 50111,
+      "comparedFiles": [
+        "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_501_Actions.pkg.bytes",
+        "Resources/1.64.1/AssetRefs/Hero/501_AssetRef.bytes",
+        "Resources/1.64.1/Databin/Client/Sound/BattleBank.bytes",
+        "Resources/1.64.1/Databin/Client/Sound/ChatSound.bytes",
+        "Resources/1.64.1/Databin/Client/Sound/HeroSound.bytes",
+        "Resources/1.64.1/Databin/Client/Sound/LobbyBank.bytes",
+        "Resources/1.64.1/Databin/Client/Sound/LobbySound.bytes",
+        "Resources/1.64.1/Prefab_Characters/Actor_501_Infos.pkg.bytes"
+      ],
+      "closureComplete": false,
+      "stockActorSlot": {
+        "skinId": 50111,
+        "skinIndex": 11,
+        "matchedElementIndex": 10,
+        "matchedPrefix": "50112_",
+        "confidence": "MATCHED_BY_PREFIX"
+      },
+      "stockActorFields": {
+        "elementIndex": 10,
+        "prefabLodPaths": [
+          "Prefab_Characters/Prefab_Hero/501_TelAnnas/50112_TelAnnas_LOD1",
+          "Prefab_Characters/Prefab_Hero/501_TelAnnas/50112_TelAnnas_LOD2",
+          "Prefab_Characters/Prefab_Hero/501_TelAnnas/50112_TelAnnas_LOD3"
+        ],
+        "lobbyShowLodPaths": [
+          "Prefab_Characters/Prefab_Hero/501_TelAnnas/50112_TelAnnas_Show1",
+          "Prefab_Characters/Prefab_Hero/501_TelAnnas/50112_TelAnnas_Show2",
+          "Prefab_Characters/Prefab_Hero/501_TelAnnas/50112_TelAnnas_Show3"
+        ],
+        "lobbyCameraPath": "Prefab_Characters/Prefab_Hero/501_TelAnnas/50112_TelAnnas_Cam",
+        "lobbyNodePath": "Prefab_Characters/Prefab_Hero/501_TelAnnas/50112_TelAnnas_Show1_Node",
+        "fieldNames": [
+          "ArtEnemySkinPrefabLOD",
+          "ArtEnemySkinPrefabLODEx",
+          "ArtSkinLobbyIdleShowLOD",
+          "ArtSkinLobbyNode",
+          "ArtSkinLobbyShowCamera",
+          "ArtSkinLobbyShowLOD",
+          "ArtSkinPrefabLOD",
+          "ArtSkinPrefabLODEx",
+          "LightConfig",
+          "LookAt",
+          "PreloadAnimatorEffects"
+        ]
+      },
+      "filesChanged": 10,
+      "semanticDiffCount": 142,
+      "diffCountsByFile": {
+        "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_501_Actions.pkg.bytes": 94,
+        "Resources/1.64.1/AssetRefs/Hero/501_AssetRef.bytes": 31,
+        "Resources/1.64.1/Databin/Client/Actor/heroSkin.bytes": 1,
+        "Resources/1.64.1/Databin/Client/Huanhua/ResSkinExclusiveBattleEffectCfg.bytes": 1,
+        "Resources/1.64.1/Databin/Client/Sound/BattleBank.bytes": 2,
+        "Resources/1.64.1/Databin/Client/Sound/ChatSound.bytes": 1,
+        "Resources/1.64.1/Databin/Client/Sound/HeroSound.bytes": 5,
+        "Resources/1.64.1/Databin/Client/Sound/LobbyBank.bytes": 1,
+        "Resources/1.64.1/Databin/Client/Sound/LobbySound.bytes": 1,
+        "Resources/1.64.1/Prefab_Characters/Actor_501_Infos.pkg.bytes": 5
+      },
+      "unresolvedKinds": {
+        "PREFAB": 162,
+        "RESOURCE_REFERENCE": 1,
+        "SKILL_EFFECT": 34,
+        "SKIN": 1,
+        "SOUND_BANK": 3,
+        "SOUND_EVENT": 7
+      },
+      "issues": [
+        "Databin/Client/Sound/LobbySound.bytes: giữ bản ghi slot 50100 chưa có đối chiếu từ 50111.",
+        "Preserved 11 protected (22 4A 67) member(s) untouched in Ages/Prefab_Characters/Prefab_Hero/Actor_501_Actions.pkg.bytes",
+        "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_501_Actions.pkg.bytes: 11 mục Actions chưa đọc được"
+      ]
+    }
+  ]
+}

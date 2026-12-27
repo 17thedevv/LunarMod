@@ -1,0 +1,3856 @@
+{
+  "marker": "1.64.1.15|1823833",
+  "markerSha256": "1dcaa4c07018316f4dab8de6b38189d8003ce7c8d60a4a336e8ab5e33a6e341e",
+  "archiveSha256": "54f8056fbb3bd4498a04e0b0390cb4b2243876959dc09df24dd6f6447fd7e5fa",
+  "dependenciesComplete": false,
+  "actorInfoSha256": "c61431d2f7a7d01f95acb2917e03c9763da39fdae532615c70e6042e1539a57c",
+  "targetSlot": 15,
+  "actorSkinPrefabUnchanged": true,
+  "scopeCounts": {
+    "CHANGED_ACTOR_BINDING": 10,
+    "CHANGED_EFFECT_BINDING": 71,
+    "OTHER_STOCK_SLOT_ONLY": 135,
+    "REPLACED_BASE_BINDING_OTHER_SLOTS_RETAINED": 1,
+    "SCOPE_ATTESTATION": 1,
+    "TARGET_AUDIO_BINDING": 9,
+    "UNCHANGED_SHARED_ACTOR_METADATA": 2
+  },
+  "issues": [
+    "Preserved 2 protected (22 4A 67) member(s) untouched in Ages/Prefab_Characters/Prefab_Hero/Actor_150_Actions.pkg.bytes",
+    "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_150_Actions.pkg.bytes: 2 mục Actions chưa đọc được"
+  ],
+  "findings": [
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/15010_HanXin_Cam",
+      "closureStatus": "UNVERIFIED",
+      "scope": "CHANGED_ACTOR_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [
+        "Prefab_Hero/150_HanXin/150_HanXin_actorinfo.bytes/ArtSkinLobbyShowCamera"
+      ],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[15]/ArtSkinLobbyShowCamera[4]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/ArtSkinLobbyShowCamera[5]",
+        "/ROOT/SkinPrefab[10]/Element[15]/ArtSkinLobbyShowCamera[4]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/15010_HanXin_LOD1",
+      "closureStatus": "UNVERIFIED",
+      "scope": "CHANGED_ACTOR_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [
+        "Prefab_Hero/150_HanXin/150_HanXin_actorinfo.bytes/ArtPrefabLOD"
+      ],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[15]/ArtSkinPrefabLOD[0]/Element[0]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/ArtPrefabLOD[1]/Element[0]",
+        "/ROOT/SkinPrefab[10]/Element[15]/ArtSkinPrefabLOD[0]/Element[0]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/15010_HanXin_LOD2",
+      "closureStatus": "UNVERIFIED",
+      "scope": "CHANGED_ACTOR_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [
+        "Prefab_Hero/150_HanXin/150_HanXin_actorinfo.bytes/ArtPrefabLOD"
+      ],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[15]/ArtSkinPrefabLOD[0]/Element[1]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/ArtPrefabLOD[1]/Element[1]",
+        "/ROOT/SkinPrefab[10]/Element[15]/ArtSkinPrefabLOD[0]/Element[1]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/15010_HanXin_LOD3",
+      "closureStatus": "UNVERIFIED",
+      "scope": "CHANGED_ACTOR_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [
+        "Prefab_Hero/150_HanXin/150_HanXin_actorinfo.bytes/ArtPrefabLOD"
+      ],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[15]/ArtSkinPrefabLOD[0]/Element[2]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/ArtPrefabLOD[1]/Element[2]",
+        "/ROOT/SkinPrefab[10]/Element[15]/ArtSkinPrefabLOD[0]/Element[2]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/15010_HanXin_Show1",
+      "closureStatus": "UNVERIFIED",
+      "scope": "CHANGED_ACTOR_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [
+        "Prefab_Hero/150_HanXin/150_HanXin_actorinfo.bytes/ArtLobbyShowLOD"
+      ],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[15]/ArtSkinLobbyShowLOD[2]/Element[0]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/ArtLobbyShowLOD[3]/Element[0]",
+        "/ROOT/SkinPrefab[10]/Element[15]/ArtSkinLobbyShowLOD[2]/Element[0]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/15010_HanXin_Show1_node",
+      "closureStatus": "UNVERIFIED",
+      "scope": "CHANGED_ACTOR_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [
+        "Prefab_Hero/150_HanXin/150_HanXin_actorinfo.bytes/ArtSkinLobbyNode"
+      ],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[15]/ArtSkinLobbyNode[5]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/ArtSkinLobbyNode[6]",
+        "/ROOT/SkinPrefab[10]/Element[15]/ArtSkinLobbyNode[5]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/15010_HanXin_Show2",
+      "closureStatus": "UNVERIFIED",
+      "scope": "CHANGED_ACTOR_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [
+        "Prefab_Hero/150_HanXin/150_HanXin_actorinfo.bytes/ArtLobbyShowLOD"
+      ],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[15]/ArtSkinLobbyShowLOD[2]/Element[1]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/ArtLobbyShowLOD[3]/Element[1]",
+        "/ROOT/SkinPrefab[10]/Element[15]/ArtSkinLobbyShowLOD[2]/Element[1]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/15010_HanXin_Show3",
+      "closureStatus": "UNVERIFIED",
+      "scope": "CHANGED_ACTOR_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [
+        "Prefab_Hero/150_HanXin/150_HanXin_actorinfo.bytes/ArtLobbyShowLOD"
+      ],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[15]/ArtSkinLobbyShowLOD[2]/Element[2]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/ArtLobbyShowLOD[3]/Element[2]",
+        "/ROOT/SkinPrefab[10]/Element[15]/ArtSkinLobbyShowLOD[2]/Element[2]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/15013_HanXin_Cam",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[18]/ArtSkinLobbyShowCamera[4]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[18]/ArtSkinLobbyShowCamera[4]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/15013_HanXin_LOD1",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[18]/ArtSkinPrefabLOD[0]/Element[0]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[18]/ArtSkinPrefabLOD[0]/Element[0]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/15013_HanXin_LOD2",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[18]/ArtSkinPrefabLOD[0]/Element[1]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[18]/ArtSkinPrefabLOD[0]/Element[1]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/15013_HanXin_LOD3",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[18]/ArtSkinPrefabLOD[0]/Element[2]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[18]/ArtSkinPrefabLOD[0]/Element[2]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/15013_HanXin_Movie",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[18]/ArtSkinLobbyShowMovie[9]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[18]/ArtSkinLobbyShowMovie[9]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/15013_HanXin_Show1",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[18]/ArtSkinLobbyShowLOD[2]/Element[0]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[18]/ArtSkinLobbyShowLOD[2]/Element[0]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/15013_HanXin_Show2",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[18]/ArtSkinLobbyShowLOD[2]/Element[1]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[18]/ArtSkinLobbyShowLOD[2]/Element[1]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/15013_HanXin_Show3",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[18]/ArtSkinLobbyShowLOD[2]/Element[2]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[18]/ArtSkinLobbyShowLOD[2]/Element[2]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/15013_HanXin_idleshow1",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[18]/ArtSkinLobbyIdleShowLOD[3]/Element[0]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[18]/ArtSkinLobbyIdleShowLOD[3]/Element[0]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/15013_HanXin_idleshow2",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[18]/ArtSkinLobbyIdleShowLOD[3]/Element[1]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[18]/ArtSkinLobbyIdleShowLOD[3]/Element[1]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/15013_HanXin_idleshow3",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[18]/ArtSkinLobbyIdleShowLOD[3]/Element[2]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[18]/ArtSkinLobbyIdleShowLOD[3]/Element[2]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/15014_HanXin_Cam",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[19]/ArtSkinLobbyShowCamera[4]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[19]/ArtSkinLobbyShowCamera[4]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/15014_HanXin_LOD1",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[19]/ArtSkinPrefabLOD[0]/Element[0]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[19]/ArtSkinPrefabLOD[0]/Element[0]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/15014_HanXin_LOD2",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[19]/ArtSkinPrefabLOD[0]/Element[1]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[19]/ArtSkinPrefabLOD[0]/Element[1]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/15014_HanXin_LOD3",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[19]/ArtSkinPrefabLOD[0]/Element[2]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[19]/ArtSkinPrefabLOD[0]/Element[2]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/15014_HanXin_Movie",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[19]/ArtSkinLobbyShowMovie[7]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[19]/ArtSkinLobbyShowMovie[7]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/15014_HanXin_Show1",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[19]/ArtSkinLobbyShowLOD[2]/Element[0]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[19]/ArtSkinLobbyShowLOD[2]/Element[0]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/15014_HanXin_Show2",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[19]/ArtSkinLobbyShowLOD[2]/Element[1]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[19]/ArtSkinLobbyShowLOD[2]/Element[1]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/15014_HanXin_Show3",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[19]/ArtSkinLobbyShowLOD[2]/Element[2]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[19]/ArtSkinLobbyShowLOD[2]/Element[2]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/15014_HanXin_idleshow1",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[19]/ArtSkinLobbyIdleShowLOD[3]/Element[0]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[19]/ArtSkinLobbyIdleShowLOD[3]/Element[0]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/15014_HanXin_idleshow2",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[19]/ArtSkinLobbyIdleShowLOD[3]/Element[1]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[19]/ArtSkinLobbyIdleShowLOD[3]/Element[1]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/15014_HanXin_idleshow3",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[19]/ArtSkinLobbyIdleShowLOD[3]/Element[2]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[19]/ArtSkinLobbyIdleShowLOD[3]/Element[2]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/15015_HanXin_LOD1",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[20]/ArtSkinPrefabLOD[0]/Element[0]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[20]/ArtSkinPrefabLOD[0]/Element[0]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/15015_HanXin_LOD2",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[20]/ArtSkinPrefabLOD[0]/Element[1]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[20]/ArtSkinPrefabLOD[0]/Element[1]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/15015_HanXin_LOD3",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[20]/ArtSkinPrefabLOD[0]/Element[2]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[20]/ArtSkinPrefabLOD[0]/Element[2]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/15015_HanXin_Show1",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[20]/ArtSkinLobbyShowLOD[2]/Element[0]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[20]/ArtSkinLobbyShowLOD[2]/Element[0]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/15015_HanXin_Show2",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[20]/ArtSkinLobbyShowLOD[2]/Element[1]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[20]/ArtSkinLobbyShowLOD[2]/Element[1]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/15015_HanXin_Show3",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[20]/ArtSkinLobbyShowLOD[2]/Element[2]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[20]/ArtSkinLobbyShowLOD[2]/Element[2]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/15016_HanXin_Cam",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[21]/ArtSkinLobbyShowCamera[4]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[21]/ArtSkinLobbyShowCamera[4]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/15016_HanXin_Idleshow1",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[21]/ArtSkinLobbyIdleShowLOD[3]/Element[0]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[21]/ArtSkinLobbyIdleShowLOD[3]/Element[0]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/15016_HanXin_Idleshow2",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[21]/ArtSkinLobbyIdleShowLOD[3]/Element[1]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[21]/ArtSkinLobbyIdleShowLOD[3]/Element[1]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/15016_HanXin_Idleshow3",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[21]/ArtSkinLobbyIdleShowLOD[3]/Element[2]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[21]/ArtSkinLobbyIdleShowLOD[3]/Element[2]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/15016_HanXin_LOD1",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[21]/ArtSkinPrefabLOD[0]/Element[0]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[21]/ArtSkinPrefabLOD[0]/Element[0]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/15016_HanXin_LOD2",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[21]/ArtSkinPrefabLOD[0]/Element[1]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[21]/ArtSkinPrefabLOD[0]/Element[1]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/15016_HanXin_LOD3",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[21]/ArtSkinPrefabLOD[0]/Element[2]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[21]/ArtSkinPrefabLOD[0]/Element[2]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/15016_HanXin_Movie",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[21]/ArtSkinLobbyShowMovie[9]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[21]/ArtSkinLobbyShowMovie[9]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/15016_HanXin_Show1",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[21]/ArtSkinLobbyShowLOD[2]/Element[0]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[21]/ArtSkinLobbyShowLOD[2]/Element[0]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/15016_HanXin_Show2",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[21]/ArtSkinLobbyShowLOD[2]/Element[1]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[21]/ArtSkinLobbyShowLOD[2]/Element[1]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/15016_HanXin_Show3",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[21]/ArtSkinLobbyShowLOD[2]/Element[2]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[21]/ArtSkinLobbyShowLOD[2]/Element[2]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/15016_HanXin_Show_Node",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[21]/ArtSkinLobbyNode[5]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[21]/ArtSkinLobbyNode[5]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/15017_HanXin_Idleshow1",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[22]/ArtSkinLobbyIdleShowLOD[5]/Element[0]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[22]/ArtSkinLobbyIdleShowLOD[5]/Element[0]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/15017_HanXin_Idleshow2",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[22]/ArtSkinLobbyIdleShowLOD[5]/Element[1]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[22]/ArtSkinLobbyIdleShowLOD[5]/Element[1]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/15017_HanXin_Idleshow3",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[22]/ArtSkinLobbyIdleShowLOD[5]/Element[2]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[22]/ArtSkinLobbyIdleShowLOD[5]/Element[2]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/15017_HanXin_LOD1",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[22]/ArtSkinPrefabLOD[2]/Element[0]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[22]/ArtSkinPrefabLOD[2]/Element[0]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/15017_HanXin_LOD2",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[22]/ArtSkinPrefabLOD[2]/Element[1]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[22]/ArtSkinPrefabLOD[2]/Element[1]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/15017_HanXin_LOD3",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[22]/ArtSkinPrefabLOD[2]/Element[2]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[22]/ArtSkinPrefabLOD[2]/Element[2]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/15017_HanXin_Movie",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[22]/ArtSkinLobbyShowMovie[8]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[22]/ArtSkinLobbyShowMovie[8]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/15017_HanXin_Show1",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[22]/ArtSkinLobbyShowLOD[4]/Element[0]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[22]/ArtSkinLobbyShowLOD[4]/Element[0]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/15017_HanXin_Show2",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[22]/ArtSkinLobbyShowLOD[4]/Element[1]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[22]/ArtSkinLobbyShowLOD[4]/Element[1]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/15017_HanXin_Show3",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[22]/ArtSkinLobbyShowLOD[4]/Element[2]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[22]/ArtSkinLobbyShowLOD[4]/Element[2]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/15018_HanXin_LOD1",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[23]/ArtSkinPrefabLOD[0]/Element[0]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[23]/ArtSkinPrefabLOD[0]/Element[0]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/15018_HanXin_LOD2",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[23]/ArtSkinPrefabLOD[0]/Element[1]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[23]/ArtSkinPrefabLOD[0]/Element[1]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/15018_HanXin_LOD3",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[23]/ArtSkinPrefabLOD[0]/Element[2]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[23]/ArtSkinPrefabLOD[0]/Element[2]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/15018_HanXin_Show1",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[23]/ArtSkinLobbyShowLOD[2]/Element[0]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[23]/ArtSkinLobbyShowLOD[2]/Element[0]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/15018_HanXin_Show2",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[23]/ArtSkinLobbyShowLOD[2]/Element[1]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[23]/ArtSkinLobbyShowLOD[2]/Element[1]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/15018_HanXin_Show3",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[23]/ArtSkinLobbyShowLOD[2]/Element[2]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[23]/ArtSkinLobbyShowLOD[2]/Element[2]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/15019_HanXin_Idleshow1",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[24]/ArtSkinLobbyIdleShowLOD[5]/Element[0]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[24]/ArtSkinLobbyIdleShowLOD[5]/Element[0]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/15019_HanXin_Idleshow2",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[24]/ArtSkinLobbyIdleShowLOD[5]/Element[1]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[24]/ArtSkinLobbyIdleShowLOD[5]/Element[1]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/15019_HanXin_Idleshow3",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[24]/ArtSkinLobbyIdleShowLOD[5]/Element[2]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[24]/ArtSkinLobbyIdleShowLOD[5]/Element[2]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/15019_HanXin_LOD1",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[24]/ArtSkinPrefabLOD[2]/Element[0]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[24]/ArtSkinPrefabLOD[2]/Element[0]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/15019_HanXin_LOD2",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[24]/ArtSkinPrefabLOD[2]/Element[1]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[24]/ArtSkinPrefabLOD[2]/Element[1]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/15019_HanXin_LOD3",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[24]/ArtSkinPrefabLOD[2]/Element[2]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[24]/ArtSkinPrefabLOD[2]/Element[2]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/15019_HanXin_Movie",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[24]/ArtSkinLobbyShowMovie[9]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[24]/ArtSkinLobbyShowMovie[9]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/15019_HanXin_Show1",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[24]/ArtSkinLobbyShowLOD[4]/Element[0]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[24]/ArtSkinLobbyShowLOD[4]/Element[0]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/15019_HanXin_Show2",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[24]/ArtSkinLobbyShowLOD[4]/Element[1]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[24]/ArtSkinLobbyShowLOD[4]/Element[1]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/15019_HanXin_Show3",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[24]/ArtSkinLobbyShowLOD[4]/Element[2]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[24]/ArtSkinLobbyShowLOD[4]/Element[2]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/1501_HanXin_Cam",
+      "closureStatus": "UNVERIFIED",
+      "scope": "REPLACED_BASE_BINDING_OTHER_SLOTS_RETAINED",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/ArtSkinLobbyShowCamera[5]",
+        "/ROOT/SkinPrefab[6]/Element[0]/ArtSkinLobbyShowCamera[4]",
+        "/ROOT/SkinPrefab[6]/Element[1]/ArtSkinLobbyShowCamera[4]",
+        "/ROOT/SkinPrefab[6]/Element[2]/ArtSkinLobbyShowCamera[4]",
+        "/ROOT/SkinPrefab[6]/Element[4]/ArtSkinLobbyShowCamera[4]",
+        "/ROOT/SkinPrefab[6]/Element[12]/ArtSkinLobbyShowCamera[4]",
+        "/ROOT/SkinPrefab[6]/Element[14]/ArtSkinLobbyShowCamera[4]",
+        "/ROOT/SkinPrefab[6]/Element[20]/ArtSkinLobbyShowCamera[4]",
+        "/ROOT/SkinPrefab[6]/Element[23]/ArtSkinLobbyShowCamera[4]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[0]/ArtSkinLobbyShowCamera[4]",
+        "/ROOT/SkinPrefab[10]/Element[1]/ArtSkinLobbyShowCamera[4]",
+        "/ROOT/SkinPrefab[10]/Element[2]/ArtSkinLobbyShowCamera[4]",
+        "/ROOT/SkinPrefab[10]/Element[4]/ArtSkinLobbyShowCamera[4]",
+        "/ROOT/SkinPrefab[10]/Element[12]/ArtSkinLobbyShowCamera[4]",
+        "/ROOT/SkinPrefab[10]/Element[14]/ArtSkinLobbyShowCamera[4]",
+        "/ROOT/SkinPrefab[10]/Element[20]/ArtSkinLobbyShowCamera[4]",
+        "/ROOT/SkinPrefab[10]/Element[23]/ArtSkinLobbyShowCamera[4]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/1502_HanXin_LOD1",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[0]/ArtSkinPrefabLOD[0]/Element[0]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[0]/ArtSkinPrefabLOD[0]/Element[0]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/1502_HanXin_LOD2",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[0]/ArtSkinPrefabLOD[0]/Element[1]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[0]/ArtSkinPrefabLOD[0]/Element[1]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/1502_HanXin_LOD3",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[0]/ArtSkinPrefabLOD[0]/Element[2]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[0]/ArtSkinPrefabLOD[0]/Element[2]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/1502_HanXin_Show1",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[0]/ArtSkinLobbyShowLOD[2]/Element[0]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[0]/ArtSkinLobbyShowLOD[2]/Element[0]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/1502_HanXin_Show2",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[0]/ArtSkinLobbyShowLOD[2]/Element[1]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[0]/ArtSkinLobbyShowLOD[2]/Element[1]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/1502_HanXin_Show3",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[0]/ArtSkinLobbyShowLOD[2]/Element[2]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[0]/ArtSkinLobbyShowLOD[2]/Element[2]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/15033_HanXin_AW1_LOD1",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[5]/ArtSkinPrefabLOD[0]/Element[0]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[5]/ArtSkinPrefabLOD[0]/Element[0]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/15033_HanXin_AW1_LOD2",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[5]/ArtSkinPrefabLOD[0]/Element[1]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[5]/ArtSkinPrefabLOD[0]/Element[1]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/15033_HanXin_AW1_LOD3",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[5]/ArtSkinPrefabLOD[0]/Element[2]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[5]/ArtSkinPrefabLOD[0]/Element[2]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/15033_HanXin_AW1_Show1",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[5]/ArtSkinLobbyShowLOD[2]/Element[0]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[5]/ArtSkinLobbyShowLOD[2]/Element[0]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/15033_HanXin_AW1_Show2",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[5]/ArtSkinLobbyShowLOD[2]/Element[1]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[5]/ArtSkinLobbyShowLOD[2]/Element[1]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/15033_HanXin_AW1_Show3",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[5]/ArtSkinLobbyShowLOD[2]/Element[2]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[5]/ArtSkinLobbyShowLOD[2]/Element[2]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/1503_HanXin_LOD1",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[1]/ArtSkinPrefabLOD[0]/Element[0]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[1]/ArtSkinPrefabLOD[0]/Element[0]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/1503_HanXin_LOD2",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[1]/ArtSkinPrefabLOD[0]/Element[1]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[1]/ArtSkinPrefabLOD[0]/Element[1]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/1503_HanXin_LOD3",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[1]/ArtSkinPrefabLOD[0]/Element[2]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[1]/ArtSkinPrefabLOD[0]/Element[2]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/1503_HanXin_Show1",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[1]/ArtSkinLobbyShowLOD[2]/Element[0]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[1]/ArtSkinLobbyShowLOD[2]/Element[0]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/1503_HanXin_Show2",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[1]/ArtSkinLobbyShowLOD[2]/Element[1]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[1]/ArtSkinLobbyShowLOD[2]/Element[1]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/1503_HanXin_Show3",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[1]/ArtSkinLobbyShowLOD[2]/Element[2]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[1]/ArtSkinLobbyShowLOD[2]/Element[2]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/1504_HanXin_LOD1",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[2]/ArtSkinPrefabLOD[0]/Element[0]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[2]/ArtSkinPrefabLOD[0]/Element[0]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/1504_HanXin_LOD2",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[2]/ArtSkinPrefabLOD[0]/Element[1]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[2]/ArtSkinPrefabLOD[0]/Element[1]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/1504_HanXin_LOD3",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[2]/ArtSkinPrefabLOD[0]/Element[2]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[2]/ArtSkinPrefabLOD[0]/Element[2]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/1504_HanXin_Show1",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[2]/ArtSkinLobbyShowLOD[2]/Element[0]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[2]/ArtSkinLobbyShowLOD[2]/Element[0]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/1504_HanXin_Show2",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[2]/ArtSkinLobbyShowLOD[2]/Element[1]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[2]/ArtSkinLobbyShowLOD[2]/Element[1]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/1504_HanXin_Show3",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[2]/ArtSkinLobbyShowLOD[2]/Element[2]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[2]/ArtSkinLobbyShowLOD[2]/Element[2]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/1505_HanXin_LOD1",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[3]/ArtSkinPrefabLOD[0]/Element[0]",
+        "/ROOT/SkinPrefab[6]/Element[6]/ArtSkinPrefabLOD[0]/Element[0]",
+        "/ROOT/SkinPrefab[6]/Element[7]/ArtSkinPrefabLOD[0]/Element[0]",
+        "/ROOT/SkinPrefab[6]/Element[8]/ArtSkinPrefabLOD[0]/Element[0]",
+        "/ROOT/SkinPrefab[6]/Element[9]/ArtSkinPrefabLOD[0]/Element[0]",
+        "/ROOT/SkinPrefab[6]/Element[10]/ArtSkinPrefabLOD[0]/Element[0]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[3]/ArtSkinPrefabLOD[0]/Element[0]",
+        "/ROOT/SkinPrefab[10]/Element[6]/ArtSkinPrefabLOD[0]/Element[0]",
+        "/ROOT/SkinPrefab[10]/Element[7]/ArtSkinPrefabLOD[0]/Element[0]",
+        "/ROOT/SkinPrefab[10]/Element[8]/ArtSkinPrefabLOD[0]/Element[0]",
+        "/ROOT/SkinPrefab[10]/Element[9]/ArtSkinPrefabLOD[0]/Element[0]",
+        "/ROOT/SkinPrefab[10]/Element[10]/ArtSkinPrefabLOD[0]/Element[0]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/1505_HanXin_LOD2",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[3]/ArtSkinPrefabLOD[0]/Element[1]",
+        "/ROOT/SkinPrefab[6]/Element[6]/ArtSkinPrefabLOD[0]/Element[1]",
+        "/ROOT/SkinPrefab[6]/Element[7]/ArtSkinPrefabLOD[0]/Element[1]",
+        "/ROOT/SkinPrefab[6]/Element[8]/ArtSkinPrefabLOD[0]/Element[1]",
+        "/ROOT/SkinPrefab[6]/Element[9]/ArtSkinPrefabLOD[0]/Element[1]",
+        "/ROOT/SkinPrefab[6]/Element[10]/ArtSkinPrefabLOD[0]/Element[1]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[3]/ArtSkinPrefabLOD[0]/Element[1]",
+        "/ROOT/SkinPrefab[10]/Element[6]/ArtSkinPrefabLOD[0]/Element[1]",
+        "/ROOT/SkinPrefab[10]/Element[7]/ArtSkinPrefabLOD[0]/Element[1]",
+        "/ROOT/SkinPrefab[10]/Element[8]/ArtSkinPrefabLOD[0]/Element[1]",
+        "/ROOT/SkinPrefab[10]/Element[9]/ArtSkinPrefabLOD[0]/Element[1]",
+        "/ROOT/SkinPrefab[10]/Element[10]/ArtSkinPrefabLOD[0]/Element[1]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/1505_HanXin_LOD3",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[3]/ArtSkinPrefabLOD[0]/Element[2]",
+        "/ROOT/SkinPrefab[6]/Element[6]/ArtSkinPrefabLOD[0]/Element[2]",
+        "/ROOT/SkinPrefab[6]/Element[7]/ArtSkinPrefabLOD[0]/Element[2]",
+        "/ROOT/SkinPrefab[6]/Element[8]/ArtSkinPrefabLOD[0]/Element[2]",
+        "/ROOT/SkinPrefab[6]/Element[9]/ArtSkinPrefabLOD[0]/Element[2]",
+        "/ROOT/SkinPrefab[6]/Element[10]/ArtSkinPrefabLOD[0]/Element[2]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[3]/ArtSkinPrefabLOD[0]/Element[2]",
+        "/ROOT/SkinPrefab[10]/Element[6]/ArtSkinPrefabLOD[0]/Element[2]",
+        "/ROOT/SkinPrefab[10]/Element[7]/ArtSkinPrefabLOD[0]/Element[2]",
+        "/ROOT/SkinPrefab[10]/Element[8]/ArtSkinPrefabLOD[0]/Element[2]",
+        "/ROOT/SkinPrefab[10]/Element[9]/ArtSkinPrefabLOD[0]/Element[2]",
+        "/ROOT/SkinPrefab[10]/Element[10]/ArtSkinPrefabLOD[0]/Element[2]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/1505_HanXin_Show1",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[3]/ArtSkinLobbyShowLOD[2]/Element[0]",
+        "/ROOT/SkinPrefab[6]/Element[3]/ArtSkinLobbyShowLOD[2]/Element[1]",
+        "/ROOT/SkinPrefab[6]/Element[6]/ArtSkinLobbyShowLOD[2]/Element[0]",
+        "/ROOT/SkinPrefab[6]/Element[6]/ArtSkinLobbyShowLOD[2]/Element[1]",
+        "/ROOT/SkinPrefab[6]/Element[7]/ArtSkinLobbyShowLOD[2]/Element[0]",
+        "/ROOT/SkinPrefab[6]/Element[7]/ArtSkinLobbyShowLOD[2]/Element[1]",
+        "/ROOT/SkinPrefab[6]/Element[8]/ArtSkinLobbyShowLOD[2]/Element[0]",
+        "/ROOT/SkinPrefab[6]/Element[9]/ArtSkinLobbyShowLOD[2]/Element[0]",
+        "/ROOT/SkinPrefab[6]/Element[10]/ArtSkinLobbyShowLOD[2]/Element[0]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[3]/ArtSkinLobbyShowLOD[2]/Element[0]",
+        "/ROOT/SkinPrefab[10]/Element[3]/ArtSkinLobbyShowLOD[2]/Element[1]",
+        "/ROOT/SkinPrefab[10]/Element[6]/ArtSkinLobbyShowLOD[2]/Element[0]",
+        "/ROOT/SkinPrefab[10]/Element[6]/ArtSkinLobbyShowLOD[2]/Element[1]",
+        "/ROOT/SkinPrefab[10]/Element[7]/ArtSkinLobbyShowLOD[2]/Element[0]",
+        "/ROOT/SkinPrefab[10]/Element[7]/ArtSkinLobbyShowLOD[2]/Element[1]",
+        "/ROOT/SkinPrefab[10]/Element[8]/ArtSkinLobbyShowLOD[2]/Element[0]",
+        "/ROOT/SkinPrefab[10]/Element[9]/ArtSkinLobbyShowLOD[2]/Element[0]",
+        "/ROOT/SkinPrefab[10]/Element[10]/ArtSkinLobbyShowLOD[2]/Element[0]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/1505_HanXin_Show3",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[3]/ArtSkinLobbyShowLOD[2]/Element[2]",
+        "/ROOT/SkinPrefab[6]/Element[6]/ArtSkinLobbyShowLOD[2]/Element[2]",
+        "/ROOT/SkinPrefab[6]/Element[7]/ArtSkinLobbyShowLOD[2]/Element[2]",
+        "/ROOT/SkinPrefab[6]/Element[8]/ArtSkinLobbyShowLOD[2]/Element[2]",
+        "/ROOT/SkinPrefab[6]/Element[9]/ArtSkinLobbyShowLOD[2]/Element[2]",
+        "/ROOT/SkinPrefab[6]/Element[10]/ArtSkinLobbyShowLOD[2]/Element[2]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[3]/ArtSkinLobbyShowLOD[2]/Element[2]",
+        "/ROOT/SkinPrefab[10]/Element[6]/ArtSkinLobbyShowLOD[2]/Element[2]",
+        "/ROOT/SkinPrefab[10]/Element[7]/ArtSkinLobbyShowLOD[2]/Element[2]",
+        "/ROOT/SkinPrefab[10]/Element[8]/ArtSkinLobbyShowLOD[2]/Element[2]",
+        "/ROOT/SkinPrefab[10]/Element[9]/ArtSkinLobbyShowLOD[2]/Element[2]",
+        "/ROOT/SkinPrefab[10]/Element[10]/ArtSkinLobbyShowLOD[2]/Element[2]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/1506_HanXin_LOD1",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[4]/ArtSkinPrefabLOD[0]/Element[0]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[4]/ArtSkinPrefabLOD[0]/Element[0]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/1506_HanXin_LOD2",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[4]/ArtSkinPrefabLOD[0]/Element[1]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[4]/ArtSkinPrefabLOD[0]/Element[1]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/1506_HanXin_LOD3",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[4]/ArtSkinPrefabLOD[0]/Element[2]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[4]/ArtSkinPrefabLOD[0]/Element[2]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/1506_HanXin_Show1",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[4]/ArtSkinLobbyShowLOD[2]/Element[0]",
+        "/ROOT/SkinPrefab[6]/Element[4]/ArtSkinLobbyShowLOD[2]/Element[1]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[4]/ArtSkinLobbyShowLOD[2]/Element[0]",
+        "/ROOT/SkinPrefab[10]/Element[4]/ArtSkinLobbyShowLOD[2]/Element[1]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/1506_HanXin_Show3",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[4]/ArtSkinLobbyShowLOD[2]/Element[2]",
+        "/ROOT/SkinPrefab[6]/Element[4]/ArtSkinLobbyIdleShowLOD[3]/Element[2]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[4]/ArtSkinLobbyShowLOD[2]/Element[2]",
+        "/ROOT/SkinPrefab[10]/Element[4]/ArtSkinLobbyIdleShowLOD[3]/Element[2]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/1506_HanXin_idleShow1",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[4]/ArtSkinLobbyIdleShowLOD[3]/Element[0]",
+        "/ROOT/SkinPrefab[6]/Element[4]/ArtSkinLobbyIdleShowLOD[3]/Element[1]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[4]/ArtSkinLobbyIdleShowLOD[3]/Element[0]",
+        "/ROOT/SkinPrefab[10]/Element[4]/ArtSkinLobbyIdleShowLOD[3]/Element[1]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/1507_HanXin_LOD1",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[12]/ArtSkinPrefabLOD[0]/Element[0]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[12]/ArtSkinPrefabLOD[0]/Element[0]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/1507_HanXin_LOD2",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[12]/ArtSkinPrefabLOD[0]/Element[1]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[12]/ArtSkinPrefabLOD[0]/Element[1]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/1507_HanXin_LOD3",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[12]/ArtSkinPrefabLOD[0]/Element[2]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[12]/ArtSkinPrefabLOD[0]/Element[2]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/1507_HanXin_Show1",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[12]/ArtSkinLobbyShowLOD[2]/Element[0]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[12]/ArtSkinLobbyShowLOD[2]/Element[0]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/1507_HanXin_Show2",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[12]/ArtSkinLobbyShowLOD[2]/Element[1]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[12]/ArtSkinLobbyShowLOD[2]/Element[1]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/1507_HanXin_Show3",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[12]/ArtSkinLobbyShowLOD[2]/Element[2]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[12]/ArtSkinLobbyShowLOD[2]/Element[2]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/1508_HanXin_Cam",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[13]/ArtSkinLobbyShowCamera[4]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[13]/ArtSkinLobbyShowCamera[4]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/1508_HanXin_LOD1",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[13]/ArtSkinPrefabLOD[0]/Element[0]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[13]/ArtSkinPrefabLOD[0]/Element[0]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/1508_HanXin_LOD2",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[13]/ArtSkinPrefabLOD[0]/Element[1]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[13]/ArtSkinPrefabLOD[0]/Element[1]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/1508_HanXin_LOD3",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[13]/ArtSkinPrefabLOD[0]/Element[2]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[13]/ArtSkinPrefabLOD[0]/Element[2]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/1508_HanXin_Show1",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[13]/ArtSkinLobbyShowLOD[2]/Element[0]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[13]/ArtSkinLobbyShowLOD[2]/Element[0]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/1508_HanXin_Show1_Node",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[13]/ArtSkinLobbyNode[5]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[13]/ArtSkinLobbyNode[5]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/1508_HanXin_Show2",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[13]/ArtSkinLobbyShowLOD[2]/Element[1]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[13]/ArtSkinLobbyShowLOD[2]/Element[1]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/1508_HanXin_Show3",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[13]/ArtSkinLobbyShowLOD[2]/Element[2]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[13]/ArtSkinLobbyShowLOD[2]/Element[2]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/1508_HanXin_idleShow1",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[13]/ArtSkinLobbyIdleShowLOD[3]/Element[0]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[13]/ArtSkinLobbyIdleShowLOD[3]/Element[0]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/1508_HanXin_idleShow2",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[13]/ArtSkinLobbyIdleShowLOD[3]/Element[1]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[13]/ArtSkinLobbyIdleShowLOD[3]/Element[1]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/1508_HanXin_idleShow3",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[13]/ArtSkinLobbyIdleShowLOD[3]/Element[2]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[13]/ArtSkinLobbyIdleShowLOD[3]/Element[2]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/1509_HanXin_LOD1",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[14]/ArtSkinPrefabLOD[0]/Element[0]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[14]/ArtSkinPrefabLOD[0]/Element[0]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/1509_HanXin_LOD2",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[14]/ArtSkinPrefabLOD[0]/Element[1]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[14]/ArtSkinPrefabLOD[0]/Element[1]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/1509_HanXin_LOD3",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[14]/ArtSkinPrefabLOD[0]/Element[2]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[14]/ArtSkinPrefabLOD[0]/Element[2]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/1509_HanXin_Show1",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[14]/ArtSkinLobbyShowLOD[2]/Element[0]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[14]/ArtSkinLobbyShowLOD[2]/Element[0]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/1509_HanXin_Show2",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[14]/ArtSkinLobbyShowLOD[2]/Element[1]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[14]/ArtSkinLobbyShowLOD[2]/Element[1]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/1509_HanXin_Show3",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[14]/ArtSkinLobbyShowLOD[2]/Element[2]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[14]/ArtSkinLobbyShowLOD[2]/Element[2]"
+      ]
+    },
+    {
+      "kind": "PREFAB",
+      "path": "Prefab_Characters/Prefab_Hero/150_HanXin/skill/Death",
+      "closureStatus": "UNVERIFIED",
+      "scope": "UNCHANGED_SHARED_ACTOR_METADATA",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/deadAgePath[23]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/deadAgePath[27]"
+      ]
+    },
+    {
+      "kind": "RESOURCE_REFERENCE",
+      "path": "Assets/Prefabs/Prefab_Skill_Effects/Hero_Skill_Effects/150_HanXin/15018/BizAction_HanXin_Rest",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[24]/PreloadAnimatorEffects[8]/Element[1]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[24]/PreloadAnimatorEffects[8]/Element[1]"
+      ]
+    },
+    {
+      "kind": "RESOURCE_REFERENCE",
+      "path": "Assets/Prefabs/Prefab_Skill_Effects/Hero_Skill_Effects/150_HanXin/15018/BizAction_HanXin_Run",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[24]/PreloadAnimatorEffects[8]/Element[0]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[24]/PreloadAnimatorEffects[8]/Element[0]"
+      ]
+    },
+    {
+      "kind": "RESOURCE_REFERENCE",
+      "path": "Project/Assets/Prefabs/Prefab_Skill_Effects/Hero_Skill_Effects/150_HanXin/15016/EF_15016_HanXin_deadshow_run_loop",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[22]/PreloadAnimatorEffects[7]/Element[2]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[22]/PreloadAnimatorEffects[7]/Element[2]"
+      ]
+    },
+    {
+      "kind": "RESOURCE_REFERENCE",
+      "path": "Project/Assets/Prefabs/Prefab_Skill_Effects/Hero_Skill_Effects/150_HanXin/15016/EF_15016_HanXin_idlerest",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[22]/PreloadAnimatorEffects[7]/Element[1]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[22]/PreloadAnimatorEffects[7]/Element[1]"
+      ]
+    },
+    {
+      "kind": "RESOURCE_REFERENCE",
+      "path": "Project/Assets/Prefabs/Prefab_Skill_Effects/Hero_Skill_Effects/150_HanXin/15016/EF_15016_HanXin_runrest",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[22]/PreloadAnimatorEffects[7]/Element[0]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[22]/PreloadAnimatorEffects[7]/Element[0]"
+      ]
+    },
+    {
+      "kind": "RESOURCE_REFERENCE",
+      "path": "Project/Assets/Prefabs/Prefab_Skill_Effects/Hero_Skill_Effects/150_HanXin/15016/huijidi_01",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[22]/PreloadAnimatorEffects[7]/Element[3]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[22]/PreloadAnimatorEffects[7]/Element[3]"
+      ]
+    },
+    {
+      "kind": "RESOURCE_REFERENCE",
+      "path": "WrapperAI/Hero/HeroCommonAutoAI",
+      "closureStatus": "UNVERIFIED",
+      "scope": "UNCHANGED_SHARED_ACTOR_METADATA",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/BtResourcePath[22]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/BtResourcePath[26]"
+      ]
+    },
+    {
+      "kind": "SKILL_EFFECT",
+      "path": "prefab_skill_effects/hero_skill_effects/15009/150_Hanxin_spellC_01",
+      "closureStatus": "UNVERIFIED",
+      "scope": "CHANGED_EFFECT_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes"
+      ],
+      "changedFields": [
+        "AssetRef/baseSubset/particlesInFirstLayer/Element[64]/v1"
+      ],
+      "actorFieldsBefore": [],
+      "actorFieldsAfter": []
+    },
+    {
+      "kind": "SKILL_EFFECT",
+      "path": "prefab_skill_effects/hero_skill_effects/150_HanXin/15015/15015_HanXin_sprint_01",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[21]/PreloadAnimatorEffects[8]/Element[0]",
+        "/ROOT/SkinPrefab[6]/Element[21]/PreloadAnimatorEffects[8]/Element[1]",
+        "/ROOT/SkinPrefab[6]/Element[21]/PreloadAnimatorEffects[8]/Element[5]",
+        "/ROOT/SkinPrefab[6]/Element[21]/PreloadAnimatorEffects[8]/Element[6]",
+        "/ROOT/SkinPrefab[6]/Element[21]/PreloadAnimatorEffects[8]/Element[7]",
+        "/ROOT/SkinPrefab[6]/Element[21]/PreloadAnimatorEffects[8]/Element[8]",
+        "/ROOT/SkinPrefab[6]/Element[21]/PreloadAnimatorEffects[8]/Element[9]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[21]/PreloadAnimatorEffects[8]/Element[0]",
+        "/ROOT/SkinPrefab[10]/Element[21]/PreloadAnimatorEffects[8]/Element[1]",
+        "/ROOT/SkinPrefab[10]/Element[21]/PreloadAnimatorEffects[8]/Element[5]",
+        "/ROOT/SkinPrefab[10]/Element[21]/PreloadAnimatorEffects[8]/Element[6]",
+        "/ROOT/SkinPrefab[10]/Element[21]/PreloadAnimatorEffects[8]/Element[7]",
+        "/ROOT/SkinPrefab[10]/Element[21]/PreloadAnimatorEffects[8]/Element[8]",
+        "/ROOT/SkinPrefab[10]/Element[21]/PreloadAnimatorEffects[8]/Element[9]"
+      ]
+    },
+    {
+      "kind": "SKILL_EFFECT",
+      "path": "prefab_skill_effects/hero_skill_effects/150_HanXin/15015/15015_HanXin_sprint_03",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[21]/PreloadAnimatorEffects[8]/Element[2]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[21]/PreloadAnimatorEffects[8]/Element[2]"
+      ]
+    },
+    {
+      "kind": "SKILL_EFFECT",
+      "path": "prefab_skill_effects/hero_skill_effects/150_HanXin/15015/BizAction_HanXin_Rest",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[21]/PreloadAnimatorEffects[8]/Element[3]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[21]/PreloadAnimatorEffects[8]/Element[3]"
+      ]
+    },
+    {
+      "kind": "SKILL_EFFECT",
+      "path": "prefab_skill_effects/hero_skill_effects/150_HanXin/15015/BizAction_HanXin_Run1_15015",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[21]/PreloadAnimatorEffects[8]/Element[4]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[21]/PreloadAnimatorEffects[8]/Element[4]"
+      ]
+    },
+    {
+      "kind": "SKILL_EFFECT",
+      "path": "prefab_skill_effects/hero_skill_effects/150_HanXin/BizAction_15007Hanxin_Exclusive15007_01",
+      "closureStatus": "UNVERIFIED",
+      "scope": "OTHER_STOCK_SLOT_ONLY",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[19]/PreloadAnimatorEffects[6]/Element[0]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/SkinPrefab[10]/Element[19]/PreloadAnimatorEffects[6]/Element[0]"
+      ]
+    },
+    {
+      "kind": "SKILL_EFFECT",
+      "path": "prefab_skill_effects/hero_skill_effects/150_HanXin/T2_Spint",
+      "closureStatus": "UNVERIFIED",
+      "scope": "CHANGED_ACTOR_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [
+        "Prefab_Hero/150_HanXin/150_HanXin_actorinfo.bytes/PreloadAnimatorEffects"
+      ],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[15]/PreloadAnimatorEffects[8]/Element[0]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/PreloadAnimatorEffects[9]/Element[0]",
+        "/ROOT/SkinPrefab[10]/Element[15]/PreloadAnimatorEffects[8]/Element[0]"
+      ]
+    },
+    {
+      "kind": "SKILL_EFFECT",
+      "path": "prefab_skill_effects/hero_skill_effects/150_HanXin/T2_run",
+      "closureStatus": "UNVERIFIED",
+      "scope": "CHANGED_ACTOR_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "changedFields": [
+        "Prefab_Hero/150_HanXin/150_HanXin_actorinfo.bytes/PreloadAnimatorEffects"
+      ],
+      "actorFieldsBefore": [
+        "/ROOT/SkinPrefab[6]/Element[15]/PreloadAnimatorEffects[8]/Element[1]"
+      ],
+      "actorFieldsAfter": [
+        "/ROOT/PreloadAnimatorEffects[9]/Element[1]",
+        "/ROOT/SkinPrefab[10]/Element[15]/PreloadAnimatorEffects[8]/Element[1]"
+      ]
+    },
+    {
+      "kind": "SKILL_EFFECT",
+      "path": "prefab_skill_effects/hero_skill_effects/150_hanxin/15009/Hanxin_15015_Buff",
+      "closureStatus": "UNVERIFIED",
+      "scope": "CHANGED_EFFECT_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_150_Actions.pkg.bytes",
+        "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes"
+      ],
+      "changedFields": [
+        "150_HanXin/skill/P1E1.xml/TriggerParticle/resourceName[24]",
+        "AssetRef/baseSubset/particlesInFirstLayer/Element[14]/v1"
+      ],
+      "actorFieldsBefore": [],
+      "actorFieldsAfter": []
+    },
+    {
+      "kind": "SKILL_EFFECT",
+      "path": "prefab_skill_effects/hero_skill_effects/150_hanxin/15009/Hanxin_15015_Buff_Fade",
+      "closureStatus": "UNVERIFIED",
+      "scope": "CHANGED_EFFECT_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_150_Actions.pkg.bytes",
+        "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes"
+      ],
+      "changedFields": [
+        "150_HanXin/skill/P1E1.xml/TriggerParticleTick/resourceName[28]",
+        "150_HanXin/skill/P1E1.xml/TriggerParticleTick/resourceName[30]",
+        "AssetRef/baseSubset/particlesInFirstLayer/Element[15]/v1"
+      ],
+      "actorFieldsBefore": [],
+      "actorFieldsAfter": []
+    },
+    {
+      "kind": "SKILL_EFFECT",
+      "path": "prefab_skill_effects/hero_skill_effects/150_hanxin/15009/Hanxin_15015_spell01_Buff_01",
+      "closureStatus": "UNVERIFIED",
+      "scope": "CHANGED_EFFECT_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_150_Actions.pkg.bytes",
+        "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes"
+      ],
+      "changedFields": [
+        "150_HanXin/skill/S1.xml/TriggerParticle/resourceName[15]",
+        "150_HanXin/skill/S1.xml/TriggerParticleTick/resourceName[14]",
+        "AssetRef/baseSubset/particlesInFirstLayer/Element[25]/v1"
+      ],
+      "actorFieldsBefore": [],
+      "actorFieldsAfter": []
+    },
+    {
+      "kind": "SKILL_EFFECT",
+      "path": "prefab_skill_effects/hero_skill_effects/150_hanxin/15009/Hanxin_15015_spell01_Buff_02",
+      "closureStatus": "UNVERIFIED",
+      "scope": "CHANGED_EFFECT_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_150_Actions.pkg.bytes",
+        "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes"
+      ],
+      "changedFields": [
+        "150_HanXin/skill/S11.xml/TriggerParticleTick/resourceName[0]",
+        "AssetRef/baseSubset/particlesInFirstLayer/Element[16]/v1"
+      ],
+      "actorFieldsBefore": [],
+      "actorFieldsAfter": []
+    },
+    {
+      "kind": "SKILL_EFFECT",
+      "path": "prefab_skill_effects/hero_skill_effects/150_hanxin/15009/Hanxin_BUFF_L",
+      "closureStatus": "UNVERIFIED",
+      "scope": "CHANGED_EFFECT_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_150_Actions.pkg.bytes",
+        "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes"
+      ],
+      "changedFields": [
+        "150_HanXin/skill/P1E1.xml/TriggerParticle/resourceName[12]",
+        "150_HanXin/skill/P1E1.xml/TriggerParticle/resourceName[4]",
+        "AssetRef/baseSubset/particlesInFirstLayer/Element[12]/v1"
+      ],
+      "actorFieldsBefore": [],
+      "actorFieldsAfter": []
+    },
+    {
+      "kind": "SKILL_EFFECT",
+      "path": "prefab_skill_effects/hero_skill_effects/150_hanxin/15009/Hanxin_BUFF_R",
+      "closureStatus": "UNVERIFIED",
+      "scope": "CHANGED_EFFECT_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_150_Actions.pkg.bytes",
+        "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes"
+      ],
+      "changedFields": [
+        "150_HanXin/skill/P1E1.xml/TriggerParticle/resourceName[0]",
+        "150_HanXin/skill/P1E1.xml/TriggerParticle/resourceName[8]",
+        "AssetRef/baseSubset/particlesInFirstLayer/Element[11]/v1"
+      ],
+      "actorFieldsBefore": [],
+      "actorFieldsAfter": []
+    },
+    {
+      "kind": "SKILL_EFFECT",
+      "path": "prefab_skill_effects/hero_skill_effects/150_hanxin/15009/Hanxin_BUFF_R_1",
+      "closureStatus": "UNVERIFIED",
+      "scope": "CHANGED_EFFECT_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_150_Actions.pkg.bytes",
+        "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes"
+      ],
+      "changedFields": [
+        "150_HanXin/skill/P1E1.xml/TriggerParticle/resourceName[20]",
+        "AssetRef/baseSubset/particlesInFirstLayer/Element[13]/v1"
+      ],
+      "actorFieldsBefore": [],
+      "actorFieldsAfter": []
+    },
+    {
+      "kind": "SKILL_EFFECT",
+      "path": "prefab_skill_effects/hero_skill_effects/150_hanxin/15009/Hanxin_attack01_spell02_2",
+      "closureStatus": "UNVERIFIED",
+      "scope": "CHANGED_EFFECT_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_150_Actions.pkg.bytes",
+        "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes"
+      ],
+      "changedFields": [
+        "150_HanXin/skill/APsuper.xml/TriggerParticleTick/resourceName[15]",
+        "150_HanXin/skill/APsuper.xml/TriggerParticleTick/resourceName[1]",
+        "AssetRef/baseSubset/particlesInFirstLayer/Element[34]/v1"
+      ],
+      "actorFieldsBefore": [],
+      "actorFieldsAfter": []
+    },
+    {
+      "kind": "SKILL_EFFECT",
+      "path": "prefab_skill_effects/hero_skill_effects/150_hanxin/15009/Hanxin_attack01_spell02b ",
+      "closureStatus": "UNVERIFIED",
+      "scope": "CHANGED_EFFECT_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_150_Actions.pkg.bytes",
+        "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes"
+      ],
+      "changedFields": [
+        "150_HanXin/skill/AP.xml/TriggerParticle/resourceName[9]",
+        "AssetRef/baseSubset/particlesInFirstLayer/Element[31]/v1"
+      ],
+      "actorFieldsBefore": [],
+      "actorFieldsAfter": []
+    },
+    {
+      "kind": "SKILL_EFFECT",
+      "path": "prefab_skill_effects/hero_skill_effects/150_hanxin/15009/Hanxin_attack01_spell02b_1 ",
+      "closureStatus": "UNVERIFIED",
+      "scope": "CHANGED_EFFECT_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_150_Actions.pkg.bytes",
+        "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes"
+      ],
+      "changedFields": [
+        "150_HanXin/skill/AP.xml/TriggerParticle/resourceName[13]",
+        "AssetRef/baseSubset/particlesInFirstLayer/Element[32]/v1"
+      ],
+      "actorFieldsBefore": [],
+      "actorFieldsAfter": []
+    },
+    {
+      "kind": "SKILL_EFFECT",
+      "path": "prefab_skill_effects/hero_skill_effects/150_hanxin/15009/Hanxin_attack01_spell04",
+      "closureStatus": "UNVERIFIED",
+      "scope": "CHANGED_EFFECT_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_150_Actions.pkg.bytes",
+        "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes"
+      ],
+      "changedFields": [
+        "150_HanXin/skill/S11.xml/TriggerParticleTick/resourceName[1]",
+        "AssetRef/baseSubset/particlesInFirstLayer/Element[17]/v1"
+      ],
+      "actorFieldsBefore": [],
+      "actorFieldsAfter": []
+    },
+    {
+      "kind": "SKILL_EFFECT",
+      "path": "prefab_skill_effects/hero_skill_effects/150_hanxin/15009/Hanxin_attack01_spell05_01",
+      "closureStatus": "UNVERIFIED",
+      "scope": "CHANGED_EFFECT_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_150_Actions.pkg.bytes",
+        "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes"
+      ],
+      "changedFields": [
+        "150_HanXin/skill/15015.xml/TriggerParticle/resourceName[3]",
+        "AssetRef/baseSubset/particlesInFirstLayer/Element[37]/v1"
+      ],
+      "actorFieldsBefore": [],
+      "actorFieldsAfter": []
+    },
+    {
+      "kind": "SKILL_EFFECT",
+      "path": "prefab_skill_effects/hero_skill_effects/150_hanxin/15009/Hanxin_attack01_spell06a",
+      "closureStatus": "UNVERIFIED",
+      "scope": "CHANGED_EFFECT_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_150_Actions.pkg.bytes",
+        "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes"
+      ],
+      "changedFields": [
+        "150_HanXin/skill/S1.xml/TriggerParticle/resourceName[18]",
+        "AssetRef/baseSubset/particlesInFirstLayer/Element[26]/v1"
+      ],
+      "actorFieldsBefore": [],
+      "actorFieldsAfter": []
+    },
+    {
+      "kind": "SKILL_EFFECT",
+      "path": "prefab_skill_effects/hero_skill_effects/150_hanxin/15009/Hanxin_attack01_spell06a_1",
+      "closureStatus": "UNVERIFIED",
+      "scope": "CHANGED_EFFECT_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_150_Actions.pkg.bytes",
+        "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes"
+      ],
+      "changedFields": [
+        "150_HanXin/skill/S1.xml/TriggerParticle/resourceName[21]",
+        "AssetRef/baseSubset/particlesInFirstLayer/Element[27]/v1"
+      ],
+      "actorFieldsBefore": [],
+      "actorFieldsAfter": []
+    },
+    {
+      "kind": "SKILL_EFFECT",
+      "path": "prefab_skill_effects/hero_skill_effects/150_hanxin/15009/Hanxin_attack01_spell07",
+      "closureStatus": "UNVERIFIED",
+      "scope": "CHANGED_EFFECT_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_150_Actions.pkg.bytes",
+        "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes"
+      ],
+      "changedFields": [
+        "150_HanXin/skill/S1.xml/TriggerParticle/resourceName[8]",
+        "AssetRef/baseSubset/particlesInFirstLayer/Element[23]/v1"
+      ],
+      "actorFieldsBefore": [],
+      "actorFieldsAfter": []
+    },
+    {
+      "kind": "SKILL_EFFECT",
+      "path": "prefab_skill_effects/hero_skill_effects/150_hanxin/15009/Hanxin_attack03_spell01",
+      "closureStatus": "UNVERIFIED",
+      "scope": "CHANGED_EFFECT_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_150_Actions.pkg.bytes",
+        "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes"
+      ],
+      "changedFields": [
+        "150_HanXin/skill/U1.xml/TriggerParticle/resourceName[68]",
+        "AssetRef/baseSubset/particlesInFirstLayer/Element[61]/v1"
+      ],
+      "actorFieldsBefore": [],
+      "actorFieldsAfter": []
+    },
+    {
+      "kind": "SKILL_EFFECT",
+      "path": "prefab_skill_effects/hero_skill_effects/150_hanxin/15009/Hanxin_attack03_spell01a",
+      "closureStatus": "UNVERIFIED",
+      "scope": "CHANGED_EFFECT_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_150_Actions.pkg.bytes",
+        "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes"
+      ],
+      "changedFields": [
+        "150_HanXin/skill/U1.xml/TriggerParticle/resourceName[72]",
+        "AssetRef/baseSubset/particlesInFirstLayer/Element[62]/v1"
+      ],
+      "actorFieldsBefore": [],
+      "actorFieldsAfter": []
+    },
+    {
+      "kind": "SKILL_EFFECT",
+      "path": "prefab_skill_effects/hero_skill_effects/150_hanxin/15009/Hanxin_attack_04",
+      "closureStatus": "UNVERIFIED",
+      "scope": "CHANGED_EFFECT_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_150_Actions.pkg.bytes",
+        "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes"
+      ],
+      "changedFields": [
+        "150_HanXin/skill/A4.xml/TriggerParticleTick/resourceName[8]",
+        "AssetRef/baseSubset/particlesInFirstLayer/Element[3]/v1"
+      ],
+      "actorFieldsBefore": [],
+      "actorFieldsAfter": []
+    },
+    {
+      "kind": "SKILL_EFFECT",
+      "path": "prefab_skill_effects/hero_skill_effects/150_hanxin/15009/Hanxin_attack_04_1",
+      "closureStatus": "UNVERIFIED",
+      "scope": "CHANGED_EFFECT_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_150_Actions.pkg.bytes",
+        "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes"
+      ],
+      "changedFields": [
+        "150_HanXin/skill/A4.xml/TriggerParticleTick/resourceName[7]",
+        "AssetRef/baseSubset/particlesInFirstLayer/Element[2]/v1"
+      ],
+      "actorFieldsBefore": [],
+      "actorFieldsAfter": []
+    },
+    {
+      "kind": "SKILL_EFFECT",
+      "path": "prefab_skill_effects/hero_skill_effects/150_hanxin/15009/Hanxin_hurt_01",
+      "closureStatus": "UNVERIFIED",
+      "scope": "CHANGED_EFFECT_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_150_Actions.pkg.bytes",
+        "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes"
+      ],
+      "changedFields": [
+        "150_HanXin/skill/A1E1.xml/TriggerParticleTick/resourceName[4]",
+        "150_HanXin/skill/A2E1.xml/TriggerParticleTick/resourceName[4]",
+        "150_HanXin/skill/A4E1.xml/TriggerParticleTick/resourceName[4]",
+        "150_HanXin/skill/S1E1.xml/TriggerParticleTick/resourceName[5]",
+        "150_HanXin/skill/S2E1.xml/TriggerParticleTick/resourceName[5]",
+        "150_HanXin/skill/S2E11.xml/TriggerParticleTick/resourceName[3]",
+        "150_HanXin/skill/S2E2.xml/TriggerParticleTick/resourceName[5]",
+        "150_HanXin/skill/S2E21.xml/TriggerParticleTick/resourceName[3]",
+        "AssetRef/baseSubset/hurtParticlesInFirstLayer/Element[2]/v1"
+      ],
+      "actorFieldsBefore": [],
+      "actorFieldsAfter": []
+    },
+    {
+      "kind": "SKILL_EFFECT",
+      "path": "prefab_skill_effects/hero_skill_effects/150_hanxin/15009/Hanxin_hurt_01_01",
+      "closureStatus": "UNVERIFIED",
+      "scope": "CHANGED_EFFECT_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_150_Actions.pkg.bytes",
+        "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes"
+      ],
+      "changedFields": [
+        "150_HanXin/skill/A3E1.xml/TriggerParticleTick/resourceName[4]",
+        "AssetRef/baseSubset/hurtParticlesInFirstLayer/Element[3]/v1"
+      ],
+      "actorFieldsBefore": [],
+      "actorFieldsAfter": []
+    },
+    {
+      "kind": "SKILL_EFFECT",
+      "path": "prefab_skill_effects/hero_skill_effects/150_hanxin/15009/Hanxin_hurt_02",
+      "closureStatus": "UNVERIFIED",
+      "scope": "CHANGED_EFFECT_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_150_Actions.pkg.bytes",
+        "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes"
+      ],
+      "changedFields": [
+        "150_HanXin/skill/S1E2.xml/TriggerParticleTick/resourceName[5]",
+        "AssetRef/baseSubset/hurtParticlesInFirstLayer/Element[5]/v1"
+      ],
+      "actorFieldsBefore": [],
+      "actorFieldsAfter": []
+    },
+    {
+      "kind": "SKILL_EFFECT",
+      "path": "prefab_skill_effects/hero_skill_effects/150_hanxin/15009/Hanxin_hurt_03",
+      "closureStatus": "UNVERIFIED",
+      "scope": "CHANGED_EFFECT_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_150_Actions.pkg.bytes",
+        "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes"
+      ],
+      "changedFields": [
+        "150_HanXin/skill/U1E1.xml/TriggerParticleTick/resourceName[5]",
+        "150_HanXin/skill/U2E1.xml/TriggerParticleTick/resourceName[5]",
+        "150_HanXin/skill/U3E1.xml/TriggerParticleTick/resourceName[5]",
+        "AssetRef/baseSubset/hurtParticlesInFirstLayer/Element[7]/v1"
+      ],
+      "actorFieldsBefore": [],
+      "actorFieldsAfter": []
+    },
+    {
+      "kind": "SKILL_EFFECT",
+      "path": "prefab_skill_effects/hero_skill_effects/150_hanxin/15009/T2_qiya_Hair",
+      "closureStatus": "UNVERIFIED",
+      "scope": "CHANGED_EFFECT_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_150_Actions.pkg.bytes",
+        "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes"
+      ],
+      "changedFields": [
+        "150_HanXin/skill/AutoY.xml/TriggerParticle/resourceName[3]",
+        "AssetRef/baseSubset/particlesInFirstLayer/Element[41]/v1"
+      ],
+      "actorFieldsBefore": [],
+      "actorFieldsAfter": []
+    },
+    {
+      "kind": "SKILL_EFFECT",
+      "path": "prefab_skill_effects/hero_skill_effects/150_hanxin/15009/T2_qiya_buff_01",
+      "closureStatus": "UNVERIFIED",
+      "scope": "CHANGED_EFFECT_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_150_Actions.pkg.bytes",
+        "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes"
+      ],
+      "changedFields": [
+        "150_HanXin/skill/U1.xml/TriggerParticle/resourceName[80]",
+        "AssetRef/baseSubset/particlesInFirstLayer/Element[65]/v1"
+      ],
+      "actorFieldsBefore": [],
+      "actorFieldsAfter": []
+    },
+    {
+      "kind": "SKILL_EFFECT",
+      "path": "prefab_skill_effects/hero_skill_effects/150_hanxin/15009/T2_spell01_01",
+      "closureStatus": "UNVERIFIED",
+      "scope": "CHANGED_EFFECT_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_150_Actions.pkg.bytes",
+        "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes"
+      ],
+      "changedFields": [
+        "150_HanXin/skill/S1.xml/TriggerParticleTick/resourceName[13]",
+        "AssetRef/baseSubset/particlesInFirstLayer/Element[24]/v1"
+      ],
+      "actorFieldsBefore": [],
+      "actorFieldsAfter": []
+    },
+    {
+      "kind": "SKILL_EFFECT",
+      "path": "prefab_skill_effects/hero_skill_effects/150_hanxin/15009/T2_spell02_attack",
+      "closureStatus": "UNVERIFIED",
+      "scope": "CHANGED_EFFECT_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_150_Actions.pkg.bytes",
+        "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes"
+      ],
+      "changedFields": [
+        "150_HanXin/skill/AP.xml/TriggerParticleTick/resourceName[8]",
+        "150_HanXin/skill/APsuper.xml/TriggerParticleTick/resourceName[10]",
+        "AssetRef/baseSubset/particlesInFirstLayer/Element[30]/v1"
+      ],
+      "actorFieldsBefore": [],
+      "actorFieldsAfter": []
+    },
+    {
+      "kind": "SKILL_EFFECT",
+      "path": "prefab_skill_effects/hero_skill_effects/150_hanxin/15009/T2_spell02_fade",
+      "closureStatus": "UNVERIFIED",
+      "scope": "CHANGED_EFFECT_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_150_Actions.pkg.bytes",
+        "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes"
+      ],
+      "changedFields": [
+        "150_HanXin/skill/15009t2.xml/TriggerParticle/resourceName[0]",
+        "AssetRef/baseSubset/particlesInFirstLayer/Element[39]/v1"
+      ],
+      "actorFieldsBefore": [],
+      "actorFieldsAfter": []
+    },
+    {
+      "kind": "SKILL_EFFECT",
+      "path": "prefab_skill_effects/hero_skill_effects/150_hanxin/15009/T2_spell03",
+      "closureStatus": "UNVERIFIED",
+      "scope": "CHANGED_EFFECT_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_150_Actions.pkg.bytes",
+        "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes"
+      ],
+      "changedFields": [
+        "150_HanXin/skill/U1.xml/TriggerParticle/resourceName[26]",
+        "150_HanXin/skill/U1.xml/TriggerParticleTick/resourceName[21]",
+        "AssetRef/baseSubset/particlesInFirstLayer/Element[47]/v1"
+      ],
+      "actorFieldsBefore": [],
+      "actorFieldsAfter": []
+    },
+    {
+      "kind": "SKILL_EFFECT",
+      "path": "prefab_skill_effects/hero_skill_effects/150_hanxin/15009/T2_spell03_01",
+      "closureStatus": "UNVERIFIED",
+      "scope": "CHANGED_EFFECT_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_150_Actions.pkg.bytes",
+        "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes"
+      ],
+      "changedFields": [
+        "150_HanXin/skill/U1.xml/TriggerParticle/resourceName[29]",
+        "150_HanXin/skill/U1.xml/TriggerParticleTick/resourceName[22]",
+        "AssetRef/baseSubset/particlesInFirstLayer/Element[48]/v1"
+      ],
+      "actorFieldsBefore": [],
+      "actorFieldsAfter": []
+    },
+    {
+      "kind": "SKILL_EFFECT",
+      "path": "prefab_skill_effects/hero_skill_effects/150_hanxin/15009/T2_spell03_01_B",
+      "closureStatus": "UNVERIFIED",
+      "scope": "CHANGED_EFFECT_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_150_Actions.pkg.bytes",
+        "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes"
+      ],
+      "changedFields": [
+        "150_HanXin/skill/U1.xml/TriggerParticle/resourceName[45]",
+        "150_HanXin/skill/U1.xml/TriggerParticleTick/resourceName[58]",
+        "AssetRef/baseSubset/particlesInFirstLayer/Element[53]/v1"
+      ],
+      "actorFieldsBefore": [],
+      "actorFieldsAfter": []
+    },
+    {
+      "kind": "SKILL_EFFECT",
+      "path": "prefab_skill_effects/hero_skill_effects/150_hanxin/15009/T2_spell03_02",
+      "closureStatus": "UNVERIFIED",
+      "scope": "CHANGED_EFFECT_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_150_Actions.pkg.bytes",
+        "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes"
+      ],
+      "changedFields": [
+        "150_HanXin/skill/U1.xml/TriggerParticle/resourceName[32]",
+        "150_HanXin/skill/U1.xml/TriggerParticleTick/resourceName[23]",
+        "AssetRef/baseSubset/particlesInFirstLayer/Element[49]/v1"
+      ],
+      "actorFieldsBefore": [],
+      "actorFieldsAfter": []
+    },
+    {
+      "kind": "SKILL_EFFECT",
+      "path": "prefab_skill_effects/hero_skill_effects/150_hanxin/15009/T2_spell03_02_B",
+      "closureStatus": "UNVERIFIED",
+      "scope": "CHANGED_EFFECT_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_150_Actions.pkg.bytes",
+        "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes"
+      ],
+      "changedFields": [
+        "150_HanXin/skill/U1.xml/TriggerParticle/resourceName[48]",
+        "150_HanXin/skill/U1.xml/TriggerParticleTick/resourceName[59]",
+        "AssetRef/baseSubset/particlesInFirstLayer/Element[54]/v1"
+      ],
+      "actorFieldsBefore": [],
+      "actorFieldsAfter": []
+    },
+    {
+      "kind": "SKILL_EFFECT",
+      "path": "prefab_skill_effects/hero_skill_effects/150_hanxin/15009/T2_spell03_03",
+      "closureStatus": "UNVERIFIED",
+      "scope": "CHANGED_EFFECT_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_150_Actions.pkg.bytes",
+        "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes"
+      ],
+      "changedFields": [
+        "150_HanXin/skill/U1.xml/TriggerParticle/resourceName[35]",
+        "150_HanXin/skill/U1.xml/TriggerParticleTick/resourceName[24]",
+        "AssetRef/baseSubset/particlesInFirstLayer/Element[50]/v1"
+      ],
+      "actorFieldsBefore": [],
+      "actorFieldsAfter": []
+    },
+    {
+      "kind": "SKILL_EFFECT",
+      "path": "prefab_skill_effects/hero_skill_effects/150_hanxin/15009/T2_spell03_03_B",
+      "closureStatus": "UNVERIFIED",
+      "scope": "CHANGED_EFFECT_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_150_Actions.pkg.bytes",
+        "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes"
+      ],
+      "changedFields": [
+        "150_HanXin/skill/U1.xml/TriggerParticle/resourceName[51]",
+        "150_HanXin/skill/U1.xml/TriggerParticleTick/resourceName[60]",
+        "AssetRef/baseSubset/particlesInFirstLayer/Element[55]/v1"
+      ],
+      "actorFieldsBefore": [],
+      "actorFieldsAfter": []
+    },
+    {
+      "kind": "SKILL_EFFECT",
+      "path": "prefab_skill_effects/hero_skill_effects/150_hanxin/15009/T2_spell03_04",
+      "closureStatus": "UNVERIFIED",
+      "scope": "CHANGED_EFFECT_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_150_Actions.pkg.bytes",
+        "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes"
+      ],
+      "changedFields": [
+        "150_HanXin/skill/U1.xml/TriggerParticle/resourceName[38]",
+        "150_HanXin/skill/U1.xml/TriggerParticleTick/resourceName[25]",
+        "AssetRef/baseSubset/particlesInFirstLayer/Element[51]/v1"
+      ],
+      "actorFieldsBefore": [],
+      "actorFieldsAfter": []
+    },
+    {
+      "kind": "SKILL_EFFECT",
+      "path": "prefab_skill_effects/hero_skill_effects/150_hanxin/15009/T2_spell03_04_B",
+      "closureStatus": "UNVERIFIED",
+      "scope": "CHANGED_EFFECT_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_150_Actions.pkg.bytes",
+        "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes"
+      ],
+      "changedFields": [
+        "150_HanXin/skill/U1.xml/TriggerParticle/resourceName[54]",
+        "150_HanXin/skill/U1.xml/TriggerParticleTick/resourceName[61]",
+        "AssetRef/baseSubset/particlesInFirstLayer/Element[56]/v1"
+      ],
+      "actorFieldsBefore": [],
+      "actorFieldsAfter": []
+    },
+    {
+      "kind": "SKILL_EFFECT",
+      "path": "prefab_skill_effects/hero_skill_effects/150_hanxin/15009/T2_spell03_B",
+      "closureStatus": "UNVERIFIED",
+      "scope": "CHANGED_EFFECT_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_150_Actions.pkg.bytes",
+        "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes"
+      ],
+      "changedFields": [
+        "150_HanXin/skill/U1.xml/TriggerParticle/resourceName[42]",
+        "150_HanXin/skill/U1.xml/TriggerParticleTick/resourceName[57]",
+        "AssetRef/baseSubset/particlesInFirstLayer/Element[52]/v1"
+      ],
+      "actorFieldsBefore": [],
+      "actorFieldsAfter": []
+    },
+    {
+      "kind": "SKILL_EFFECT",
+      "path": "prefab_skill_effects/hero_skill_effects/150_hanxin/15009/hanxin_attack01_spell02",
+      "closureStatus": "UNVERIFIED",
+      "scope": "CHANGED_EFFECT_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_150_Actions.pkg.bytes",
+        "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes"
+      ],
+      "changedFields": [
+        "150_HanXin/skill/AP.xml/TriggerParticleTick/resourceName[1]",
+        "AssetRef/baseSubset/particlesInFirstLayer/Element[29]/v1"
+      ],
+      "actorFieldsBefore": [],
+      "actorFieldsAfter": []
+    },
+    {
+      "kind": "SKILL_EFFECT",
+      "path": "prefab_skill_effects/hero_skill_effects/150_hanxin/15009/hanxin_attack01_spell02_1",
+      "closureStatus": "UNVERIFIED",
+      "scope": "CHANGED_EFFECT_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_150_Actions.pkg.bytes",
+        "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes"
+      ],
+      "changedFields": [
+        "150_HanXin/skill/AP.xml/TriggerParticleTick/resourceName[17]",
+        "AssetRef/baseSubset/particlesInFirstLayer/Element[33]/v1"
+      ],
+      "actorFieldsBefore": [],
+      "actorFieldsAfter": []
+    },
+    {
+      "kind": "SKILL_EFFECT",
+      "path": "prefab_skill_effects/hero_skill_effects/150_hanxin/15009/hanxin_attack01_spell03",
+      "closureStatus": "UNVERIFIED",
+      "scope": "CHANGED_EFFECT_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_150_Actions.pkg.bytes",
+        "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes"
+      ],
+      "changedFields": [
+        "150_HanXin/skill/S11.xml/TriggerParticleTick/resourceName[9]",
+        "AssetRef/baseSubset/particlesInFirstLayer/Element[19]/v1"
+      ],
+      "actorFieldsBefore": [],
+      "actorFieldsAfter": []
+    },
+    {
+      "kind": "SKILL_EFFECT",
+      "path": "prefab_skill_effects/hero_skill_effects/150_hanxin/15009/hanxin_attack01_spell03_1",
+      "closureStatus": "UNVERIFIED",
+      "scope": "CHANGED_EFFECT_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_150_Actions.pkg.bytes",
+        "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes"
+      ],
+      "changedFields": [
+        "150_HanXin/skill/S11.xml/TriggerParticleTick/resourceName[13]",
+        "AssetRef/baseSubset/particlesInFirstLayer/Element[20]/v1"
+      ],
+      "actorFieldsBefore": [],
+      "actorFieldsAfter": []
+    },
+    {
+      "kind": "SKILL_EFFECT",
+      "path": "prefab_skill_effects/hero_skill_effects/150_hanxin/15009/hanxin_attack01_spell04",
+      "closureStatus": "UNVERIFIED",
+      "scope": "CHANGED_EFFECT_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_150_Actions.pkg.bytes",
+        "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes"
+      ],
+      "changedFields": [
+        "150_HanXin/skill/S11.xml/TriggerParticleTick/resourceName[4]",
+        "AssetRef/baseSubset/particlesInFirstLayer/Element[18]/v1"
+      ],
+      "actorFieldsBefore": [],
+      "actorFieldsAfter": []
+    },
+    {
+      "kind": "SKILL_EFFECT",
+      "path": "prefab_skill_effects/hero_skill_effects/150_hanxin/15009/hanxin_attack01_spell04_1",
+      "closureStatus": "UNVERIFIED",
+      "scope": "CHANGED_EFFECT_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_150_Actions.pkg.bytes",
+        "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes"
+      ],
+      "changedFields": [
+        "150_HanXin/skill/S11.xml/TriggerParticleTick/resourceName[14]",
+        "AssetRef/baseSubset/particlesInFirstLayer/Element[21]/v1"
+      ],
+      "actorFieldsBefore": [],
+      "actorFieldsAfter": []
+    },
+    {
+      "kind": "SKILL_EFFECT",
+      "path": "prefab_skill_effects/hero_skill_effects/150_hanxin/15009/hanxin_attack01_spell05",
+      "closureStatus": "UNVERIFIED",
+      "scope": "CHANGED_EFFECT_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_150_Actions.pkg.bytes",
+        "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes"
+      ],
+      "changedFields": [
+        "150_HanXin/skill/15015.xml/TriggerParticle/resourceName[0]",
+        "150_HanXin/skill/S2.xml/TriggerParticle/resourceName[10]",
+        "150_HanXin/skill/S2.xml/TriggerParticle/resourceName[2]",
+        "150_HanXin/skill/S2.xml/TriggerParticle/resourceName[30]",
+        "150_HanXin/skill/S2.xml/TriggerParticleTick/resourceName[8]",
+        "AssetRef/baseSubset/particlesInFirstLayer/Element[35]/v1"
+      ],
+      "actorFieldsBefore": [],
+      "actorFieldsAfter": []
+    },
+    {
+      "kind": "SKILL_EFFECT",
+      "path": "prefab_skill_effects/hero_skill_effects/150_hanxin/15009/hanxin_attack01_spell05_1",
+      "closureStatus": "UNVERIFIED",
+      "scope": "CHANGED_EFFECT_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_150_Actions.pkg.bytes",
+        "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes"
+      ],
+      "changedFields": [
+        "150_HanXin/skill/S2.xml/TriggerParticle/resourceName[5]",
+        "AssetRef/baseSubset/particlesInFirstLayer/Element[36]/v1"
+      ],
+      "actorFieldsBefore": [],
+      "actorFieldsAfter": []
+    },
+    {
+      "kind": "SKILL_EFFECT",
+      "path": "prefab_skill_effects/hero_skill_effects/150_hanxin/15009/hanxin_attack01_spell05_ne",
+      "closureStatus": "UNVERIFIED",
+      "scope": "CHANGED_EFFECT_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_150_Actions.pkg.bytes",
+        "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes"
+      ],
+      "changedFields": [
+        "150_HanXin/skill/S2.xml/TriggerParticle/resourceName[14]",
+        "150_HanXin/skill/S2.xml/TriggerParticleTick/resourceName[17]",
+        "AssetRef/baseSubset/particlesInFirstLayer/Element[38]/v1"
+      ],
+      "actorFieldsBefore": [],
+      "actorFieldsAfter": []
+    },
+    {
+      "kind": "SKILL_EFFECT",
+      "path": "prefab_skill_effects/hero_skill_effects/150_hanxin/15009/hanxin_attack01_spell06",
+      "closureStatus": "UNVERIFIED",
+      "scope": "CHANGED_EFFECT_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_150_Actions.pkg.bytes",
+        "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes"
+      ],
+      "changedFields": [
+        "150_HanXin/skill/S1.xml/TriggerParticleTick/resourceName[5]",
+        "AssetRef/baseSubset/particlesInFirstLayer/Element[22]/v1"
+      ],
+      "actorFieldsBefore": [],
+      "actorFieldsAfter": []
+    },
+    {
+      "kind": "SKILL_EFFECT",
+      "path": "prefab_skill_effects/hero_skill_effects/150_hanxin/15009/hanxin_attack01_spell06_1",
+      "closureStatus": "UNVERIFIED",
+      "scope": "CHANGED_EFFECT_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_150_Actions.pkg.bytes",
+        "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes"
+      ],
+      "changedFields": [
+        "150_HanXin/skill/S1.xml/TriggerParticleTick/resourceName[24]",
+        "AssetRef/baseSubset/particlesInFirstLayer/Element[28]/v1"
+      ],
+      "actorFieldsBefore": [],
+      "actorFieldsAfter": []
+    },
+    {
+      "kind": "SKILL_EFFECT",
+      "path": "prefab_skill_effects/hero_skill_effects/150_hanxin/15009/hanxin_attack03_spell01",
+      "closureStatus": "UNVERIFIED",
+      "scope": "CHANGED_EFFECT_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_150_Actions.pkg.bytes",
+        "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes"
+      ],
+      "changedFields": [
+        "150_HanXin/skill/U1.xml/TriggerParticleTick/resourceName[10]",
+        "150_HanXin/skill/U1.xml/TriggerParticleTick/resourceName[88]",
+        "AssetRef/baseSubset/particlesInFirstLayer/Element[43]/v1"
+      ],
+      "actorFieldsBefore": [],
+      "actorFieldsAfter": []
+    },
+    {
+      "kind": "SKILL_EFFECT",
+      "path": "prefab_skill_effects/hero_skill_effects/150_hanxin/15009/hanxin_attack03_spell01_1",
+      "closureStatus": "UNVERIFIED",
+      "scope": "CHANGED_EFFECT_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_150_Actions.pkg.bytes",
+        "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes"
+      ],
+      "changedFields": [
+        "150_HanXin/skill/U1.xml/TriggerParticleTick/resourceName[62]",
+        "AssetRef/baseSubset/particlesInFirstLayer/Element[57]/v1"
+      ],
+      "actorFieldsBefore": [],
+      "actorFieldsAfter": []
+    },
+    {
+      "kind": "SKILL_EFFECT",
+      "path": "prefab_skill_effects/hero_skill_effects/150_hanxin/15009/hanxin_attack03_spell02",
+      "closureStatus": "UNVERIFIED",
+      "scope": "CHANGED_EFFECT_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_150_Actions.pkg.bytes",
+        "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes"
+      ],
+      "changedFields": [
+        "150_HanXin/skill/U1.xml/TriggerParticleTick/resourceName[11]",
+        "AssetRef/baseSubset/particlesInFirstLayer/Element[44]/v1"
+      ],
+      "actorFieldsBefore": [],
+      "actorFieldsAfter": []
+    },
+    {
+      "kind": "SKILL_EFFECT",
+      "path": "prefab_skill_effects/hero_skill_effects/150_hanxin/15009/hanxin_attack03_spell02_1",
+      "closureStatus": "UNVERIFIED",
+      "scope": "CHANGED_EFFECT_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_150_Actions.pkg.bytes",
+        "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes"
+      ],
+      "changedFields": [
+        "150_HanXin/skill/U1.xml/TriggerParticleTick/resourceName[63]",
+        "AssetRef/baseSubset/particlesInFirstLayer/Element[58]/v1"
+      ],
+      "actorFieldsBefore": [],
+      "actorFieldsAfter": []
+    },
+    {
+      "kind": "SKILL_EFFECT",
+      "path": "prefab_skill_effects/hero_skill_effects/150_hanxin/15009/hanxin_attack03_spell03",
+      "closureStatus": "UNVERIFIED",
+      "scope": "CHANGED_EFFECT_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_150_Actions.pkg.bytes",
+        "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes"
+      ],
+      "changedFields": [
+        "150_HanXin/skill/U1.xml/TriggerParticleTick/resourceName[12]",
+        "AssetRef/baseSubset/particlesInFirstLayer/Element[45]/v1"
+      ],
+      "actorFieldsBefore": [],
+      "actorFieldsAfter": []
+    },
+    {
+      "kind": "SKILL_EFFECT",
+      "path": "prefab_skill_effects/hero_skill_effects/150_hanxin/15009/hanxin_attack03_spell03_1",
+      "closureStatus": "UNVERIFIED",
+      "scope": "CHANGED_EFFECT_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_150_Actions.pkg.bytes",
+        "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes"
+      ],
+      "changedFields": [
+        "150_HanXin/skill/U1.xml/TriggerParticleTick/resourceName[64]",
+        "AssetRef/baseSubset/particlesInFirstLayer/Element[59]/v1"
+      ],
+      "actorFieldsBefore": [],
+      "actorFieldsAfter": []
+    },
+    {
+      "kind": "SKILL_EFFECT",
+      "path": "prefab_skill_effects/hero_skill_effects/150_hanxin/15009/hanxin_attack03_spell03a",
+      "closureStatus": "UNVERIFIED",
+      "scope": "CHANGED_EFFECT_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_150_Actions.pkg.bytes",
+        "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes"
+      ],
+      "changedFields": [
+        "150_HanXin/skill/U1.xml/TriggerParticleTick/resourceName[75]",
+        "AssetRef/baseSubset/particlesInFirstLayer/Element[63]/v1"
+      ],
+      "actorFieldsBefore": [],
+      "actorFieldsAfter": []
+    },
+    {
+      "kind": "SKILL_EFFECT",
+      "path": "prefab_skill_effects/hero_skill_effects/150_hanxin/15009/hanxin_attack03_spell04",
+      "closureStatus": "UNVERIFIED",
+      "scope": "CHANGED_EFFECT_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_150_Actions.pkg.bytes",
+        "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes"
+      ],
+      "changedFields": [
+        "150_HanXin/skill/U1.xml/TriggerParticleTick/resourceName[13]",
+        "AssetRef/baseSubset/particlesInFirstLayer/Element[46]/v1"
+      ],
+      "actorFieldsBefore": [],
+      "actorFieldsAfter": []
+    },
+    {
+      "kind": "SKILL_EFFECT",
+      "path": "prefab_skill_effects/hero_skill_effects/150_hanxin/15009/hanxin_attack03_spell04_1",
+      "closureStatus": "UNVERIFIED",
+      "scope": "CHANGED_EFFECT_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_150_Actions.pkg.bytes",
+        "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes"
+      ],
+      "changedFields": [
+        "150_HanXin/skill/U1.xml/TriggerParticleTick/resourceName[65]",
+        "AssetRef/baseSubset/particlesInFirstLayer/Element[60]/v1"
+      ],
+      "actorFieldsBefore": [],
+      "actorFieldsAfter": []
+    },
+    {
+      "kind": "SKILL_EFFECT",
+      "path": "prefab_skill_effects/hero_skill_effects/150_hanxin/15009/hanxin_attack03_spell05",
+      "closureStatus": "UNVERIFIED",
+      "scope": "CHANGED_EFFECT_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_150_Actions.pkg.bytes",
+        "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes"
+      ],
+      "changedFields": [
+        "150_HanXin/skill/U1.xml/TriggerParticle/resourceName[1]",
+        "AssetRef/baseSubset/particlesInFirstLayer/Element[42]/v1"
+      ],
+      "actorFieldsBefore": [],
+      "actorFieldsAfter": []
+    },
+    {
+      "kind": "SKILL_EFFECT",
+      "path": "prefab_skill_effects/hero_skill_effects/150_hanxin/15009/hanxin_attack_01",
+      "closureStatus": "UNVERIFIED",
+      "scope": "CHANGED_EFFECT_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_150_Actions.pkg.bytes",
+        "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes"
+      ],
+      "changedFields": [
+        "150_HanXin/skill/A1.xml/TriggerParticleTick/resourceName[11]",
+        "150_HanXin/skill/A1.xml/TriggerParticleTick/resourceName[5]",
+        "AssetRef/baseSubset/particlesInFirstLayer/Element[10]/v1"
+      ],
+      "actorFieldsBefore": [],
+      "actorFieldsAfter": []
+    },
+    {
+      "kind": "SKILL_EFFECT",
+      "path": "prefab_skill_effects/hero_skill_effects/150_hanxin/15009/hanxin_attack_01_1",
+      "closureStatus": "UNVERIFIED",
+      "scope": "CHANGED_EFFECT_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_150_Actions.pkg.bytes",
+        "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes"
+      ],
+      "changedFields": [
+        "150_HanXin/skill/A1.xml/TriggerParticleTick/resourceName[4]",
+        "AssetRef/baseSubset/particlesInFirstLayer/Element[9]/v1"
+      ],
+      "actorFieldsBefore": [],
+      "actorFieldsAfter": []
+    },
+    {
+      "kind": "SKILL_EFFECT",
+      "path": "prefab_skill_effects/hero_skill_effects/150_hanxin/15009/hanxin_attack_02",
+      "closureStatus": "UNVERIFIED",
+      "scope": "CHANGED_EFFECT_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_150_Actions.pkg.bytes",
+        "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes"
+      ],
+      "changedFields": [
+        "150_HanXin/skill/A2.xml/TriggerParticleTick/resourceName[8]",
+        "AssetRef/baseSubset/particlesInFirstLayer/Element[8]/v1"
+      ],
+      "actorFieldsBefore": [],
+      "actorFieldsAfter": []
+    },
+    {
+      "kind": "SKILL_EFFECT",
+      "path": "prefab_skill_effects/hero_skill_effects/150_hanxin/15009/hanxin_attack_02_1",
+      "closureStatus": "UNVERIFIED",
+      "scope": "CHANGED_EFFECT_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_150_Actions.pkg.bytes",
+        "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes"
+      ],
+      "changedFields": [
+        "150_HanXin/skill/A2.xml/TriggerParticleTick/resourceName[7]",
+        "AssetRef/baseSubset/particlesInFirstLayer/Element[7]/v1"
+      ],
+      "actorFieldsBefore": [],
+      "actorFieldsAfter": []
+    },
+    {
+      "kind": "SKILL_EFFECT",
+      "path": "prefab_skill_effects/hero_skill_effects/150_hanxin/15009/hanxin_attack_03",
+      "closureStatus": "UNVERIFIED",
+      "scope": "CHANGED_EFFECT_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_150_Actions.pkg.bytes",
+        "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes"
+      ],
+      "changedFields": [
+        "150_HanXin/skill/A3.xml/TriggerParticleTick/resourceName[9]",
+        "AssetRef/baseSubset/particlesInFirstLayer/Element[5]/v1"
+      ],
+      "actorFieldsBefore": [],
+      "actorFieldsAfter": []
+    },
+    {
+      "kind": "SKILL_EFFECT",
+      "path": "prefab_skill_effects/hero_skill_effects/150_hanxin/15009/hanxin_attack_03_1",
+      "closureStatus": "UNVERIFIED",
+      "scope": "CHANGED_EFFECT_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_150_Actions.pkg.bytes",
+        "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes"
+      ],
+      "changedFields": [
+        "150_HanXin/skill/A3.xml/TriggerParticleTick/resourceName[8]",
+        "AssetRef/baseSubset/particlesInFirstLayer/Element[4]/v1"
+      ],
+      "actorFieldsBefore": [],
+      "actorFieldsAfter": []
+    },
+    {
+      "kind": "SKILL_EFFECT",
+      "path": "prefab_skill_effects/hero_skill_effects/150_hanxin/15009/hanxin_hurt_01",
+      "closureStatus": "UNVERIFIED",
+      "scope": "CHANGED_EFFECT_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_150_Actions.pkg.bytes",
+        "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes"
+      ],
+      "changedFields": [
+        "150_HanXin/skill/A1E1.xml/TriggerParticleTick/resourceName[2]",
+        "150_HanXin/skill/A1E1.xml/TriggerParticleTick/resourceName[5]",
+        "150_HanXin/skill/A2E1.xml/TriggerParticleTick/resourceName[2]",
+        "150_HanXin/skill/A2E1.xml/TriggerParticleTick/resourceName[5]",
+        "150_HanXin/skill/A3E1.xml/TriggerParticleTick/resourceName[2]",
+        "150_HanXin/skill/A3E1.xml/TriggerParticleTick/resourceName[5]",
+        "150_HanXin/skill/A4E1.xml/TriggerParticleTick/resourceName[0]",
+        "150_HanXin/skill/A4E1.xml/TriggerParticleTick/resourceName[2]",
+        "150_HanXin/skill/A4E1.xml/TriggerParticleTick/resourceName[5]",
+        "150_HanXin/skill/APE1.xml/TriggerParticleTick/resourceName[0]",
+        "150_HanXin/skill/S1E1.xml/TriggerParticleTick/resourceName[0]",
+        "150_HanXin/skill/S1E1.xml/TriggerParticleTick/resourceName[6]",
+        "150_HanXin/skill/S1E2.xml/TriggerParticleTick/resourceName[2]",
+        "150_HanXin/skill/S1E2.xml/TriggerParticleTick/resourceName[3]",
+        "150_HanXin/skill/S1E2.xml/TriggerParticleTick/resourceName[6]",
+        "150_HanXin/skill/S2E1.xml/TriggerParticleTick/resourceName[0]",
+        "150_HanXin/skill/S2E11.xml/TriggerParticleTick/resourceName[0]",
+        "150_HanXin/skill/S2E2.xml/TriggerParticleTick/resourceName[0]",
+        "150_HanXin/skill/S2E21.xml/TriggerParticleTick/resourceName[0]",
+        "AssetRef/baseSubset/hurtParticlesInFirstLayer/Element[0]/v1"
+      ],
+      "actorFieldsBefore": [],
+      "actorFieldsAfter": []
+    },
+    {
+      "kind": "SKILL_EFFECT",
+      "path": "prefab_skill_effects/hero_skill_effects/150_hanxin/15009/hanxin_hurt_01_1",
+      "closureStatus": "UNVERIFIED",
+      "scope": "CHANGED_EFFECT_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_150_Actions.pkg.bytes",
+        "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes"
+      ],
+      "changedFields": [
+        "150_HanXin/skill/A1E1.xml/TriggerParticleTick/resourceName[3]",
+        "150_HanXin/skill/A2E1.xml/TriggerParticleTick/resourceName[3]",
+        "150_HanXin/skill/A3E1.xml/TriggerParticleTick/resourceName[3]",
+        "150_HanXin/skill/A4E1.xml/TriggerParticleTick/resourceName[3]",
+        "150_HanXin/skill/S1E1.xml/TriggerParticleTick/resourceName[4]",
+        "150_HanXin/skill/S1E2.xml/TriggerParticleTick/resourceName[4]",
+        "AssetRef/baseSubset/hurtParticlesInFirstLayer/Element[1]/v1"
+      ],
+      "actorFieldsBefore": [],
+      "actorFieldsAfter": []
+    },
+    {
+      "kind": "SKILL_EFFECT",
+      "path": "prefab_skill_effects/hero_skill_effects/150_hanxin/15009/hanxin_hurt_03",
+      "closureStatus": "UNVERIFIED",
+      "scope": "CHANGED_EFFECT_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_150_Actions.pkg.bytes",
+        "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes"
+      ],
+      "changedFields": [
+        "150_HanXin/skill/A4E2.xml/TriggerParticleTick/resourceName[0]",
+        "150_HanXin/skill/A4E2.xml/TriggerParticleTick/resourceName[2]",
+        "150_HanXin/skill/S1E1.xml/TriggerParticleTick/resourceName[3]",
+        "150_HanXin/skill/S2E1.xml/TriggerParticleTick/resourceName[4]",
+        "150_HanXin/skill/S2E1.xml/TriggerParticleTick/resourceName[6]",
+        "150_HanXin/skill/S2E2.xml/TriggerParticleTick/resourceName[4]",
+        "150_HanXin/skill/S2E2.xml/TriggerParticleTick/resourceName[6]",
+        "150_HanXin/skill/U1E1.xml/TriggerParticleTick/resourceName[0]",
+        "150_HanXin/skill/U1E1.xml/TriggerParticleTick/resourceName[4]",
+        "150_HanXin/skill/U1E1.xml/TriggerParticleTick/resourceName[6]",
+        "150_HanXin/skill/U2E1.xml/TriggerParticleTick/resourceName[4]",
+        "150_HanXin/skill/U2E1.xml/TriggerParticleTick/resourceName[6]",
+        "150_HanXin/skill/U3E1.xml/TriggerParticleTick/resourceName[4]",
+        "150_HanXin/skill/U3E1.xml/TriggerParticleTick/resourceName[6]",
+        "AssetRef/baseSubset/hurtParticlesInFirstLayer/Element[4]/v1"
+      ],
+      "actorFieldsBefore": [],
+      "actorFieldsAfter": []
+    },
+    {
+      "kind": "SKILL_EFFECT",
+      "path": "prefab_skill_effects/hero_skill_effects/150_hanxin/15009/hanxin_hurt_03_1",
+      "closureStatus": "UNVERIFIED",
+      "scope": "CHANGED_EFFECT_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_150_Actions.pkg.bytes",
+        "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes"
+      ],
+      "changedFields": [
+        "150_HanXin/skill/A4E2.xml/TriggerParticleTick/resourceName[1]",
+        "150_HanXin/skill/S2E1.xml/TriggerParticleTick/resourceName[3]",
+        "150_HanXin/skill/S2E2.xml/TriggerParticleTick/resourceName[3]",
+        "150_HanXin/skill/U1E1.xml/TriggerParticleTick/resourceName[3]",
+        "150_HanXin/skill/U2E1.xml/TriggerParticleTick/resourceName[3]",
+        "150_HanXin/skill/U3E1.xml/TriggerParticleTick/resourceName[3]",
+        "AssetRef/baseSubset/hurtParticlesInFirstLayer/Element[6]/v1"
+      ],
+      "actorFieldsBefore": [],
+      "actorFieldsAfter": []
+    },
+    {
+      "kind": "SKILL_EFFECT",
+      "path": "prefab_skill_effects/hero_skill_effects/150_hanxin/15009/siwang_tongyong_01",
+      "closureStatus": "UNVERIFIED",
+      "scope": "CHANGED_EFFECT_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_150_Actions.pkg.bytes",
+        "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes"
+      ],
+      "changedFields": [
+        "150_HanXin/skill/Death.xml/TriggerParticle/resourceName[3]",
+        "AssetRef/baseSubset/particlesInFirstLayer/Element[68]/v1"
+      ],
+      "actorFieldsBefore": [],
+      "actorFieldsAfter": []
+    },
+    {
+      "kind": "SKIN",
+      "path": "15009",
+      "closureStatus": "UNVERIFIED",
+      "scope": "SCOPE_ATTESTATION",
+      "metadataFiles": [
+        "skin-selection"
+      ],
+      "changedFields": [],
+      "actorFieldsBefore": [],
+      "actorFieldsAfter": []
+    },
+    {
+      "kind": "SOUND_BANK",
+      "path": "Hero_HanXin_Skin_15009_SFX",
+      "closureStatus": "UNVERIFIED",
+      "scope": "TARGET_AUDIO_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Databin/Client/Sound/BattleBank.bytes"
+      ],
+      "changedFields": [
+        "row[1500020]"
+      ],
+      "actorFieldsBefore": [],
+      "actorFieldsAfter": []
+    },
+    {
+      "kind": "SOUND_BANK",
+      "path": "Hero_HanXin_Skin_15009_Show",
+      "closureStatus": "UNVERIFIED",
+      "scope": "TARGET_AUDIO_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Databin/Client/Sound/LobbyBank.bytes"
+      ],
+      "changedFields": [
+        "row[1500000]"
+      ],
+      "actorFieldsBefore": [],
+      "actorFieldsAfter": []
+    },
+    {
+      "kind": "SOUND_BANK",
+      "path": "Hero_HanXin_Skin_15009_VO",
+      "closureStatus": "UNVERIFIED",
+      "scope": "TARGET_AUDIO_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Databin/Client/Sound/BattleBank.bytes"
+      ],
+      "changedFields": [
+        "row[1500021]"
+      ],
+      "actorFieldsBefore": [],
+      "actorFieldsAfter": []
+    },
+    {
+      "kind": "SOUND_EVENT",
+      "path": "Play_Back_Nakroth_Skin9",
+      "closureStatus": "UNVERIFIED",
+      "scope": "TARGET_AUDIO_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Databin/Client/Sound/HeroSound.bytes"
+      ],
+      "changedFields": [
+        "row[1500091]"
+      ],
+      "actorFieldsBefore": [],
+      "actorFieldsAfter": []
+    },
+    {
+      "kind": "SOUND_EVENT",
+      "path": "Play_Back_Nakroth_Skin9_Down",
+      "closureStatus": "UNVERIFIED",
+      "scope": "TARGET_AUDIO_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Databin/Client/Sound/HeroSound.bytes"
+      ],
+      "changedFields": [
+        "row[1500093]"
+      ],
+      "actorFieldsBefore": [],
+      "actorFieldsAfter": []
+    },
+    {
+      "kind": "SOUND_EVENT",
+      "path": "Play_HanXin_Voice_Come_Skin9",
+      "closureStatus": "UNVERIFIED",
+      "scope": "TARGET_AUDIO_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Databin/Client/Sound/LobbySound.bytes"
+      ],
+      "changedFields": [
+        "row[1500011]"
+      ],
+      "actorFieldsBefore": [],
+      "actorFieldsAfter": []
+    },
+    {
+      "kind": "SOUND_EVENT",
+      "path": "Play_HanXin_Voice_Move_Skin9",
+      "closureStatus": "UNVERIFIED",
+      "scope": "TARGET_AUDIO_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Databin/Client/Sound/HeroSound.bytes"
+      ],
+      "changedFields": [
+        "row[150004]"
+      ],
+      "actorFieldsBefore": [],
+      "actorFieldsAfter": []
+    },
+    {
+      "kind": "SOUND_EVENT",
+      "path": "Play_Portal_Nakroth_Skin9",
+      "closureStatus": "UNVERIFIED",
+      "scope": "TARGET_AUDIO_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Databin/Client/Sound/HeroSound.bytes"
+      ],
+      "changedFields": [
+        "row[1500081]"
+      ],
+      "actorFieldsBefore": [],
+      "actorFieldsAfter": []
+    },
+    {
+      "kind": "SOUND_EVENT",
+      "path": "Play_Portal_Nakroth_Skin9_Down",
+      "closureStatus": "UNVERIFIED",
+      "scope": "TARGET_AUDIO_BINDING",
+      "metadataFiles": [
+        "Resources/1.64.1/Databin/Client/Sound/HeroSound.bytes"
+      ],
+      "changedFields": [
+        "row[1500083]"
+      ],
+      "actorFieldsBefore": [],
+      "actorFieldsAfter": []
+    }
+  ]
+}

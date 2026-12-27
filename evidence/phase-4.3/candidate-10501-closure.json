@@ -1,0 +1,3016 @@
+{
+  "marker": "1.64.1.14|1810130",
+  "resourceScope": "Official split APK metadata",
+  "packageGenerated": false,
+  "stockActorSlot": {
+    "skinId": 10501,
+    "skinIndex": 1,
+    "matchedElementIndex": 0,
+    "matchedPrefix": "1052_",
+    "confidence": "MATCHED_BY_PREFIX"
+  },
+  "stockActorFields": {
+    "elementIndex": 0,
+    "prefabLodPaths": [
+      "Prefab_Characters/Prefab_Hero/105_LianPo/1052_LianPo_LOD1",
+      "Prefab_Characters/Prefab_Hero/105_LianPo/1052_LianPo_LOD2",
+      "Prefab_Characters/Prefab_Hero/105_LianPo/1052_LianPo_LOD3"
+    ],
+    "lobbyShowLodPaths": [
+      "Prefab_Characters/Prefab_Hero/105_LianPo/1052_LianPo_Show1",
+      "Prefab_Characters/Prefab_Hero/105_LianPo/1052_LianPo_Show3"
+    ],
+    "lobbyCameraPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1051_LianPo_Cam",
+    "fieldNames": [
+      "ArtEnemySkinPrefabLOD",
+      "ArtEnemySkinPrefabLODEx",
+      "ArtSkinLobbyIdleShowLOD",
+      "ArtSkinLobbyShowCamera",
+      "ArtSkinLobbyShowLOD",
+      "ArtSkinPrefabLOD",
+      "ArtSkinPrefabLODEx",
+      "Cam02InterpolateDuration",
+      "LightConfig",
+      "LookAt",
+      "PreloadAnimatorEffects"
+    ]
+  },
+  "scopeAttested": false,
+  "closure": {
+    "kind": "REFERENCE_ONLY",
+    "complete": false,
+    "reason": "Gói tham chiếu đang thiếu bằng chứng phụ thuộc.",
+    "files": [],
+    "unresolved": [
+      {
+        "key": {
+          "kind": "PREFAB",
+          "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1051_LianPo_Cam"
+        },
+        "status": "UNVERIFIED",
+        "version": "1.64.1.14",
+        "origins": [
+          {
+            "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+            "evidence": "Parsed resource metadata"
+          }
+        ],
+        "candidates": [],
+        "detail": "No exact typed mapping",
+        "supplied": false
+      },
+      {
+        "key": {
+          "kind": "PREFAB",
+          "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1052_LianPo_LOD1"
+        },
+        "status": "UNVERIFIED",
+        "version": "1.64.1.14",
+        "origins": [
+          {
+            "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+            "evidence": "Parsed resource metadata"
+          }
+        ],
+        "candidates": [],
+        "detail": "No exact typed mapping",
+        "supplied": false
+      },
+      {
+        "key": {
+          "kind": "PREFAB",
+          "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1052_LianPo_LOD2"
+        },
+        "status": "UNVERIFIED",
+        "version": "1.64.1.14",
+        "origins": [
+          {
+            "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+            "evidence": "Parsed resource metadata"
+          }
+        ],
+        "candidates": [],
+        "detail": "No exact typed mapping",
+        "supplied": false
+      },
+      {
+        "key": {
+          "kind": "PREFAB",
+          "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1052_LianPo_LOD3"
+        },
+        "status": "UNVERIFIED",
+        "version": "1.64.1.14",
+        "origins": [
+          {
+            "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+            "evidence": "Parsed resource metadata"
+          }
+        ],
+        "candidates": [],
+        "detail": "No exact typed mapping",
+        "supplied": false
+      },
+      {
+        "key": {
+          "kind": "PREFAB",
+          "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1052_LianPo_Show1"
+        },
+        "status": "UNVERIFIED",
+        "version": "1.64.1.14",
+        "origins": [
+          {
+            "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+            "evidence": "Parsed resource metadata"
+          }
+        ],
+        "candidates": [],
+        "detail": "No exact typed mapping",
+        "supplied": false
+      },
+      {
+        "key": {
+          "kind": "PREFAB",
+          "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1052_LianPo_Show3"
+        },
+        "status": "UNVERIFIED",
+        "version": "1.64.1.14",
+        "origins": [
+          {
+            "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+            "evidence": "Parsed resource metadata"
+          }
+        ],
+        "candidates": [],
+        "detail": "No exact typed mapping",
+        "supplied": false
+      },
+      {
+        "key": {
+          "kind": "PREFAB",
+          "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1053_LianPo_LOD1"
+        },
+        "status": "UNVERIFIED",
+        "version": "1.64.1.14",
+        "origins": [
+          {
+            "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+            "evidence": "Parsed resource metadata"
+          }
+        ],
+        "candidates": [],
+        "detail": "No exact typed mapping",
+        "supplied": false
+      },
+      {
+        "key": {
+          "kind": "PREFAB",
+          "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1053_LianPo_LOD2"
+        },
+        "status": "UNVERIFIED",
+        "version": "1.64.1.14",
+        "origins": [
+          {
+            "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+            "evidence": "Parsed resource metadata"
+          }
+        ],
+        "candidates": [],
+        "detail": "No exact typed mapping",
+        "supplied": false
+      },
+      {
+        "key": {
+          "kind": "PREFAB",
+          "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1053_LianPo_LOD3"
+        },
+        "status": "UNVERIFIED",
+        "version": "1.64.1.14",
+        "origins": [
+          {
+            "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+            "evidence": "Parsed resource metadata"
+          }
+        ],
+        "candidates": [],
+        "detail": "No exact typed mapping",
+        "supplied": false
+      },
+      {
+        "key": {
+          "kind": "PREFAB",
+          "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1053_LianPo_Show1"
+        },
+        "status": "UNVERIFIED",
+        "version": "1.64.1.14",
+        "origins": [
+          {
+            "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+            "evidence": "Parsed resource metadata"
+          }
+        ],
+        "candidates": [],
+        "detail": "No exact typed mapping",
+        "supplied": false
+      },
+      {
+        "key": {
+          "kind": "PREFAB",
+          "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1053_LianPo_Show3"
+        },
+        "status": "UNVERIFIED",
+        "version": "1.64.1.14",
+        "origins": [
+          {
+            "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+            "evidence": "Parsed resource metadata"
+          }
+        ],
+        "candidates": [],
+        "detail": "No exact typed mapping",
+        "supplied": false
+      },
+      {
+        "key": {
+          "kind": "PREFAB",
+          "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1054_LianPo_LOD1"
+        },
+        "status": "UNVERIFIED",
+        "version": "1.64.1.14",
+        "origins": [
+          {
+            "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+            "evidence": "Parsed resource metadata"
+          }
+        ],
+        "candidates": [],
+        "detail": "No exact typed mapping",
+        "supplied": false
+      },
+      {
+        "key": {
+          "kind": "PREFAB",
+          "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1054_LianPo_LOD2"
+        },
+        "status": "UNVERIFIED",
+        "version": "1.64.1.14",
+        "origins": [
+          {
+            "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+            "evidence": "Parsed resource metadata"
+          }
+        ],
+        "candidates": [],
+        "detail": "No exact typed mapping",
+        "supplied": false
+      },
+      {
+        "key": {
+          "kind": "PREFAB",
+          "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1054_LianPo_LOD3"
+        },
+        "status": "UNVERIFIED",
+        "version": "1.64.1.14",
+        "origins": [
+          {
+            "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+            "evidence": "Parsed resource metadata"
+          }
+        ],
+        "candidates": [],
+        "detail": "No exact typed mapping",
+        "supplied": false
+      },
+      {
+        "key": {
+          "kind": "PREFAB",
+          "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1054_LianPo_Show1"
+        },
+        "status": "UNVERIFIED",
+        "version": "1.64.1.14",
+        "origins": [
+          {
+            "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+            "evidence": "Parsed resource metadata"
+          }
+        ],
+        "candidates": [],
+        "detail": "No exact typed mapping",
+        "supplied": false
+      },
+      {
+        "key": {
+          "kind": "PREFAB",
+          "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1054_LianPo_Show2"
+        },
+        "status": "UNVERIFIED",
+        "version": "1.64.1.14",
+        "origins": [
+          {
+            "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+            "evidence": "Parsed resource metadata"
+          }
+        ],
+        "candidates": [],
+        "detail": "No exact typed mapping",
+        "supplied": false
+      },
+      {
+        "key": {
+          "kind": "PREFAB",
+          "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1054_LianPo_Show3"
+        },
+        "status": "UNVERIFIED",
+        "version": "1.64.1.14",
+        "origins": [
+          {
+            "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+            "evidence": "Parsed resource metadata"
+          }
+        ],
+        "candidates": [],
+        "detail": "No exact typed mapping",
+        "supplied": false
+      },
+      {
+        "key": {
+          "kind": "PREFAB",
+          "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1055_LianPo_LOD1"
+        },
+        "status": "UNVERIFIED",
+        "version": "1.64.1.14",
+        "origins": [
+          {
+            "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+            "evidence": "Parsed resource metadata"
+          }
+        ],
+        "candidates": [],
+        "detail": "No exact typed mapping",
+        "supplied": false
+      },
+      {
+        "key": {
+          "kind": "PREFAB",
+          "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1055_LianPo_LOD2"
+        },
+        "status": "UNVERIFIED",
+        "version": "1.64.1.14",
+        "origins": [
+          {
+            "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+            "evidence": "Parsed resource metadata"
+          }
+        ],
+        "candidates": [],
+        "detail": "No exact typed mapping",
+        "supplied": false
+      },
+      {
+        "key": {
+          "kind": "PREFAB",
+          "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1055_LianPo_LOD3"
+        },
+        "status": "UNVERIFIED",
+        "version": "1.64.1.14",
+        "origins": [
+          {
+            "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+            "evidence": "Parsed resource metadata"
+          }
+        ],
+        "candidates": [],
+        "detail": "No exact typed mapping",
+        "supplied": false
+      },
+      {
+        "key": {
+          "kind": "PREFAB",
+          "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1055_LianPo_Show1"
+        },
+        "status": "UNVERIFIED",
+        "version": "1.64.1.14",
+        "origins": [
+          {
+            "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+            "evidence": "Parsed resource metadata"
+          }
+        ],
+        "candidates": [],
+        "detail": "No exact typed mapping",
+        "supplied": false
+      },
+      {
+        "key": {
+          "kind": "PREFAB",
+          "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1055_LianPo_Show2"
+        },
+        "status": "UNVERIFIED",
+        "version": "1.64.1.14",
+        "origins": [
+          {
+            "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+            "evidence": "Parsed resource metadata"
+          }
+        ],
+        "candidates": [],
+        "detail": "No exact typed mapping",
+        "supplied": false
+      },
+      {
+        "key": {
+          "kind": "PREFAB",
+          "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1055_LianPo_Show3"
+        },
+        "status": "UNVERIFIED",
+        "version": "1.64.1.14",
+        "origins": [
+          {
+            "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+            "evidence": "Parsed resource metadata"
+          }
+        ],
+        "candidates": [],
+        "detail": "No exact typed mapping",
+        "supplied": false
+      },
+      {
+        "key": {
+          "kind": "PREFAB",
+          "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1056_LianPo_LOD1"
+        },
+        "status": "UNVERIFIED",
+        "version": "1.64.1.14",
+        "origins": [
+          {
+            "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+            "evidence": "Parsed resource metadata"
+          }
+        ],
+        "candidates": [],
+        "detail": "No exact typed mapping",
+        "supplied": false
+      },
+      {
+        "key": {
+          "kind": "PREFAB",
+          "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1056_LianPo_LOD2"
+        },
+        "status": "UNVERIFIED",
+        "version": "1.64.1.14",
+        "origins": [
+          {
+            "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+            "evidence": "Parsed resource metadata"
+          }
+        ],
+        "candidates": [],
+        "detail": "No exact typed mapping",
+        "supplied": false
+      },
+      {
+        "key": {
+          "kind": "PREFAB",
+          "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1056_LianPo_LOD3"
+        },
+        "status": "UNVERIFIED",
+        "version": "1.64.1.14",
+        "origins": [
+          {
+            "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+            "evidence": "Parsed resource metadata"
+          }
+        ],
+        "candidates": [],
+        "detail": "No exact typed mapping",
+        "supplied": false
+      },
+      {
+        "key": {
+          "kind": "PREFAB",
+          "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1056_LianPo_Show1"
+        },
+        "status": "UNVERIFIED",
+        "version": "1.64.1.14",
+        "origins": [
+          {
+            "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+            "evidence": "Parsed resource metadata"
+          }
+        ],
+        "candidates": [],
+        "detail": "No exact typed mapping",
+        "supplied": false
+      },
+      {
+        "key": {
+          "kind": "PREFAB",
+          "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1056_LianPo_Show2"
+        },
+        "status": "UNVERIFIED",
+        "version": "1.64.1.14",
+        "origins": [
+          {
+            "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+            "evidence": "Parsed resource metadata"
+          }
+        ],
+        "candidates": [],
+        "detail": "No exact typed mapping",
+        "supplied": false
+      },
+      {
+        "key": {
+          "kind": "PREFAB",
+          "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1056_LianPo_Show3"
+        },
+        "status": "UNVERIFIED",
+        "version": "1.64.1.14",
+        "origins": [
+          {
+            "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+            "evidence": "Parsed resource metadata"
+          }
+        ],
+        "candidates": [],
+        "detail": "No exact typed mapping",
+        "supplied": false
+      },
+      {
+        "key": {
+          "kind": "PREFAB",
+          "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1057_LianPo_Cam"
+        },
+        "status": "UNVERIFIED",
+        "version": "1.64.1.14",
+        "origins": [
+          {
+            "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+            "evidence": "Parsed resource metadata"
+          }
+        ],
+        "candidates": [],
+        "detail": "No exact typed mapping",
+        "supplied": false
+      },
+      {
+        "key": {
+          "kind": "PREFAB",
+          "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1057_LianPo_LOD1"
+        },
+        "status": "UNVERIFIED",
+        "version": "1.64.1.14",
+        "origins": [
+          {
+            "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+            "evidence": "Parsed resource metadata"
+          }
+        ],
+        "candidates": [],
+        "detail": "No exact typed mapping",
+        "supplied": false
+      },
+      {
+        "key": {
+          "kind": "PREFAB",
+          "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1057_LianPo_LOD2"
+        },
+        "status": "UNVERIFIED",
+        "version": "1.64.1.14",
+        "origins": [
+          {
+            "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+            "evidence": "Parsed resource metadata"
+          }
+        ],
+        "candidates": [],
+        "detail": "No exact typed mapping",
+        "supplied": false
+      },
+      {
+        "key": {
+          "kind": "PREFAB",
+          "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1057_LianPo_LOD3"
+        },
+        "status": "UNVERIFIED",
+        "version": "1.64.1.14",
+        "origins": [
+          {
+            "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+            "evidence": "Parsed resource metadata"
+          }
+        ],
+        "candidates": [],
+        "detail": "No exact typed mapping",
+        "supplied": false
+      },
+      {
+        "key": {
+          "kind": "PREFAB",
+          "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1057_LianPo_Show1"
+        },
+        "status": "UNVERIFIED",
+        "version": "1.64.1.14",
+        "origins": [
+          {
+            "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+            "evidence": "Parsed resource metadata"
+          }
+        ],
+        "candidates": [],
+        "detail": "No exact typed mapping",
+        "supplied": false
+      },
+      {
+        "key": {
+          "kind": "PREFAB",
+          "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1057_LianPo_Show1_Movie"
+        },
+        "status": "UNVERIFIED",
+        "version": "1.64.1.14",
+        "origins": [
+          {
+            "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+            "evidence": "Parsed resource metadata"
+          }
+        ],
+        "candidates": [],
+        "detail": "No exact typed mapping",
+        "supplied": false
+      },
+      {
+        "key": {
+          "kind": "PREFAB",
+          "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1057_LianPo_Show2"
+        },
+        "status": "UNVERIFIED",
+        "version": "1.64.1.14",
+        "origins": [
+          {
+            "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+            "evidence": "Parsed resource metadata"
+          }
+        ],
+        "candidates": [],
+        "detail": "No exact typed mapping",
+        "supplied": false
+      },
+      {
+        "key": {
+          "kind": "PREFAB",
+          "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1057_LianPo_Show3"
+        },
+        "status": "UNVERIFIED",
+        "version": "1.64.1.14",
+        "origins": [
+          {
+            "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+            "evidence": "Parsed resource metadata"
+          }
+        ],
+        "candidates": [],
+        "detail": "No exact typed mapping",
+        "supplied": false
+      },
+      {
+        "key": {
+          "kind": "PREFAB",
+          "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1057_LianPo_idleshow1"
+        },
+        "status": "UNVERIFIED",
+        "version": "1.64.1.14",
+        "origins": [
+          {
+            "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+            "evidence": "Parsed resource metadata"
+          }
+        ],
+        "candidates": [],
+        "detail": "No exact typed mapping",
+        "supplied": false
+      },
+      {
+        "key": {
+          "kind": "PREFAB",
+          "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1057_LianPo_idleshow2"
+        },
+        "status": "UNVERIFIED",
+        "version": "1.64.1.14",
+        "origins": [
+          {
+            "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+            "evidence": "Parsed resource metadata"
+          }
+        ],
+        "candidates": [],
+        "detail": "No exact typed mapping",
+        "supplied": false
+      },
+      {
+        "key": {
+          "kind": "PREFAB",
+          "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1057_LianPo_idleshow3"
+        },
+        "status": "UNVERIFIED",
+        "version": "1.64.1.14",
+        "origins": [
+          {
+            "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+            "evidence": "Parsed resource metadata"
+          }
+        ],
+        "candidates": [],
+        "detail": "No exact typed mapping",
+        "supplied": false
+      },
+      {
+        "key": {
+          "kind": "PREFAB",
+          "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1058_LianPo_LOD1"
+        },
+        "status": "UNVERIFIED",
+        "version": "1.64.1.14",
+        "origins": [
+          {
+            "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+            "evidence": "Parsed resource metadata"
+          }
+        ],
+        "candidates": [],
+        "detail": "No exact typed mapping",
+        "supplied": false
+      },
+      {
+        "key": {
+          "kind": "PREFAB",
+          "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1058_LianPo_LOD2"
+        },
+        "status": "UNVERIFIED",
+        "version": "1.64.1.14",
+        "origins": [
+          {
+            "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+            "evidence": "Parsed resource metadata"
+          }
+        ],
+        "candidates": [],
+        "detail": "No exact typed mapping",
+        "supplied": false
+      },
+      {
+        "key": {
+          "kind": "PREFAB",
+          "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1058_LianPo_LOD3"
+        },
+        "status": "UNVERIFIED",
+        "version": "1.64.1.14",
+        "origins": [
+          {
+            "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+            "evidence": "Parsed resource metadata"
+          }
+        ],
+        "candidates": [],
+        "detail": "No exact typed mapping",
+        "supplied": false
+      },
+      {
+        "key": {
+          "kind": "PREFAB",
+          "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1058_LianPo_Show1"
+        },
+        "status": "UNVERIFIED",
+        "version": "1.64.1.14",
+        "origins": [
+          {
+            "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+            "evidence": "Parsed resource metadata"
+          }
+        ],
+        "candidates": [],
+        "detail": "No exact typed mapping",
+        "supplied": false
+      },
+      {
+        "key": {
+          "kind": "PREFAB",
+          "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1058_LianPo_Show1_Node"
+        },
+        "status": "UNVERIFIED",
+        "version": "1.64.1.14",
+        "origins": [
+          {
+            "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+            "evidence": "Parsed resource metadata"
+          }
+        ],
+        "candidates": [],
+        "detail": "No exact typed mapping",
+        "supplied": false
+      },
+      {
+        "key": {
+          "kind": "PREFAB",
+          "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1058_LianPo_Show2"
+        },
+        "status": "UNVERIFIED",
+        "version": "1.64.1.14",
+        "origins": [
+          {
+            "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+            "evidence": "Parsed resource metadata"
+          }
+        ],
+        "candidates": [],
+        "detail": "No exact typed mapping",
+        "supplied": false
+      },
+      {
+        "key": {
+          "kind": "PREFAB",
+          "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1058_LianPo_Show3"
+        },
+        "status": "UNVERIFIED",
+        "version": "1.64.1.14",
+        "origins": [
+          {
+            "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+            "evidence": "Parsed resource metadata"
+          }
+        ],
+        "candidates": [],
+        "detail": "No exact typed mapping",
+        "supplied": false
+      },
+      {
+        "key": {
+          "kind": "PREFAB",
+          "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1059_LianPo_LOD1"
+        },
+        "status": "UNVERIFIED",
+        "version": "1.64.1.14",
+        "origins": [
+          {
+            "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+            "evidence": "Parsed resource metadata"
+          }
+        ],
+        "candidates": [],
+        "detail": "No exact typed mapping",
+        "supplied": false
+      },
+      {
+        "key": {
+          "kind": "PREFAB",
+          "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1059_LianPo_LOD2"
+        },
+        "status": "UNVERIFIED",
+        "version": "1.64.1.14",
+        "origins": [
+          {
+            "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+            "evidence": "Parsed resource metadata"
+          }
+        ],
+        "candidates": [],
+        "detail": "No exact typed mapping",
+        "supplied": false
+      },
+      {
+        "key": {
+          "kind": "PREFAB",
+          "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1059_LianPo_LOD3"
+        },
+        "status": "UNVERIFIED",
+        "version": "1.64.1.14",
+        "origins": [
+          {
+            "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+            "evidence": "Parsed resource metadata"
+          }
+        ],
+        "candidates": [],
+        "detail": "No exact typed mapping",
+        "supplied": false
+      },
+      {
+        "key": {
+          "kind": "PREFAB",
+          "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1059_LianPo_Show1"
+        },
+        "status": "UNVERIFIED",
+        "version": "1.64.1.14",
+        "origins": [
+          {
+            "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+            "evidence": "Parsed resource metadata"
+          }
+        ],
+        "candidates": [],
+        "detail": "No exact typed mapping",
+        "supplied": false
+      },
+      {
+        "key": {
+          "kind": "PREFAB",
+          "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1059_LianPo_Show2"
+        },
+        "status": "UNVERIFIED",
+        "version": "1.64.1.14",
+        "origins": [
+          {
+            "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+            "evidence": "Parsed resource metadata"
+          }
+        ],
+        "candidates": [],
+        "detail": "No exact typed mapping",
+        "supplied": false
+      },
+      {
+        "key": {
+          "kind": "PREFAB",
+          "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1059_LianPo_Show3"
+        },
+        "status": "UNVERIFIED",
+        "version": "1.64.1.14",
+        "origins": [
+          {
+            "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+            "evidence": "Parsed resource metadata"
+          }
+        ],
+        "candidates": [],
+        "detail": "No exact typed mapping",
+        "supplied": false
+      },
+      {
+        "key": {
+          "kind": "PREFAB",
+          "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/skill/Death"
+        },
+        "status": "UNVERIFIED",
+        "version": "1.64.1.14",
+        "origins": [
+          {
+            "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+            "evidence": "Parsed resource metadata"
+          }
+        ],
+        "candidates": [],
+        "detail": "No exact typed mapping",
+        "supplied": false
+      },
+      {
+        "key": {
+          "kind": "RESOURCE_REFERENCE",
+          "logicalPath": "WrapperAI/Hero/HeroCommonAutoAI"
+        },
+        "status": "UNVERIFIED",
+        "version": "1.64.1.14",
+        "origins": [
+          {
+            "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+            "evidence": "Parsed resource metadata"
+          }
+        ],
+        "candidates": [],
+        "detail": "No exact typed mapping",
+        "supplied": false
+      },
+      {
+        "key": {
+          "kind": "SKILL_EFFECT",
+          "logicalPath": "Prefab_Skill_Effects/New_Common_Effects/10501/tongyong_mianshangfangyu"
+        },
+        "status": "UNVERIFIED",
+        "version": "1.64.1.14",
+        "origins": [
+          {
+            "sourcePath": "Resources/1.64.1/AssetRefs/Hero/105_AssetRef.bytes",
+            "evidence": "Parsed resource metadata"
+          }
+        ],
+        "candidates": [],
+        "detail": "No exact typed mapping",
+        "supplied": false
+      },
+      {
+        "key": {
+          "kind": "SKILL_EFFECT",
+          "logicalPath": "prefab_skill_effects/hero_skill_effects/105_lianpo/10501/Lianpo_attack_01"
+        },
+        "status": "UNVERIFIED",
+        "version": "1.64.1.14",
+        "origins": [
+          {
+            "sourcePath": "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_105_Actions.pkg.bytes",
+            "evidence": "Parsed resource metadata"
+          },
+          {
+            "sourcePath": "Resources/1.64.1/AssetRefs/Hero/105_AssetRef.bytes",
+            "evidence": "Parsed resource metadata"
+          }
+        ],
+        "candidates": [],
+        "detail": "No exact typed mapping",
+        "supplied": false
+      },
+      {
+        "key": {
+          "kind": "SKILL_EFFECT",
+          "logicalPath": "prefab_skill_effects/hero_skill_effects/105_lianpo/10501/Lianpo_attack_02"
+        },
+        "status": "UNVERIFIED",
+        "version": "1.64.1.14",
+        "origins": [
+          {
+            "sourcePath": "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_105_Actions.pkg.bytes",
+            "evidence": "Parsed resource metadata"
+          },
+          {
+            "sourcePath": "Resources/1.64.1/AssetRefs/Hero/105_AssetRef.bytes",
+            "evidence": "Parsed resource metadata"
+          }
+        ],
+        "candidates": [],
+        "detail": "No exact typed mapping",
+        "supplied": false
+      },
+      {
+        "key": {
+          "kind": "SKILL_EFFECT",
+          "logicalPath": "prefab_skill_effects/hero_skill_effects/105_lianpo/10501/Lianpo_attack_03"
+        },
+        "status": "UNVERIFIED",
+        "version": "1.64.1.14",
+        "origins": [
+          {
+            "sourcePath": "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_105_Actions.pkg.bytes",
+            "evidence": "Parsed resource metadata"
+          },
+          {
+            "sourcePath": "Resources/1.64.1/AssetRefs/Hero/105_AssetRef.bytes",
+            "evidence": "Parsed resource metadata"
+          }
+        ],
+        "candidates": [],
+        "detail": "No exact typed mapping",
+        "supplied": false
+      },
+      {
+        "key": {
+          "kind": "SKILL_EFFECT",
+          "logicalPath": "prefab_skill_effects/hero_skill_effects/105_lianpo/10501/Lianpo_buff_01"
+        },
+        "status": "UNVERIFIED",
+        "version": "1.64.1.14",
+        "origins": [
+          {
+            "sourcePath": "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_105_Actions.pkg.bytes",
+            "evidence": "Parsed resource metadata"
+          },
+          {
+            "sourcePath": "Resources/1.64.1/AssetRefs/Hero/105_AssetRef.bytes",
+            "evidence": "Parsed resource metadata"
+          }
+        ],
+        "candidates": [],
+        "detail": "No exact typed mapping",
+        "supplied": false
+      },
+      {
+        "key": {
+          "kind": "SKILL_EFFECT",
+          "logicalPath": "prefab_skill_effects/hero_skill_effects/105_lianpo/10501/Lianpo_buff_02"
+        },
+        "status": "UNVERIFIED",
+        "version": "1.64.1.14",
+        "origins": [
+          {
+            "sourcePath": "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_105_Actions.pkg.bytes",
+            "evidence": "Parsed resource metadata"
+          },
+          {
+            "sourcePath": "Resources/1.64.1/AssetRefs/Hero/105_AssetRef.bytes",
+            "evidence": "Parsed resource metadata"
+          }
+        ],
+        "candidates": [],
+        "detail": "No exact typed mapping",
+        "supplied": false
+      },
+      {
+        "key": {
+          "kind": "SKILL_EFFECT",
+          "logicalPath": "prefab_skill_effects/hero_skill_effects/105_lianpo/10501/Lianpo_buff_02_L"
+        },
+        "status": "UNVERIFIED",
+        "version": "1.64.1.14",
+        "origins": [
+          {
+            "sourcePath": "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_105_Actions.pkg.bytes",
+            "evidence": "Parsed resource metadata"
+          },
+          {
+            "sourcePath": "Resources/1.64.1/AssetRefs/Hero/105_AssetRef.bytes",
+            "evidence": "Parsed resource metadata"
+          }
+        ],
+        "candidates": [],
+        "detail": "No exact typed mapping",
+        "supplied": false
+      },
+      {
+        "key": {
+          "kind": "SKILL_EFFECT",
+          "logicalPath": "prefab_skill_effects/hero_skill_effects/105_lianpo/10501/Lianpo_buff_02_L2"
+        },
+        "status": "UNVERIFIED",
+        "version": "1.64.1.14",
+        "origins": [
+          {
+            "sourcePath": "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_105_Actions.pkg.bytes",
+            "evidence": "Parsed resource metadata"
+          },
+          {
+            "sourcePath": "Resources/1.64.1/AssetRefs/Hero/105_AssetRef.bytes",
+            "evidence": "Parsed resource metadata"
+          }
+        ],
+        "candidates": [],
+        "detail": "No exact typed mapping",
+        "supplied": false
+      },
+      {
+        "key": {
+          "kind": "SKILL_EFFECT",
+          "logicalPath": "prefab_skill_effects/hero_skill_effects/105_lianpo/10501/Lianpo_buff_02_R"
+        },
+        "status": "UNVERIFIED",
+        "version": "1.64.1.14",
+        "origins": [
+          {
+            "sourcePath": "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_105_Actions.pkg.bytes",
+            "evidence": "Parsed resource metadata"
+          },
+          {
+            "sourcePath": "Resources/1.64.1/AssetRefs/Hero/105_AssetRef.bytes",
+            "evidence": "Parsed resource metadata"
+          }
+        ],
+        "candidates": [],
+        "detail": "No exact typed mapping",
+        "supplied": false
+      },
+      {
+        "key": {
+          "kind": "SKILL_EFFECT",
+          "logicalPath": "prefab_skill_effects/hero_skill_effects/105_lianpo/10501/Lianpo_buff_02_R2"
+        },
+        "status": "UNVERIFIED",
+        "version": "1.64.1.14",
+        "origins": [
+          {
+            "sourcePath": "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_105_Actions.pkg.bytes",
+            "evidence": "Parsed resource metadata"
+          },
+          {
+            "sourcePath": "Resources/1.64.1/AssetRefs/Hero/105_AssetRef.bytes",
+            "evidence": "Parsed resource metadata"
+          }
+        ],
+        "candidates": [],
+        "detail": "No exact typed mapping",
+        "supplied": false
+      },
+      {
+        "key": {
+          "kind": "SKILL_EFFECT",
+          "logicalPath": "prefab_skill_effects/hero_skill_effects/105_lianpo/10501/Lianpo_buff_02_b"
+        },
+        "status": "UNVERIFIED",
+        "version": "1.64.1.14",
+        "origins": [
+          {
+            "sourcePath": "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_105_Actions.pkg.bytes",
+            "evidence": "Parsed resource metadata"
+          },
+          {
+            "sourcePath": "Resources/1.64.1/AssetRefs/Hero/105_AssetRef.bytes",
+            "evidence": "Parsed resource metadata"
+          }
+        ],
+        "candidates": [],
+        "detail": "No exact typed mapping",
+        "supplied": false
+      },
+      {
+        "key": {
+          "kind": "SKILL_EFFECT",
+          "logicalPath": "prefab_skill_effects/hero_skill_effects/105_lianpo/10501/Lianpo_skill_03_401"
+        },
+        "status": "UNVERIFIED",
+        "version": "1.64.1.14",
+        "origins": [
+          {
+            "sourcePath": "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_105_Actions.pkg.bytes",
+            "evidence": "Parsed resource metadata"
+          },
+          {
+            "sourcePath": "Resources/1.64.1/AssetRefs/Hero/105_AssetRef.bytes",
+            "evidence": "Parsed resource metadata"
+          }
+        ],
+        "candidates": [],
+        "detail": "No exact typed mapping",
+        "supplied": false
+      },
+      {
+        "key": {
+          "kind": "SKILL_EFFECT",
+          "logicalPath": "prefab_skill_effects/hero_skill_effects/105_lianpo/10501/Lianpo_skill_03_5"
+        },
+        "status": "UNVERIFIED",
+        "version": "1.64.1.14",
+        "origins": [
+          {
+            "sourcePath": "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_105_Actions.pkg.bytes",
+            "evidence": "Parsed resource metadata"
+          },
+          {
+            "sourcePath": "Resources/1.64.1/AssetRefs/Hero/105_AssetRef.bytes",
+            "evidence": "Parsed resource metadata"
+          }
+        ],
+        "candidates": [],
+        "detail": "No exact typed mapping",
+        "supplied": false
+      },
+      {
+        "key": {
+          "kind": "SKILL_EFFECT",
+          "logicalPath": "prefab_skill_effects/hero_skill_effects/105_lianpo/10501/Lianpo_skill_03_5_E"
+        },
+        "status": "UNVERIFIED",
+        "version": "1.64.1.14",
+        "origins": [
+          {
+            "sourcePath": "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_105_Actions.pkg.bytes",
+            "evidence": "Parsed resource metadata"
+          },
+          {
+            "sourcePath": "Resources/1.64.1/AssetRefs/Hero/105_AssetRef.bytes",
+            "evidence": "Parsed resource metadata"
+          }
+        ],
+        "candidates": [],
+        "detail": "No exact typed mapping",
+        "supplied": false
+      },
+      {
+        "key": {
+          "kind": "SKILL_EFFECT",
+          "logicalPath": "prefab_skill_effects/hero_skill_effects/105_lianpo/10501/lianpo_hurt_01"
+        },
+        "status": "UNVERIFIED",
+        "version": "1.64.1.14",
+        "origins": [
+          {
+            "sourcePath": "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_105_Actions.pkg.bytes",
+            "evidence": "Parsed resource metadata"
+          },
+          {
+            "sourcePath": "Resources/1.64.1/AssetRefs/Hero/105_AssetRef.bytes",
+            "evidence": "Parsed resource metadata"
+          }
+        ],
+        "candidates": [],
+        "detail": "No exact typed mapping",
+        "supplied": false
+      },
+      {
+        "key": {
+          "kind": "SKILL_EFFECT",
+          "logicalPath": "prefab_skill_effects/hero_skill_effects/105_lianpo/10501/lianpo_hurt_02"
+        },
+        "status": "UNVERIFIED",
+        "version": "1.64.1.14",
+        "origins": [
+          {
+            "sourcePath": "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_105_Actions.pkg.bytes",
+            "evidence": "Parsed resource metadata"
+          },
+          {
+            "sourcePath": "Resources/1.64.1/AssetRefs/Hero/105_AssetRef.bytes",
+            "evidence": "Parsed resource metadata"
+          }
+        ],
+        "candidates": [],
+        "detail": "No exact typed mapping",
+        "supplied": false
+      },
+      {
+        "key": {
+          "kind": "SKILL_EFFECT",
+          "logicalPath": "prefab_skill_effects/hero_skill_effects/105_lianpo/10501/lianpo_skill_01"
+        },
+        "status": "UNVERIFIED",
+        "version": "1.64.1.14",
+        "origins": [
+          {
+            "sourcePath": "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_105_Actions.pkg.bytes",
+            "evidence": "Parsed resource metadata"
+          },
+          {
+            "sourcePath": "Resources/1.64.1/AssetRefs/Hero/105_AssetRef.bytes",
+            "evidence": "Parsed resource metadata"
+          }
+        ],
+        "candidates": [],
+        "detail": "No exact typed mapping",
+        "supplied": false
+      },
+      {
+        "key": {
+          "kind": "SKILL_EFFECT",
+          "logicalPath": "prefab_skill_effects/hero_skill_effects/105_lianpo/10501/lianpo_skill_01_ tail"
+        },
+        "status": "UNVERIFIED",
+        "version": "1.64.1.14",
+        "origins": [
+          {
+            "sourcePath": "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_105_Actions.pkg.bytes",
+            "evidence": "Parsed resource metadata"
+          },
+          {
+            "sourcePath": "Resources/1.64.1/AssetRefs/Hero/105_AssetRef.bytes",
+            "evidence": "Parsed resource metadata"
+          }
+        ],
+        "candidates": [],
+        "detail": "No exact typed mapping",
+        "supplied": false
+      },
+      {
+        "key": {
+          "kind": "SKILL_EFFECT",
+          "logicalPath": "prefab_skill_effects/hero_skill_effects/105_lianpo/10501/lianpo_skill_02"
+        },
+        "status": "UNVERIFIED",
+        "version": "1.64.1.14",
+        "origins": [
+          {
+            "sourcePath": "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_105_Actions.pkg.bytes",
+            "evidence": "Parsed resource metadata"
+          },
+          {
+            "sourcePath": "Resources/1.64.1/AssetRefs/Hero/105_AssetRef.bytes",
+            "evidence": "Parsed resource metadata"
+          }
+        ],
+        "candidates": [],
+        "detail": "No exact typed mapping",
+        "supplied": false
+      },
+      {
+        "key": {
+          "kind": "SKILL_EFFECT",
+          "logicalPath": "prefab_skill_effects/hero_skill_effects/105_lianpo/10501/lianpo_skill_03_1"
+        },
+        "status": "UNVERIFIED",
+        "version": "1.64.1.14",
+        "origins": [
+          {
+            "sourcePath": "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_105_Actions.pkg.bytes",
+            "evidence": "Parsed resource metadata"
+          },
+          {
+            "sourcePath": "Resources/1.64.1/AssetRefs/Hero/105_AssetRef.bytes",
+            "evidence": "Parsed resource metadata"
+          }
+        ],
+        "candidates": [],
+        "detail": "No exact typed mapping",
+        "supplied": false
+      },
+      {
+        "key": {
+          "kind": "SKILL_EFFECT",
+          "logicalPath": "prefab_skill_effects/hero_skill_effects/105_lianpo/10501/lianpo_skill_03_1_e"
+        },
+        "status": "UNVERIFIED",
+        "version": "1.64.1.14",
+        "origins": [
+          {
+            "sourcePath": "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_105_Actions.pkg.bytes",
+            "evidence": "Parsed resource metadata"
+          },
+          {
+            "sourcePath": "Resources/1.64.1/AssetRefs/Hero/105_AssetRef.bytes",
+            "evidence": "Parsed resource metadata"
+          }
+        ],
+        "candidates": [],
+        "detail": "No exact typed mapping",
+        "supplied": false
+      },
+      {
+        "key": {
+          "kind": "SKILL_EFFECT",
+          "logicalPath": "prefab_skill_effects/hero_skill_effects/105_lianpo/10501/lianpo_skill_03_2"
+        },
+        "status": "UNVERIFIED",
+        "version": "1.64.1.14",
+        "origins": [
+          {
+            "sourcePath": "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_105_Actions.pkg.bytes",
+            "evidence": "Parsed resource metadata"
+          },
+          {
+            "sourcePath": "Resources/1.64.1/AssetRefs/Hero/105_AssetRef.bytes",
+            "evidence": "Parsed resource metadata"
+          }
+        ],
+        "candidates": [],
+        "detail": "No exact typed mapping",
+        "supplied": false
+      },
+      {
+        "key": {
+          "kind": "SKILL_EFFECT",
+          "logicalPath": "prefab_skill_effects/hero_skill_effects/105_lianpo/10501/lianpo_skill_03_2_e"
+        },
+        "status": "UNVERIFIED",
+        "version": "1.64.1.14",
+        "origins": [
+          {
+            "sourcePath": "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_105_Actions.pkg.bytes",
+            "evidence": "Parsed resource metadata"
+          },
+          {
+            "sourcePath": "Resources/1.64.1/AssetRefs/Hero/105_AssetRef.bytes",
+            "evidence": "Parsed resource metadata"
+          }
+        ],
+        "candidates": [],
+        "detail": "No exact typed mapping",
+        "supplied": false
+      },
+      {
+        "key": {
+          "kind": "SKILL_EFFECT",
+          "logicalPath": "prefab_skill_effects/hero_skill_effects/105_lianpo/10501/lianpo_skill_03_3"
+        },
+        "status": "UNVERIFIED",
+        "version": "1.64.1.14",
+        "origins": [
+          {
+            "sourcePath": "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_105_Actions.pkg.bytes",
+            "evidence": "Parsed resource metadata"
+          },
+          {
+            "sourcePath": "Resources/1.64.1/AssetRefs/Hero/105_AssetRef.bytes",
+            "evidence": "Parsed resource metadata"
+          }
+        ],
+        "candidates": [],
+        "detail": "No exact typed mapping",
+        "supplied": false
+      },
+      {
+        "key": {
+          "kind": "SKILL_EFFECT",
+          "logicalPath": "prefab_skill_effects/hero_skill_effects/105_lianpo/10501/lianpo_skill_03_3_e"
+        },
+        "status": "UNVERIFIED",
+        "version": "1.64.1.14",
+        "origins": [
+          {
+            "sourcePath": "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_105_Actions.pkg.bytes",
+            "evidence": "Parsed resource metadata"
+          },
+          {
+            "sourcePath": "Resources/1.64.1/AssetRefs/Hero/105_AssetRef.bytes",
+            "evidence": "Parsed resource metadata"
+          }
+        ],
+        "candidates": [],
+        "detail": "No exact typed mapping",
+        "supplied": false
+      },
+      {
+        "key": {
+          "kind": "SKIN",
+          "logicalPath": "10501"
+        },
+        "status": "UNVERIFIED",
+        "version": "1.64.1.14",
+        "origins": [
+          {
+            "sourcePath": "skin-selection",
+            "evidence": "Hero and skin identifiers in the selected resource scope"
+          }
+        ],
+        "candidates": [],
+        "detail": "No matching, complete skin closure for the selected baseline",
+        "supplied": false
+      }
+    ],
+    "unmappedPayloads": []
+  },
+  "nodes": [
+    {
+      "key": {
+        "kind": "HERO",
+        "logicalPath": "105"
+      },
+      "status": "RESOLVED",
+      "version": "1.64.1.14",
+      "origins": [
+        {
+          "sourcePath": "skin-selection",
+          "evidence": "Hero and skin identifiers in the selected resource scope"
+        }
+      ],
+      "candidates": [],
+      "supplied": false
+    },
+    {
+      "key": {
+        "kind": "PREFAB",
+        "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1051_LianPo_Cam"
+      },
+      "status": "UNVERIFIED",
+      "version": "1.64.1.14",
+      "origins": [
+        {
+          "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+          "evidence": "Parsed resource metadata"
+        }
+      ],
+      "candidates": [],
+      "detail": "No exact typed mapping",
+      "supplied": false
+    },
+    {
+      "key": {
+        "kind": "PREFAB",
+        "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1052_LianPo_LOD1"
+      },
+      "status": "UNVERIFIED",
+      "version": "1.64.1.14",
+      "origins": [
+        {
+          "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+          "evidence": "Parsed resource metadata"
+        }
+      ],
+      "candidates": [],
+      "detail": "No exact typed mapping",
+      "supplied": false
+    },
+    {
+      "key": {
+        "kind": "PREFAB",
+        "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1052_LianPo_LOD2"
+      },
+      "status": "UNVERIFIED",
+      "version": "1.64.1.14",
+      "origins": [
+        {
+          "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+          "evidence": "Parsed resource metadata"
+        }
+      ],
+      "candidates": [],
+      "detail": "No exact typed mapping",
+      "supplied": false
+    },
+    {
+      "key": {
+        "kind": "PREFAB",
+        "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1052_LianPo_LOD3"
+      },
+      "status": "UNVERIFIED",
+      "version": "1.64.1.14",
+      "origins": [
+        {
+          "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+          "evidence": "Parsed resource metadata"
+        }
+      ],
+      "candidates": [],
+      "detail": "No exact typed mapping",
+      "supplied": false
+    },
+    {
+      "key": {
+        "kind": "PREFAB",
+        "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1052_LianPo_Show1"
+      },
+      "status": "UNVERIFIED",
+      "version": "1.64.1.14",
+      "origins": [
+        {
+          "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+          "evidence": "Parsed resource metadata"
+        }
+      ],
+      "candidates": [],
+      "detail": "No exact typed mapping",
+      "supplied": false
+    },
+    {
+      "key": {
+        "kind": "PREFAB",
+        "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1052_LianPo_Show3"
+      },
+      "status": "UNVERIFIED",
+      "version": "1.64.1.14",
+      "origins": [
+        {
+          "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+          "evidence": "Parsed resource metadata"
+        }
+      ],
+      "candidates": [],
+      "detail": "No exact typed mapping",
+      "supplied": false
+    },
+    {
+      "key": {
+        "kind": "PREFAB",
+        "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1053_LianPo_LOD1"
+      },
+      "status": "UNVERIFIED",
+      "version": "1.64.1.14",
+      "origins": [
+        {
+          "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+          "evidence": "Parsed resource metadata"
+        }
+      ],
+      "candidates": [],
+      "detail": "No exact typed mapping",
+      "supplied": false
+    },
+    {
+      "key": {
+        "kind": "PREFAB",
+        "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1053_LianPo_LOD2"
+      },
+      "status": "UNVERIFIED",
+      "version": "1.64.1.14",
+      "origins": [
+        {
+          "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+          "evidence": "Parsed resource metadata"
+        }
+      ],
+      "candidates": [],
+      "detail": "No exact typed mapping",
+      "supplied": false
+    },
+    {
+      "key": {
+        "kind": "PREFAB",
+        "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1053_LianPo_LOD3"
+      },
+      "status": "UNVERIFIED",
+      "version": "1.64.1.14",
+      "origins": [
+        {
+          "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+          "evidence": "Parsed resource metadata"
+        }
+      ],
+      "candidates": [],
+      "detail": "No exact typed mapping",
+      "supplied": false
+    },
+    {
+      "key": {
+        "kind": "PREFAB",
+        "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1053_LianPo_Show1"
+      },
+      "status": "UNVERIFIED",
+      "version": "1.64.1.14",
+      "origins": [
+        {
+          "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+          "evidence": "Parsed resource metadata"
+        }
+      ],
+      "candidates": [],
+      "detail": "No exact typed mapping",
+      "supplied": false
+    },
+    {
+      "key": {
+        "kind": "PREFAB",
+        "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1053_LianPo_Show3"
+      },
+      "status": "UNVERIFIED",
+      "version": "1.64.1.14",
+      "origins": [
+        {
+          "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+          "evidence": "Parsed resource metadata"
+        }
+      ],
+      "candidates": [],
+      "detail": "No exact typed mapping",
+      "supplied": false
+    },
+    {
+      "key": {
+        "kind": "PREFAB",
+        "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1054_LianPo_LOD1"
+      },
+      "status": "UNVERIFIED",
+      "version": "1.64.1.14",
+      "origins": [
+        {
+          "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+          "evidence": "Parsed resource metadata"
+        }
+      ],
+      "candidates": [],
+      "detail": "No exact typed mapping",
+      "supplied": false
+    },
+    {
+      "key": {
+        "kind": "PREFAB",
+        "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1054_LianPo_LOD2"
+      },
+      "status": "UNVERIFIED",
+      "version": "1.64.1.14",
+      "origins": [
+        {
+          "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+          "evidence": "Parsed resource metadata"
+        }
+      ],
+      "candidates": [],
+      "detail": "No exact typed mapping",
+      "supplied": false
+    },
+    {
+      "key": {
+        "kind": "PREFAB",
+        "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1054_LianPo_LOD3"
+      },
+      "status": "UNVERIFIED",
+      "version": "1.64.1.14",
+      "origins": [
+        {
+          "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+          "evidence": "Parsed resource metadata"
+        }
+      ],
+      "candidates": [],
+      "detail": "No exact typed mapping",
+      "supplied": false
+    },
+    {
+      "key": {
+        "kind": "PREFAB",
+        "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1054_LianPo_Show1"
+      },
+      "status": "UNVERIFIED",
+      "version": "1.64.1.14",
+      "origins": [
+        {
+          "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+          "evidence": "Parsed resource metadata"
+        }
+      ],
+      "candidates": [],
+      "detail": "No exact typed mapping",
+      "supplied": false
+    },
+    {
+      "key": {
+        "kind": "PREFAB",
+        "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1054_LianPo_Show2"
+      },
+      "status": "UNVERIFIED",
+      "version": "1.64.1.14",
+      "origins": [
+        {
+          "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+          "evidence": "Parsed resource metadata"
+        }
+      ],
+      "candidates": [],
+      "detail": "No exact typed mapping",
+      "supplied": false
+    },
+    {
+      "key": {
+        "kind": "PREFAB",
+        "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1054_LianPo_Show3"
+      },
+      "status": "UNVERIFIED",
+      "version": "1.64.1.14",
+      "origins": [
+        {
+          "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+          "evidence": "Parsed resource metadata"
+        }
+      ],
+      "candidates": [],
+      "detail": "No exact typed mapping",
+      "supplied": false
+    },
+    {
+      "key": {
+        "kind": "PREFAB",
+        "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1055_LianPo_LOD1"
+      },
+      "status": "UNVERIFIED",
+      "version": "1.64.1.14",
+      "origins": [
+        {
+          "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+          "evidence": "Parsed resource metadata"
+        }
+      ],
+      "candidates": [],
+      "detail": "No exact typed mapping",
+      "supplied": false
+    },
+    {
+      "key": {
+        "kind": "PREFAB",
+        "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1055_LianPo_LOD2"
+      },
+      "status": "UNVERIFIED",
+      "version": "1.64.1.14",
+      "origins": [
+        {
+          "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+          "evidence": "Parsed resource metadata"
+        }
+      ],
+      "candidates": [],
+      "detail": "No exact typed mapping",
+      "supplied": false
+    },
+    {
+      "key": {
+        "kind": "PREFAB",
+        "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1055_LianPo_LOD3"
+      },
+      "status": "UNVERIFIED",
+      "version": "1.64.1.14",
+      "origins": [
+        {
+          "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+          "evidence": "Parsed resource metadata"
+        }
+      ],
+      "candidates": [],
+      "detail": "No exact typed mapping",
+      "supplied": false
+    },
+    {
+      "key": {
+        "kind": "PREFAB",
+        "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1055_LianPo_Show1"
+      },
+      "status": "UNVERIFIED",
+      "version": "1.64.1.14",
+      "origins": [
+        {
+          "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+          "evidence": "Parsed resource metadata"
+        }
+      ],
+      "candidates": [],
+      "detail": "No exact typed mapping",
+      "supplied": false
+    },
+    {
+      "key": {
+        "kind": "PREFAB",
+        "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1055_LianPo_Show2"
+      },
+      "status": "UNVERIFIED",
+      "version": "1.64.1.14",
+      "origins": [
+        {
+          "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+          "evidence": "Parsed resource metadata"
+        }
+      ],
+      "candidates": [],
+      "detail": "No exact typed mapping",
+      "supplied": false
+    },
+    {
+      "key": {
+        "kind": "PREFAB",
+        "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1055_LianPo_Show3"
+      },
+      "status": "UNVERIFIED",
+      "version": "1.64.1.14",
+      "origins": [
+        {
+          "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+          "evidence": "Parsed resource metadata"
+        }
+      ],
+      "candidates": [],
+      "detail": "No exact typed mapping",
+      "supplied": false
+    },
+    {
+      "key": {
+        "kind": "PREFAB",
+        "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1056_LianPo_LOD1"
+      },
+      "status": "UNVERIFIED",
+      "version": "1.64.1.14",
+      "origins": [
+        {
+          "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+          "evidence": "Parsed resource metadata"
+        }
+      ],
+      "candidates": [],
+      "detail": "No exact typed mapping",
+      "supplied": false
+    },
+    {
+      "key": {
+        "kind": "PREFAB",
+        "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1056_LianPo_LOD2"
+      },
+      "status": "UNVERIFIED",
+      "version": "1.64.1.14",
+      "origins": [
+        {
+          "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+          "evidence": "Parsed resource metadata"
+        }
+      ],
+      "candidates": [],
+      "detail": "No exact typed mapping",
+      "supplied": false
+    },
+    {
+      "key": {
+        "kind": "PREFAB",
+        "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1056_LianPo_LOD3"
+      },
+      "status": "UNVERIFIED",
+      "version": "1.64.1.14",
+      "origins": [
+        {
+          "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+          "evidence": "Parsed resource metadata"
+        }
+      ],
+      "candidates": [],
+      "detail": "No exact typed mapping",
+      "supplied": false
+    },
+    {
+      "key": {
+        "kind": "PREFAB",
+        "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1056_LianPo_Show1"
+      },
+      "status": "UNVERIFIED",
+      "version": "1.64.1.14",
+      "origins": [
+        {
+          "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+          "evidence": "Parsed resource metadata"
+        }
+      ],
+      "candidates": [],
+      "detail": "No exact typed mapping",
+      "supplied": false
+    },
+    {
+      "key": {
+        "kind": "PREFAB",
+        "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1056_LianPo_Show2"
+      },
+      "status": "UNVERIFIED",
+      "version": "1.64.1.14",
+      "origins": [
+        {
+          "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+          "evidence": "Parsed resource metadata"
+        }
+      ],
+      "candidates": [],
+      "detail": "No exact typed mapping",
+      "supplied": false
+    },
+    {
+      "key": {
+        "kind": "PREFAB",
+        "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1056_LianPo_Show3"
+      },
+      "status": "UNVERIFIED",
+      "version": "1.64.1.14",
+      "origins": [
+        {
+          "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+          "evidence": "Parsed resource metadata"
+        }
+      ],
+      "candidates": [],
+      "detail": "No exact typed mapping",
+      "supplied": false
+    },
+    {
+      "key": {
+        "kind": "PREFAB",
+        "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1057_LianPo_Cam"
+      },
+      "status": "UNVERIFIED",
+      "version": "1.64.1.14",
+      "origins": [
+        {
+          "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+          "evidence": "Parsed resource metadata"
+        }
+      ],
+      "candidates": [],
+      "detail": "No exact typed mapping",
+      "supplied": false
+    },
+    {
+      "key": {
+        "kind": "PREFAB",
+        "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1057_LianPo_LOD1"
+      },
+      "status": "UNVERIFIED",
+      "version": "1.64.1.14",
+      "origins": [
+        {
+          "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+          "evidence": "Parsed resource metadata"
+        }
+      ],
+      "candidates": [],
+      "detail": "No exact typed mapping",
+      "supplied": false
+    },
+    {
+      "key": {
+        "kind": "PREFAB",
+        "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1057_LianPo_LOD2"
+      },
+      "status": "UNVERIFIED",
+      "version": "1.64.1.14",
+      "origins": [
+        {
+          "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+          "evidence": "Parsed resource metadata"
+        }
+      ],
+      "candidates": [],
+      "detail": "No exact typed mapping",
+      "supplied": false
+    },
+    {
+      "key": {
+        "kind": "PREFAB",
+        "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1057_LianPo_LOD3"
+      },
+      "status": "UNVERIFIED",
+      "version": "1.64.1.14",
+      "origins": [
+        {
+          "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+          "evidence": "Parsed resource metadata"
+        }
+      ],
+      "candidates": [],
+      "detail": "No exact typed mapping",
+      "supplied": false
+    },
+    {
+      "key": {
+        "kind": "PREFAB",
+        "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1057_LianPo_Show1"
+      },
+      "status": "UNVERIFIED",
+      "version": "1.64.1.14",
+      "origins": [
+        {
+          "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+          "evidence": "Parsed resource metadata"
+        }
+      ],
+      "candidates": [],
+      "detail": "No exact typed mapping",
+      "supplied": false
+    },
+    {
+      "key": {
+        "kind": "PREFAB",
+        "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1057_LianPo_Show1_Movie"
+      },
+      "status": "UNVERIFIED",
+      "version": "1.64.1.14",
+      "origins": [
+        {
+          "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+          "evidence": "Parsed resource metadata"
+        }
+      ],
+      "candidates": [],
+      "detail": "No exact typed mapping",
+      "supplied": false
+    },
+    {
+      "key": {
+        "kind": "PREFAB",
+        "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1057_LianPo_Show2"
+      },
+      "status": "UNVERIFIED",
+      "version": "1.64.1.14",
+      "origins": [
+        {
+          "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+          "evidence": "Parsed resource metadata"
+        }
+      ],
+      "candidates": [],
+      "detail": "No exact typed mapping",
+      "supplied": false
+    },
+    {
+      "key": {
+        "kind": "PREFAB",
+        "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1057_LianPo_Show3"
+      },
+      "status": "UNVERIFIED",
+      "version": "1.64.1.14",
+      "origins": [
+        {
+          "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+          "evidence": "Parsed resource metadata"
+        }
+      ],
+      "candidates": [],
+      "detail": "No exact typed mapping",
+      "supplied": false
+    },
+    {
+      "key": {
+        "kind": "PREFAB",
+        "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1057_LianPo_idleshow1"
+      },
+      "status": "UNVERIFIED",
+      "version": "1.64.1.14",
+      "origins": [
+        {
+          "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+          "evidence": "Parsed resource metadata"
+        }
+      ],
+      "candidates": [],
+      "detail": "No exact typed mapping",
+      "supplied": false
+    },
+    {
+      "key": {
+        "kind": "PREFAB",
+        "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1057_LianPo_idleshow2"
+      },
+      "status": "UNVERIFIED",
+      "version": "1.64.1.14",
+      "origins": [
+        {
+          "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+          "evidence": "Parsed resource metadata"
+        }
+      ],
+      "candidates": [],
+      "detail": "No exact typed mapping",
+      "supplied": false
+    },
+    {
+      "key": {
+        "kind": "PREFAB",
+        "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1057_LianPo_idleshow3"
+      },
+      "status": "UNVERIFIED",
+      "version": "1.64.1.14",
+      "origins": [
+        {
+          "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+          "evidence": "Parsed resource metadata"
+        }
+      ],
+      "candidates": [],
+      "detail": "No exact typed mapping",
+      "supplied": false
+    },
+    {
+      "key": {
+        "kind": "PREFAB",
+        "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1058_LianPo_LOD1"
+      },
+      "status": "UNVERIFIED",
+      "version": "1.64.1.14",
+      "origins": [
+        {
+          "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+          "evidence": "Parsed resource metadata"
+        }
+      ],
+      "candidates": [],
+      "detail": "No exact typed mapping",
+      "supplied": false
+    },
+    {
+      "key": {
+        "kind": "PREFAB",
+        "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1058_LianPo_LOD2"
+      },
+      "status": "UNVERIFIED",
+      "version": "1.64.1.14",
+      "origins": [
+        {
+          "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+          "evidence": "Parsed resource metadata"
+        }
+      ],
+      "candidates": [],
+      "detail": "No exact typed mapping",
+      "supplied": false
+    },
+    {
+      "key": {
+        "kind": "PREFAB",
+        "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1058_LianPo_LOD3"
+      },
+      "status": "UNVERIFIED",
+      "version": "1.64.1.14",
+      "origins": [
+        {
+          "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+          "evidence": "Parsed resource metadata"
+        }
+      ],
+      "candidates": [],
+      "detail": "No exact typed mapping",
+      "supplied": false
+    },
+    {
+      "key": {
+        "kind": "PREFAB",
+        "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1058_LianPo_Show1"
+      },
+      "status": "UNVERIFIED",
+      "version": "1.64.1.14",
+      "origins": [
+        {
+          "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+          "evidence": "Parsed resource metadata"
+        }
+      ],
+      "candidates": [],
+      "detail": "No exact typed mapping",
+      "supplied": false
+    },
+    {
+      "key": {
+        "kind": "PREFAB",
+        "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1058_LianPo_Show1_Node"
+      },
+      "status": "UNVERIFIED",
+      "version": "1.64.1.14",
+      "origins": [
+        {
+          "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+          "evidence": "Parsed resource metadata"
+        }
+      ],
+      "candidates": [],
+      "detail": "No exact typed mapping",
+      "supplied": false
+    },
+    {
+      "key": {
+        "kind": "PREFAB",
+        "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1058_LianPo_Show2"
+      },
+      "status": "UNVERIFIED",
+      "version": "1.64.1.14",
+      "origins": [
+        {
+          "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+          "evidence": "Parsed resource metadata"
+        }
+      ],
+      "candidates": [],
+      "detail": "No exact typed mapping",
+      "supplied": false
+    },
+    {
+      "key": {
+        "kind": "PREFAB",
+        "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1058_LianPo_Show3"
+      },
+      "status": "UNVERIFIED",
+      "version": "1.64.1.14",
+      "origins": [
+        {
+          "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+          "evidence": "Parsed resource metadata"
+        }
+      ],
+      "candidates": [],
+      "detail": "No exact typed mapping",
+      "supplied": false
+    },
+    {
+      "key": {
+        "kind": "PREFAB",
+        "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1059_LianPo_LOD1"
+      },
+      "status": "UNVERIFIED",
+      "version": "1.64.1.14",
+      "origins": [
+        {
+          "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+          "evidence": "Parsed resource metadata"
+        }
+      ],
+      "candidates": [],
+      "detail": "No exact typed mapping",
+      "supplied": false
+    },
+    {
+      "key": {
+        "kind": "PREFAB",
+        "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1059_LianPo_LOD2"
+      },
+      "status": "UNVERIFIED",
+      "version": "1.64.1.14",
+      "origins": [
+        {
+          "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+          "evidence": "Parsed resource metadata"
+        }
+      ],
+      "candidates": [],
+      "detail": "No exact typed mapping",
+      "supplied": false
+    },
+    {
+      "key": {
+        "kind": "PREFAB",
+        "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1059_LianPo_LOD3"
+      },
+      "status": "UNVERIFIED",
+      "version": "1.64.1.14",
+      "origins": [
+        {
+          "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+          "evidence": "Parsed resource metadata"
+        }
+      ],
+      "candidates": [],
+      "detail": "No exact typed mapping",
+      "supplied": false
+    },
+    {
+      "key": {
+        "kind": "PREFAB",
+        "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1059_LianPo_Show1"
+      },
+      "status": "UNVERIFIED",
+      "version": "1.64.1.14",
+      "origins": [
+        {
+          "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+          "evidence": "Parsed resource metadata"
+        }
+      ],
+      "candidates": [],
+      "detail": "No exact typed mapping",
+      "supplied": false
+    },
+    {
+      "key": {
+        "kind": "PREFAB",
+        "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1059_LianPo_Show2"
+      },
+      "status": "UNVERIFIED",
+      "version": "1.64.1.14",
+      "origins": [
+        {
+          "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+          "evidence": "Parsed resource metadata"
+        }
+      ],
+      "candidates": [],
+      "detail": "No exact typed mapping",
+      "supplied": false
+    },
+    {
+      "key": {
+        "kind": "PREFAB",
+        "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1059_LianPo_Show3"
+      },
+      "status": "UNVERIFIED",
+      "version": "1.64.1.14",
+      "origins": [
+        {
+          "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+          "evidence": "Parsed resource metadata"
+        }
+      ],
+      "candidates": [],
+      "detail": "No exact typed mapping",
+      "supplied": false
+    },
+    {
+      "key": {
+        "kind": "PREFAB",
+        "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/skill/Death"
+      },
+      "status": "UNVERIFIED",
+      "version": "1.64.1.14",
+      "origins": [
+        {
+          "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+          "evidence": "Parsed resource metadata"
+        }
+      ],
+      "candidates": [],
+      "detail": "No exact typed mapping",
+      "supplied": false
+    },
+    {
+      "key": {
+        "kind": "RESOURCE_REFERENCE",
+        "logicalPath": "WrapperAI/Hero/HeroCommonAutoAI"
+      },
+      "status": "UNVERIFIED",
+      "version": "1.64.1.14",
+      "origins": [
+        {
+          "sourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+          "evidence": "Parsed resource metadata"
+        }
+      ],
+      "candidates": [],
+      "detail": "No exact typed mapping",
+      "supplied": false
+    },
+    {
+      "key": {
+        "kind": "SKILL_EFFECT",
+        "logicalPath": "Prefab_Skill_Effects/New_Common_Effects/10501/tongyong_mianshangfangyu"
+      },
+      "status": "UNVERIFIED",
+      "version": "1.64.1.14",
+      "origins": [
+        {
+          "sourcePath": "Resources/1.64.1/AssetRefs/Hero/105_AssetRef.bytes",
+          "evidence": "Parsed resource metadata"
+        }
+      ],
+      "candidates": [],
+      "detail": "No exact typed mapping",
+      "supplied": false
+    },
+    {
+      "key": {
+        "kind": "SKILL_EFFECT",
+        "logicalPath": "prefab_skill_effects/hero_skill_effects/105_lianpo/10501/Lianpo_attack_01"
+      },
+      "status": "UNVERIFIED",
+      "version": "1.64.1.14",
+      "origins": [
+        {
+          "sourcePath": "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_105_Actions.pkg.bytes",
+          "evidence": "Parsed resource metadata"
+        },
+        {
+          "sourcePath": "Resources/1.64.1/AssetRefs/Hero/105_AssetRef.bytes",
+          "evidence": "Parsed resource metadata"
+        }
+      ],
+      "candidates": [],
+      "detail": "No exact typed mapping",
+      "supplied": false
+    },
+    {
+      "key": {
+        "kind": "SKILL_EFFECT",
+        "logicalPath": "prefab_skill_effects/hero_skill_effects/105_lianpo/10501/Lianpo_attack_02"
+      },
+      "status": "UNVERIFIED",
+      "version": "1.64.1.14",
+      "origins": [
+        {
+          "sourcePath": "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_105_Actions.pkg.bytes",
+          "evidence": "Parsed resource metadata"
+        },
+        {
+          "sourcePath": "Resources/1.64.1/AssetRefs/Hero/105_AssetRef.bytes",
+          "evidence": "Parsed resource metadata"
+        }
+      ],
+      "candidates": [],
+      "detail": "No exact typed mapping",
+      "supplied": false
+    },
+    {
+      "key": {
+        "kind": "SKILL_EFFECT",
+        "logicalPath": "prefab_skill_effects/hero_skill_effects/105_lianpo/10501/Lianpo_attack_03"
+      },
+      "status": "UNVERIFIED",
+      "version": "1.64.1.14",
+      "origins": [
+        {
+          "sourcePath": "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_105_Actions.pkg.bytes",
+          "evidence": "Parsed resource metadata"
+        },
+        {
+          "sourcePath": "Resources/1.64.1/AssetRefs/Hero/105_AssetRef.bytes",
+          "evidence": "Parsed resource metadata"
+        }
+      ],
+      "candidates": [],
+      "detail": "No exact typed mapping",
+      "supplied": false
+    },
+    {
+      "key": {
+        "kind": "SKILL_EFFECT",
+        "logicalPath": "prefab_skill_effects/hero_skill_effects/105_lianpo/10501/Lianpo_buff_01"
+      },
+      "status": "UNVERIFIED",
+      "version": "1.64.1.14",
+      "origins": [
+        {
+          "sourcePath": "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_105_Actions.pkg.bytes",
+          "evidence": "Parsed resource metadata"
+        },
+        {
+          "sourcePath": "Resources/1.64.1/AssetRefs/Hero/105_AssetRef.bytes",
+          "evidence": "Parsed resource metadata"
+        }
+      ],
+      "candidates": [],
+      "detail": "No exact typed mapping",
+      "supplied": false
+    },
+    {
+      "key": {
+        "kind": "SKILL_EFFECT",
+        "logicalPath": "prefab_skill_effects/hero_skill_effects/105_lianpo/10501/Lianpo_buff_02"
+      },
+      "status": "UNVERIFIED",
+      "version": "1.64.1.14",
+      "origins": [
+        {
+          "sourcePath": "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_105_Actions.pkg.bytes",
+          "evidence": "Parsed resource metadata"
+        },
+        {
+          "sourcePath": "Resources/1.64.1/AssetRefs/Hero/105_AssetRef.bytes",
+          "evidence": "Parsed resource metadata"
+        }
+      ],
+      "candidates": [],
+      "detail": "No exact typed mapping",
+      "supplied": false
+    },
+    {
+      "key": {
+        "kind": "SKILL_EFFECT",
+        "logicalPath": "prefab_skill_effects/hero_skill_effects/105_lianpo/10501/Lianpo_buff_02_L"
+      },
+      "status": "UNVERIFIED",
+      "version": "1.64.1.14",
+      "origins": [
+        {
+          "sourcePath": "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_105_Actions.pkg.bytes",
+          "evidence": "Parsed resource metadata"
+        },
+        {
+          "sourcePath": "Resources/1.64.1/AssetRefs/Hero/105_AssetRef.bytes",
+          "evidence": "Parsed resource metadata"
+        }
+      ],
+      "candidates": [],
+      "detail": "No exact typed mapping",
+      "supplied": false
+    },
+    {
+      "key": {
+        "kind": "SKILL_EFFECT",
+        "logicalPath": "prefab_skill_effects/hero_skill_effects/105_lianpo/10501/Lianpo_buff_02_L2"
+      },
+      "status": "UNVERIFIED",
+      "version": "1.64.1.14",
+      "origins": [
+        {
+          "sourcePath": "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_105_Actions.pkg.bytes",
+          "evidence": "Parsed resource metadata"
+        },
+        {
+          "sourcePath": "Resources/1.64.1/AssetRefs/Hero/105_AssetRef.bytes",
+          "evidence": "Parsed resource metadata"
+        }
+      ],
+      "candidates": [],
+      "detail": "No exact typed mapping",
+      "supplied": false
+    },
+    {
+      "key": {
+        "kind": "SKILL_EFFECT",
+        "logicalPath": "prefab_skill_effects/hero_skill_effects/105_lianpo/10501/Lianpo_buff_02_R"
+      },
+      "status": "UNVERIFIED",
+      "version": "1.64.1.14",
+      "origins": [
+        {
+          "sourcePath": "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_105_Actions.pkg.bytes",
+          "evidence": "Parsed resource metadata"
+        },
+        {
+          "sourcePath": "Resources/1.64.1/AssetRefs/Hero/105_AssetRef.bytes",
+          "evidence": "Parsed resource metadata"
+        }
+      ],
+      "candidates": [],
+      "detail": "No exact typed mapping",
+      "supplied": false
+    },
+    {
+      "key": {
+        "kind": "SKILL_EFFECT",
+        "logicalPath": "prefab_skill_effects/hero_skill_effects/105_lianpo/10501/Lianpo_buff_02_R2"
+      },
+      "status": "UNVERIFIED",
+      "version": "1.64.1.14",
+      "origins": [
+        {
+          "sourcePath": "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_105_Actions.pkg.bytes",
+          "evidence": "Parsed resource metadata"
+        },
+        {
+          "sourcePath": "Resources/1.64.1/AssetRefs/Hero/105_AssetRef.bytes",
+          "evidence": "Parsed resource metadata"
+        }
+      ],
+      "candidates": [],
+      "detail": "No exact typed mapping",
+      "supplied": false
+    },
+    {
+      "key": {
+        "kind": "SKILL_EFFECT",
+        "logicalPath": "prefab_skill_effects/hero_skill_effects/105_lianpo/10501/Lianpo_buff_02_b"
+      },
+      "status": "UNVERIFIED",
+      "version": "1.64.1.14",
+      "origins": [
+        {
+          "sourcePath": "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_105_Actions.pkg.bytes",
+          "evidence": "Parsed resource metadata"
+        },
+        {
+          "sourcePath": "Resources/1.64.1/AssetRefs/Hero/105_AssetRef.bytes",
+          "evidence": "Parsed resource metadata"
+        }
+      ],
+      "candidates": [],
+      "detail": "No exact typed mapping",
+      "supplied": false
+    },
+    {
+      "key": {
+        "kind": "SKILL_EFFECT",
+        "logicalPath": "prefab_skill_effects/hero_skill_effects/105_lianpo/10501/Lianpo_skill_03_401"
+      },
+      "status": "UNVERIFIED",
+      "version": "1.64.1.14",
+      "origins": [
+        {
+          "sourcePath": "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_105_Actions.pkg.bytes",
+          "evidence": "Parsed resource metadata"
+        },
+        {
+          "sourcePath": "Resources/1.64.1/AssetRefs/Hero/105_AssetRef.bytes",
+          "evidence": "Parsed resource metadata"
+        }
+      ],
+      "candidates": [],
+      "detail": "No exact typed mapping",
+      "supplied": false
+    },
+    {
+      "key": {
+        "kind": "SKILL_EFFECT",
+        "logicalPath": "prefab_skill_effects/hero_skill_effects/105_lianpo/10501/Lianpo_skill_03_5"
+      },
+      "status": "UNVERIFIED",
+      "version": "1.64.1.14",
+      "origins": [
+        {
+          "sourcePath": "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_105_Actions.pkg.bytes",
+          "evidence": "Parsed resource metadata"
+        },
+        {
+          "sourcePath": "Resources/1.64.1/AssetRefs/Hero/105_AssetRef.bytes",
+          "evidence": "Parsed resource metadata"
+        }
+      ],
+      "candidates": [],
+      "detail": "No exact typed mapping",
+      "supplied": false
+    },
+    {
+      "key": {
+        "kind": "SKILL_EFFECT",
+        "logicalPath": "prefab_skill_effects/hero_skill_effects/105_lianpo/10501/Lianpo_skill_03_5_E"
+      },
+      "status": "UNVERIFIED",
+      "version": "1.64.1.14",
+      "origins": [
+        {
+          "sourcePath": "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_105_Actions.pkg.bytes",
+          "evidence": "Parsed resource metadata"
+        },
+        {
+          "sourcePath": "Resources/1.64.1/AssetRefs/Hero/105_AssetRef.bytes",
+          "evidence": "Parsed resource metadata"
+        }
+      ],
+      "candidates": [],
+      "detail": "No exact typed mapping",
+      "supplied": false
+    },
+    {
+      "key": {
+        "kind": "SKILL_EFFECT",
+        "logicalPath": "prefab_skill_effects/hero_skill_effects/105_lianpo/10501/lianpo_hurt_01"
+      },
+      "status": "UNVERIFIED",
+      "version": "1.64.1.14",
+      "origins": [
+        {
+          "sourcePath": "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_105_Actions.pkg.bytes",
+          "evidence": "Parsed resource metadata"
+        },
+        {
+          "sourcePath": "Resources/1.64.1/AssetRefs/Hero/105_AssetRef.bytes",
+          "evidence": "Parsed resource metadata"
+        }
+      ],
+      "candidates": [],
+      "detail": "No exact typed mapping",
+      "supplied": false
+    },
+    {
+      "key": {
+        "kind": "SKILL_EFFECT",
+        "logicalPath": "prefab_skill_effects/hero_skill_effects/105_lianpo/10501/lianpo_hurt_02"
+      },
+      "status": "UNVERIFIED",
+      "version": "1.64.1.14",
+      "origins": [
+        {
+          "sourcePath": "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_105_Actions.pkg.bytes",
+          "evidence": "Parsed resource metadata"
+        },
+        {
+          "sourcePath": "Resources/1.64.1/AssetRefs/Hero/105_AssetRef.bytes",
+          "evidence": "Parsed resource metadata"
+        }
+      ],
+      "candidates": [],
+      "detail": "No exact typed mapping",
+      "supplied": false
+    },
+    {
+      "key": {
+        "kind": "SKILL_EFFECT",
+        "logicalPath": "prefab_skill_effects/hero_skill_effects/105_lianpo/10501/lianpo_skill_01"
+      },
+      "status": "UNVERIFIED",
+      "version": "1.64.1.14",
+      "origins": [
+        {
+          "sourcePath": "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_105_Actions.pkg.bytes",
+          "evidence": "Parsed resource metadata"
+        },
+        {
+          "sourcePath": "Resources/1.64.1/AssetRefs/Hero/105_AssetRef.bytes",
+          "evidence": "Parsed resource metadata"
+        }
+      ],
+      "candidates": [],
+      "detail": "No exact typed mapping",
+      "supplied": false
+    },
+    {
+      "key": {
+        "kind": "SKILL_EFFECT",
+        "logicalPath": "prefab_skill_effects/hero_skill_effects/105_lianpo/10501/lianpo_skill_01_ tail"
+      },
+      "status": "UNVERIFIED",
+      "version": "1.64.1.14",
+      "origins": [
+        {
+          "sourcePath": "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_105_Actions.pkg.bytes",
+          "evidence": "Parsed resource metadata"
+        },
+        {
+          "sourcePath": "Resources/1.64.1/AssetRefs/Hero/105_AssetRef.bytes",
+          "evidence": "Parsed resource metadata"
+        }
+      ],
+      "candidates": [],
+      "detail": "No exact typed mapping",
+      "supplied": false
+    },
+    {
+      "key": {
+        "kind": "SKILL_EFFECT",
+        "logicalPath": "prefab_skill_effects/hero_skill_effects/105_lianpo/10501/lianpo_skill_02"
+      },
+      "status": "UNVERIFIED",
+      "version": "1.64.1.14",
+      "origins": [
+        {
+          "sourcePath": "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_105_Actions.pkg.bytes",
+          "evidence": "Parsed resource metadata"
+        },
+        {
+          "sourcePath": "Resources/1.64.1/AssetRefs/Hero/105_AssetRef.bytes",
+          "evidence": "Parsed resource metadata"
+        }
+      ],
+      "candidates": [],
+      "detail": "No exact typed mapping",
+      "supplied": false
+    },
+    {
+      "key": {
+        "kind": "SKILL_EFFECT",
+        "logicalPath": "prefab_skill_effects/hero_skill_effects/105_lianpo/10501/lianpo_skill_03_1"
+      },
+      "status": "UNVERIFIED",
+      "version": "1.64.1.14",
+      "origins": [
+        {
+          "sourcePath": "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_105_Actions.pkg.bytes",
+          "evidence": "Parsed resource metadata"
+        },
+        {
+          "sourcePath": "Resources/1.64.1/AssetRefs/Hero/105_AssetRef.bytes",
+          "evidence": "Parsed resource metadata"
+        }
+      ],
+      "candidates": [],
+      "detail": "No exact typed mapping",
+      "supplied": false
+    },
+    {
+      "key": {
+        "kind": "SKILL_EFFECT",
+        "logicalPath": "prefab_skill_effects/hero_skill_effects/105_lianpo/10501/lianpo_skill_03_1_e"
+      },
+      "status": "UNVERIFIED",
+      "version": "1.64.1.14",
+      "origins": [
+        {
+          "sourcePath": "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_105_Actions.pkg.bytes",
+          "evidence": "Parsed resource metadata"
+        },
+        {
+          "sourcePath": "Resources/1.64.1/AssetRefs/Hero/105_AssetRef.bytes",
+          "evidence": "Parsed resource metadata"
+        }
+      ],
+      "candidates": [],
+      "detail": "No exact typed mapping",
+      "supplied": false
+    },
+    {
+      "key": {
+        "kind": "SKILL_EFFECT",
+        "logicalPath": "prefab_skill_effects/hero_skill_effects/105_lianpo/10501/lianpo_skill_03_2"
+      },
+      "status": "UNVERIFIED",
+      "version": "1.64.1.14",
+      "origins": [
+        {
+          "sourcePath": "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_105_Actions.pkg.bytes",
+          "evidence": "Parsed resource metadata"
+        },
+        {
+          "sourcePath": "Resources/1.64.1/AssetRefs/Hero/105_AssetRef.bytes",
+          "evidence": "Parsed resource metadata"
+        }
+      ],
+      "candidates": [],
+      "detail": "No exact typed mapping",
+      "supplied": false
+    },
+    {
+      "key": {
+        "kind": "SKILL_EFFECT",
+        "logicalPath": "prefab_skill_effects/hero_skill_effects/105_lianpo/10501/lianpo_skill_03_2_e"
+      },
+      "status": "UNVERIFIED",
+      "version": "1.64.1.14",
+      "origins": [
+        {
+          "sourcePath": "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_105_Actions.pkg.bytes",
+          "evidence": "Parsed resource metadata"
+        },
+        {
+          "sourcePath": "Resources/1.64.1/AssetRefs/Hero/105_AssetRef.bytes",
+          "evidence": "Parsed resource metadata"
+        }
+      ],
+      "candidates": [],
+      "detail": "No exact typed mapping",
+      "supplied": false
+    },
+    {
+      "key": {
+        "kind": "SKILL_EFFECT",
+        "logicalPath": "prefab_skill_effects/hero_skill_effects/105_lianpo/10501/lianpo_skill_03_3"
+      },
+      "status": "UNVERIFIED",
+      "version": "1.64.1.14",
+      "origins": [
+        {
+          "sourcePath": "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_105_Actions.pkg.bytes",
+          "evidence": "Parsed resource metadata"
+        },
+        {
+          "sourcePath": "Resources/1.64.1/AssetRefs/Hero/105_AssetRef.bytes",
+          "evidence": "Parsed resource metadata"
+        }
+      ],
+      "candidates": [],
+      "detail": "No exact typed mapping",
+      "supplied": false
+    },
+    {
+      "key": {
+        "kind": "SKILL_EFFECT",
+        "logicalPath": "prefab_skill_effects/hero_skill_effects/105_lianpo/10501/lianpo_skill_03_3_e"
+      },
+      "status": "UNVERIFIED",
+      "version": "1.64.1.14",
+      "origins": [
+        {
+          "sourcePath": "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_105_Actions.pkg.bytes",
+          "evidence": "Parsed resource metadata"
+        },
+        {
+          "sourcePath": "Resources/1.64.1/AssetRefs/Hero/105_AssetRef.bytes",
+          "evidence": "Parsed resource metadata"
+        }
+      ],
+      "candidates": [],
+      "detail": "No exact typed mapping",
+      "supplied": false
+    },
+    {
+      "key": {
+        "kind": "SKIN",
+        "logicalPath": "10501"
+      },
+      "status": "UNVERIFIED",
+      "version": "1.64.1.14",
+      "origins": [
+        {
+          "sourcePath": "skin-selection",
+          "evidence": "Hero and skin identifiers in the selected resource scope"
+        }
+      ],
+      "candidates": [],
+      "detail": "No matching, complete skin closure for the selected baseline",
+      "supplied": false
+    }
+  ],
+  "issues": [
+    "Preserved 14 protected (22 4A 67) member(s) untouched in Ages/Prefab_Characters/Prefab_Hero/Actor_105_Actions.pkg.bytes",
+    "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_105_Actions.pkg.bytes: 14 mục Actions chưa đọc được"
+  ]
+}
