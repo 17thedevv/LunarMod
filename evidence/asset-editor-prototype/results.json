@@ -1,0 +1,269 @@
+{
+  "date": "2026-12-28",
+  "baselineCommit": "2241b5a9158e3db501c3707aca6bc1b28fa44b3b",
+  "fixture": {
+    "source": "https://github.com/Unity-Technologies/UnityDataTools/blob/c611c175b295a8c1d394363f644d6610c415d7b0/TestCommon/Data/LegacyFormats/AssetBundles/alienprefab",
+    "sourceSha256": "b55952144c8923ac3de5b684e062a93c58657da6e9a402b2bf79a89b8a8371cc",
+    "unityVersion": "2017.4.28f1",
+    "baselinePreparation": "Convert only the test fixture target Texture2D to inline BC1 one mip before using the adapter"
+  },
+  "adapter": {
+    "schemaVersion": 1,
+    "profile": "unityfs-bc1-inline-mip1",
+    "inputSha256": "72b6e1e66dbd1af3b541b111d028afab57cb7654e7e66f1141d499967ec52537",
+    "outputSha256": "76730a22ee69540853b5f17e30a350f6ab1f5feca1f06a4dbf0d9d4a33f34a16",
+    "pngSha256": "0b88cada2c72cb0ca5c9c40ff54b5b8e04cbb3ae105723f3e0a1183eecc48ec2",
+    "pixelSha256": "5c51bf0d0d0fb531cf8f4946647fec19895dcf957088fcf42f6d4fe68619c7d5",
+    "pngEncodingErrorRgba": {
+      "meanAbsolute": [
+        0.25,
+        0.375,
+        0.25,
+        0.0
+      ],
+      "maximumAbsolute": [
+        1,
+        1,
+        1,
+        0
+      ]
+    },
+    "object": {
+      "serializedFile": "CAB-c5053efeda8860d7e7b7ce4b4c66705b",
+      "pathId": "-2411383819727723289",
+      "class": "Texture2D"
+    },
+    "texture": {
+      "name": "Grey",
+      "width": 2048,
+      "height": 2048,
+      "format": 10,
+      "mipCount": 1,
+      "completeImageSize": 2097152,
+      "inlineBytes": 2097152,
+      "stream": {
+        "path": "",
+        "offset": 0,
+        "size": 0
+      }
+    },
+    "objectCount": 146,
+    "checks": {
+      "objectIdentity": true,
+      "onlyTargetChanged": true,
+      "decodedPixels": true,
+      "textureMetadata": true,
+      "catalogDependenciesAndPreloads": true,
+      "externalReferences": true,
+      "otherBundleMembers": true
+    },
+    "externalDependencies": [],
+    "resourcePath": "Resources/1.0.0/assetbundle/preview.assetbundle",
+    "resourceVersion": "1.0.0"
+  },
+  "studio": {
+    "archiveSha256": "5e316e5aeab9f51d08beb174a861b88054fab31e7f98e05ed5c4066055eb7041",
+    "entries": {
+      "Resources/1.0.0/assetbundle/preview.assetbundle": "76730a22ee69540853b5f17e30a350f6ab1f5feca1f06a4dbf0d9d4a33f34a16"
+    },
+    "apkSha256": "b335758da8b26f5d88c319b683535c7847b2bd74f24bc1fb8f596c7b7458d041",
+    "apkSignature": "Android v2, apksigner verified",
+    "desktopUiSmoke": "VERIFIED: open bundle, select and preview Texture2D, export PNG, preview replacement and export overlay",
+    "androidUiSmoke": {
+      "device": "Pixel 8 emulator, API 34",
+      "status": "VERIFIED",
+      "archiveSha256": "5e316e5aeab9f51d08beb174a861b88054fab31e7f98e05ed5c4066055eb7041",
+      "operation": "SAF pick edit ZIP and baseline, build and save via Studio UI, pull ZIP and compare SHA-256 with the exact archive tested on Redmi"
+    }
+  },
+  "regression": {
+    "studio": {
+      "tests": 7,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    "app": {
+      "tests": 35,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    "core/resource-kit": {
+      "tests": 26,
+      "skipped": 10,
+      "failures": 0,
+      "errors": 0
+    },
+    "pythonAdapter": {
+      "tests": 3,
+      "skipped": 0,
+      "failures": 0
+    },
+    "pythonResolver": {
+      "tests": 1,
+      "skipped": 0,
+      "failures": 0
+    },
+    "unifiedInstallerRealZipOnHost": "VERIFIED",
+    "nativeUnityProbeCompile": "VERIFIED against Unity 2022.3.62f3 managed assemblies"
+  },
+  "device": {
+    "model": "Redmi K50 Ultra (22081212C)",
+    "android": "15",
+    "api": 35,
+    "backend": "SHIZUKU",
+    "executorUid": 2000,
+    "target": "Download/LunarMod-TextureEditor-Prefab-20261228",
+    "gameTarget": false,
+    "check": "12-28 00:18:19.162 29665  2781 I LunarModAdbInstaller: CHECK pack=lunarmod-texture-trial-20261228 sha256=5e316e5aeab9f51d08beb174a861b88054fab31e7f98e05ed5c4066055eb7041 version=1.0.0 targetGame=1.64.1 entries=1 packageVerified=true canInstall=true conflicts=0 preExisting=1 missingDeps=0 protectedInner=0 canSuggestMix=false",
+    "install": "12-28 00:18:21.048 29665  2781 I LunarModAdbInstaller: INSTALL_OK tx=tx-861d95f8-0 pack=lunarmod-texture-trial-20261228 backend=SHIZUKU uid=2000 files=1 backedUp=1 created=0 dest=Download/LunarMod-TextureEditor-Prefab-20261228 compatChecks=7",
+    "verify": "12-28 00:18:22.683 29665  2781 I LunarModAdbInstaller: VERIFY_PASS tx=tx-861d95f8-0 backend=SHIZUKU uid=2000 verified=1 missing=0 mismatched=0",
+    "restore": "12-28 00:18:24.749 29665  2781 I LunarModAdbInstaller: RESTORE_OK tx=tx-861d95f8-0 backend=SHIZUKU uid=2000 restoredBackups=1 deletedNew=0",
+    "installedSha256": "76730a22ee69540853b5f17e30a350f6ab1f5feca1f06a4dbf0d9d4a33f34a16",
+    "restoredSha256": "72b6e1e66dbd1af3b541b111d028afab57cb7654e7e66f1141d499967ec52537",
+    "resetDestination": "12-28 00:18:26.825 29665  2781 I LunarModAdbInstaller: SET_DEST_OK backend=SHIZUKU dest=Download/LunarMod-Shizuku-Workspace-71d2a6d9-a0a5-491f-9acf-8b164059396c canonical=/storage/emulated/0/Download/LunarMod-Shizuku-Workspace-71d2a6d9-a0a5-491f-9acf-8b164059396c uid=2000 versions=[]"
+  },
+  "prefabSurfaceRender": {
+    "status": "VERIFIED",
+    "engine": "Blender 4.2.0, Cycles with fixed seed and one thread",
+    "mode": "Use mesh, UV, material slot and decoded Texture2D resolved from the same prefab on the files read back from Redmi. The Blender shader is a test material.",
+    "width": 512,
+    "height": 512,
+    "frames": {
+      "baseline": {
+        "assetBinding": {
+          "bundleSha256": "72b6e1e66dbd1af3b541b111d028afab57cb7654e7e66f1141d499967ec52537",
+          "prefab": "assets/aliengreyfinal/alienexport002.prefab",
+          "renderer": [
+            "CAB-c5053efeda8860d7e7b7ce4b4c66705b",
+            1084772662558229538,
+            "SkinnedMeshRenderer"
+          ],
+          "mesh": [
+            "CAB-c5053efeda8860d7e7b7ce4b4c66705b",
+            7446037834339268157,
+            "Mesh"
+          ],
+          "material": [
+            "CAB-c5053efeda8860d7e7b7ce4b4c66705b",
+            -1531556653876773954,
+            "Material"
+          ],
+          "texture": [
+            "CAB-c5053efeda8860d7e7b7ce4b4c66705b",
+            -2411383819727723289,
+            "Texture2D"
+          ],
+          "slot": "_MainTex",
+          "materialName": "mat",
+          "uvOffset": [
+            0.0,
+            0.0
+          ],
+          "uvScale": [
+            1.0,
+            1.0
+          ],
+          "meshSha256": "2377dc8abfd8caaa552f91851c502b383f81f2faf9d6cff043427087959806ae",
+          "decodedPixelSha256": "7b383a2f6b067204d3a8e610dfa4357788754af84587d548e376ff685b748b02"
+        },
+        "renderPngSha256": "34d2ca0a0c718791d102ebdc6cf92f45a4fbf59e58b5981ce07a1d9a2421098c",
+        "renderPixelSha256": "e2bddb33e3f6147ea41cbcf55bba65ccad7cbe80f57b36149bbe91f1a48ad4f3"
+      },
+      "device-installed": {
+        "assetBinding": {
+          "bundleSha256": "76730a22ee69540853b5f17e30a350f6ab1f5feca1f06a4dbf0d9d4a33f34a16",
+          "prefab": "assets/aliengreyfinal/alienexport002.prefab",
+          "renderer": [
+            "CAB-c5053efeda8860d7e7b7ce4b4c66705b",
+            1084772662558229538,
+            "SkinnedMeshRenderer"
+          ],
+          "mesh": [
+            "CAB-c5053efeda8860d7e7b7ce4b4c66705b",
+            7446037834339268157,
+            "Mesh"
+          ],
+          "material": [
+            "CAB-c5053efeda8860d7e7b7ce4b4c66705b",
+            -1531556653876773954,
+            "Material"
+          ],
+          "texture": [
+            "CAB-c5053efeda8860d7e7b7ce4b4c66705b",
+            -2411383819727723289,
+            "Texture2D"
+          ],
+          "slot": "_MainTex",
+          "materialName": "mat",
+          "uvOffset": [
+            0.0,
+            0.0
+          ],
+          "uvScale": [
+            1.0,
+            1.0
+          ],
+          "meshSha256": "2377dc8abfd8caaa552f91851c502b383f81f2faf9d6cff043427087959806ae",
+          "decodedPixelSha256": "5c51bf0d0d0fb531cf8f4946647fec19895dcf957088fcf42f6d4fe68619c7d5"
+        },
+        "renderPngSha256": "b6372a69b323cc99e9a80ca3adbab4c20a7f4b0a7566c5aa13cf846fab51cd64",
+        "renderPixelSha256": "3750f024b0159cde2d02c51110df9d19d20a475ec65508dd097d156313eec257",
+        "changedPixels": 19051
+      },
+      "device-restored": {
+        "assetBinding": {
+          "bundleSha256": "72b6e1e66dbd1af3b541b111d028afab57cb7654e7e66f1141d499967ec52537",
+          "prefab": "assets/aliengreyfinal/alienexport002.prefab",
+          "renderer": [
+            "CAB-c5053efeda8860d7e7b7ce4b4c66705b",
+            1084772662558229538,
+            "SkinnedMeshRenderer"
+          ],
+          "mesh": [
+            "CAB-c5053efeda8860d7e7b7ce4b4c66705b",
+            7446037834339268157,
+            "Mesh"
+          ],
+          "material": [
+            "CAB-c5053efeda8860d7e7b7ce4b4c66705b",
+            -1531556653876773954,
+            "Material"
+          ],
+          "texture": [
+            "CAB-c5053efeda8860d7e7b7ce4b4c66705b",
+            -2411383819727723289,
+            "Texture2D"
+          ],
+          "slot": "_MainTex",
+          "materialName": "mat",
+          "uvOffset": [
+            0.0,
+            0.0
+          ],
+          "uvScale": [
+            1.0,
+            1.0
+          ],
+          "meshSha256": "2377dc8abfd8caaa552f91851c502b383f81f2faf9d6cff043427087959806ae",
+          "decodedPixelSha256": "7b383a2f6b067204d3a8e610dfa4357788754af84587d548e376ff685b748b02"
+        },
+        "renderPngSha256": "b7d659f4623b142d1be29e4253d8e7a3a88f6bfe60b329026b6dd5cf89da8019",
+        "renderPixelSha256": "e2bddb33e3f6147ea41cbcf55bba65ccad7cbe80f57b36149bbe91f1a48ad4f3",
+        "changedPixels": 0
+      }
+    }
+  },
+  "unityRuntime": {
+    "status": "BLOCKED",
+    "version": "2022.3.62f3",
+    "exitCode": 1,
+    "error": "No valid Unity Editor license found. Please activate your license."
+  },
+  "gameCompatibility": {
+    "status": "BLOCKED",
+    "target": "Liên Quân VN 1.64.1.15",
+    "reason": "No authorized same-build target and independent client load evidence"
+  }
+}

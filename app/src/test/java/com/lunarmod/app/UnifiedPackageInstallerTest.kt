@@ -32,10 +32,12 @@ import com.lunarmod.resourcekit.ModPackageBuilder
 import com.lunarmod.resourcekit.SkinGenerationManifest
 import com.lunarmod.resourcekit.SkinPackageKind
 import com.lunarmod.resourcekit.VersionedSkinMapping
+import com.lunarmod.resourcekit.VerifiedModPayload
 import java.io.File
 import java.io.FileOutputStream
 import java.io.IOException
 import java.util.zip.ZipEntry
+import java.util.zip.ZipFile
 import java.util.zip.ZipOutputStream
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
@@ -216,6 +218,45 @@ class UnifiedPackageInstallerTest {
             assertFalse(File(destRoot, "Resources/1.64.1/AssetBundle").exists())
             assertTrue(installer.loadInstalledPacks().isEmpty())
         }
+    }
+
+    @Test
+    fun installsAndRestoresTheStudioTextureOverlayOnAnOwnedFilesystem() = runTest {
+        val trialPath = System.getenv("LUNARMOD_TEXTURE_TRIAL_DIR")
+        assumeTrue(trialPath != null)
+        val trial = File(requireNotNull(trialPath))
+        val packArchive = File(trial, "studio-package.zip")
+        val baseline = File(trial, "preview.assetbundle")
+        val (path, expectedHash) = ZipFile(packArchive).use { zip ->
+            val entry = zip.entries().toList().single()
+            entry.name to VerifiedModPayload.sha256(zip.getInputStream(entry).use { it.readBytes() })
+        }
+        val repository = ModHubRepository(temp.newFolder(), temp.newFolder())
+        val ownedDestination = temp.newFolder("texture-runtime-target")
+        val target = File(ownedDestination, path).apply {
+            parentFile?.mkdirs()
+            baseline.copyTo(this)
+        }
+        val installer = UnifiedPackageInstaller(
+            installerRoot = temp.newFolder(), cacheRoot = temp.newFolder(), config = MemoryConfig(),
+            stageVaultPayload = { entry, root -> repository.stageVaultPayload(entry, root) },
+            resolveVaultArchive = { repository.vaultArchiveFile(it) },
+            openSessionFor = { backend, _, _ -> FakePackageFileSession(backend, null, ownedDestination) },
+            inspectBackendImpl = { BackendStatus(it, BackendReadiness.READY, "Test fixture") },
+        )
+        val pack = repository.importZipToVault(packArchive.name, { packArchive.inputStream() })
+        val installed = installer.install(pack)
+        assertEquals(1, installed.backedUpFileCount)
+        assertEquals(0, installed.createdFileCount)
+        assertTrue(installed.compatibilityReport?.packageVerified == true)
+        assertTrue(installer.verifyInstalled(installed.record.transactionId).passed)
+        assertEquals(expectedHash, VerifiedModPayload.sha256(target.toPath()))
+        target.copyTo(File(trial, "transaction-installed.assetbundle"), overwrite = true)
+        val restored = installer.restoreInstalled(installed.record.transactionId)
+        assertEquals(1, restored.restoredBackupCount)
+        assertEquals(VerifiedModPayload.sha256(baseline.toPath()), VerifiedModPayload.sha256(target.toPath()))
+        assertTrue(installer.loadInstalledPacks().isEmpty())
+        target.copyTo(File(trial, "transaction-restored.assetbundle"), overwrite = true)
     }
 
     @Test

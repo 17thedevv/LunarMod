@@ -1,6 +1,7 @@
 package com.lunarmod.studio
 
 import android.net.Uri
+import com.lunarmod.resourcekit.BuiltModPackage
 import com.lunarmod.resourcekit.ExportedRawResourcePack
 import com.lunarmod.resourcekit.GameSkinCoverageSummary
 import com.lunarmod.resourcekit.ModPackExportFormat
@@ -52,6 +53,7 @@ data class ModStudioUiState(
     val includeManifest: Boolean = true,
     val packTitle: String = "LunarMod Skin Pack",
     val buildResult: StudioBuildResult? = null,
+    val texturePackage: BuiltModPackage? = null,
     val inspectionReport: ModPackageInspectionReport? = null,
 ) {
     val activeTree: ResolvedResourceTree? get() = indexedZip?.tree ?: folderTree
@@ -583,6 +585,14 @@ class ModStudioController(
             )
         }
     }
+
+    fun buildTexturePack(overlay: StudioOverlay.Archive, openBaseline: () -> InputStream) = launchBusy {
+        _state.update { it.copy(texturePackage = null) }
+        val built = repository.buildTextureOverlay(overlay, openBaseline)
+        _state.update { it.copy(texturePackage = built, statusMessage = "Đã tạo ZIP overlay Texture2D.") }
+    }
+
+    fun clearTexturePackage() = _state.update { it.copy(texturePackage = null) }
 
     fun inspectModZip(
         displayName: String,

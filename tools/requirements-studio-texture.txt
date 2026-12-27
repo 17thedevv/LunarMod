@@ -1,0 +1,5 @@
+UnityPy==1.25.4
+Pillow==13.0.0
+etcpak==0.9.15
+lz4==4.4.5
+texture2ddecoder==1.0.6

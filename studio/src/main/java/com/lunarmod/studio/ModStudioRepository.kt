@@ -34,6 +34,7 @@ import com.lunarmod.visual.LanguageMapParser
 import com.lunarmod.visual.OfficialPreviewRepository
 import java.io.BufferedOutputStream
 import java.io.Closeable
+import java.io.DataInputStream
 import java.io.File
 import java.io.FileOutputStream
 import java.io.InputStream
@@ -141,6 +142,84 @@ class ModStudioRepository(
         OfficialPreviewRepository(File(cacheRoot, "visual-previews"))
     }
     private val prettyGson = GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create()
+
+    internal suspend fun buildTextureOverlay(
+        edit: StudioOverlay.Archive,
+        openBaseline: () -> InputStream,
+    ): BuiltModPackage = withContext(Dispatchers.IO) {
+        Files.createDirectories(cacheRoot.toPath())
+        val work = Files.createTempDirectory(cacheRoot.toPath(), "texture-").toFile()
+        try {
+            val source = File(work, "handoff.zip")
+            edit.open().use { input -> source.outputStream().use {
+                VerifiedModPayload.copyBounded(input, it, MAX_TEXTURE_BUNDLE + 1024 * 1024)
+            } }
+            ZipFile(source).use { zip ->
+                val receipt = readTextureEditReceipt(zip)
+                val original = File(work, "baseline.assetbundle")
+                openBaseline().use { input -> original.outputStream().use {
+                    VerifiedModPayload.copyBounded(input, it, MAX_TEXTURE_BUNDLE)
+                } }
+                require(VerifiedModPayload.sha256(original.toPath()) == receipt.baselineSha256) {
+                    "Bản gốc không khớp SHA-256 của lượt chỉnh Texture2D."
+                }
+                val payload = StudioOverlay.Folder(edit.name, mapOf(receipt.resourcePath to {
+                    zip.getInputStream(zip.getEntry(receipt.resourcePath))
+                }))
+                val staged = stageOverlay(payload, File(work, "overlay").toPath(), receipt.resourceVersion, "2019.V2", MAX_TEXTURE_BUNDLE)
+                val bundle = staged.getValue(receipt.resourcePath)
+                val magic = ByteArray(8)
+                DataInputStream(Files.newInputStream(bundle)).use { it.readFully(magic) }
+                require(magic.contentEquals("UnityFS\u0000".encodeToByteArray())) {
+                    "Payload Texture2D phải là UnityFS."
+                }
+                ModPackageBuilder.buildVersionedPack(
+                    outputZip = File(exportsDir, "texture-${UUID.randomUUID()}/lunarmod-texture-${receipt.resourceVersion}.zip").toPath(),
+                    title = "Texture2D ${receipt.objectName} (${receipt.pathId})",
+                    resourceVersion = receipt.resourceVersion,
+                    payloads = emptyMap(),
+                    exportFormat = ModPackExportFormat.RAW_RESOURCES_ONLY,
+                    stagedPayloads = staged,
+                    expectedPayloadHashes = mapOf(receipt.resourcePath to receipt.outputSha256),
+                    provenance = "LunarMod Studio Texture2D",
+                )
+            }
+        } finally {
+            work.deleteRecursively()
+        }
+    }
+
+    private fun stageOverlay(
+        overlay: StudioOverlay?,
+        root: Path,
+        resourceVersion: String,
+        extraDirectory: String,
+        limit: Long = VerifiedModPayload.MAX_BYTES,
+    ): Map<String, Path> {
+        Files.createDirectories(root)
+        return when (overlay) {
+            is StudioOverlay.Archive -> {
+                val archive = root.resolveSibling("overlay.zip")
+                overlay.open().use { input -> Files.newOutputStream(archive).use { VerifiedModPayload.copyBounded(input, it, limit) } }
+                VerifiedModPayload.unpack(archive, root, resourceVersion, extraDirectory, overlay = true)
+                    .associate { it.relativePath to root.resolve(it.relativePath) }
+            }
+            is StudioOverlay.Folder -> {
+                require(overlay.files.size in 1..10_000) { "Thư mục overlay rỗng hoặc quá nhiều tệp." }
+                var remaining = limit
+                val seen = HashSet<String>()
+                overlay.files.entries.associate { (name, open) ->
+                    val relative = VerifiedModPayload.resourcePath(name, resourceVersion, extraDirectory, overlay = true)
+                    require(seen.add(relative.lowercase())) { "Overlay trùng đường dẫn: $relative" }
+                    val file = root.resolve(relative)
+                    Files.createDirectories(file.parent)
+                    remaining -= open().use { input -> Files.newOutputStream(file).use { VerifiedModPayload.copyBounded(input, it, remaining) } }
+                    relative to file
+                }
+            }
+            null -> emptyMap()
+        }
+    }
 
     suspend fun loadPersistedDictionary(): Pair<String, ByteArray>? = withContext(Dispatchers.IO) {
         if (!savedDictFile.isFile) return@withContext null
@@ -626,29 +705,7 @@ class ModStudioRepository(
                 throw ResourceFormatException("Không có tệp đầu ra nào được tạo; kiểm tra lại mã skin và tệp nguồn.")
             }
 
-            val overlayRoot = File(workRoot, "overlay").toPath().also { Files.createDirectories(it) }
-            val stagedOverlay = when (overlay) {
-                is StudioOverlay.Archive -> {
-                    val archive = File(workRoot, "overlay.zip")
-                    overlay.open().use { input -> archive.outputStream().use { VerifiedModPayload.copyBounded(input, it) } }
-                    VerifiedModPayload.unpack(archive.toPath(), overlayRoot, resourceVersion, extraDirectory, overlay = true)
-                        .associate { it.relativePath to overlayRoot.resolve(it.relativePath) }
-                }
-                is StudioOverlay.Folder -> {
-                    require(overlay.files.size in 1..10_000) { "Thư mục overlay rỗng hoặc quá nhiều tệp." }
-                    var remaining = VerifiedModPayload.MAX_BYTES
-                    val seen = HashSet<String>()
-                    overlay.files.entries.associate { (name, open) ->
-                        val relative = VerifiedModPayload.resourcePath(name, resourceVersion, extraDirectory, overlay = true)
-                        require(seen.add(relative.lowercase())) { "Overlay trùng đường dẫn: $relative" }
-                        val file = overlayRoot.resolve(relative)
-                        Files.createDirectories(file.parent)
-                        remaining -= open().use { input -> Files.newOutputStream(file).use { VerifiedModPayload.copyBounded(input, it, remaining) } }
-                        relative to file
-                    }
-                }
-                null -> emptyMap()
-            }
+            val stagedOverlay = stageOverlay(overlay, File(workRoot, "overlay").toPath(), resourceVersion, extraDirectory)
             val outDir = File(exportsDir, workRoot.name).apply { mkdirs() }
             exportDir = outDir
             val fileSlug = if (tasks.size == 1) {

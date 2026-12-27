@@ -90,6 +90,35 @@ fun StudioBuildTab(
     }
 
     val readUri: suspend (Uri) -> ByteArray = { uri -> readUriBounded(context, uri) }
+    var selectedTextureOverlay by rememberSaveable { mutableStateOf<Uri?>(null) }
+    val texturePicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) {
+            selectedTextureOverlay = uri
+            controller.clearTexturePackage()
+        }
+    }
+    val textureBaselinePicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { baseline ->
+        val uri = selectedTextureOverlay
+        if (uri != null && baseline != null) {
+            controller.buildTexturePack(StudioOverlay.Archive(displayNameFor(context, uri)) {
+                context.contentResolver.openInputStream(uri) ?: throw IOException("Không đọc được ZIP Texture2D.")
+            }) { context.contentResolver.openInputStream(baseline) ?: throw IOException("Không đọc được bundle gốc.") }
+        }
+    }
+    val textureExport = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/zip")) { uri ->
+        val pack = state.texturePackage
+        if (uri != null && pack != null) scope.launch {
+            try {
+                withContext(Dispatchers.IO) {
+                    writeVerifiedZip(context, uri, pack.outputZip, pack.archiveBytes, pack.archiveSha256)
+                }
+                controller.showNotice("Đã lưu ZIP Texture2D.")
+            } catch (failure: Exception) {
+                if (failure is CancellationException) throw failure
+                controller.showNotice(failure.message ?: "Xuất ZIP Texture2D thất bại.")
+            }
+        }
+    }
     var overlay by remember { mutableStateOf<StudioOverlay?>(null) }
     var dependencyBindings by remember { mutableStateOf<List<SkinDependencyBinding>>(emptyList()) }
     var dependencyCatalogName by remember { mutableStateOf<String?>(null) }
@@ -642,6 +671,24 @@ fun StudioBuildTab(
                     overlay?.let { choice ->
                         Text(choice.name, style = MaterialTheme.typography.bodySmall)
                         TextButton(onClick = { overlay = null }, enabled = !state.busy) { Text("Bỏ overlay") }
+                    }
+                    Text("Texture2D", style = MaterialTheme.typography.titleSmall)
+                    Text("Dùng công cụ Texture2D của Studio trên máy tính để chỉnh ảnh và tạo ZIP overlay.",
+                        style = MaterialTheme.typography.bodySmall)
+                    OutlinedButton(
+                        onClick = { texturePicker.launch(arrayOf("application/zip", "application/octet-stream")) },
+                        enabled = !state.busy,
+                    ) { Text("Chọn ZIP Texture2D") }
+                    selectedTextureOverlay?.let { selection ->
+                        Text(displayNameFor(context, selection), style = MaterialTheme.typography.bodySmall)
+                        OutlinedButton(onClick = { textureBaselinePicker.launch(arrayOf("*/*")) }, enabled = !state.busy) {
+                            Text("Chọn bundle gốc và tạo gói")
+                        }
+                    }
+                    state.texturePackage?.let { pack ->
+                        Button(onClick = { textureExport.launch(pack.outputZip.fileName.toString()) }, enabled = !state.busy) {
+                            Text("Lưu gói Texture2D")
+                        }
                     }
                     OutlinedButton(
                         onClick = { dependencyCatalogPicker.launch(arrayOf("application/json", "text/plain", "application/octet-stream")) },
