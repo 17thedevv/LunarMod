@@ -4,6 +4,8 @@
 
 Mốc `7002134754340b9c20fe0a2771f00f13372b7720`. Kiểm toán ngày 27/12/2026 (UTC+07), bằng Resource Kit hiện có. Báo cáo dùng riêng bản sao Redmi `1.64.1.15|1823833`, bản nền trong split APK `1.64.1.14|1810130` và bằng chứng runtime Phase 4–4.2. [Phase 4](../phase-4/GAME_RESOURCE_INTEGRATION_CONTINUATION.md) · [Phase 4.1](../phase-4.1/NAKROTH_15009_DEPENDENCIES.md) · [Phase 4.2](../phase-4.2/FINAL_REPORT.md).
 
+Lượt kiểm ngay sau mốc `eefe051` đã đọc trực tiếp metadata lobby `10501` trên Redmi đúng patch và bổ sung kiểm chứng về nguồn catalog, phạm vi gói và điều kiện chạy thử. [Readiness lobby `10501`](LOBBY_10501_READINESS.md).
+
 ## Audit 229 mục của Nakroth `15009`
 
 Sinh lại ZIP tham chiếu trên bản sao Redmi cho đúng SHA-256 Phase 4.2. Cây `SkinPrefab` trong ActorInfo bằng nhau trước và sau. Các field thêm ở gốc đẩy chỉ số của `SkinPrefab` từ 6 lên 10. Bộ kiểm tổng quát trước đó coi vị trí tuyệt đối đổi là tham chiếu đổi. Audit này so lại từng khóa theo field và slot, bỏ chỉ số vị trí của field cấp gốc khi đối chiếu. Kết quả chỉ thu hẹp phạm vi điều tra. Đồ thị, `dependenciesComplete=false` và quyết định của installer giữ nguyên. [JSON 229 mục, vị trí trước/sau và nguồn](../../evidence/phase-4.3/nakroth-scope-audit.json).

@@ -1,0 +1,256 @@
+{
+  "addressablesLayout": {
+    "metadata": {
+      "BuildTarget": 19,
+      "BuildResultHash": "a762437258c504cc7f18518dc9663c2b",
+      "UnityVersion": "6000.1.0b2",
+      "PackageVersion": "com.unity.addressables: 2.2.2",
+      "PlayerBuildVersion": "1.0"
+    },
+    "sha256": "ce7880083f70f023dac1f23de947aca62e967e67d23957039df191439822df2d",
+    "analyzerCounts": {
+      "addressables_builds": 1,
+      "addressables_build_bundles": 27,
+      "addressables_build_explicit_assets": 27,
+      "addressables_build_bundle_dependent_bundles": 0
+    },
+    "source": "https://github.com/Unity-Technologies/UnityDataTools/blob/c611c175b295a8c1d394363f644d6610c415d7b0/TestCommon/Data/AddressableBuildLayouts/buildlayout_2025.01.28.16.35.01.json",
+    "toolVersion": "2.7.0+c611c175b295a8c1d394363f644d6610c415d7b0",
+    "mapping": "BuildLayout evidence maps address and GUID to bundle and file. Runtime PathID requires serialized-object evidence."
+  },
+  "assetBundle": {
+    "inputs": {
+      "unity-2019.4.0f1-assetbundle": {
+        "sha256": "5be1e2e5876cce95b2b5169e106a29783efc402ec1fd1f66cb61f8c5bc0cb3a7",
+        "size": 2496190,
+        "status": "READABLE"
+      }
+    },
+    "unityPyVersion": "1.25.4",
+    "objectGraphs": {
+      "assets/assetbundledata/prefab.prefab": {
+        "rootObject": [
+          "unity-2019.4.0f1-assetbundle",
+          "CAB-5d40f7cad7c871cf2ad2af19ac542994",
+          -3455002188919363219
+        ],
+        "status": "RESOLVED",
+        "complete": false,
+        "objectTypes": {
+          "GameObject": 2,
+          "Animator": 1,
+          "SphereCollider": 2,
+          "MeshFilter": 2,
+          "Transform": 2,
+          "Shader": 1,
+          "MonoBehaviour": 1,
+          "MonoScript": 1,
+          "Material": 1,
+          "AnimatorController": 1,
+          "AnimationClip": 1,
+          "MeshRenderer": 2
+        },
+        "edgeStatuses": {
+          "RESOLVED": 44,
+          "EXTERNAL_NOT_SUPPLIED": 5
+        },
+        "keyObjects": [
+          {
+            "id": [
+              "unity-2019.4.0f1-assetbundle",
+              "CAB-5d40f7cad7c871cf2ad2af19ac542994",
+              -8196865264539994992
+            ],
+            "type": "Animator",
+            "name": ""
+          },
+          {
+            "id": [
+              "unity-2019.4.0f1-assetbundle",
+              "CAB-5d40f7cad7c871cf2ad2af19ac542994",
+              -1682175822698124268
+            ],
+            "type": "Material",
+            "name": "Default-Material"
+          },
+          {
+            "id": [
+              "unity-2019.4.0f1-assetbundle",
+              "CAB-5d40f7cad7c871cf2ad2af19ac542994",
+              -1399971041133135777
+            ],
+            "type": "AnimatorController",
+            "name": "AnimatorControlle"
+          },
+          {
+            "id": [
+              "unity-2019.4.0f1-assetbundle",
+              "CAB-5d40f7cad7c871cf2ad2af19ac542994",
+              3275523228701995130
+            ],
+            "type": "AnimationClip",
+            "name": "Animation"
+          },
+          {
+            "id": [
+              "unity-2019.4.0f1-assetbundle",
+              "CAB-5d40f7cad7c871cf2ad2af19ac542994",
+              4639608604875661751
+            ],
+            "type": "MeshRenderer",
+            "name": ""
+          },
+          {
+            "id": [
+              "unity-2019.4.0f1-assetbundle",
+              "CAB-5d40f7cad7c871cf2ad2af19ac542994",
+              4741613065353255831
+            ],
+            "type": "MeshRenderer",
+            "name": ""
+          }
+        ]
+      },
+      "assets/assetbundledata/animation.anim": {
+        "rootObject": [
+          "unity-2019.4.0f1-assetbundle",
+          "CAB-5d40f7cad7c871cf2ad2af19ac542994",
+          3275523228701995130
+        ],
+        "status": "RESOLVED",
+        "complete": false,
+        "objectTypes": {
+          "AnimationClip": 1
+        },
+        "edgeStatuses": {
+          "RESOLVED": 2
+        },
+        "keyObjects": [
+          {
+            "id": [
+              "unity-2019.4.0f1-assetbundle",
+              "CAB-5d40f7cad7c871cf2ad2af19ac542994",
+              3275523228701995130
+            ],
+            "type": "AnimationClip",
+            "name": "Animation"
+          }
+        ]
+      },
+      "assets/assetbundledata/animatorcontrolle.controller": {
+        "rootObject": [
+          "unity-2019.4.0f1-assetbundle",
+          "CAB-5d40f7cad7c871cf2ad2af19ac542994",
+          -1399971041133135777
+        ],
+        "status": "RESOLVED",
+        "complete": false,
+        "objectTypes": {
+          "AnimatorController": 1,
+          "AnimationClip": 1
+        },
+        "edgeStatuses": {
+          "RESOLVED": 4
+        },
+        "keyObjects": [
+          {
+            "id": [
+              "unity-2019.4.0f1-assetbundle",
+              "CAB-5d40f7cad7c871cf2ad2af19ac542994",
+              -1399971041133135777
+            ],
+            "type": "AnimatorController",
+            "name": "AnimatorControlle"
+          },
+          {
+            "id": [
+              "unity-2019.4.0f1-assetbundle",
+              "CAB-5d40f7cad7c871cf2ad2af19ac542994",
+              3275523228701995130
+            ],
+            "type": "AnimationClip",
+            "name": "Animation"
+          }
+        ]
+      },
+      "assets/assetbundledata/wood.jpg": {
+        "rootObject": [
+          "unity-2019.4.0f1-assetbundle",
+          "CAB-5d40f7cad7c871cf2ad2af19ac542994",
+          404836592933730457
+        ],
+        "status": "RESOLVED",
+        "complete": false,
+        "objectTypes": {
+          "Texture2D": 1
+        },
+        "edgeStatuses": {
+          "RESOLVED": 2
+        },
+        "keyObjects": [
+          {
+            "id": [
+              "unity-2019.4.0f1-assetbundle",
+              "CAB-5d40f7cad7c871cf2ad2af19ac542994",
+              404836592933730457
+            ],
+            "type": "Texture2D",
+            "name": "wood",
+            "stream": {
+              "path": "archive:/CAB-5d40f7cad7c871cf2ad2af19ac542994/CAB-5d40f7cad7c871cf2ad2af19ac542994.resS",
+              "size": 2796216,
+              "present": true
+            }
+          }
+        ]
+      }
+    },
+    "source": "https://github.com/Unity-Technologies/UnityDataTools/blob/c611c175b295a8c1d394363f644d6610c415d7b0/TestCommon/Data/AssetBundles/2019.4.0f1/assetbundle",
+    "editorVersion": "2019.4.0f1",
+    "observedAnimationEdges": [
+      {
+        "from": [
+          "unity-2019.4.0f1-assetbundle",
+          "CAB-5d40f7cad7c871cf2ad2af19ac542994",
+          -8196865264539994992
+        ],
+        "field": "/m_Controller",
+        "fileId": 0,
+        "pathId": -1399971041133135777,
+        "status": "RESOLVED",
+        "to": [
+          "unity-2019.4.0f1-assetbundle",
+          "CAB-5d40f7cad7c871cf2ad2af19ac542994",
+          -1399971041133135777
+        ],
+        "fromType": "Animator",
+        "toType": "AnimatorController"
+      },
+      {
+        "from": [
+          "unity-2019.4.0f1-assetbundle",
+          "CAB-5d40f7cad7c871cf2ad2af19ac542994",
+          -1399971041133135777
+        ],
+        "field": "/m_AnimationClips[0]",
+        "fileId": 0,
+        "pathId": 3275523228701995130,
+        "status": "RESOLVED",
+        "to": [
+          "unity-2019.4.0f1-assetbundle",
+          "CAB-5d40f7cad7c871cf2ad2af19ac542994",
+          3275523228701995130
+        ],
+        "fromType": "AnimatorController",
+        "toType": "AnimationClip"
+      }
+    ],
+    "missingPrefabExternals": [
+      "Library/unity default resources",
+      "Resources/unity_builtin_extra"
+    ]
+  },
+  "observedOn": "2026-12-27",
+  "scope": "Public Unity test data, metadata and object references only",
+  "license": "https://github.com/Unity-Technologies/UnityDataTools/blob/c611c175b295a8c1d394363f644d6610c415d7b0/LICENSE.md"
+}

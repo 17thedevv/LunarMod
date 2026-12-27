@@ -1,0 +1,300 @@
+{
+  "marker": "1.64.1.15|1823833",
+  "skinId": 10501,
+  "heroId": 105,
+  "slot": {
+    "skinId": 10501,
+    "skinIndex": 1,
+    "matchedElementIndex": 0,
+    "matchedPrefix": "1052_",
+    "confidence": "MATCHED_BY_PREFIX"
+  },
+  "actorMember": "Prefab_Hero/105_LianPo/105_lianpo_actorinfo.bytes",
+  "actorTypedPaths": {
+    "ArtEnemySkinPrefabLOD": [],
+    "ArtEnemySkinPrefabLODEx": [],
+    "ArtSkinLobbyIdleShowLOD": [],
+    "ArtSkinLobbyShowCamera": [
+      "Prefab_Characters/Prefab_Hero/105_LianPo/1051_LianPo_Cam"
+    ],
+    "ArtSkinLobbyShowLOD": [
+      "Prefab_Characters/Prefab_Hero/105_LianPo/1052_LianPo_Show1",
+      "Prefab_Characters/Prefab_Hero/105_LianPo/1052_LianPo_Show3"
+    ],
+    "ArtSkinPrefabLOD": [
+      "Prefab_Characters/Prefab_Hero/105_LianPo/1052_LianPo_LOD1",
+      "Prefab_Characters/Prefab_Hero/105_LianPo/1052_LianPo_LOD2",
+      "Prefab_Characters/Prefab_Hero/105_LianPo/1052_LianPo_LOD3"
+    ],
+    "ArtSkinPrefabLODEx": [],
+    "Cam02InterpolateDuration": [],
+    "LightConfig": [],
+    "LookAt": [],
+    "PreloadAnimatorEffects": []
+  },
+  "baseCamera": [
+    "Prefab_Characters/Prefab_Hero/105_LianPo/1051_LianPo_Cam"
+  ],
+  "actionMemberCounts": {
+    "PROTECTED_SKIPPED": 14,
+    "READABLE_XML": 43
+  },
+  "opaqueActionMemberNames": [
+    "105_LianPo/skill/A3E1.xml",
+    "105_LianPo/skill/P100E1.xml",
+    "105_LianPo/skill/P10E1.xml",
+    "105_LianPo/skill/P12.xml",
+    "105_LianPo/skill/P1E1.xml",
+    "105_LianPo/skill/P1E2.xml",
+    "105_LianPo/skill/S2E3.xml",
+    "105_LianPo/skill/U1E11.xml",
+    "105_LianPo/skill/U1E12.xml",
+    "105_LianPo/skill/U1E13.xml",
+    "105_LianPo/skill/U1E50.xml",
+    "105_LianPo/skill/U1E60.xml",
+    "105_LianPo/skill/U1E91.xml",
+    "105_LianPo/skill/U1E92.xml"
+  ],
+  "lobbyNamedActionCandidates": [],
+  "stockLobbyAudioTableLinks": {
+    "LobbyBank": {
+      "10500": [
+        "Hero_LianPo_Show"
+      ],
+      "10501": []
+    },
+    "LobbySound": {
+      "10500": [
+        "LianPo_VO_Come",
+        "LianPo_VO_Show"
+      ],
+      "10501": []
+    }
+  },
+  "duplicateKeyCounts": {
+    "LobbyBank": {
+      "1631100": 2,
+      "5101500": 2,
+      "5290800": 2,
+      "5361200": 2,
+      "5380600": 2,
+      "5930100": 2,
+      "5970200": 2,
+      "167070400": 2
+    },
+    "LobbySound": {
+      "1631110": 2,
+      "1670710": 2,
+      "5101510": 2,
+      "5290810": 2,
+      "5361210": 2,
+      "5380610": 2,
+      "5930110": 2,
+      "5970210": 2,
+      "167070410": 2
+    }
+  },
+  "dryRunDiffCounts": {
+    "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes": 3
+  },
+  "dryRunPayloadPaths": [
+    "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes"
+  ],
+  "dryRunActorInfoDiff": [
+    {
+      "resourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+      "fieldPath": "Prefab_Hero/105_LianPo/105_lianpo_actorinfo.bytes/ArtPrefabLOD",
+      "before": "Prefab_Characters/Prefab_Hero/105_LianPo/1051_LianPo_LOD1, Prefab_Characters/Prefab_Hero/105_LianPo/1051_LianPo_LOD2, Prefab_Characters/Prefab_Hero/105_LianPo/1051_LianPo_LOD3",
+      "after": "Prefab_Characters/Prefab_Hero/105_LianPo/1052_LianPo_LOD1, Prefab_Characters/Prefab_Hero/105_LianPo/1052_LianPo_LOD2, Prefab_Characters/Prefab_Hero/105_LianPo/1052_LianPo_LOD3"
+    },
+    {
+      "resourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+      "fieldPath": "Prefab_Hero/105_LianPo/105_lianpo_actorinfo.bytes/ArtLobbyShowLOD",
+      "before": "Prefab_Characters/Prefab_Hero/105_LianPo/1051_LianPo_Show1, , Prefab_Characters/Prefab_Hero/105_LianPo/1051_LianPo_Show3",
+      "after": "Prefab_Characters/Prefab_Hero/105_LianPo/1052_LianPo_Show1, , Prefab_Characters/Prefab_Hero/105_LianPo/1052_LianPo_Show3"
+    },
+    {
+      "resourcePath": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+      "fieldPath": "Prefab_Hero/105_LianPo/105_lianpo_actorinfo.bytes/PreloadAnimatorEffects",
+      "after": "PreloadAnimatorEffects(0 children)"
+    }
+  ],
+  "dryRunWarnings": [],
+  "standardBundleReader": "UnityPy 1.25.4, standard loading once per new unique input with no key",
+  "manifestCheck": {
+    "path": "Resources/1.64.1/assetbundle/skill_commoneffect4.assetbundle.manifest",
+    "assetRows": 95,
+    "scope": "exact string after standard Assets/Prefabs prefix, .prefab suffix and case normalization; single manifest only",
+    "matches": []
+  },
+  "primaryLobbyKeys": [
+    {
+      "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1052_LianPo_Show1",
+      "metadataStatus": "VERIFIED",
+      "objectStatus": "BLOCKED"
+    },
+    {
+      "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1052_LianPo_Show3",
+      "metadataStatus": "VERIFIED",
+      "objectStatus": "BLOCKED"
+    },
+    {
+      "logicalPath": "Prefab_Characters/Prefab_Hero/105_LianPo/1051_LianPo_Cam",
+      "metadataStatus": "VERIFIED",
+      "objectStatus": "BLOCKED"
+    }
+  ],
+  "generatorProbe": {
+    "defaultResult": "ERROR",
+    "exception": "IllegalArgumentException: Duplicate Databin key",
+    "location": "SkinSoundDatabin.rebase",
+    "actorInfoOnlyResult": "DRY_RUN_ONLY",
+    "actorInfoOnlyWritesBattleFields": true,
+    "packageGenerated": false,
+    "runtimeObserved": false
+  },
+  "deviceInputs": {
+    "date": "2026-12-27",
+    "utcOffset": "+07:00",
+    "device": "Redmi K50 Ultra (22081212C), Android API 35",
+    "backend": "ADB authenticated shell UID 2000",
+    "clientVersion": "1.64.1.14",
+    "clientVersionCode": 181013064,
+    "marker": "1.64.1.15|1823833",
+    "dlc": "2022.V3",
+    "source": "Installed files via ADB read-only",
+    "inputHashesMatchedBeforeAndAfter": true,
+    "files": [
+      {
+        "path": "Resources/1.64.1/version.txt",
+        "bytes": 17,
+        "sha256": "1dcaa4c07018316f4dab8de6b38189d8003ce7c8d60a4a336e8ab5e33a6e341e"
+      },
+      {
+        "path": "Resources/1.64.1/Databin/Client/Actor/heroSkin.bytes",
+        "bytes": 2214494,
+        "sha256": "4735e363b3f7811006103e7ced2face9c9a1ecc99b391ab8688173b2b546829a"
+      },
+      {
+        "path": "Resources/1.64.1/Prefab_Characters/Actor_105_Infos.pkg.bytes",
+        "bytes": 1895,
+        "sha256": "925923298ca73f4a1a4bd6798141f570eb5a9b389175e017b1d6f2cfd0bab791"
+      },
+      {
+        "path": "Resources/1.64.1/AssetRefs/Hero/105_AssetRef.bytes",
+        "bytes": 1044,
+        "sha256": "970410da1fa89a4cae58a0ea841aa9428b898003187a965adc8d83c07f59da6d"
+      },
+      {
+        "path": "Resources/1.64.1/Ages/Prefab_Characters/Prefab_Hero/Actor_105_Actions.pkg.bytes",
+        "bytes": 56261,
+        "sha256": "7fd178968a33ce5c16450171b4a65c6eecbc2b0d15a570242b3b464f4b7d75ab"
+      },
+      {
+        "path": "Resources/1.64.1/Databin/Client/Sound/LobbyBank.bytes",
+        "bytes": 69450,
+        "sha256": "d84dc686c8c55c481cd4b773b6014d9a26fcfd83182b3fffc39b34945d47c6cf"
+      },
+      {
+        "path": "Resources/1.64.1/Databin/Client/Sound/LobbySound.bytes",
+        "bytes": 80706,
+        "sha256": "d0dea27e8fcbce6a3b90389dbe20b9921904f6826d89900381883e2b7864cdef"
+      },
+      {
+        "path": "Resources/1.64.1/assetbundle/skill_commoneffect4.assetbundle.manifest",
+        "bytes": 11300,
+        "sha256": "b747bbf78d755ffa6dd4413721d51ba8af9e1a48440e8e30713f63b277a088b2"
+      },
+      {
+        "path": "Extra/2022.V3/assetbundle/show/skin/1052_lianpo_show.assetbundle",
+        "bytes": 18379,
+        "sha256": "c27531c1bedc7a7e472f75ae31ad03669239791979e574c3f805e45ef133f946",
+        "header": "UnityFS",
+        "standardReaderStatus": "PROTECTED",
+        "readerMessage": "The BundleFile is encrypted, but no key was provided!",
+        "objectMapping": "BLOCKED"
+      },
+      {
+        "path": "Extra/2022.V3/assetbundle/show/skin/1052_lianpo_show_low.assetbundle",
+        "bytes": 4931,
+        "sha256": "2eecb509ff620f4cee3618d8f72a4ca2bf2bf6dd32e26f1b07a9eed89c313dec",
+        "header": "UnityFS",
+        "standardReaderStatus": "PROTECTED",
+        "readerMessage": "The BundleFile is encrypted, but no key was provided!",
+        "objectMapping": "BLOCKED"
+      },
+      {
+        "path": "Extra/2022.V3/assetbundle/show/skin/1052_lianpo_show_low_raw_h.assetbundle",
+        "bytes": 212549,
+        "sha256": "16ae9a5623fb92a212c479624b7b323370bfab332346eb1d45a9e0344ccbe6f5",
+        "header": "UnityFS",
+        "standardReaderStatus": "PROTECTED",
+        "readerMessage": "The BundleFile is encrypted, but no key was provided!",
+        "objectMapping": "BLOCKED"
+      },
+      {
+        "path": "Extra/2022.V3/assetbundle/show/skin/1052_lianpo_show_low_raw_mat.assetbundle",
+        "bytes": 2086,
+        "sha256": "5951acc23c5a42e55c177cfc16d5a73ef9fd090060fb237e08c7fcc33eb37bf8",
+        "header": "UnityFS",
+        "standardReaderStatus": "PROTECTED",
+        "readerMessage": "The BundleFile is encrypted, but no key was provided!",
+        "objectMapping": "BLOCKED"
+      },
+      {
+        "path": "Extra/2022.V3/assetbundle/show/hero/105_lianpo_show_base.assetbundle",
+        "bytes": 21513,
+        "sha256": "ddb23351d91fc34a274710c876b0586c0cebb2fb5f6d499d18e6d995d8bcef01",
+        "header": "UnityFS",
+        "standardReaderStatus": "PROTECTED",
+        "readerMessage": "The BundleFile is encrypted, but no key was provided!",
+        "objectMapping": "BLOCKED"
+      },
+      {
+        "path": "Extra/2022.V3/assetbundle/show/hero/105_lianpo_show_base_low.assetbundle",
+        "bytes": 5557,
+        "sha256": "961a5fd2b92637d522aa50c79c8181204a36a5b628e029777811280b0804cc05",
+        "header": "UnityFS",
+        "standardReaderStatus": "PROTECTED",
+        "readerMessage": "The BundleFile is encrypted, but no key was provided!",
+        "objectMapping": "BLOCKED"
+      },
+      {
+        "path": "Extra/2022.V3/assetbundle/show/hero/105_lianpo_show_base_raw_h.assetbundle",
+        "bytes": 101781,
+        "sha256": "09d77b8e821d4dd4eb68119b217b67624361a15fe6b58bdacada88aca7dfd61a",
+        "header": "UnityFS",
+        "standardReaderStatus": "PROTECTED",
+        "readerMessage": "The BundleFile is encrypted, but no key was provided!",
+        "objectMapping": "BLOCKED"
+      },
+      {
+        "path": "Extra/2022.V3/assetbundle/show/hero/105_lianpo_show_base_raw_mat.assetbundle",
+        "bytes": 8120,
+        "sha256": "ca977ee3372244cce1230b0c05411cadafd1a4c44d835538d50c1b6c5f92e3df",
+        "header": "UnityFS",
+        "standardReaderStatus": "PROTECTED",
+        "readerMessage": "The BundleFile is encrypted, but no key was provided!",
+        "objectMapping": "BLOCKED"
+      },
+      {
+        "path": "Extra/2022.V3/assetbundle/show/hero/105_lianpo_show_base_low_raw_h.assetbundle",
+        "bytes": 305391,
+        "sha256": "e23dd2a76d75dde07e1fdc57cea54b7056d766131d5166f78a842059ec5cd21b",
+        "header": "UnityFS",
+        "standardReaderStatus": "PROTECTED",
+        "readerMessage": "The BundleFile is encrypted, but no key was provided!",
+        "objectMapping": "BLOCKED"
+      },
+      {
+        "path": "Extra/2022.V3/assetbundle/show/hero/105_lianpo_show_base_low_raw_mat.assetbundle",
+        "bytes": 1858,
+        "sha256": "7ad012664173e4cd0f55147f9aea7df474b014adad6d646efe685398c3fc6f86",
+        "header": "UnityFS",
+        "standardReaderStatus": "PROTECTED",
+        "readerMessage": "The BundleFile is encrypted, but no key was provided!",
+        "objectMapping": "BLOCKED"
+      }
+    ]
+  }
+}
