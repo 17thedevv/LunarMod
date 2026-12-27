@@ -1,0 +1,2969 @@
+{
+  "schema_version": 1,
+  "observed_at": "2026-12-28",
+  "lunarmod_baseline": "1ac276452270399d5517543f32b85f2507e06490",
+  "tool_revisions": {
+    "lunarmod_lab": "779115dd4ad16e5515cd22336740b640fa5eeba7",
+    "direct_client": "1e3fedf9636a0a19a73d584f75a6443542b98258"
+  },
+  "local_archives": {
+    "nakroth": {
+      "source": "LunarMod-Lab/artifacts/skin-15009-1.64.1/LunarMod-15009-1.64.1-reference-trial.zip",
+      "role": "real-data local skin trial; project-generated",
+      "classification": "REFERENCE_ONLY",
+      "archive_bytes": 5091,
+      "archive_sha256": "ad0808369c9ba823697f6fa8a6bfa0f28e65344fd3c1c55c820d2a43ec36582e",
+      "archive_signature": [
+        "50",
+        "4b",
+        "03",
+        "04"
+      ],
+      "resource_directory_versions": [
+        "1.64.1"
+      ],
+      "file_count": 2,
+      "directory_record_count": 0,
+      "declared_file_bytes": 4960,
+      "compressed_file_bytes": 4697,
+      "encrypted_file_count": 0,
+      "crc_verified_file_count": 2,
+      "group_counts": {
+        "actor_info": 1,
+        "asset_references": 1
+      },
+      "resource_kit": {
+        "format": "EXTERNAL_MOD_ZIP",
+        "entry_count": 2,
+        "encrypted_count": 0,
+        "manifest_present": false,
+        "safety_issues": []
+      },
+      "entries": [
+        {
+          "path": "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes",
+          "uncompressed_bytes": 1783,
+          "compressed_bytes": 1788,
+          "compression_method": 8,
+          "compression_name": "deflate",
+          "compression_ratio": 0.997,
+          "crc32": "5f8228a5",
+          "encrypted": false,
+          "safe_relative_path": true,
+          "extension": ".bytes",
+          "group": "asset_references",
+          "crc32_read_verified": true,
+          "sha256": "b23187f5345716280d5ca507711c7ac998a33f6426d5a60d324847f31f066097",
+          "envelope": {
+            "kind": "ZSTD_WRAPPED",
+            "declared_decoded_bytes": 70195,
+            "zstd_dictionary_id": 188962279
+          },
+          "member_status": "VERIFIED_ENVELOPE"
+        },
+        {
+          "path": "Resources/1.64.1/Prefab_Characters/Actor_150_Infos.pkg.bytes",
+          "uncompressed_bytes": 3177,
+          "compressed_bytes": 2909,
+          "compression_method": 8,
+          "compression_name": "deflate",
+          "compression_ratio": 1.092,
+          "crc32": "08426c13",
+          "encrypted": false,
+          "safe_relative_path": true,
+          "extension": ".bytes",
+          "group": "actor_info",
+          "crc32_read_verified": true,
+          "sha256": "185ab932504bf70277be25aa78a737b65ef3a40a2d03548474f74a60434581a6",
+          "envelope": {
+            "kind": "ZIP",
+            "declared_decoded_bytes": null,
+            "zstd_dictionary_id": null
+          },
+          "member_status": "VERIFIED_ENVELOPE"
+        }
+      ]
+    },
+    "databin": {
+      "source": "LunarMod-research-direct-client/experiments/sandbox-target/direct-client/lunarmod-saf-pipeline/sound-sample.zip",
+      "role": "real-data configuration control; skin-pack scope unverified",
+      "classification": "UNKNOWN",
+      "archive_bytes": 303990,
+      "archive_sha256": "4267a35755561604002268aa02e3b0c1c280ef36ee06b8584e3275fe5bbc1d38",
+      "archive_signature": [
+        "50",
+        "4b",
+        "03",
+        "04"
+      ],
+      "resource_directory_versions": [
+        "1.64.1"
+      ],
+      "file_count": 29,
+      "directory_record_count": 0,
+      "declared_file_bytes": 297565,
+      "compressed_file_bytes": 297402,
+      "encrypted_file_count": 0,
+      "crc_verified_file_count": 29,
+      "group_counts": {
+        "databin_config": 18,
+        "databin_sound_config": 11
+      },
+      "resource_kit": {
+        "format": "EXTERNAL_MOD_ZIP",
+        "entry_count": 29,
+        "encrypted_count": 0,
+        "manifest_present": false,
+        "safety_issues": []
+      },
+      "entries": [
+        {
+          "path": "Resources/1.64.1/Databin/Client/Actor/BattleEffect.bytes",
+          "uncompressed_bytes": 14071,
+          "compressed_bytes": 14076,
+          "compression_method": 8,
+          "compression_name": "deflate",
+          "compression_ratio": 1.0,
+          "crc32": "0519be0c",
+          "encrypted": false,
+          "safe_relative_path": true,
+          "extension": ".bytes",
+          "group": "databin_config",
+          "crc32_read_verified": true,
+          "sha256": "c9a6453c6f592cad19aa26860faf811b7ae67a29feaf8f11aa38b95ba55469f7",
+          "envelope": {
+            "kind": "ZSTD_WRAPPED",
+            "declared_decoded_bytes": 219468,
+            "zstd_dictionary_id": 188962279
+          },
+          "member_status": "VERIFIED_ENVELOPE"
+        },
+        {
+          "path": "Resources/1.64.1/Databin/Client/Actor/ResAwakenBattleEffect.bytes",
+          "uncompressed_bytes": 936,
+          "compressed_bytes": 941,
+          "compression_method": 8,
+          "compression_name": "deflate",
+          "compression_ratio": 0.995,
+          "crc32": "5780e1ec",
+          "encrypted": false,
+          "safe_relative_path": true,
+          "extension": ".bytes",
+          "group": "databin_config",
+          "crc32_read_verified": true,
+          "sha256": "f54a3c3e2437874c5d19bc9cd0a37c736c38643c394ff8ce443c1f9661222e5c",
+          "envelope": {
+            "kind": "PROTECTED_LIKELY",
+            "declared_decoded_bytes": null,
+            "zstd_dictionary_id": null
+          },
+          "member_status": "BLOCKED_INNER"
+        },
+        {
+          "path": "Resources/1.64.1/Databin/Client/Actor/ResAwakenBattleSound.bytes",
+          "uncompressed_bytes": 474,
+          "compressed_bytes": 479,
+          "compression_method": 8,
+          "compression_name": "deflate",
+          "compression_ratio": 0.99,
+          "crc32": "dabc2a1d",
+          "encrypted": false,
+          "safe_relative_path": true,
+          "extension": ".bytes",
+          "group": "databin_config",
+          "crc32_read_verified": true,
+          "sha256": "f81b9d4ecde39ecd7d6c0c5e720dbcb970c37ee797298cf854225ba2d870ad79",
+          "envelope": {
+            "kind": "ZSTD_WRAPPED",
+            "declared_decoded_bytes": 3636,
+            "zstd_dictionary_id": 188962279
+          },
+          "member_status": "VERIFIED_ENVELOPE"
+        },
+        {
+          "path": "Resources/1.64.1/Databin/Client/Actor/ResComponentAnimReplace.bytes",
+          "uncompressed_bytes": 598,
+          "compressed_bytes": 603,
+          "compression_method": 8,
+          "compression_name": "deflate",
+          "compression_ratio": 0.992,
+          "crc32": "c1c662a0",
+          "encrypted": false,
+          "safe_relative_path": true,
+          "extension": ".bytes",
+          "group": "databin_config",
+          "crc32_read_verified": true,
+          "sha256": "840e131cfe5e8d0e81dca5691dd0fd3a34478fb1d84b6e0cbbcf9e839382dbc8",
+          "envelope": {
+            "kind": "ZSTD_WRAPPED",
+            "declared_decoded_bytes": 2121,
+            "zstd_dictionary_id": 188962279
+          },
+          "member_status": "VERIFIED_ENVELOPE"
+        },
+        {
+          "path": "Resources/1.64.1/Databin/Client/Actor/ResComponentMeshReplace.bytes",
+          "uncompressed_bytes": 152,
+          "compressed_bytes": 157,
+          "compression_method": 8,
+          "compression_name": "deflate",
+          "compression_ratio": 0.968,
+          "crc32": "9097ebc1",
+          "encrypted": false,
+          "safe_relative_path": true,
+          "extension": ".bytes",
+          "group": "databin_config",
+          "crc32_read_verified": true,
+          "sha256": "02916db7c6cb399ebe17e899a900ccafe21635765fe2c5442cf0ffd190d96b54",
+          "envelope": {
+            "kind": "PROTECTED_LIKELY",
+            "declared_decoded_bytes": null,
+            "zstd_dictionary_id": null
+          },
+          "member_status": "BLOCKED_INNER"
+        },
+        {
+          "path": "Resources/1.64.1/Databin/Client/Actor/ResComponentPrefabReplace.bytes",
+          "uncompressed_bytes": 760,
+          "compressed_bytes": 765,
+          "compression_method": 8,
+          "compression_name": "deflate",
+          "compression_ratio": 0.993,
+          "crc32": "49d11b47",
+          "encrypted": false,
+          "safe_relative_path": true,
+          "extension": ".bytes",
+          "group": "databin_config",
+          "crc32_read_verified": true,
+          "sha256": "8888a55ee3e0ba54b639e85294ee93e9aab9843883c701697b7f1c87e61635ec",
+          "envelope": {
+            "kind": "PROTECTED_LIKELY",
+            "declared_decoded_bytes": null,
+            "zstd_dictionary_id": null
+          },
+          "member_status": "BLOCKED_INNER"
+        },
+        {
+          "path": "Resources/1.64.1/Databin/Client/Actor/ResSkinSeniorLabelCfg.bytes",
+          "uncompressed_bytes": 664,
+          "compressed_bytes": 669,
+          "compression_method": 8,
+          "compression_name": "deflate",
+          "compression_ratio": 0.993,
+          "crc32": "14d69299",
+          "encrypted": false,
+          "safe_relative_path": true,
+          "extension": ".bytes",
+          "group": "databin_config",
+          "crc32_read_verified": true,
+          "sha256": "d6ebad2734b3fe10b5981fc01324d67464966e4b1d5da91167287ab9a1787ca0",
+          "envelope": {
+            "kind": "PROTECTED_LIKELY",
+            "declared_decoded_bytes": null,
+            "zstd_dictionary_id": null
+          },
+          "member_status": "BLOCKED_INNER"
+        },
+        {
+          "path": "Resources/1.64.1/Databin/Client/Actor/SkinWakeCondition.bytes",
+          "uncompressed_bytes": 4827,
+          "compressed_bytes": 4832,
+          "compression_method": 8,
+          "compression_name": "deflate",
+          "compression_ratio": 0.999,
+          "crc32": "12f9b653",
+          "encrypted": false,
+          "safe_relative_path": true,
+          "extension": ".bytes",
+          "group": "databin_config",
+          "crc32_read_verified": true,
+          "sha256": "0bd52f6af7bb0c52dba7cd7a6c1fdf3849587cdb2ed764820f2ce4ba08f5c444",
+          "envelope": {
+            "kind": "ZSTD_WRAPPED",
+            "declared_decoded_bytes": 21490,
+            "zstd_dictionary_id": 188962279
+          },
+          "member_status": "VERIFIED_ENVELOPE"
+        },
+        {
+          "path": "Resources/1.64.1/Databin/Client/Actor/hero.bytes",
+          "uncompressed_bytes": 37591,
+          "compressed_bytes": 37606,
+          "compression_method": 8,
+          "compression_name": "deflate",
+          "compression_ratio": 1.0,
+          "crc32": "f981de7e",
+          "encrypted": false,
+          "safe_relative_path": true,
+          "extension": ".bytes",
+          "group": "databin_config",
+          "crc32_read_verified": true,
+          "sha256": "2a213cfde395acfb982845bbc16ba484a83f99377b630b34b13ab84e7b588e77",
+          "envelope": {
+            "kind": "ZSTD_WRAPPED",
+            "declared_decoded_bytes": 293782,
+            "zstd_dictionary_id": 188962279
+          },
+          "member_status": "VERIFIED_ENVELOPE"
+        },
+        {
+          "path": "Resources/1.64.1/Databin/Client/Actor/herowake.bytes",
+          "uncompressed_bytes": 680,
+          "compressed_bytes": 685,
+          "compression_method": 8,
+          "compression_name": "deflate",
+          "compression_ratio": 0.993,
+          "crc32": "1372e9f5",
+          "encrypted": false,
+          "safe_relative_path": true,
+          "extension": ".bytes",
+          "group": "databin_config",
+          "crc32_read_verified": true,
+          "sha256": "78e68519514948089654f05bdf06be11227598f3208bcc92bc3b6f4d85769cee",
+          "envelope": {
+            "kind": "PROTECTED_LIKELY",
+            "declared_decoded_bytes": null,
+            "zstd_dictionary_id": null
+          },
+          "member_status": "BLOCKED_INNER"
+        },
+        {
+          "path": "Resources/1.64.1/Databin/Client/Global/DLCConfig.bytes",
+          "uncompressed_bytes": 3598,
+          "compressed_bytes": 3603,
+          "compression_method": 8,
+          "compression_name": "deflate",
+          "compression_ratio": 0.999,
+          "crc32": "fa27572f",
+          "encrypted": false,
+          "safe_relative_path": true,
+          "extension": ".bytes",
+          "group": "databin_config",
+          "crc32_read_verified": true,
+          "sha256": "ebc65023728e44251b4a9fdae0a0a927ffe9e2c05440ab3208053dc1fd81f5eb",
+          "envelope": {
+            "kind": "ZSTD_WRAPPED",
+            "declared_decoded_bytes": 12648,
+            "zstd_dictionary_id": 188962279
+          },
+          "member_status": "VERIFIED_ENVELOPE"
+        },
+        {
+          "path": "Resources/1.64.1/Databin/Client/Global/DLCConfigRegion.bytes",
+          "uncompressed_bytes": 5782,
+          "compressed_bytes": 5787,
+          "compression_method": 8,
+          "compression_name": "deflate",
+          "compression_ratio": 0.999,
+          "crc32": "b22500f8",
+          "encrypted": false,
+          "safe_relative_path": true,
+          "extension": ".bytes",
+          "group": "databin_config",
+          "crc32_read_verified": true,
+          "sha256": "3f82a62e35d7d5c06c835e19092c4f81f1e8ba93035a8e7344787752b70cdf92",
+          "envelope": {
+            "kind": "ZSTD_WRAPPED",
+            "declared_decoded_bytes": 43759,
+            "zstd_dictionary_id": 188962279
+          },
+          "member_status": "VERIFIED_ENVELOPE"
+        },
+        {
+          "path": "Resources/1.64.1/Databin/Client/Global/HeadID.bytes",
+          "uncompressed_bytes": 14553,
+          "compressed_bytes": 14558,
+          "compression_method": 8,
+          "compression_name": "deflate",
+          "compression_ratio": 1.0,
+          "crc32": "8f03f9de",
+          "encrypted": false,
+          "safe_relative_path": true,
+          "extension": ".bytes",
+          "group": "databin_config",
+          "crc32_read_verified": true,
+          "sha256": "fec4bd68446f1d5af37638c54843938dcf8f814e63a55ba779ac9ab92aa56859",
+          "envelope": {
+            "kind": "ZSTD_WRAPPED",
+            "declared_decoded_bytes": 54316,
+            "zstd_dictionary_id": 188962279
+          },
+          "member_status": "VERIFIED_ENVELOPE"
+        },
+        {
+          "path": "Resources/1.64.1/Databin/Client/Global/HeadImage.bytes",
+          "uncompressed_bytes": 18646,
+          "compressed_bytes": 18656,
+          "compression_method": 8,
+          "compression_name": "deflate",
+          "compression_ratio": 0.999,
+          "crc32": "8f7cc3cb",
+          "encrypted": false,
+          "safe_relative_path": true,
+          "extension": ".bytes",
+          "group": "databin_config",
+          "crc32_read_verified": true,
+          "sha256": "15092e181e780da9281b33d0d0286ee2c1ab2697c923f8065d0a1a7dd184a33e",
+          "envelope": {
+            "kind": "ZSTD_WRAPPED",
+            "declared_decoded_bytes": 123387,
+            "zstd_dictionary_id": 188962279
+          },
+          "member_status": "VERIFIED_ENVELOPE"
+        },
+        {
+          "path": "Resources/1.64.1/Databin/Client/Huanhua/ResSkinExclusiveBattleEffectCfg.bytes",
+          "uncompressed_bytes": 1646,
+          "compressed_bytes": 1651,
+          "compression_method": 8,
+          "compression_name": "deflate",
+          "compression_ratio": 0.997,
+          "crc32": "0b930058",
+          "encrypted": false,
+          "safe_relative_path": true,
+          "extension": ".bytes",
+          "group": "databin_config",
+          "crc32_read_verified": true,
+          "sha256": "0d005a4bb4e462beacd1aa424aa3b945523022a5e1e3a5dc38b5816e8d5775bc",
+          "envelope": {
+            "kind": "ZSTD_WRAPPED",
+            "declared_decoded_bytes": 16261,
+            "zstd_dictionary_id": 188962279
+          },
+          "member_status": "VERIFIED_ENVELOPE"
+        },
+        {
+          "path": "Resources/1.64.1/Databin/Client/Motion/ResSkinMotionBaseCfg.bytes",
+          "uncompressed_bytes": 6914,
+          "compressed_bytes": 6561,
+          "compression_method": 8,
+          "compression_name": "deflate",
+          "compression_ratio": 1.054,
+          "crc32": "da653ea2",
+          "encrypted": false,
+          "safe_relative_path": true,
+          "extension": ".bytes",
+          "group": "databin_config",
+          "crc32_read_verified": true,
+          "sha256": "0e2b2f33090a48fe4aef6b3f9d8f96e5fc576e636a62d6a1ccdf8e539badce79",
+          "envelope": {
+            "kind": "ZSTD_WRAPPED",
+            "declared_decoded_bytes": 77628,
+            "zstd_dictionary_id": 188962279
+          },
+          "member_status": "VERIFIED_ENVELOPE"
+        },
+        {
+          "path": "Resources/1.64.1/Databin/Client/Shop/HeroSkinShop.bytes",
+          "uncompressed_bytes": 78997,
+          "compressed_bytes": 79022,
+          "compression_method": 8,
+          "compression_name": "deflate",
+          "compression_ratio": 1.0,
+          "crc32": "6a4a5413",
+          "encrypted": false,
+          "safe_relative_path": true,
+          "extension": ".bytes",
+          "group": "databin_config",
+          "crc32_read_verified": true,
+          "sha256": "f60f4c307de359e4bc879eb9e15606d3035f960c1a4f8918f14deb355f86844b",
+          "envelope": {
+            "kind": "ZSTD_WRAPPED",
+            "declared_decoded_bytes": 386201,
+            "zstd_dictionary_id": 188962279
+          },
+          "member_status": "VERIFIED_ENVELOPE"
+        },
+        {
+          "path": "Resources/1.64.1/Databin/Client/Shop/SkinPromotion.bytes",
+          "uncompressed_bytes": 37941,
+          "compressed_bytes": 37956,
+          "compression_method": 8,
+          "compression_name": "deflate",
+          "compression_ratio": 1.0,
+          "crc32": "1559fcba",
+          "encrypted": false,
+          "safe_relative_path": true,
+          "extension": ".bytes",
+          "group": "databin_config",
+          "crc32_read_verified": true,
+          "sha256": "c935623076012279505aa666cd10729543872a055fdd0da1cea9c5f55b5ffb27",
+          "envelope": {
+            "kind": "ZSTD_WRAPPED",
+            "declared_decoded_bytes": 238568,
+            "zstd_dictionary_id": 188962279
+          },
+          "member_status": "VERIFIED_ENVELOPE"
+        },
+        {
+          "path": "Resources/1.64.1/Databin/Client/Sound/ACHeroBank.bytes",
+          "uncompressed_bytes": 1471,
+          "compressed_bytes": 1476,
+          "compression_method": 8,
+          "compression_name": "deflate",
+          "compression_ratio": 0.997,
+          "crc32": "75699c7c",
+          "encrypted": false,
+          "safe_relative_path": true,
+          "extension": ".bytes",
+          "group": "databin_sound_config",
+          "crc32_read_verified": true,
+          "sha256": "65e2f1231be7536bda34816a4b1aa42d3c419dd04c3cfbea5b80f92c89914d02",
+          "envelope": {
+            "kind": "ZSTD_WRAPPED",
+            "declared_decoded_bytes": 8399,
+            "zstd_dictionary_id": 188962279
+          },
+          "member_status": "VERIFIED_ENVELOPE"
+        },
+        {
+          "path": "Resources/1.64.1/Databin/Client/Sound/ACHeroSound.bytes",
+          "uncompressed_bytes": 1516,
+          "compressed_bytes": 1521,
+          "compression_method": 8,
+          "compression_name": "deflate",
+          "compression_ratio": 0.997,
+          "crc32": "9b7985fb",
+          "encrypted": false,
+          "safe_relative_path": true,
+          "extension": ".bytes",
+          "group": "databin_sound_config",
+          "crc32_read_verified": true,
+          "sha256": "a0919401df2c2cd43e0f57bc1b7d4f3fa6f81d83aa90ce6a2b1d9fb0ff4ee9e2",
+          "envelope": {
+            "kind": "ZSTD_WRAPPED",
+            "declared_decoded_bytes": 8461,
+            "zstd_dictionary_id": 188962279
+          },
+          "member_status": "VERIFIED_ENVELOPE"
+        },
+        {
+          "path": "Resources/1.64.1/Databin/Client/Sound/BattleBank.bytes",
+          "uncompressed_bytes": 13070,
+          "compressed_bytes": 13075,
+          "compression_method": 8,
+          "compression_name": "deflate",
+          "compression_ratio": 1.0,
+          "crc32": "2178339c",
+          "encrypted": false,
+          "safe_relative_path": true,
+          "extension": ".bytes",
+          "group": "databin_sound_config",
+          "crc32_read_verified": true,
+          "sha256": "34159f6279d5817a2b0ec006eecac1bbc5f24f9fa4ebe01e8deaa0b46f263490",
+          "envelope": {
+            "kind": "ZSTD_WRAPPED",
+            "declared_decoded_bytes": 135556,
+            "zstd_dictionary_id": 188962279
+          },
+          "member_status": "VERIFIED_ENVELOPE"
+        },
+        {
+          "path": "Resources/1.64.1/Databin/Client/Sound/ChatSound.bytes",
+          "uncompressed_bytes": 10345,
+          "compressed_bytes": 10350,
+          "compression_method": 8,
+          "compression_name": "deflate",
+          "compression_ratio": 1.0,
+          "crc32": "8da75455",
+          "encrypted": false,
+          "safe_relative_path": true,
+          "extension": ".bytes",
+          "group": "databin_sound_config",
+          "crc32_read_verified": true,
+          "sha256": "8f46c30485796da1ef1c0da5e483f92303580ad519d315ca758f9d5957f9bae1",
+          "envelope": {
+            "kind": "ZSTD_WRAPPED",
+            "declared_decoded_bytes": 92406,
+            "zstd_dictionary_id": 188962279
+          },
+          "member_status": "VERIFIED_ENVELOPE"
+        },
+        {
+          "path": "Resources/1.64.1/Databin/Client/Sound/CoupleSound.bytes",
+          "uncompressed_bytes": 7120,
+          "compressed_bytes": 7125,
+          "compression_method": 8,
+          "compression_name": "deflate",
+          "compression_ratio": 0.999,
+          "crc32": "f66505d3",
+          "encrypted": false,
+          "safe_relative_path": true,
+          "extension": ".bytes",
+          "group": "databin_sound_config",
+          "crc32_read_verified": true,
+          "sha256": "7b14286eb9f18556815ea9790b2c233c850ea0e334964c43cfe67177f90680fe",
+          "envelope": {
+            "kind": "ZSTD_WRAPPED",
+            "declared_decoded_bytes": 43551,
+            "zstd_dictionary_id": 188962279
+          },
+          "member_status": "VERIFIED_ENVELOPE"
+        },
+        {
+          "path": "Resources/1.64.1/Databin/Client/Sound/HeroSound.bytes",
+          "uncompressed_bytes": 16870,
+          "compressed_bytes": 16880,
+          "compression_method": 8,
+          "compression_name": "deflate",
+          "compression_ratio": 0.999,
+          "crc32": "3d582607",
+          "encrypted": false,
+          "safe_relative_path": true,
+          "extension": ".bytes",
+          "group": "databin_sound_config",
+          "crc32_read_verified": true,
+          "sha256": "dff1db106acaecb66472db162dcf0f096225bbd0d677b0b84fd5af9b95097dea",
+          "envelope": {
+            "kind": "ZSTD_WRAPPED",
+            "declared_decoded_bytes": 147732,
+            "zstd_dictionary_id": 188962279
+          },
+          "member_status": "VERIFIED_ENVELOPE"
+        },
+        {
+          "path": "Resources/1.64.1/Databin/Client/Sound/LobbyBank.bytes",
+          "uncompressed_bytes": 7360,
+          "compressed_bytes": 7365,
+          "compression_method": 8,
+          "compression_name": "deflate",
+          "compression_ratio": 0.999,
+          "crc32": "7f1afa2a",
+          "encrypted": false,
+          "safe_relative_path": true,
+          "extension": ".bytes",
+          "group": "databin_sound_config",
+          "crc32_read_verified": true,
+          "sha256": "113ade4f62fe7ec0330521b867578dd20b4a9b59c092d170221301de3b03118e",
+          "envelope": {
+            "kind": "ZSTD_WRAPPED",
+            "declared_decoded_bytes": 64091,
+            "zstd_dictionary_id": 188962279
+          },
+          "member_status": "VERIFIED_ENVELOPE"
+        },
+        {
+          "path": "Resources/1.64.1/Databin/Client/Sound/LobbySound.bytes",
+          "uncompressed_bytes": 8679,
+          "compressed_bytes": 8684,
+          "compression_method": 8,
+          "compression_name": "deflate",
+          "compression_ratio": 0.999,
+          "crc32": "144f27e6",
+          "encrypted": false,
+          "safe_relative_path": true,
+          "extension": ".bytes",
+          "group": "databin_sound_config",
+          "crc32_read_verified": true,
+          "sha256": "c6132dbc62d7dfc2085ff0f3e0439fdb3ca3430dc498dca22592c54053f1b008",
+          "envelope": {
+            "kind": "ZSTD_WRAPPED",
+            "declared_decoded_bytes": 73642,
+            "zstd_dictionary_id": 188962279
+          },
+          "member_status": "VERIFIED_ENVELOPE"
+        },
+        {
+          "path": "Resources/1.64.1/Databin/Client/Sound/MonsterAndOrganSound.bytes",
+          "uncompressed_bytes": 1559,
+          "compressed_bytes": 1564,
+          "compression_method": 8,
+          "compression_name": "deflate",
+          "compression_ratio": 0.997,
+          "crc32": "f0cc8ea3",
+          "encrypted": false,
+          "safe_relative_path": true,
+          "extension": ".bytes",
+          "group": "databin_sound_config",
+          "crc32_read_verified": true,
+          "sha256": "822325887b550500982f3a9c84e36026e9425fea0f51cba2452d31831a5aecec",
+          "envelope": {
+            "kind": "ZSTD_WRAPPED",
+            "declared_decoded_bytes": 13058,
+            "zstd_dictionary_id": 188962279
+          },
+          "member_status": "VERIFIED_ENVELOPE"
+        },
+        {
+          "path": "Resources/1.64.1/Databin/Client/Sound/SceneBank.bytes",
+          "uncompressed_bytes": 393,
+          "compressed_bytes": 398,
+          "compression_method": 8,
+          "compression_name": "deflate",
+          "compression_ratio": 0.987,
+          "crc32": "11b38928",
+          "encrypted": false,
+          "safe_relative_path": true,
+          "extension": ".bytes",
+          "group": "databin_sound_config",
+          "crc32_read_verified": true,
+          "sha256": "31d154e153474624530095359bb67f77f504705cc798693d83272199f61653f7",
+          "envelope": {
+            "kind": "ZSTD_WRAPPED",
+            "declared_decoded_bytes": 1511,
+            "zstd_dictionary_id": 188962279
+          },
+          "member_status": "VERIFIED_ENVELOPE"
+        },
+        {
+          "path": "Resources/1.64.1/Databin/Client/Sound/SceneSound.bytes",
+          "uncompressed_bytes": 352,
+          "compressed_bytes": 357,
+          "compression_method": 8,
+          "compression_name": "deflate",
+          "compression_ratio": 0.986,
+          "crc32": "04f206fc",
+          "encrypted": false,
+          "safe_relative_path": true,
+          "extension": ".bytes",
+          "group": "databin_sound_config",
+          "crc32_read_verified": true,
+          "sha256": "ae5a014da6ea5e3d004449533bf53bdc38cafc7c2932a74dad8eb0ac8b6223cc",
+          "envelope": {
+            "kind": "ZSTD_WRAPPED",
+            "declared_decoded_bytes": 1613,
+            "zstd_dictionary_id": 188962279
+          },
+          "member_status": "VERIFIED_ENVELOPE"
+        }
+      ]
+    },
+    "edras": {
+      "source": "local Downloads/android_edras_van_tam_kiem_full.zip",
+      "role": "existing community-format sample; exact publisher/hash association unverified",
+      "classification": "UNKNOWN",
+      "archive_bytes": 276225325,
+      "archive_sha256": "e5ae8813aef1b7aaf066af13eceb0ec8596f451c45e5c7ab909a8f8b788bdcc8",
+      "archive_signature": [
+        "50",
+        "4b",
+        "03",
+        "04"
+      ],
+      "resource_directory_versions": [],
+      "file_count": 36,
+      "directory_record_count": 32,
+      "declared_file_bytes": 276210663,
+      "compressed_file_bytes": 276211671,
+      "encrypted_file_count": 36,
+      "crc_verified_file_count": 0,
+      "group_counts": {
+        "actor_info": 1,
+        "age_actions": 3,
+        "asset_references": 1,
+        "assetbundle_path": 13,
+        "audio_binary_path": 8,
+        "databin_config": 3,
+        "databin_sound_config": 2,
+        "localization": 2,
+        "other_pkg": 3
+      },
+      "resource_kit": {
+        "format": "EXTERNAL_MOD_ZIP",
+        "entry_count": 36,
+        "encrypted_count": 36,
+        "manifest_present": false,
+        "safety_issues": []
+      },
+      "entries": [
+        {
+          "path": "assetbundle/battle/hero/595_lixin_battle_base.assetbundle",
+          "uncompressed_bytes": 26865475,
+          "compressed_bytes": 26865503,
+          "compression_method": 99,
+          "compression_name": "unknown-99",
+          "compression_ratio": 1.0,
+          "crc32": "d7868902",
+          "encrypted": true,
+          "safe_relative_path": true,
+          "extension": ".assetbundle",
+          "group": "assetbundle_path",
+          "aes_extra_field_0x9901": {
+            "vendor_version": 1,
+            "vendor_id": "AE",
+            "strength_code": 3,
+            "declared_inner_compression_method": 0
+          },
+          "member_status": "BLOCKED"
+        },
+        {
+          "path": "assetbundle/battle/hero/595_lixin_battle_base_low.assetbundle",
+          "uncompressed_bytes": 26921406,
+          "compressed_bytes": 26921434,
+          "compression_method": 99,
+          "compression_name": "unknown-99",
+          "compression_ratio": 1.0,
+          "crc32": "d6d370b2",
+          "encrypted": true,
+          "safe_relative_path": true,
+          "extension": ".assetbundle",
+          "group": "assetbundle_path",
+          "aes_extra_field_0x9901": {
+            "vendor_version": 1,
+            "vendor_id": "AE",
+            "strength_code": 3,
+            "declared_inner_compression_method": 0
+          },
+          "member_status": "BLOCKED"
+        },
+        {
+          "path": "assetbundle/battle/hero/595_lixin_battle_base_low_raw_h.assetbundle",
+          "uncompressed_bytes": 1371010,
+          "compressed_bytes": 1371038,
+          "compression_method": 99,
+          "compression_name": "unknown-99",
+          "compression_ratio": 1.0,
+          "crc32": "0f7a3190",
+          "encrypted": true,
+          "safe_relative_path": true,
+          "extension": ".assetbundle",
+          "group": "assetbundle_path",
+          "aes_extra_field_0x9901": {
+            "vendor_version": 1,
+            "vendor_id": "AE",
+            "strength_code": 3,
+            "declared_inner_compression_method": 0
+          },
+          "member_status": "BLOCKED"
+        },
+        {
+          "path": "assetbundle/battle/hero/595_lixin_battle_base_low_raw_mat.assetbundle",
+          "uncompressed_bytes": 5859,
+          "compressed_bytes": 5887,
+          "compression_method": 99,
+          "compression_name": "unknown-99",
+          "compression_ratio": 0.995,
+          "crc32": "d2594690",
+          "encrypted": true,
+          "safe_relative_path": true,
+          "extension": ".assetbundle",
+          "group": "assetbundle_path",
+          "aes_extra_field_0x9901": {
+            "vendor_version": 1,
+            "vendor_id": "AE",
+            "strength_code": 3,
+            "declared_inner_compression_method": 0
+          },
+          "member_status": "BLOCKED"
+        },
+        {
+          "path": "assetbundle/battle/hero/595_lixin_battle_base_raw_h.assetbundle",
+          "uncompressed_bytes": 671788,
+          "compressed_bytes": 671816,
+          "compression_method": 99,
+          "compression_name": "unknown-99",
+          "compression_ratio": 1.0,
+          "crc32": "7278fb6b",
+          "encrypted": true,
+          "safe_relative_path": true,
+          "extension": ".assetbundle",
+          "group": "assetbundle_path",
+          "aes_extra_field_0x9901": {
+            "vendor_version": 1,
+            "vendor_id": "AE",
+            "strength_code": 3,
+            "declared_inner_compression_method": 0
+          },
+          "member_status": "BLOCKED"
+        },
+        {
+          "path": "assetbundle/battle/hero/595_lixin_battle_base_raw_mat.assetbundle",
+          "uncompressed_bytes": 22497019,
+          "compressed_bytes": 22497047,
+          "compression_method": 99,
+          "compression_name": "unknown-99",
+          "compression_ratio": 1.0,
+          "crc32": "9669c54c",
+          "encrypted": true,
+          "safe_relative_path": true,
+          "extension": ".assetbundle",
+          "group": "assetbundle_path",
+          "aes_extra_field_0x9901": {
+            "vendor_version": 1,
+            "vendor_id": "AE",
+            "strength_code": 3,
+            "declared_inner_compression_method": 0
+          },
+          "member_status": "BLOCKED"
+        },
+        {
+          "path": "assetbundle/icon/hero/595_lixin_icon.assetbundle",
+          "uncompressed_bytes": 23047018,
+          "compressed_bytes": 23047046,
+          "compression_method": 99,
+          "compression_name": "unknown-99",
+          "compression_ratio": 1.0,
+          "crc32": "afa16d79",
+          "encrypted": true,
+          "safe_relative_path": true,
+          "extension": ".assetbundle",
+          "group": "assetbundle_path",
+          "aes_extra_field_0x9901": {
+            "vendor_version": 1,
+            "vendor_id": "AE",
+            "strength_code": 3,
+            "declared_inner_compression_method": 0
+          },
+          "member_status": "BLOCKED"
+        },
+        {
+          "path": "assetbundle/show/hero/595_lixin_show_base.assetbundle",
+          "uncompressed_bytes": 132416858,
+          "compressed_bytes": 132416886,
+          "compression_method": 99,
+          "compression_name": "unknown-99",
+          "compression_ratio": 1.0,
+          "crc32": "9bd75957",
+          "encrypted": true,
+          "safe_relative_path": true,
+          "extension": ".assetbundle",
+          "group": "assetbundle_path",
+          "aes_extra_field_0x9901": {
+            "vendor_version": 1,
+            "vendor_id": "AE",
+            "strength_code": 3,
+            "declared_inner_compression_method": 0
+          },
+          "member_status": "BLOCKED"
+        },
+        {
+          "path": "assetbundle/uisystem/atlas/primary/allshared.assetbundle",
+          "uncompressed_bytes": 1781592,
+          "compressed_bytes": 1781620,
+          "compression_method": 99,
+          "compression_name": "unknown-99",
+          "compression_ratio": 1.0,
+          "crc32": "f2c3c4e1",
+          "encrypted": true,
+          "safe_relative_path": true,
+          "extension": ".assetbundle",
+          "group": "assetbundle_path",
+          "aes_extra_field_0x9901": {
+            "vendor_version": 1,
+            "vendor_id": "AE",
+            "strength_code": 3,
+            "declared_inner_compression_method": 0
+          },
+          "member_status": "BLOCKED"
+        },
+        {
+          "path": "assetbundle/uisystem/battle/battlecommon.assetbundle",
+          "uncompressed_bytes": 743792,
+          "compressed_bytes": 743820,
+          "compression_method": 99,
+          "compression_name": "unknown-99",
+          "compression_ratio": 1.0,
+          "crc32": "e10a055e",
+          "encrypted": true,
+          "safe_relative_path": true,
+          "extension": ".assetbundle",
+          "group": "assetbundle_path",
+          "aes_extra_field_0x9901": {
+            "vendor_version": 1,
+            "vendor_id": "AE",
+            "strength_code": 3,
+            "declared_inner_compression_method": 0
+          },
+          "member_status": "BLOCKED"
+        },
+        {
+          "path": "assetbundle/uisystem/battle/battlecommon_raw.assetbundle",
+          "uncompressed_bytes": 242512,
+          "compressed_bytes": 242540,
+          "compression_method": 99,
+          "compression_name": "unknown-99",
+          "compression_ratio": 1.0,
+          "crc32": "b4405f6e",
+          "encrypted": true,
+          "safe_relative_path": true,
+          "extension": ".assetbundle",
+          "group": "assetbundle_path",
+          "aes_extra_field_0x9901": {
+            "vendor_version": 1,
+            "vendor_id": "AE",
+            "strength_code": 3,
+            "declared_inner_compression_method": 0
+          },
+          "member_status": "BLOCKED"
+        },
+        {
+          "path": "assetbundle/uisystem/battle/battleotherui.assetbundle",
+          "uncompressed_bytes": 9033048,
+          "compressed_bytes": 9033076,
+          "compression_method": 99,
+          "compression_name": "unknown-99",
+          "compression_ratio": 1.0,
+          "crc32": "a45f7b44",
+          "encrypted": true,
+          "safe_relative_path": true,
+          "extension": ".assetbundle",
+          "group": "assetbundle_path",
+          "aes_extra_field_0x9901": {
+            "vendor_version": 1,
+            "vendor_id": "AE",
+            "strength_code": 3,
+            "declared_inner_compression_method": 0
+          },
+          "member_status": "BLOCKED"
+        },
+        {
+          "path": "assetbundle/vtk_controls/vtk_controls_v452.assetbundle",
+          "uncompressed_bytes": 499720,
+          "compressed_bytes": 499748,
+          "compression_method": 99,
+          "compression_name": "unknown-99",
+          "compression_ratio": 1.0,
+          "crc32": "e58a7b9d",
+          "encrypted": true,
+          "safe_relative_path": true,
+          "extension": ".assetbundle",
+          "group": "assetbundle_path",
+          "aes_extra_field_0x9901": {
+            "vendor_version": 1,
+            "vendor_id": "AE",
+            "strength_code": 3,
+            "declared_inner_compression_method": 0
+          },
+          "member_status": "BLOCKED"
+        },
+        {
+          "path": "AssetRefs/Hero/595_AssetRef.bytes",
+          "uncompressed_bytes": 2491,
+          "compressed_bytes": 2519,
+          "compression_method": 99,
+          "compression_name": "unknown-99",
+          "compression_ratio": 0.989,
+          "crc32": "1bf4e7f3",
+          "encrypted": true,
+          "safe_relative_path": true,
+          "extension": ".bytes",
+          "group": "asset_references",
+          "aes_extra_field_0x9901": {
+            "vendor_version": 1,
+            "vendor_id": "AE",
+            "strength_code": 3,
+            "declared_inner_compression_method": 0
+          },
+          "member_status": "BLOCKED"
+        },
+        {
+          "path": "Databin/Client/Actor/heroSkin.bytes",
+          "uncompressed_bytes": 164081,
+          "compressed_bytes": 164109,
+          "compression_method": 99,
+          "compression_name": "unknown-99",
+          "compression_ratio": 1.0,
+          "crc32": "7aea603e",
+          "encrypted": true,
+          "safe_relative_path": true,
+          "extension": ".bytes",
+          "group": "databin_config",
+          "aes_extra_field_0x9901": {
+            "vendor_version": 1,
+            "vendor_id": "AE",
+            "strength_code": 3,
+            "declared_inner_compression_method": 0
+          },
+          "member_status": "BLOCKED"
+        },
+        {
+          "path": "Databin/Client/Actor/ResFoilCardPosterCfg.bytes",
+          "uncompressed_bytes": 675,
+          "compressed_bytes": 703,
+          "compression_method": 99,
+          "compression_name": "unknown-99",
+          "compression_ratio": 0.96,
+          "crc32": "5c67335c",
+          "encrypted": true,
+          "safe_relative_path": true,
+          "extension": ".bytes",
+          "group": "databin_config",
+          "aes_extra_field_0x9901": {
+            "vendor_version": 1,
+            "vendor_id": "AE",
+            "strength_code": 3,
+            "declared_inner_compression_method": 0
+          },
+          "member_status": "BLOCKED"
+        },
+        {
+          "path": "Databin/Client/Huanhua/ResPersonalButtonCfg.bytes",
+          "uncompressed_bytes": 1788,
+          "compressed_bytes": 1816,
+          "compression_method": 99,
+          "compression_name": "unknown-99",
+          "compression_ratio": 0.985,
+          "crc32": "745cf521",
+          "encrypted": true,
+          "safe_relative_path": true,
+          "extension": ".bytes",
+          "group": "databin_config",
+          "aes_extra_field_0x9901": {
+            "vendor_version": 1,
+            "vendor_id": "AE",
+            "strength_code": 3,
+            "declared_inner_compression_method": 0
+          },
+          "member_status": "BLOCKED"
+        },
+        {
+          "path": "Databin/Client/Sound/BattleBank.bytes",
+          "uncompressed_bytes": 12955,
+          "compressed_bytes": 12983,
+          "compression_method": 99,
+          "compression_name": "unknown-99",
+          "compression_ratio": 0.998,
+          "crc32": "dc2d4f13",
+          "encrypted": true,
+          "safe_relative_path": true,
+          "extension": ".bytes",
+          "group": "databin_sound_config",
+          "aes_extra_field_0x9901": {
+            "vendor_version": 1,
+            "vendor_id": "AE",
+            "strength_code": 3,
+            "declared_inner_compression_method": 0
+          },
+          "member_status": "BLOCKED"
+        },
+        {
+          "path": "Databin/Client/Sound/HeroSound.bytes",
+          "uncompressed_bytes": 16776,
+          "compressed_bytes": 16804,
+          "compression_method": 99,
+          "compression_name": "unknown-99",
+          "compression_ratio": 0.998,
+          "crc32": "7a478134",
+          "encrypted": true,
+          "safe_relative_path": true,
+          "extension": ".bytes",
+          "group": "databin_sound_config",
+          "aes_extra_field_0x9901": {
+            "vendor_version": 1,
+            "vendor_id": "AE",
+            "strength_code": 3,
+            "declared_inner_compression_method": 0
+          },
+          "member_status": "BLOCKED"
+        },
+        {
+          "path": "Languages/EN_Garena_VN/lanMapIncremental.txt",
+          "uncompressed_bytes": 64808,
+          "compressed_bytes": 64836,
+          "compression_method": 99,
+          "compression_name": "unknown-99",
+          "compression_ratio": 1.0,
+          "crc32": "e5740ce3",
+          "encrypted": true,
+          "safe_relative_path": true,
+          "extension": ".txt",
+          "group": "localization",
+          "aes_extra_field_0x9901": {
+            "vendor_version": 1,
+            "vendor_id": "AE",
+            "strength_code": 3,
+            "declared_inner_compression_method": 0
+          },
+          "member_status": "BLOCKED"
+        },
+        {
+          "path": "Languages/VN_Garena_VN/lanMapIncremental.txt",
+          "uncompressed_bytes": 34883,
+          "compressed_bytes": 34911,
+          "compression_method": 99,
+          "compression_name": "unknown-99",
+          "compression_ratio": 0.999,
+          "crc32": "d9e1df5f",
+          "encrypted": true,
+          "safe_relative_path": true,
+          "extension": ".txt",
+          "group": "localization",
+          "aes_extra_field_0x9901": {
+            "vendor_version": 1,
+            "vendor_id": "AE",
+            "strength_code": 3,
+            "declared_inner_compression_method": 0
+          },
+          "member_status": "BLOCKED"
+        },
+        {
+          "path": "Prefab_Characters/Actor_595_Infos.pkg.bytes",
+          "uncompressed_bytes": 1205,
+          "compressed_bytes": 1233,
+          "compression_method": 99,
+          "compression_name": "unknown-99",
+          "compression_ratio": 0.977,
+          "crc32": "6face16d",
+          "encrypted": true,
+          "safe_relative_path": true,
+          "extension": ".bytes",
+          "group": "actor_info",
+          "aes_extra_field_0x9901": {
+            "vendor_version": 1,
+            "vendor_id": "AE",
+            "strength_code": 3,
+            "declared_inner_compression_method": 0
+          },
+          "member_status": "BLOCKED"
+        },
+        {
+          "path": "Sound/Android/English(US)/Hero_LiXin_SFX.bnk",
+          "uncompressed_bytes": 4442271,
+          "compressed_bytes": 4442299,
+          "compression_method": 99,
+          "compression_name": "unknown-99",
+          "compression_ratio": 1.0,
+          "crc32": "d25a348b",
+          "encrypted": true,
+          "safe_relative_path": true,
+          "extension": ".bnk",
+          "group": "audio_binary_path",
+          "aes_extra_field_0x9901": {
+            "vendor_version": 1,
+            "vendor_id": "AE",
+            "strength_code": 3,
+            "declared_inner_compression_method": 0
+          },
+          "member_status": "BLOCKED"
+        },
+        {
+          "path": "Sound/Android/English(US)/Hero_LiXin_Show.bnk",
+          "uncompressed_bytes": 1496049,
+          "compressed_bytes": 1496077,
+          "compression_method": 99,
+          "compression_name": "unknown-99",
+          "compression_ratio": 1.0,
+          "crc32": "7702066c",
+          "encrypted": true,
+          "safe_relative_path": true,
+          "extension": ".bnk",
+          "group": "audio_binary_path",
+          "aes_extra_field_0x9901": {
+            "vendor_version": 1,
+            "vendor_id": "AE",
+            "strength_code": 3,
+            "declared_inner_compression_method": 0
+          },
+          "member_status": "BLOCKED"
+        },
+        {
+          "path": "Sound/Android/English(US)/Hero_LiXin_VO.bnk",
+          "uncompressed_bytes": 3617091,
+          "compressed_bytes": 3617119,
+          "compression_method": 99,
+          "compression_name": "unknown-99",
+          "compression_ratio": 1.0,
+          "crc32": "51f77311",
+          "encrypted": true,
+          "safe_relative_path": true,
+          "extension": ".bnk",
+          "group": "audio_binary_path",
+          "aes_extra_field_0x9901": {
+            "vendor_version": 1,
+            "vendor_id": "AE",
+            "strength_code": 3,
+            "declared_inner_compression_method": 0
+          },
+          "member_status": "BLOCKED"
+        },
+        {
+          "path": "Sound/Android/Hero_LiXin_SFX.bnk",
+          "uncompressed_bytes": 4442271,
+          "compressed_bytes": 4442299,
+          "compression_method": 99,
+          "compression_name": "unknown-99",
+          "compression_ratio": 1.0,
+          "crc32": "d25a348b",
+          "encrypted": true,
+          "safe_relative_path": true,
+          "extension": ".bnk",
+          "group": "audio_binary_path",
+          "aes_extra_field_0x9901": {
+            "vendor_version": 1,
+            "vendor_id": "AE",
+            "strength_code": 3,
+            "declared_inner_compression_method": 0
+          },
+          "member_status": "BLOCKED"
+        },
+        {
+          "path": "Sound/Android/Vietnamese/Hero_LiXin_SFX.bnk",
+          "uncompressed_bytes": 4442271,
+          "compressed_bytes": 4442299,
+          "compression_method": 99,
+          "compression_name": "unknown-99",
+          "compression_ratio": 1.0,
+          "crc32": "d25a348b",
+          "encrypted": true,
+          "safe_relative_path": true,
+          "extension": ".bnk",
+          "group": "audio_binary_path",
+          "aes_extra_field_0x9901": {
+            "vendor_version": 1,
+            "vendor_id": "AE",
+            "strength_code": 3,
+            "declared_inner_compression_method": 0
+          },
+          "member_status": "BLOCKED"
+        },
+        {
+          "path": "Sound/Android/Vietnamese/Hero_LiXin_Show.bnk",
+          "uncompressed_bytes": 1496049,
+          "compressed_bytes": 1496077,
+          "compression_method": 99,
+          "compression_name": "unknown-99",
+          "compression_ratio": 1.0,
+          "crc32": "fdd72127",
+          "encrypted": true,
+          "safe_relative_path": true,
+          "extension": ".bnk",
+          "group": "audio_binary_path",
+          "aes_extra_field_0x9901": {
+            "vendor_version": 1,
+            "vendor_id": "AE",
+            "strength_code": 3,
+            "declared_inner_compression_method": 0
+          },
+          "member_status": "BLOCKED"
+        },
+        {
+          "path": "Sound/Android/Vietnamese/Hero_LiXin_VO.bnk",
+          "uncompressed_bytes": 3615027,
+          "compressed_bytes": 3615055,
+          "compression_method": 99,
+          "compression_name": "unknown-99",
+          "compression_ratio": 1.0,
+          "crc32": "bc741617",
+          "encrypted": true,
+          "safe_relative_path": true,
+          "extension": ".bnk",
+          "group": "audio_binary_path",
+          "aes_extra_field_0x9901": {
+            "vendor_version": 1,
+            "vendor_id": "AE",
+            "strength_code": 3,
+            "declared_inner_compression_method": 0
+          },
+          "member_status": "BLOCKED"
+        },
+        {
+          "path": "Sound_DLC/Android/Hero_LiXin_SFX.bnk",
+          "uncompressed_bytes": 4442271,
+          "compressed_bytes": 4442299,
+          "compression_method": 99,
+          "compression_name": "unknown-99",
+          "compression_ratio": 1.0,
+          "crc32": "d25a348b",
+          "encrypted": true,
+          "safe_relative_path": true,
+          "extension": ".bnk",
+          "group": "audio_binary_path",
+          "aes_extra_field_0x9901": {
+            "vendor_version": 1,
+            "vendor_id": "AE",
+            "strength_code": 3,
+            "declared_inner_compression_method": 0
+          },
+          "member_status": "BLOCKED"
+        },
+        {
+          "path": "Ages/Prefab_Characters/Prefab_Hero/Actor_595_Actions.pkg.bytes",
+          "uncompressed_bytes": 135374,
+          "compressed_bytes": 135402,
+          "compression_method": 99,
+          "compression_name": "unknown-99",
+          "compression_ratio": 1.0,
+          "crc32": "ad150e9c",
+          "encrypted": true,
+          "safe_relative_path": true,
+          "extension": ".bytes",
+          "group": "age_actions",
+          "aes_extra_field_0x9901": {
+            "vendor_version": 1,
+            "vendor_id": "AE",
+            "strength_code": 3,
+            "declared_inner_compression_method": 0
+          },
+          "member_status": "BLOCKED"
+        },
+        {
+          "path": "Ages/Prefab_Characters/Prefab_Hero/Actor_595_SimSkillActions.pkg.bytes",
+          "uncompressed_bytes": 10855,
+          "compressed_bytes": 10883,
+          "compression_method": 99,
+          "compression_name": "unknown-99",
+          "compression_ratio": 0.997,
+          "crc32": "3f87001d",
+          "encrypted": true,
+          "safe_relative_path": true,
+          "extension": ".bytes",
+          "group": "age_actions",
+          "aes_extra_field_0x9901": {
+            "vendor_version": 1,
+            "vendor_id": "AE",
+            "strength_code": 3,
+            "declared_inner_compression_method": 0
+          },
+          "member_status": "BLOCKED"
+        },
+        {
+          "path": "Ages/Prefab_Characters/Prefab_Hero/CommonActions.pkg.bytes",
+          "uncompressed_bytes": 591648,
+          "compressed_bytes": 591676,
+          "compression_method": 99,
+          "compression_name": "unknown-99",
+          "compression_ratio": 1.0,
+          "crc32": "718c1fda",
+          "encrypted": true,
+          "safe_relative_path": true,
+          "extension": ".bytes",
+          "group": "age_actions",
+          "aes_extra_field_0x9901": {
+            "vendor_version": 1,
+            "vendor_id": "AE",
+            "strength_code": 3,
+            "declared_inner_compression_method": 0
+          },
+          "member_status": "BLOCKED"
+        },
+        {
+          "path": "HeroInfoLua.pkg.bytes",
+          "uncompressed_bytes": 434182,
+          "compressed_bytes": 434210,
+          "compression_method": 99,
+          "compression_name": "unknown-99",
+          "compression_ratio": 1.0,
+          "crc32": "d7a00d91",
+          "encrypted": true,
+          "safe_relative_path": true,
+          "extension": ".bytes",
+          "group": "other_pkg",
+          "aes_extra_field_0x9901": {
+            "vendor_version": 1,
+            "vendor_id": "AE",
+            "strength_code": 3,
+            "declared_inner_compression_method": 0
+          },
+          "member_status": "BLOCKED"
+        },
+        {
+          "path": "StableSystems_3.pkg.bytes",
+          "uncompressed_bytes": 504071,
+          "compressed_bytes": 504099,
+          "compression_method": 99,
+          "compression_name": "unknown-99",
+          "compression_ratio": 1.0,
+          "crc32": "c09a7e26",
+          "encrypted": true,
+          "safe_relative_path": true,
+          "extension": ".bytes",
+          "group": "other_pkg",
+          "aes_extra_field_0x9901": {
+            "vendor_version": 1,
+            "vendor_id": "AE",
+            "strength_code": 3,
+            "declared_inner_compression_method": 0
+          },
+          "member_status": "BLOCKED"
+        },
+        {
+          "path": "KernelLua.pkg.bytes",
+          "uncompressed_bytes": 144474,
+          "compressed_bytes": 144502,
+          "compression_method": 99,
+          "compression_name": "unknown-99",
+          "compression_ratio": 1.0,
+          "crc32": "6356d007",
+          "encrypted": true,
+          "safe_relative_path": true,
+          "extension": ".bytes",
+          "group": "other_pkg",
+          "aes_extra_field_0x9901": {
+            "vendor_version": 1,
+            "vendor_id": "AE",
+            "strength_code": 3,
+            "declared_inner_compression_method": 0
+          },
+          "member_status": "BLOCKED"
+        }
+      ]
+    },
+    "studio-nakroth": {
+      "source": "local Phase 4.1 Studio evidence / android-lunarmod-15000-to-15009-1.64.1.zip",
+      "role": "LunarMod-owned fixture; Studio format control",
+      "classification": "REFERENCE_ONLY",
+      "archive_bytes": 987,
+      "archive_sha256": "c90f2054c91560b191fe46901b810b35d64f756ca35ad57aadcf8d492971dd92",
+      "archive_signature": [
+        "50",
+        "4b",
+        "03",
+        "04"
+      ],
+      "resource_directory_versions": [
+        "1.64.1"
+      ],
+      "file_count": 2,
+      "directory_record_count": 0,
+      "declared_file_bytes": 920,
+      "compressed_file_bytes": 619,
+      "encrypted_file_count": 0,
+      "crc_verified_file_count": 2,
+      "group_counts": {
+        "asset_references": 1,
+        "manifest_path": 1
+      },
+      "resource_kit": {
+        "format": "LUNARMOD_VERSIONED_PACK",
+        "entry_count": 2,
+        "encrypted_count": 0,
+        "manifest_present": true,
+        "safety_issues": []
+      },
+      "entries": [
+        {
+          "path": "manifest.json",
+          "uncompressed_bytes": 691,
+          "compressed_bytes": 385,
+          "compression_method": 8,
+          "compression_name": "deflate",
+          "compression_ratio": 1.795,
+          "crc32": "713c8498",
+          "encrypted": false,
+          "safe_relative_path": true,
+          "extension": ".json",
+          "group": "manifest_path",
+          "crc32_read_verified": true,
+          "sha256": "864f9f39fa71aa135af6b79ab24d9cc4b2136c2a1c7390ec7ec441b41b73adb9",
+          "envelope": {
+            "kind": "UNKNOWN",
+            "declared_decoded_bytes": null,
+            "zstd_dictionary_id": null
+          },
+          "manifest_keys": [
+            "entries",
+            "extraDirectory",
+            "generation",
+            "heroId",
+            "heroIds",
+            "provenance",
+            "resourceVersion",
+            "schemaVersion",
+            "skinMappings",
+            "targetPackage",
+            "title"
+          ],
+          "manifest_schema_version": 1,
+          "resource_version": "1.64.1",
+          "manifest_member_hashes_match": true,
+          "member_status": "VERIFIED_ENVELOPE",
+          "member_content_type": "JSON_MANIFEST"
+        },
+        {
+          "path": "Resources/1.64.1/AssetRefs/Hero/150_AssetRef.bytes",
+          "uncompressed_bytes": 229,
+          "compressed_bytes": 234,
+          "compression_method": 8,
+          "compression_name": "deflate",
+          "compression_ratio": 0.979,
+          "crc32": "c2259c71",
+          "encrypted": false,
+          "safe_relative_path": true,
+          "extension": ".bytes",
+          "group": "asset_references",
+          "crc32_read_verified": true,
+          "sha256": "aa2d3213d136b8409d8acecd9272ce27c09b6d11cdf21deb522d7e5eb53d1a0a",
+          "envelope": {
+            "kind": "ZSTD_WRAPPED",
+            "declared_decoded_bytes": 322,
+            "zstd_dictionary_id": 0
+          },
+          "member_status": "VERIFIED_ENVELOPE"
+        }
+      ]
+    }
+  },
+  "public_range_observations": {
+    "release": "https://github.com/lilknighthood/AOV-Mod-Releases/releases/tag/v2026.05.05.1645",
+    "publisher_release_date": "2026-05-05",
+    "samples": [
+      {
+        "id": "camera-7",
+        "source_url": "https://github.com/lilknighthood/AOV-Mod-Releases/releases/download/v2026.05.05.1645/Cam_xa_Mo_Lem_7.zip",
+        "archive_bytes": 501520,
+        "sha256_reported_by_github": "c892c29c177d3e8154f8b9a3c2b4f5b5d2d7e8a63df9bd6b81d0e747adf32d17",
+        "archive_sha256_verified_locally": false,
+        "ranges": [
+          [
+            501498,
+            501519
+          ],
+          [
+            500881,
+            501497
+          ]
+        ],
+        "entries": [
+          {
+            "path": "Resources/",
+            "directory": true,
+            "uncompressed_bytes": 0,
+            "compressed_bytes": 0,
+            "compression_method": 0,
+            "crc32": "00000000",
+            "encrypted": false
+          },
+          {
+            "path": "Resources/1.62.1/",
+            "directory": true,
+            "uncompressed_bytes": 0,
+            "compressed_bytes": 0,
+            "compression_method": 0,
+            "crc32": "00000000",
+            "encrypted": false
+          },
+          {
+            "path": "Resources/1.62.1/Ages/",
+            "directory": true,
+            "uncompressed_bytes": 0,
+            "compressed_bytes": 0,
+            "compression_method": 0,
+            "crc32": "00000000",
+            "encrypted": false
+          },
+          {
+            "path": "Resources/1.62.1/Ages/Prefab_Characters/",
+            "directory": true,
+            "uncompressed_bytes": 0,
+            "compressed_bytes": 0,
+            "compression_method": 0,
+            "crc32": "00000000",
+            "encrypted": false
+          },
+          {
+            "path": "Resources/1.62.1/Ages/Prefab_Characters/Prefab_Hero/",
+            "directory": true,
+            "uncompressed_bytes": 0,
+            "compressed_bytes": 0,
+            "compression_method": 0,
+            "crc32": "00000000",
+            "encrypted": false
+          },
+          {
+            "path": "Resources/1.62.1/Ages/Prefab_Characters/Prefab_Hero/Actor_530_Actions.pkg.bytes",
+            "directory": false,
+            "uncompressed_bytes": 80999,
+            "compressed_bytes": 72437,
+            "compression_method": 8,
+            "crc32": "f65676bb",
+            "encrypted": false
+          },
+          {
+            "path": "Resources/1.62.1/Ages/Prefab_Characters/Prefab_Hero/CommonActions.pkg.bytes",
+            "directory": false,
+            "uncompressed_bytes": 509092,
+            "compressed_bytes": 427939,
+            "compression_method": 8,
+            "crc32": "9ca734ff",
+            "encrypted": false
+          }
+        ],
+        "role": "author release labeled camera; configuration packaging control",
+        "classification": "UNKNOWN",
+        "resource_directory_versions": [
+          "1.62.1"
+        ],
+        "file_count": 2,
+        "directory_record_count": 5,
+        "declared_file_bytes": 590091,
+        "group_counts": {
+          "age_actions": 2
+        },
+        "encrypted_file_count": 0,
+        "crc_verified_file_count": 0
+      },
+      {
+        "id": "camera-10",
+        "source_url": "https://github.com/lilknighthood/AOV-Mod-Releases/releases/download/v2026.05.05.1645/Cam_xa_Mo_Lem_10.zip",
+        "archive_bytes": 501425,
+        "sha256_reported_by_github": "bc71ceb89ca0a6bc8bf65fbdd4d7444a890aa9cb99eecde047ded278afc17a8d",
+        "archive_sha256_verified_locally": false,
+        "ranges": [
+          [
+            501403,
+            501424
+          ],
+          [
+            500786,
+            501402
+          ],
+          [
+            291,
+            320
+          ],
+          [
+            400,
+            527
+          ],
+          [
+            72838,
+            72867
+          ],
+          [
+            72943,
+            73070
+          ]
+        ],
+        "entries": [
+          {
+            "path": "Resources/",
+            "directory": true,
+            "uncompressed_bytes": 0,
+            "compressed_bytes": 0,
+            "compression_method": 0,
+            "crc32": "00000000",
+            "encrypted": false
+          },
+          {
+            "path": "Resources/1.62.1/",
+            "directory": true,
+            "uncompressed_bytes": 0,
+            "compressed_bytes": 0,
+            "compression_method": 0,
+            "crc32": "00000000",
+            "encrypted": false
+          },
+          {
+            "path": "Resources/1.62.1/Ages/",
+            "directory": true,
+            "uncompressed_bytes": 0,
+            "compressed_bytes": 0,
+            "compression_method": 0,
+            "crc32": "00000000",
+            "encrypted": false
+          },
+          {
+            "path": "Resources/1.62.1/Ages/Prefab_Characters/",
+            "directory": true,
+            "uncompressed_bytes": 0,
+            "compressed_bytes": 0,
+            "compression_method": 0,
+            "crc32": "00000000",
+            "encrypted": false
+          },
+          {
+            "path": "Resources/1.62.1/Ages/Prefab_Characters/Prefab_Hero/",
+            "directory": true,
+            "uncompressed_bytes": 0,
+            "compressed_bytes": 0,
+            "compression_method": 0,
+            "crc32": "00000000",
+            "encrypted": false
+          },
+          {
+            "path": "Resources/1.62.1/Ages/Prefab_Characters/Prefab_Hero/Actor_530_Actions.pkg.bytes",
+            "directory": false,
+            "uncompressed_bytes": 80999,
+            "compressed_bytes": 72438,
+            "compression_method": 8,
+            "crc32": "5a72dae4",
+            "encrypted": false,
+            "member_signature": "ZIP (50 4b 03 04)"
+          },
+          {
+            "path": "Resources/1.62.1/Ages/Prefab_Characters/Prefab_Hero/CommonActions.pkg.bytes",
+            "directory": false,
+            "uncompressed_bytes": 509090,
+            "compressed_bytes": 427843,
+            "compression_method": 8,
+            "crc32": "ae4290a3",
+            "encrypted": false,
+            "member_signature": "ZIP (50 4b 03 04)"
+          }
+        ],
+        "role": "author release labeled camera; configuration packaging control",
+        "classification": "UNKNOWN",
+        "resource_directory_versions": [
+          "1.62.1"
+        ],
+        "file_count": 2,
+        "directory_record_count": 5,
+        "declared_file_bytes": 590089,
+        "group_counts": {
+          "age_actions": 2
+        },
+        "encrypted_file_count": 0,
+        "crc_verified_file_count": 0
+      },
+      {
+        "id": "camera-12",
+        "source_url": "https://github.com/lilknighthood/AOV-Mod-Releases/releases/download/v2026.05.05.1645/Cam_xa_Mo_Lem_12.zip",
+        "archive_bytes": 501426,
+        "sha256_reported_by_github": "28efe478889a9f59ab2bedb40ace0290ef890bf2cb8b60084838afda7b36105a",
+        "archive_sha256_verified_locally": false,
+        "ranges": [
+          [
+            501404,
+            501425
+          ],
+          [
+            500787,
+            501403
+          ]
+        ],
+        "entries": [
+          {
+            "path": "Resources/",
+            "directory": true,
+            "uncompressed_bytes": 0,
+            "compressed_bytes": 0,
+            "compression_method": 0,
+            "crc32": "00000000",
+            "encrypted": false
+          },
+          {
+            "path": "Resources/1.62.1/",
+            "directory": true,
+            "uncompressed_bytes": 0,
+            "compressed_bytes": 0,
+            "compression_method": 0,
+            "crc32": "00000000",
+            "encrypted": false
+          },
+          {
+            "path": "Resources/1.62.1/Ages/",
+            "directory": true,
+            "uncompressed_bytes": 0,
+            "compressed_bytes": 0,
+            "compression_method": 0,
+            "crc32": "00000000",
+            "encrypted": false
+          },
+          {
+            "path": "Resources/1.62.1/Ages/Prefab_Characters/",
+            "directory": true,
+            "uncompressed_bytes": 0,
+            "compressed_bytes": 0,
+            "compression_method": 0,
+            "crc32": "00000000",
+            "encrypted": false
+          },
+          {
+            "path": "Resources/1.62.1/Ages/Prefab_Characters/Prefab_Hero/",
+            "directory": true,
+            "uncompressed_bytes": 0,
+            "compressed_bytes": 0,
+            "compression_method": 0,
+            "crc32": "00000000",
+            "encrypted": false
+          },
+          {
+            "path": "Resources/1.62.1/Ages/Prefab_Characters/Prefab_Hero/Actor_530_Actions.pkg.bytes",
+            "directory": false,
+            "uncompressed_bytes": 80999,
+            "compressed_bytes": 72438,
+            "compression_method": 8,
+            "crc32": "6db004b0",
+            "encrypted": false
+          },
+          {
+            "path": "Resources/1.62.1/Ages/Prefab_Characters/Prefab_Hero/CommonActions.pkg.bytes",
+            "directory": false,
+            "uncompressed_bytes": 509090,
+            "compressed_bytes": 427844,
+            "compression_method": 8,
+            "crc32": "bb3a0135",
+            "encrypted": false
+          }
+        ],
+        "role": "author release labeled camera; configuration packaging control",
+        "classification": "UNKNOWN",
+        "resource_directory_versions": [
+          "1.62.1"
+        ],
+        "file_count": 2,
+        "directory_record_count": 5,
+        "declared_file_bytes": 590089,
+        "group_counts": {
+          "age_actions": 2
+        },
+        "encrypted_file_count": 0,
+        "crc_verified_file_count": 0
+      },
+      {
+        "id": "camera-15",
+        "source_url": "https://github.com/lilknighthood/AOV-Mod-Releases/releases/download/v2026.05.05.1645/Cam_xa_Mo_Lem_15.zip",
+        "archive_bytes": 501710,
+        "sha256_reported_by_github": "a8a79fd7ac6b231b51f8fb41e12be6621e5955822042439f1519c36ede928f43",
+        "archive_sha256_verified_locally": false,
+        "ranges": [
+          [
+            501688,
+            501709
+          ],
+          [
+            501071,
+            501687
+          ]
+        ],
+        "entries": [
+          {
+            "path": "Resources/",
+            "directory": true,
+            "uncompressed_bytes": 0,
+            "compressed_bytes": 0,
+            "compression_method": 0,
+            "crc32": "00000000",
+            "encrypted": false
+          },
+          {
+            "path": "Resources/1.62.1/",
+            "directory": true,
+            "uncompressed_bytes": 0,
+            "compressed_bytes": 0,
+            "compression_method": 0,
+            "crc32": "00000000",
+            "encrypted": false
+          },
+          {
+            "path": "Resources/1.62.1/Ages/",
+            "directory": true,
+            "uncompressed_bytes": 0,
+            "compressed_bytes": 0,
+            "compression_method": 0,
+            "crc32": "00000000",
+            "encrypted": false
+          },
+          {
+            "path": "Resources/1.62.1/Ages/Prefab_Characters/",
+            "directory": true,
+            "uncompressed_bytes": 0,
+            "compressed_bytes": 0,
+            "compression_method": 0,
+            "crc32": "00000000",
+            "encrypted": false
+          },
+          {
+            "path": "Resources/1.62.1/Ages/Prefab_Characters/Prefab_Hero/",
+            "directory": true,
+            "uncompressed_bytes": 0,
+            "compressed_bytes": 0,
+            "compression_method": 0,
+            "crc32": "00000000",
+            "encrypted": false
+          },
+          {
+            "path": "Resources/1.62.1/Ages/Prefab_Characters/Prefab_Hero/Actor_530_Actions.pkg.bytes",
+            "directory": false,
+            "uncompressed_bytes": 80999,
+            "compressed_bytes": 72438,
+            "compression_method": 8,
+            "crc32": "ac581878",
+            "encrypted": false
+          },
+          {
+            "path": "Resources/1.62.1/Ages/Prefab_Characters/Prefab_Hero/CommonActions.pkg.bytes",
+            "directory": false,
+            "uncompressed_bytes": 509343,
+            "compressed_bytes": 428128,
+            "compression_method": 8,
+            "crc32": "c499cb57",
+            "encrypted": false
+          }
+        ],
+        "role": "author release labeled camera; configuration packaging control",
+        "classification": "UNKNOWN",
+        "resource_directory_versions": [
+          "1.62.1"
+        ],
+        "file_count": 2,
+        "directory_record_count": 5,
+        "declared_file_bytes": 590342,
+        "group_counts": {
+          "age_actions": 2
+        },
+        "encrypted_file_count": 0,
+        "crc_verified_file_count": 0
+      }
+    ],
+    "scope": "HTTP 206 central directories and up to 12 decoded header bytes of two explicit configuration members in variant 10; no full download, no semantic check"
+  },
+  "nakroth_matching_snapshot": {
+    "provenance_comparison_record": "Kiana Resources.zip / Resources/1.64.1",
+    "matching_files_sha256_verified": true,
+    "related_device_patch": "1.64.1.15",
+    "patch_source": "evidence/phase-4/nakroth-reference-diff-2026-12-26.txt",
+    "baseline": {
+      "AssetRefs/Hero/150_AssetRef.bytes": {
+        "bytes": 1608,
+        "sha256": "e61bfd8a2876414bd7a55f892bd61089285afde366d95b3c8391acade5122865"
+      },
+      "Prefab_Characters/Actor_150_Infos.pkg.bytes": {
+        "bytes": 3014,
+        "sha256": "c61431d2f7a7d01f95acb2917e03c9763da39fdae532615c70e6042e1539a57c"
+      },
+      "Databin/Client/Actor/heroSkin.bytes": {
+        "bytes": 161730,
+        "sha256": "997c3d48c002758cf75d0ec29317d2640892cf2bc401eda21b3f3d70bbe90224"
+      }
+    },
+    "package_payload": {
+      "AssetRefs/Hero/150_AssetRef.bytes": {
+        "bytes": 1783,
+        "sha256": "b23187f5345716280d5ca507711c7ac998a33f6426d5a60d324847f31f066097"
+      },
+      "Prefab_Characters/Actor_150_Infos.pkg.bytes": {
+        "bytes": 3177,
+        "sha256": "185ab932504bf70277be25aa78a737b65ef3a40a2d03548474f74a60434581a6"
+      }
+    },
+    "file_comparison": {
+      "added": [],
+      "changed": [
+        "AssetRefs/Hero/150_AssetRef.bytes",
+        "Prefab_Characters/Actor_150_Infos.pkg.bytes"
+      ],
+      "unchanged": [],
+      "baseline_only_not_supplied": [
+        "Databin/Client/Actor/heroSkin.bytes"
+      ]
+    },
+    "nested_actor_package": {
+      "path": "Prefab_Characters/Actor_150_Infos.pkg.bytes",
+      "baseline_member_count": 2,
+      "pack_member_count": 2,
+      "diff": {
+        "added": [],
+        "removed": [],
+        "changed": [
+          "Prefab_Hero/150_HanXin/150_HanXin_actorinfo.bytes"
+        ],
+        "unchanged": [
+          "Prefab_Hero/150_HanXin/150_HanXin_Tutorial3_actorinfo.bytes"
+        ]
+      },
+      "baseline_members": {
+        "Prefab_Hero/150_HanXin/150_HanXin_actorinfo.bytes": {
+          "bytes": 2308,
+          "sha256": "a09e9107645f56b6106235f4d6123fd346ebc4fb887695e94773e7034813a6fa",
+          "crc32": "4a71e954",
+          "compression_method": 0,
+          "header_kind": "ZSTD_WRAPPED"
+        },
+        "Prefab_Hero/150_HanXin/150_HanXin_Tutorial3_actorinfo.bytes": {
+          "bytes": 316,
+          "sha256": "313766287a8ed89292a48c76181e618c3c820a209367838e45940c4fa724fa7a",
+          "crc32": "35c8fcca",
+          "compression_method": 0,
+          "header_kind": "ZSTD_WRAPPED"
+        }
+      },
+      "pack_members": {
+        "Prefab_Hero/150_HanXin/150_HanXin_actorinfo.bytes": {
+          "bytes": 2321,
+          "sha256": "03d10d35b3c2504f7a3fe09de910602186cc78a7142fdf2a3b03baf7533e4f47",
+          "crc32": "12b43309",
+          "compression_method": 8,
+          "header_kind": "ZSTD_WRAPPED"
+        },
+        "Prefab_Hero/150_HanXin/150_HanXin_Tutorial3_actorinfo.bytes": {
+          "bytes": 316,
+          "sha256": "313766287a8ed89292a48c76181e618c3c820a209367838e45940c4fa724fa7a",
+          "crc32": "35c8fcca",
+          "compression_method": 8,
+          "header_kind": "ZSTD_WRAPPED"
+        }
+      }
+    },
+    "semantic_comparison_source": "LunarMod-Lab/artifacts/skin-15009-1.64.1/comparison.json",
+    "assetref_field_diff_counts": {
+      "changed_fields": 71
+    },
+    "actorinfo_field_diff_counts": {
+      "added_fields": 39,
+      "changed_fields": 13,
+      "removed_fields": 14
+    },
+    "semantic_examples": [
+      {
+        "field": "AssetRef/baseSubset[0]/hurtParticlesInFirstLayer[0]/Element[0]/v1[0]",
+        "before": {
+          "type": "System.String",
+          "node_type": "Primitive",
+          "value": "prefab_skill_effects/hero_skill_effects/150_hanxin/hanxin_hurt_01"
+        },
+        "after": {
+          "type": "System.String",
+          "node_type": "Primitive",
+          "value": "prefab_skill_effects/hero_skill_effects/150_hanxin/15009/hanxin_hurt_01"
+        }
+      },
+      {
+        "field": "Prefab_Hero/150_HanXin/150_HanXin_actorinfo.bytes/ArtLobbyShowLOD[0]/Element[0]",
+        "before": {
+          "type": "System.String",
+          "node_type": "Primitive",
+          "value": "Prefab_Characters/Prefab_Hero/150_HanXin/1501_HanXin_Show1"
+        },
+        "after": {
+          "type": "System.String",
+          "node_type": "Primitive",
+          "value": "Prefab_Characters/Prefab_Hero/150_HanXin/15010_HanXin_Show1"
+        }
+      }
+    ],
+    "lab_new_unique_path_count": 71,
+    "resource_kit_reference_findings": {
+      "compared_files": 2,
+      "introduced": 71,
+      "retargeted": 148,
+      "supplied": 0
+    },
+    "physical_objects_in_archive": {
+      "mesh": 0,
+      "material": 0,
+      "texture2d": 0,
+      "animation_clip": 0,
+      "wwise_banks": 0
+    },
+    "object_identity_cross_version": "NOT_RUN",
+    "game_compatibility": "BLOCKED"
+  },
+  "prior_independent_controls": {
+    "edras_split_apk_path_overlap": {
+      "matching_paths": 19,
+      "other_paths": 17,
+      "scope": "names only",
+      "source": "docs/phase-4/GAME_RESOURCE_INTEGRATION.md"
+    },
+    "nakroth_wwise_metadata": {
+      "marker": "1.64.1.15|1823833",
+      "banks": 4,
+      "events": 12,
+      "source": "evidence/phase-4.1/nakroth-15009-audio-trace.json",
+      "distinct_event_short_ids": 6
+    },
+    "unity_renderer_control": {
+      "unity_version": "2022.3.62f3",
+      "unity_bundle_hashes": {
+        "original": "72b6e1e66dbd1af3b541b111d028afab57cb7654e7e66f1141d499967ec52537",
+        "edited": "76730a22ee69540853b5f17e30a350f6ab1f5feca1f06a4dbf0d9d4a33f34a16",
+        "restored": "72b6e1e66dbd1af3b541b111d028afab57cb7654e7e66f1141d499967ec52537"
+      },
+      "source": "evidence/asset-editor-validation/unity-runtime/unity-runtime.json",
+      "scope": "authorized Unity prefab, not AOV"
+    }
+  },
+  "historical_sample_bounds": {
+    "real_readable_skin_trial_count": 1,
+    "verified_builds_for_skin_specific_readable_archives": [
+      "1.64.1"
+    ],
+    "verified_builds_for_additional_config_archive_indices": [
+      "1.62.1"
+    ],
+    "independent_community_skin_archives_with_semantic_diff_count": 0,
+    "new_aov_runtime_checks": 0,
+    "verified_builds_for_skin_specific_archive_indices": [
+      "1.37.1",
+      "1.64.1"
+    ],
+    "verified_historical_resource_directory_labels_across_all_archive_observations": [
+      "1.37.1",
+      "1.62.1",
+      "1.64.1"
+    ],
+    "independent_public_skin_archives_with_body_read": 0
+  },
+  "additional_public_archive": {
+    "id": "airi-fatal-duo",
+    "source_url": "https://www.mediafire.com/download/5lknkimgpxqpq1s",
+    "source_video_repost": "https://rutube.ru/video/ce60430b68f523310d2c7b3285ab44c2/",
+    "landing_title": "Mod Skin Airi Fatal Duo [1.37.1] by FM mod",
+    "archive_bytes": 601184,
+    "archive_sha256_verified_locally": false,
+    "classification": "UNKNOWN",
+    "declared_resource_version_from_landing_title": "1.37.1",
+    "resource_directory_versions": [
+      "1.37.1"
+    ],
+    "scope": "HTTP 206 EOCD and central directory only. No member requests.",
+    "file_count": 32,
+    "directory_record_count": 16,
+    "ranges": [
+      [
+        601162,
+        601183
+      ],
+      [
+        593235,
+        601161
+      ]
+    ],
+    "encrypted_file_count": 32,
+    "crc_verified_file_count": 0,
+    "declared_file_bytes": 1256253,
+    "entries": [
+      {
+        "path": "Mod Skin Airi Fatal Duo [1.37.1] by FM mod/",
+        "directory": true,
+        "compression_method": 0,
+        "crc32": "ffffffff",
+        "encrypted": false,
+        "raw_directory_uncompressed_field": 4294967295,
+        "raw_directory_compressed_field": 4294967295
+      },
+      {
+        "path": "Mod Skin Airi Fatal Duo [1.37.1] by FM mod/Resources/",
+        "directory": true,
+        "compression_method": 0,
+        "crc32": "ffffffff",
+        "encrypted": false,
+        "raw_directory_uncompressed_field": 4294967295,
+        "raw_directory_compressed_field": 4294967295
+      },
+      {
+        "path": "Mod Skin Airi Fatal Duo [1.37.1] by FM mod/Resources/1.37.1/",
+        "directory": true,
+        "compression_method": 0,
+        "crc32": "ffffffff",
+        "encrypted": false,
+        "raw_directory_uncompressed_field": 4294967295,
+        "raw_directory_compressed_field": 4294967295
+      },
+      {
+        "path": "Mod Skin Airi Fatal Duo [1.37.1] by FM mod/Resources/1.37.1/AssetBundle/",
+        "directory": true,
+        "compression_method": 0,
+        "crc32": "ffffffff",
+        "encrypted": false,
+        "raw_directory_uncompressed_field": 4294967295,
+        "raw_directory_compressed_field": 4294967295
+      },
+      {
+        "path": "Mod Skin Airi Fatal Duo [1.37.1] by FM mod/Resources/1.37.1/AssetBundle/Icon/",
+        "directory": true,
+        "compression_method": 0,
+        "crc32": "ffffffff",
+        "encrypted": false,
+        "raw_directory_uncompressed_field": 4294967295,
+        "raw_directory_compressed_field": 4294967295
+      },
+      {
+        "path": "Mod Skin Airi Fatal Duo [1.37.1] by FM mod/Resources/1.37.1/AssetBundle/Icon/Hero/",
+        "directory": true,
+        "compression_method": 0,
+        "crc32": "ffffffff",
+        "encrypted": false,
+        "raw_directory_uncompressed_field": 4294967295,
+        "raw_directory_compressed_field": 4294967295
+      },
+      {
+        "path": "Mod Skin Airi Fatal Duo [1.37.1] by FM mod/Resources/1.37.1/AssetBundle/Icon/Hero/130_GongBenWuZang_icon_bust.assetbundle",
+        "directory": false,
+        "uncompressed_bytes": 48577,
+        "compressed_bytes": 32130,
+        "compression_method": 99,
+        "crc32": "00000000",
+        "encrypted": true,
+        "aes_extra_field_0x9901": {
+          "vendor_version": 2,
+          "vendor_id": "AE",
+          "strength_code": 3,
+          "declared_inner_compression_method": 8
+        },
+        "extension": ".assetbundle",
+        "group": "assetbundle_path",
+        "member_status": "BLOCKED"
+      },
+      {
+        "path": "Mod Skin Airi Fatal Duo [1.37.1] by FM mod/Resources/1.37.1/AssetBundle/Battle/",
+        "directory": true,
+        "compression_method": 0,
+        "crc32": "ffffffff",
+        "encrypted": false,
+        "raw_directory_uncompressed_field": 4294967295,
+        "raw_directory_compressed_field": 4294967295
+      },
+      {
+        "path": "Mod Skin Airi Fatal Duo [1.37.1] by FM mod/Resources/1.37.1/AssetBundle/Battle/Hero/",
+        "directory": true,
+        "compression_method": 0,
+        "crc32": "ffffffff",
+        "encrypted": false,
+        "raw_directory_uncompressed_field": 4294967295,
+        "raw_directory_compressed_field": 4294967295
+      },
+      {
+        "path": "Mod Skin Airi Fatal Duo [1.37.1] by FM mod/Resources/1.37.1/AssetBundle/Battle/Hero/130_GongBenWuZang_battle_base_Low_Raw.assetbundle",
+        "directory": false,
+        "uncompressed_bytes": 379447,
+        "compressed_bytes": 379595,
+        "compression_method": 99,
+        "crc32": "00000000",
+        "encrypted": true,
+        "aes_extra_field_0x9901": {
+          "vendor_version": 2,
+          "vendor_id": "AE",
+          "strength_code": 3,
+          "declared_inner_compression_method": 8
+        },
+        "extension": ".assetbundle",
+        "group": "assetbundle_path",
+        "member_status": "BLOCKED"
+      },
+      {
+        "path": "Mod Skin Airi Fatal Duo [1.37.1] by FM mod/Resources/1.37.1/AssetBundle/Battle/Hero/130_GongBenWuZang_battle_base_Low.assetbundle",
+        "directory": false,
+        "uncompressed_bytes": 89931,
+        "compressed_bytes": 89989,
+        "compression_method": 99,
+        "crc32": "00000000",
+        "encrypted": true,
+        "aes_extra_field_0x9901": {
+          "vendor_version": 2,
+          "vendor_id": "AE",
+          "strength_code": 3,
+          "declared_inner_compression_method": 8
+        },
+        "extension": ".assetbundle",
+        "group": "assetbundle_path",
+        "member_status": "BLOCKED"
+      },
+      {
+        "path": "Mod Skin Airi Fatal Duo [1.37.1] by FM mod/Resources/1.37.1/Prefab_Characters/",
+        "directory": true,
+        "compression_method": 0,
+        "crc32": "ffffffff",
+        "encrypted": false,
+        "raw_directory_uncompressed_field": 4294967295,
+        "raw_directory_compressed_field": 4294967295
+      },
+      {
+        "path": "Mod Skin Airi Fatal Duo [1.37.1] by FM mod/Resources/1.37.1/Prefab_Characters/Prefab_Hero/",
+        "directory": true,
+        "compression_method": 0,
+        "crc32": "ffffffff",
+        "encrypted": false,
+        "raw_directory_uncompressed_field": 4294967295,
+        "raw_directory_compressed_field": 4294967295
+      },
+      {
+        "path": "Mod Skin Airi Fatal Duo [1.37.1] by FM mod/Resources/1.37.1/Prefab_Characters/Prefab_Hero/130_GongBenWuZang/",
+        "directory": true,
+        "compression_method": 0,
+        "crc32": "ffffffff",
+        "encrypted": false,
+        "raw_directory_uncompressed_field": 4294967295,
+        "raw_directory_compressed_field": 4294967295
+      },
+      {
+        "path": "Mod Skin Airi Fatal Duo [1.37.1] by FM mod/Resources/1.37.1/Prefab_Characters/Prefab_Hero/130_GongBenWuZang/130_GongBenWuZang_actorinfo.bytes",
+        "directory": false,
+        "uncompressed_bytes": 14975,
+        "compressed_bytes": 1288,
+        "compression_method": 99,
+        "crc32": "00000000",
+        "encrypted": true,
+        "aes_extra_field_0x9901": {
+          "vendor_version": 2,
+          "vendor_id": "AE",
+          "strength_code": 3,
+          "declared_inner_compression_method": 8
+        },
+        "extension": ".bytes",
+        "group": "actor_info_path",
+        "member_status": "BLOCKED"
+      },
+      {
+        "path": "Mod Skin Airi Fatal Duo [1.37.1] by FM mod/Resources/1.37.1/Ages/",
+        "directory": true,
+        "compression_method": 0,
+        "crc32": "ffffffff",
+        "encrypted": false,
+        "raw_directory_uncompressed_field": 4294967295,
+        "raw_directory_compressed_field": 4294967295
+      },
+      {
+        "path": "Mod Skin Airi Fatal Duo [1.37.1] by FM mod/Resources/1.37.1/Ages/Prefab_Characters/",
+        "directory": true,
+        "compression_method": 0,
+        "crc32": "ffffffff",
+        "encrypted": false,
+        "raw_directory_uncompressed_field": 4294967295,
+        "raw_directory_compressed_field": 4294967295
+      },
+      {
+        "path": "Mod Skin Airi Fatal Duo [1.37.1] by FM mod/Resources/1.37.1/Ages/Prefab_Characters/Prefab_Hero/",
+        "directory": true,
+        "compression_method": 0,
+        "crc32": "ffffffff",
+        "encrypted": false,
+        "raw_directory_uncompressed_field": 4294967295,
+        "raw_directory_compressed_field": 4294967295
+      },
+      {
+        "path": "Mod Skin Airi Fatal Duo [1.37.1] by FM mod/Resources/1.37.1/Ages/Prefab_Characters/Prefab_Hero/130_GongBenWuZang/",
+        "directory": true,
+        "compression_method": 0,
+        "crc32": "ffffffff",
+        "encrypted": false,
+        "raw_directory_uncompressed_field": 4294967295,
+        "raw_directory_compressed_field": 4294967295
+      },
+      {
+        "path": "Mod Skin Airi Fatal Duo [1.37.1] by FM mod/Resources/1.37.1/Ages/Prefab_Characters/Prefab_Hero/130_GongBenWuZang/skill/",
+        "directory": true,
+        "compression_method": 0,
+        "crc32": "ffffffff",
+        "encrypted": false,
+        "raw_directory_uncompressed_field": 4294967295,
+        "raw_directory_compressed_field": 4294967295
+      },
+      {
+        "path": "Mod Skin Airi Fatal Duo [1.37.1] by FM mod/Resources/1.37.1/Ages/Prefab_Characters/Prefab_Hero/130_GongBenWuZang/skill/S1.xml",
+        "directory": false,
+        "uncompressed_bytes": 18401,
+        "compressed_bytes": 2710,
+        "compression_method": 99,
+        "crc32": "00000000",
+        "encrypted": true,
+        "aes_extra_field_0x9901": {
+          "vendor_version": 2,
+          "vendor_id": "AE",
+          "strength_code": 3,
+          "declared_inner_compression_method": 8
+        },
+        "extension": ".xml",
+        "group": "age_action_xml_path",
+        "member_status": "BLOCKED"
+      },
+      {
+        "path": "Mod Skin Airi Fatal Duo [1.37.1] by FM mod/Resources/1.37.1/Ages/Prefab_Characters/Prefab_Hero/130_GongBenWuZang/skill/S1B1.xml",
+        "directory": false,
+        "uncompressed_bytes": 27956,
+        "compressed_bytes": 3494,
+        "compression_method": 99,
+        "crc32": "00000000",
+        "encrypted": true,
+        "aes_extra_field_0x9901": {
+          "vendor_version": 2,
+          "vendor_id": "AE",
+          "strength_code": 3,
+          "declared_inner_compression_method": 8
+        },
+        "extension": ".xml",
+        "group": "age_action_xml_path",
+        "member_status": "BLOCKED"
+      },
+      {
+        "path": "Mod Skin Airi Fatal Duo [1.37.1] by FM mod/Resources/1.37.1/Ages/Prefab_Characters/Prefab_Hero/130_GongBenWuZang/skill/U1E51.xml",
+        "directory": false,
+        "uncompressed_bytes": 3111,
+        "compressed_bytes": 956,
+        "compression_method": 99,
+        "crc32": "00000000",
+        "encrypted": true,
+        "aes_extra_field_0x9901": {
+          "vendor_version": 2,
+          "vendor_id": "AE",
+          "strength_code": 3,
+          "declared_inner_compression_method": 8
+        },
+        "extension": ".xml",
+        "group": "age_action_xml_path",
+        "member_status": "BLOCKED"
+      },
+      {
+        "path": "Mod Skin Airi Fatal Duo [1.37.1] by FM mod/Resources/1.37.1/Ages/Prefab_Characters/Prefab_Hero/130_GongBenWuZang/skill/S21.xml",
+        "directory": false,
+        "uncompressed_bytes": 59654,
+        "compressed_bytes": 5930,
+        "compression_method": 99,
+        "crc32": "00000000",
+        "encrypted": true,
+        "aes_extra_field_0x9901": {
+          "vendor_version": 2,
+          "vendor_id": "AE",
+          "strength_code": 3,
+          "declared_inner_compression_method": 8
+        },
+        "extension": ".xml",
+        "group": "age_action_xml_path",
+        "member_status": "BLOCKED"
+      },
+      {
+        "path": "Mod Skin Airi Fatal Duo [1.37.1] by FM mod/Resources/1.37.1/Ages/Prefab_Characters/Prefab_Hero/130_GongBenWuZang/skill/Death.xml",
+        "directory": false,
+        "uncompressed_bytes": 2359,
+        "compressed_bytes": 684,
+        "compression_method": 99,
+        "crc32": "00000000",
+        "encrypted": true,
+        "aes_extra_field_0x9901": {
+          "vendor_version": 2,
+          "vendor_id": "AE",
+          "strength_code": 3,
+          "declared_inner_compression_method": 8
+        },
+        "extension": ".xml",
+        "group": "age_action_xml_path",
+        "member_status": "BLOCKED"
+      },
+      {
+        "path": "Mod Skin Airi Fatal Duo [1.37.1] by FM mod/Resources/1.37.1/Ages/Prefab_Characters/Prefab_Hero/130_GongBenWuZang/skill/S2E1.xml",
+        "directory": false,
+        "uncompressed_bytes": 14432,
+        "compressed_bytes": 2310,
+        "compression_method": 99,
+        "crc32": "00000000",
+        "encrypted": true,
+        "aes_extra_field_0x9901": {
+          "vendor_version": 2,
+          "vendor_id": "AE",
+          "strength_code": 3,
+          "declared_inner_compression_method": 8
+        },
+        "extension": ".xml",
+        "group": "age_action_xml_path",
+        "member_status": "BLOCKED"
+      },
+      {
+        "path": "Mod Skin Airi Fatal Duo [1.37.1] by FM mod/Resources/1.37.1/Ages/Prefab_Characters/Prefab_Hero/130_GongBenWuZang/skill/U1E7.xml",
+        "directory": false,
+        "uncompressed_bytes": 4123,
+        "compressed_bytes": 1219,
+        "compression_method": 99,
+        "crc32": "00000000",
+        "encrypted": true,
+        "aes_extra_field_0x9901": {
+          "vendor_version": 2,
+          "vendor_id": "AE",
+          "strength_code": 3,
+          "declared_inner_compression_method": 8
+        },
+        "extension": ".xml",
+        "group": "age_action_xml_path",
+        "member_status": "BLOCKED"
+      },
+      {
+        "path": "Mod Skin Airi Fatal Duo [1.37.1] by FM mod/Resources/1.37.1/Ages/Prefab_Characters/Prefab_Hero/130_GongBenWuZang/skill/A3.xml",
+        "directory": false,
+        "uncompressed_bytes": 42631,
+        "compressed_bytes": 4905,
+        "compression_method": 99,
+        "crc32": "00000000",
+        "encrypted": true,
+        "aes_extra_field_0x9901": {
+          "vendor_version": 2,
+          "vendor_id": "AE",
+          "strength_code": 3,
+          "declared_inner_compression_method": 8
+        },
+        "extension": ".xml",
+        "group": "age_action_xml_path",
+        "member_status": "BLOCKED"
+      },
+      {
+        "path": "Mod Skin Airi Fatal Duo [1.37.1] by FM mod/Resources/1.37.1/Ages/Prefab_Characters/Prefab_Hero/130_GongBenWuZang/skill/S22.xml",
+        "directory": false,
+        "uncompressed_bytes": 59652,
+        "compressed_bytes": 5925,
+        "compression_method": 99,
+        "crc32": "00000000",
+        "encrypted": true,
+        "aes_extra_field_0x9901": {
+          "vendor_version": 2,
+          "vendor_id": "AE",
+          "strength_code": 3,
+          "declared_inner_compression_method": 8
+        },
+        "extension": ".xml",
+        "group": "age_action_xml_path",
+        "member_status": "BLOCKED"
+      },
+      {
+        "path": "Mod Skin Airi Fatal Duo [1.37.1] by FM mod/Resources/1.37.1/Ages/Prefab_Characters/Prefab_Hero/130_GongBenWuZang/skill/A4.xml",
+        "directory": false,
+        "uncompressed_bytes": 39187,
+        "compressed_bytes": 4778,
+        "compression_method": 99,
+        "crc32": "00000000",
+        "encrypted": true,
+        "aes_extra_field_0x9901": {
+          "vendor_version": 2,
+          "vendor_id": "AE",
+          "strength_code": 3,
+          "declared_inner_compression_method": 8
+        },
+        "extension": ".xml",
+        "group": "age_action_xml_path",
+        "member_status": "BLOCKED"
+      },
+      {
+        "path": "Mod Skin Airi Fatal Duo [1.37.1] by FM mod/Resources/1.37.1/Ages/Prefab_Characters/Prefab_Hero/130_GongBenWuZang/skill/U1E9.xml",
+        "directory": false,
+        "uncompressed_bytes": 25070,
+        "compressed_bytes": 2777,
+        "compression_method": 99,
+        "crc32": "00000000",
+        "encrypted": true,
+        "aes_extra_field_0x9901": {
+          "vendor_version": 2,
+          "vendor_id": "AE",
+          "strength_code": 3,
+          "declared_inner_compression_method": 8
+        },
+        "extension": ".xml",
+        "group": "age_action_xml_path",
+        "member_status": "BLOCKED"
+      },
+      {
+        "path": "Mod Skin Airi Fatal Duo [1.37.1] by FM mod/Resources/1.37.1/Ages/Prefab_Characters/Prefab_Hero/130_GongBenWuZang/skill/S2E5.xml",
+        "directory": false,
+        "uncompressed_bytes": 5929,
+        "compressed_bytes": 1509,
+        "compression_method": 99,
+        "crc32": "00000000",
+        "encrypted": true,
+        "aes_extra_field_0x9901": {
+          "vendor_version": 2,
+          "vendor_id": "AE",
+          "strength_code": 3,
+          "declared_inner_compression_method": 8
+        },
+        "extension": ".xml",
+        "group": "age_action_xml_path",
+        "member_status": "BLOCKED"
+      },
+      {
+        "path": "Mod Skin Airi Fatal Duo [1.37.1] by FM mod/Resources/1.37.1/Ages/Prefab_Characters/Prefab_Hero/130_GongBenWuZang/skill/P1E1.xml",
+        "directory": false,
+        "uncompressed_bytes": 2562,
+        "compressed_bytes": 859,
+        "compression_method": 99,
+        "crc32": "00000000",
+        "encrypted": true,
+        "aes_extra_field_0x9901": {
+          "vendor_version": 2,
+          "vendor_id": "AE",
+          "strength_code": 3,
+          "declared_inner_compression_method": 8
+        },
+        "extension": ".xml",
+        "group": "age_action_xml_path",
+        "member_status": "BLOCKED"
+      },
+      {
+        "path": "Mod Skin Airi Fatal Duo [1.37.1] by FM mod/Resources/1.37.1/Ages/Prefab_Characters/Prefab_Hero/130_GongBenWuZang/skill/A2E1.xml",
+        "directory": false,
+        "uncompressed_bytes": 14526,
+        "compressed_bytes": 2334,
+        "compression_method": 99,
+        "crc32": "00000000",
+        "encrypted": true,
+        "aes_extra_field_0x9901": {
+          "vendor_version": 2,
+          "vendor_id": "AE",
+          "strength_code": 3,
+          "declared_inner_compression_method": 8
+        },
+        "extension": ".xml",
+        "group": "age_action_xml_path",
+        "member_status": "BLOCKED"
+      },
+      {
+        "path": "Mod Skin Airi Fatal Duo [1.37.1] by FM mod/Resources/1.37.1/Ages/Prefab_Characters/Prefab_Hero/130_GongBenWuZang/skill/U1.xml",
+        "directory": false,
+        "uncompressed_bytes": 150012,
+        "compressed_bytes": 8212,
+        "compression_method": 99,
+        "crc32": "00000000",
+        "encrypted": true,
+        "aes_extra_field_0x9901": {
+          "vendor_version": 2,
+          "vendor_id": "AE",
+          "strength_code": 3,
+          "declared_inner_compression_method": 8
+        },
+        "extension": ".xml",
+        "group": "age_action_xml_path",
+        "member_status": "BLOCKED"
+      },
+      {
+        "path": "Mod Skin Airi Fatal Duo [1.37.1] by FM mod/Resources/1.37.1/Ages/Prefab_Characters/Prefab_Hero/130_GongBenWuZang/skill/U1E1.xml",
+        "directory": false,
+        "uncompressed_bytes": 14526,
+        "compressed_bytes": 2322,
+        "compression_method": 99,
+        "crc32": "00000000",
+        "encrypted": true,
+        "aes_extra_field_0x9901": {
+          "vendor_version": 2,
+          "vendor_id": "AE",
+          "strength_code": 3,
+          "declared_inner_compression_method": 8
+        },
+        "extension": ".xml",
+        "group": "age_action_xml_path",
+        "member_status": "BLOCKED"
+      },
+      {
+        "path": "Mod Skin Airi Fatal Duo [1.37.1] by FM mod/Resources/1.37.1/Ages/Prefab_Characters/Prefab_Hero/130_GongBenWuZang/skill/A3E1.xml",
+        "directory": false,
+        "uncompressed_bytes": 14525,
+        "compressed_bytes": 2327,
+        "compression_method": 99,
+        "crc32": "00000000",
+        "encrypted": true,
+        "aes_extra_field_0x9901": {
+          "vendor_version": 2,
+          "vendor_id": "AE",
+          "strength_code": 3,
+          "declared_inner_compression_method": 8
+        },
+        "extension": ".xml",
+        "group": "age_action_xml_path",
+        "member_status": "BLOCKED"
+      },
+      {
+        "path": "Mod Skin Airi Fatal Duo [1.37.1] by FM mod/Resources/1.37.1/Ages/Prefab_Characters/Prefab_Hero/130_GongBenWuZang/skill/U1E4.xml",
+        "directory": false,
+        "uncompressed_bytes": 2228,
+        "compressed_bytes": 768,
+        "compression_method": 99,
+        "crc32": "00000000",
+        "encrypted": true,
+        "aes_extra_field_0x9901": {
+          "vendor_version": 2,
+          "vendor_id": "AE",
+          "strength_code": 3,
+          "declared_inner_compression_method": 8
+        },
+        "extension": ".xml",
+        "group": "age_action_xml_path",
+        "member_status": "BLOCKED"
+      },
+      {
+        "path": "Mod Skin Airi Fatal Duo [1.37.1] by FM mod/Resources/1.37.1/Ages/Prefab_Characters/Prefab_Hero/130_GongBenWuZang/skill/A1.xml",
+        "directory": false,
+        "uncompressed_bytes": 42717,
+        "compressed_bytes": 4901,
+        "compression_method": 99,
+        "crc32": "00000000",
+        "encrypted": true,
+        "aes_extra_field_0x9901": {
+          "vendor_version": 2,
+          "vendor_id": "AE",
+          "strength_code": 3,
+          "declared_inner_compression_method": 8
+        },
+        "extension": ".xml",
+        "group": "age_action_xml_path",
+        "member_status": "BLOCKED"
+      },
+      {
+        "path": "Mod Skin Airi Fatal Duo [1.37.1] by FM mod/Resources/1.37.1/Ages/Prefab_Characters/Prefab_Hero/130_GongBenWuZang/skill/A2.xml",
+        "directory": false,
+        "uncompressed_bytes": 42631,
+        "compressed_bytes": 4898,
+        "compression_method": 99,
+        "crc32": "00000000",
+        "encrypted": true,
+        "aes_extra_field_0x9901": {
+          "vendor_version": 2,
+          "vendor_id": "AE",
+          "strength_code": 3,
+          "declared_inner_compression_method": 8
+        },
+        "extension": ".xml",
+        "group": "age_action_xml_path",
+        "member_status": "BLOCKED"
+      },
+      {
+        "path": "Mod Skin Airi Fatal Duo [1.37.1] by FM mod/Resources/1.37.1/Ages/Prefab_Characters/Prefab_Hero/130_GongBenWuZang/skill/A1E1.xml",
+        "directory": false,
+        "uncompressed_bytes": 14525,
+        "compressed_bytes": 2333,
+        "compression_method": 99,
+        "crc32": "00000000",
+        "encrypted": true,
+        "aes_extra_field_0x9901": {
+          "vendor_version": 2,
+          "vendor_id": "AE",
+          "strength_code": 3,
+          "declared_inner_compression_method": 8
+        },
+        "extension": ".xml",
+        "group": "age_action_xml_path",
+        "member_status": "BLOCKED"
+      },
+      {
+        "path": "Mod Skin Airi Fatal Duo [1.37.1] by FM mod/Resources/1.37.1/Ages/Prefab_Characters/Prefab_Hero/130_GongBenWuZang/skill/A4E1.xml",
+        "directory": false,
+        "uncompressed_bytes": 14525,
+        "compressed_bytes": 2328,
+        "compression_method": 99,
+        "crc32": "00000000",
+        "encrypted": true,
+        "aes_extra_field_0x9901": {
+          "vendor_version": 2,
+          "vendor_id": "AE",
+          "strength_code": 3,
+          "declared_inner_compression_method": 8
+        },
+        "extension": ".xml",
+        "group": "age_action_xml_path",
+        "member_status": "BLOCKED"
+      },
+      {
+        "path": "Mod Skin Airi Fatal Duo [1.37.1] by FM mod/Resources/1.37.1/Ages/Prefab_Characters/Prefab_Hero/130_GongBenWuZang/skill/S1E9.xml",
+        "directory": false,
+        "uncompressed_bytes": 15285,
+        "compressed_bytes": 2475,
+        "compression_method": 99,
+        "crc32": "00000000",
+        "encrypted": true,
+        "aes_extra_field_0x9901": {
+          "vendor_version": 2,
+          "vendor_id": "AE",
+          "strength_code": 3,
+          "declared_inner_compression_method": 8
+        },
+        "extension": ".xml",
+        "group": "age_action_xml_path",
+        "member_status": "BLOCKED"
+      },
+      {
+        "path": "Mod Skin Airi Fatal Duo [1.37.1] by FM mod/Resources/1.37.1/Ages/Prefab_Characters/Prefab_Hero/130_GongBenWuZang/skill/U1E8.xml",
+        "directory": false,
+        "uncompressed_bytes": 4068,
+        "compressed_bytes": 1090,
+        "compression_method": 99,
+        "crc32": "00000000",
+        "encrypted": true,
+        "aes_extra_field_0x9901": {
+          "vendor_version": 2,
+          "vendor_id": "AE",
+          "strength_code": 3,
+          "declared_inner_compression_method": 8
+        },
+        "extension": ".xml",
+        "group": "age_action_xml_path",
+        "member_status": "BLOCKED"
+      },
+      {
+        "path": "Mod Skin Airi Fatal Duo [1.37.1] by FM mod/Resources/1.37.1/Ages/Prefab_Characters/Prefab_Hero/130_GongBenWuZang/skill/S2.xml",
+        "directory": false,
+        "uncompressed_bytes": 59654,
+        "compressed_bytes": 5942,
+        "compression_method": 99,
+        "crc32": "00000000",
+        "encrypted": true,
+        "aes_extra_field_0x9901": {
+          "vendor_version": 2,
+          "vendor_id": "AE",
+          "strength_code": 3,
+          "declared_inner_compression_method": 8
+        },
+        "extension": ".xml",
+        "group": "age_action_xml_path",
+        "member_status": "BLOCKED"
+      },
+      {
+        "path": "Mod Skin Airi Fatal Duo [1.37.1] by FM mod/Resources/1.37.1/Ages/Prefab_Characters/Prefab_Hero/130_GongBenWuZang/skill/S1E1.xml",
+        "directory": false,
+        "uncompressed_bytes": 17222,
+        "compressed_bytes": 2630,
+        "compression_method": 99,
+        "crc32": "00000000",
+        "encrypted": true,
+        "aes_extra_field_0x9901": {
+          "vendor_version": 2,
+          "vendor_id": "AE",
+          "strength_code": 3,
+          "declared_inner_compression_method": 8
+        },
+        "extension": ".xml",
+        "group": "age_action_xml_path",
+        "member_status": "BLOCKED"
+      },
+      {
+        "path": "Mod Skin Airi Fatal Duo [1.37.1] by FM mod/Resources/1.37.1/Ages/Prefab_Characters/Prefab_Hero/130_GongBenWuZang/skill/U1E6.xml",
+        "directory": false,
+        "uncompressed_bytes": 4211,
+        "compressed_bytes": 1126,
+        "compression_method": 99,
+        "crc32": "00000000",
+        "encrypted": true,
+        "aes_extra_field_0x9901": {
+          "vendor_version": 2,
+          "vendor_id": "AE",
+          "strength_code": 3,
+          "declared_inner_compression_method": 8
+        },
+        "extension": ".xml",
+        "group": "age_action_xml_path",
+        "member_status": "BLOCKED"
+      },
+      {
+        "path": "Mod Skin Airi Fatal Duo [1.37.1] by FM mod/Resources/1.37.1/Ages/Prefab_Characters/Prefab_Hero/130_GongBenWuZang/skill/U1E5.xml",
+        "directory": false,
+        "uncompressed_bytes": 7601,
+        "compressed_bytes": 1332,
+        "compression_method": 99,
+        "crc32": "00000000",
+        "encrypted": true,
+        "aes_extra_field_0x9901": {
+          "vendor_version": 2,
+          "vendor_id": "AE",
+          "strength_code": 3,
+          "declared_inner_compression_method": 8
+        },
+        "extension": ".xml",
+        "group": "age_action_xml_path",
+        "member_status": "BLOCKED"
+      }
+    ],
+    "group_counts": {
+      "assetbundle_path": 3,
+      "actor_info_path": 1,
+      "age_action_xml_path": 28
+    },
+    "compressed_file_bytes": 586076,
+    "archive_sha256": null,
+    "member_sha256_status": "NOT_RUN",
+    "archive_end_signature": "50 4b 05 06",
+    "resource_kit_path_probe": [
+      {
+        "input_path": "Mod Skin Airi Fatal Duo [1.37.1] by FM mod/Resources/1.37.1/AssetBundle/Icon/Hero/130_GongBenWuZang_icon_bust.assetbundle",
+        "safe_relative_path": false,
+        "classification": "OTHER",
+        "projected_destination": "Resources/1.37.1/Mod Skin Airi Fatal Duo [1.37.1] by FM mod/Resources/1.37.1/AssetBundle/Icon/Hero/130_GongBenWuZang_icon_bust.assetbundle"
+      },
+      {
+        "input_path": "Resources/1.37.1/AssetBundle/Icon/Hero/130_GongBenWuZang_icon_bust.assetbundle",
+        "safe_relative_path": true,
+        "classification": "ASSET_BUNDLE",
+        "projected_destination": "Resources/1.37.1/AssetBundle/Icon/Hero/130_GongBenWuZang_icon_bust.assetbundle"
+      }
+    ]
+  },
+  "source_status_checks": [
+    {
+      "url": "https://www.mediafire.com/download/5lknkimgpxqpq1s",
+      "http_status": 200,
+      "scope": "landing page; public ZIP EOCD and central directory separately verified by ranges"
+    },
+    {
+      "url": "https://www.mediafire.com/file/hvk1vl1ta4zvu7i/file",
+      "http_status": 404,
+      "scope": "Nakroth S22 download landing"
+    },
+    {
+      "url": "https://www.mediafire.com/download/w5ru5aefejfzr3n",
+      "http_status": 404,
+      "scope": "By.Uni Nakroth 1.50 download landing"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+# So sánh cách đóng gói Skin Mod qua phiên bản
+
+Giả thuyết **được củng cố ở mức quy trình**. Qua các năm, nguồn quan sát được vẫn cho thấy người làm mod chọn một đích, đổi dữ liệu điều khiển và/hoặc thay tài nguyên, rồi phân phối phần thay đổi dưới dạng overlay. Chứng cứ nhị phân hiện có đủ để phân biệt vài thay đổi cấu trúc archive. Chưa đủ cặp gói và baseline để kết luận phần lớn khác biệt giữa các patch chỉ là schema, ID, đường dẫn, nén hoặc checksum. [Nguồn](SOURCE_INVENTORY.md) · [Chi tiết thực nghiệm](PACK_STRUCTURE_ANALYSIS.md)
+
+## Ma trận theo giai đoạn
+
+| Thời kỳ và nhãn | Cấu hình | Tài nguyên vật lý | Container và mức bằng chứng |
+| --- | --- | --- | --- |
+| 2018, patch chưa rõ | Bài đăng phân phối skin/effect, có bản Battle riêng. | Chưa biết thành phần trong archive. | **UNVERIFIED** byte. Chỉ chứng minh có kênh phân phối theo phạm vi tính năng. [PinoyGamer](https://pinoygamer.ph/threads/aov-skin-mod-with-all-effects.5151/) |
+| RoV `1.37.1`, Airi của FM mod | `Prefab_Characters` có ActorInfo dạng tên tệp trực tiếp, `Ages/.../skill` có 28 đường dẫn XML rời. | Ba `.assetbundle` mang ID `130`, không thấy đường dẫn bank/media. | **VERIFIED mục lục**. Thư mục tên gói bọc `Resources/1.37.1`, WinZip AES bên ngoài khai báo Deflate. Không đọc body. [Gói Airi](https://www.mediafire.com/download/5lknkimgpxqpq1s) |
+| 2021–2023, `1.42.1.16`, `1.47.1`, `1.51.1` | Video xZee `1.42.1.16` hiện cây thư mục cài. P MOD LQ `1.47.1` hiện tệp `.bytes` và Python/Zstandard. Phát Mod cho thấy sửa khóa ActorInfo và XML Action. | xZee mô tả effect, âm thanh và recall cho `1.51.1`. | **VERIFIED quan sát** ở video có mốc. **UNVERIFIED** các đoạn mô tả và quan hệ giữa video với body của ZIP. [Nguồn và mốc](SOURCE_INVENTORY.md#đầu-mối-phát-hành-và-video) |
+| 2025–2026, `1.60.1` hiện trong clip | Clip 2025 hiện `Prefab_Characters` và đổi tên actorinfo. | Clip 2026 cho thấy ảnh PNG và thao tác đưa ảnh vào file bundle. | **VERIFIED quan sát** hai workflow. Không có cặp bundle để đo khác biệt serialization hoặc kiểm object identity. [Đối chiếu clip](../asset-based-skin/MOD_TUM_LUM_WORKFLOW.md) |
+| `1.62.1`, Camera | `Ages/.../Actor_530_Actions.pkg.bytes` và `CommonActions.pkg.bytes`. | Không có đường dẫn bundle/bank trong mục lục. | **VERIFIED** bốn mục lục ZIP Deflate và đầu hai ZIP lồng của bản `10`. Mẫu camera cho biết cấu trúc cấu hình, không dùng để đếm đủ ba Skin Pack khác build. [Release](https://github.com/lilknighthood/AOV-Mod-Releases/releases/tag/v2026.05.05.1645) |
+| VN `1.64.1`, Nakroth | `AssetRefs` dùng envelope Zstandard và ActorInfo nằm trong package ZIP lồng. Databin ở snapshot riêng, `heroSkin.bytes` không có trong overlay. | Không cấp asset vật lý. Reference diff xác minh được tới khóa, object đích vẫn chưa đủ evidence. | **VERIFIED** byte trước/sau, hash, CRC và semantic diff. `1.64.1.15` là marker của snapshot thiết bị đã ghi trước đây. [Diff](../../../evidence/phase-4/nakroth-reference-diff-2026-12-26.txt) |
+| 2026, Edras, patch chưa rõ | `AssetRefs`, Databin, ActorInfo và `Ages` cùng xuất hiện trong mục lục. | 13 `.assetbundle` và 8 `.bnk` theo tên. | **VERIFIED mục lục**. Tên tương đối, ZIP AES khai báo Store cho 36 tệp. **BLOCKED** body. [Phase 4](../../phase-4/GAME_RESOURCE_INTEGRATION.md) |
+
+## Dữ liệu, đóng gói và cơ chế
+
+| Lớp | Kết luận theo bằng chứng |
+| --- | --- |
+| **Phạm vi overlay** | **VERIFIED** thư mục cấu hình và asset đích xuất hiện qua nhiều thời kỳ, tùy đầu việc. Tham chiếu Nakroth thực tế chỉ cần hai tệp được sửa để biểu diễn ý định. Đủ tài nguyên resident để chạy là một kết quả khác cần kiểm. |
+| **Vị trí và hình dạng tệp** | **VERIFIED** khác biệt giữa thư mục tên gói bọc `Resources/1.37.1`, `Resources/<ver>` trực tiếp và đường dẫn tương đối ở Edras. Cây `Ages` có dạng XML rời ở mục lục Airi, còn Camera dùng `.pkg.bytes` bắt đầu bằng ZIP. Đây là thay đổi hình dạng phân phối quan sát được. Các mẫu khác tác giả, chức năng và khu vực nên chưa gán nguyên nhân cho riêng patch. |
+| **Schema bên trong** | **VERIFIED** ở Nakroth có cây AssetRef, trường danh sách ActorInfo, các khóa prefab và wrapper cần dictionary ID. Các video cũ xác nhận thao tác lên khóa cấu hình. **UNVERIFIED** schema đổi field, type, offset hoặc cách serialize cùng một cấu hình qua hai patch, vì còn thiếu body và baseline của mẫu cũ. |
+| **Định danh và dependency** | **VERIFIED** ba mức định danh quan sát được gồm ID trong đường dẫn, khóa cấu hình như `15010_HanXin_Show1` và đối với Unity fixture là `(SerializedFile, PathID, class)`. Chưa có mapping cùng asset qua hai build. Cần catalog, external table và preload để kiểm định danh object. Tên file và đường dẫn chỉ giúp khoanh vùng. [Unity evidence](../../../evidence/asset-editor-validation/unity-runtime/unity-runtime.json) |
+| **Nén và toàn vẹn** | **VERIFIED** outer ZIP có Deflate, Store được khai báo qua field của WinZip AES, inner ZIP và Zstandard wrapper ở các lớp khác nhau. CRC ZIP và SHA-256 giúp xác minh byte trong đúng phạm vi đọc được. Không có cặp dữ liệu chứng minh cơ chế checksum của client thay đổi qua patch hoặc rằng đổi hash có thể chuyển gói giữa build. |
+| **Runtime** | **NOT RUN** trên AOV trong nghiên cứu này. Kết quả render Unity tại baseline đã xác minh một texture đóng gói trên prefab được phép. Cơ chế AOV nạp skin, DLC, âm thanh và các điều kiện patch chỉ có thể xác nhận trong client phù hợp và đích được phép. [Unity validation](../asset-based-skin/FINAL_VALIDATION.md) |
+
+Ba nhãn thư mục được đo trực tiếp là `1.37.1`, `1.62.1` và `1.64.1`. Hai nhãn thuộc archive có đích skin, và chỉ Nakroth có nội dung đọc được và baseline đi kèm. Edras bổ sung một kiểu bố cục độc lập nhưng chưa có nhãn patch xác minh. [Evidence JSON](../../../evidence/historical-skin-packs/inventory.json)
