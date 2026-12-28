@@ -2,6 +2,8 @@
 
 Kiểm kê ngày **28/12/2026**. [Evidence JSON](../../../evidence/historical-skin-packs/inventory.json) chứa tên, kích thước nén và giải nén, method, CRC khai báo, phần mở rộng, nhóm và trạng thái xác minh từng tệp. SHA-256 từng tệp chỉ có khi thực sự đọc byte. Các số dưới đây đếm tệp, trừ bản ghi thư mục.
 
+Lượt bổ sung sau review đã đọc nội dung hai bản camera `7` và `10`, gồm một diff XML xác minh được. Mức kiểm header dưới đây là kết quả của lượt kiểm kê ban đầu. [Audit bổ sung](COMMUNITY_GENERATOR_AUDIT.md#đối-chứng-skins-diffusion-và-gói-cộng-đồng)
+
 ## Kết quả trên archive
 
 | Mẫu | Kích thước ZIP / tổng tệp sau giải nén khai báo | Số tệp và cấu trúc | Phân loại và phạm vi |

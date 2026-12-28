@@ -2,9 +2,11 @@
 
 **Có thể dùng chung quy trình sản xuất và một phần công cụ giữa các thời kỳ. Giữ validation theo build và theo phạm vi chỉnh sửa.** So sánh đã có bằng chứng archive ở `1.37.1`, `1.62.1` và `1.64.1`. Chỉ Nakroth có cặp cấu hình gốc/sửa đọc được để kiểm semantic diff. Airi và Edras xác minh được bố cục đóng gói cộng đồng. Camera xác minh thêm một dạng đóng gói cấu hình ở build khác. [Ma trận](CROSS_VERSION_COMPARISON.md) · [Evidence](../../../evidence/historical-skin-packs/inventory.json)
 
+**Cập nhật sau review:** RoV Generator đã chạy theo hướng copy nguyên byte. AnorinTool đã chạy theo hướng sửa cấu hình. Phép đối chiếu tiếp theo cũng đọc được một diff XML giữa hai bản camera cộng đồng. Mục tiêu mẫu Skin Pack độc lập vẫn mở. [Audit cộng đồng](COMMUNITY_GENERATOR_AUDIT.md) · [Evidence bổ sung](../../../evidence/historical-skin-packs/generator-audit.json)
+
 | Mục tiêu | Kết quả |
 | --- | --- |
-| Phân tích một Skin Pack làm từ dữ liệu thật và đọc được | **VERIFIED** trên trial Nakroth `1.64.1`. Hai tệp thay đổi, 2/2 CRC ngoài và SHA trước/sau đã đối chiếu. Gói do LunarMod Lab tạo. |
+| Phân tích một Skin Pack làm từ dữ liệu thật và đọc được | **VERIFIED** trên trial Nakroth `1.64.1`. Hai tệp thay đổi, 2/2 CRC ngoài và SHA trước/sau đã đối chiếu. LunarMod Lab đóng ZIP từ hai output do Skins Diffusion biến đổi. |
 | Gói cộng đồng có thể kiểm chứng độc lập | **PARTIAL**. FM mod/Airi có ZIP thật và nhãn `1.37.1` trong mục lục, 32 member AES. Edras có hash của bản lưu cục bộ và 36 member AES, thiếu patch xác minh và hash công bố để ghép đúng tác giả. Hai mẫu chưa có body đọc được. |
 | Đối chiếu ba Skin Pack thuộc ba phiên bản | **PARTIAL**. Có ba nhãn tài nguyên từ archive nhưng `1.62.1` là đối chứng camera. Chưa đủ ba Skin Pack có patch xác minh, và chưa đủ cặp trước/sau để đo thay đổi schema hoặc object. |
 | Runtime AOV | **NOT RUN**. Nghiên cứu kiểm archive và baseline trên máy, chưa có thử nghiệm nạp mới. Kết quả Unity ở baseline chỉ áp dụng cho prefab thử được phép. |

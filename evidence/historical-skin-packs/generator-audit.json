@@ -1,0 +1,870 @@
+{
+  "schema_version": 1,
+  "observed_at": "2026-12-28",
+  "lunarmod_baseline": "73925e0fc87051e3d6382ddb3752787d4220483c",
+  "test_environment": {
+    "host": "Windows",
+    "python": "3.13.3",
+    "pyzstd": "0.19.1",
+    "runtime_scope": "Controlled upstream Python calls and public archive member inspection. Game client not run."
+  },
+  "rov": {
+    "repository": "https://github.com/paxni12345-web/rov-skin-mod-maker",
+    "commit": "b25d4ade6245c62f6224d94b655c5b513cf6f372",
+    "source_url": "https://github.com/paxni12345-web/rov-skin-mod-maker/blob/b25d4ade6245c62f6224d94b655c5b513cf6f372/rov_skin_mod_maker.py",
+    "source_sha256": "96275b455080a326d8b578d2536c9fca1d23c92358a6c332e742bbbef9cb8bfb",
+    "line_anchors": {
+      "discovery": [
+        127,
+        161
+      ],
+      "filters": [
+        163,
+        169
+      ],
+      "copy": [
+        171,
+        221
+      ],
+      "zip": [
+        232,
+        251
+      ]
+    },
+    "controlled_run": {
+      "source_sha256": "96275b455080a326d8b578d2536c9fca1d23c92358a6c332e742bbbef9cb8bfb",
+      "directories": [
+        "1.64.1",
+        "1.64.1",
+        "2022.V3",
+        "2022.V3"
+      ],
+      "requested_roots": [
+        "Extra/2022.V3",
+        "Resources/1.64.1",
+        "extra/2022.V3",
+        "resources/1.64.1"
+      ],
+      "available_skin_ids": [
+        9
+      ],
+      "full_zip_entries": {
+        "files/Extra/2022.V3/assetbundle/show/15000_show.assetbundle": {
+          "sha256": "ccae000b4362930670e9d446932e6046799e457b9ce07bc3ef51641175901c3b",
+          "bytes": 27,
+          "method": 8,
+          "source": "Extra/2022.V3/assetbundle/show/15009_show.assetbundle"
+        },
+        "files/Resources/1.64.1/assetbundle/battle/hero/15000_mayhem.assetbundle": {
+          "sha256": "da613bbb7e4cb9499071a19dd397d2eba0d5d98959dcf48be09018eb9e3d1a34",
+          "bytes": 20,
+          "method": 8,
+          "source": "Resources/1.64.1/assetbundle/battle/hero/15009_mayhem.assetbundle"
+        },
+        "files/Resources/1.64.1/assetbundle/battle/hero/800_other_Skin_0_sample.assetbundle": {
+          "sha256": "7731ff0a56c783443110f743585da3f17c34497002a656095a6c844717411d31",
+          "bytes": 24,
+          "method": 8,
+          "source": "Resources/1.64.1/assetbundle/battle/hero/800_other_Skin_9_sample.assetbundle"
+        },
+        "files/Resources/1.64.1/assetbundle/battle/hero/15009/15000_sample.assetbundle": {
+          "sha256": "de21f60f0cf5d80bdb4e10db7eaac8cfdb1ebbd0d9f426957992fbe8405695bd",
+          "bytes": 48,
+          "method": 8,
+          "source": "Resources/1.64.1/assetbundle/battle/hero/15009/15009_sample.assetbundle"
+        },
+        "files/Resources/1.64.1/databin/15000_nomarker.wem": {
+          "sha256": "68ed9307e37fea47f8118413d1ce0a9926eee273c6275f8396e742796265594f",
+          "bytes": 26,
+          "method": 8,
+          "source": "Resources/1.64.1/databin/15009_nomarker.wem"
+        },
+        "files/Resources/1.64.1/Sound/Android/15000_test.bnk": {
+          "sha256": "1b5ae35d4e2c287e26bd1708c1019b74d83410e912fca2818d5983b180e669b2",
+          "bytes": 37,
+          "method": 8,
+          "source": "Resources/1.64.1/Sound/Android/15009_test.bnk"
+        }
+      },
+      "opt_out_zip_entries": {
+        "files/Extra/2022.V3/assetbundle/show/15000_show.assetbundle": {
+          "sha256": "ccae000b4362930670e9d446932e6046799e457b9ce07bc3ef51641175901c3b",
+          "bytes": 27,
+          "method": 8
+        },
+        "files/Resources/1.64.1/assetbundle/battle/hero/800_other_Skin_0_sample.assetbundle": {
+          "sha256": "7731ff0a56c783443110f743585da3f17c34497002a656095a6c844717411d31",
+          "bytes": 24,
+          "method": 8
+        },
+        "files/Resources/1.64.1/assetbundle/battle/hero/15009/15000_sample.assetbundle": {
+          "sha256": "de21f60f0cf5d80bdb4e10db7eaac8cfdb1ebbd0d9f426957992fbe8405695bd",
+          "bytes": 48,
+          "method": 8
+        },
+        "files/Resources/1.64.1/databin/15000_nomarker.wem": {
+          "sha256": "68ed9307e37fea47f8118413d1ce0a9926eee273c6275f8396e742796265594f",
+          "bytes": 26,
+          "method": 8
+        }
+      },
+      "real_lab_snapshot_scope": {
+        "root": "LunarMod-Lab/artifacts/skin-15009-1.64.1/input/Resources/1.64.1",
+        "file_count": 3,
+        "zip_emitted": false,
+        "scope": "three config files; no claim about the full RoV client tree"
+      },
+      "collision": {
+        "matching_sources": 2,
+        "output_members": 1,
+        "survivor_depends_on_supplied_order": true,
+        "first_order": {
+          "files/Resources/3.1.0/assetbundle/15000_collision.assetbundle": {
+            "sha256": "3f8988a832cd9114165dc0a15e8db214e51bd6c7c0284b4b8e2ef310a20f45c3",
+            "bytes": 16,
+            "method": 8
+          }
+        },
+        "reverse_order": {
+          "files/Resources/3.1.0/assetbundle/15000_collision.assetbundle": {
+            "sha256": "b23cc3b14beb245e1938c516a2b07631cff99bd8e9e485e31ec1a8504c09eb15",
+            "bytes": 15,
+            "method": 8
+          }
+        }
+      },
+      "staging": "temporary copy of unmodified upstream module, inputs fixed to known paths"
+    },
+    "lunarmod_resource_kit_probe": [
+      {
+        "original": "files/Extra/2022.V3/assetbundle/show/15000_show.assetbundle",
+        "classification": "OTHER",
+        "projected_destination": "Resources/1.64.1/files/Extra/2022.V3/assetbundle/show/15000_show.assetbundle",
+        "probe_path_without_files_wrapper": "Extra/2022.V3/assetbundle/show/15000_show.assetbundle",
+        "probe_classification": "ASSET_BUNDLE",
+        "probe_projected_destination": "Extra/2022.V3/assetbundle/show/15000_show.assetbundle"
+      },
+      {
+        "original": "files/Resources/1.64.1/assetbundle/battle/hero/15000_mayhem.assetbundle",
+        "classification": "OTHER",
+        "projected_destination": "Resources/1.64.1/files/Resources/1.64.1/assetbundle/battle/hero/15000_mayhem.assetbundle",
+        "probe_path_without_files_wrapper": "Resources/1.64.1/assetbundle/battle/hero/15000_mayhem.assetbundle",
+        "probe_classification": "ASSET_BUNDLE",
+        "probe_projected_destination": "Resources/1.64.1/assetbundle/battle/hero/15000_mayhem.assetbundle"
+      },
+      {
+        "original": "files/Resources/1.64.1/assetbundle/battle/hero/800_other_Skin_0_sample.assetbundle",
+        "classification": "OTHER",
+        "projected_destination": "Resources/1.64.1/files/Resources/1.64.1/assetbundle/battle/hero/800_other_Skin_0_sample.assetbundle",
+        "probe_path_without_files_wrapper": "Resources/1.64.1/assetbundle/battle/hero/800_other_Skin_0_sample.assetbundle",
+        "probe_classification": "ASSET_BUNDLE",
+        "probe_projected_destination": "Resources/1.64.1/assetbundle/battle/hero/800_other_Skin_0_sample.assetbundle"
+      },
+      {
+        "original": "files/Resources/1.64.1/assetbundle/battle/hero/15009/15000_sample.assetbundle",
+        "classification": "OTHER",
+        "projected_destination": "Resources/1.64.1/files/Resources/1.64.1/assetbundle/battle/hero/15009/15000_sample.assetbundle",
+        "probe_path_without_files_wrapper": "Resources/1.64.1/assetbundle/battle/hero/15009/15000_sample.assetbundle",
+        "probe_classification": "ASSET_BUNDLE",
+        "probe_projected_destination": "Resources/1.64.1/assetbundle/battle/hero/15009/15000_sample.assetbundle"
+      },
+      {
+        "original": "files/Resources/1.64.1/databin/15000_nomarker.wem",
+        "classification": "OTHER",
+        "projected_destination": "Resources/1.64.1/files/Resources/1.64.1/databin/15000_nomarker.wem",
+        "probe_path_without_files_wrapper": "Resources/1.64.1/databin/15000_nomarker.wem",
+        "probe_classification": "DATABIN",
+        "probe_projected_destination": "Resources/1.64.1/databin/15000_nomarker.wem"
+      },
+      {
+        "original": "files/Resources/1.64.1/Sound/Android/15000_test.bnk",
+        "classification": "OTHER",
+        "projected_destination": "Resources/1.64.1/files/Resources/1.64.1/Sound/Android/15000_test.bnk",
+        "probe_path_without_files_wrapper": "Resources/1.64.1/Sound/Android/15000_test.bnk",
+        "probe_classification": "SOUND",
+        "probe_projected_destination": "Resources/1.64.1/Sound/Android/15000_test.bnk"
+      }
+    ],
+    "authorized_unity_bundle_copy_control": {
+      "fixture": "previous authorized Unity validation bundle relabeled for selector exercise",
+      "baseline_evidence": "evidence/asset-editor-validation/unity-runtime/unity-runtime.json",
+      "member_path": "files/Resources/1.64.1/assetbundle/battle/15000_fixture.assetbundle",
+      "bytes": 3069646,
+      "sha256": "72b6e1e66dbd1af3b541b111d028afab57cb7654e7e66f1141d499967ec52537",
+      "body_byte_identical": true
+    }
+  },
+  "anorin": {
+    "repository": "https://github.com/AnorinTool/modskinlq",
+    "commit": "7b71644b9d7bfb8d480f9e333fd32f5d8c025b41",
+    "version_advertised_in_release": "V1.5",
+    "source_banner": "2026-10-31f",
+    "release_url": "https://github.com/AnorinTool/modskinlq/releases/tag/lq",
+    "line_anchors": {
+      "input_locations": [
+        18,
+        36
+      ],
+      "actorinfo": [
+        330,
+        383
+      ],
+      "actions": [
+        395,
+        472
+      ],
+      "recall": [
+        483,
+        537
+      ]
+    },
+    "source_zip_probe": {
+      "archive": "main/tool-skin-lqvip.zip",
+      "source_member": {
+        "path": "tool-skin-lqvip/tool_modskinlq.py",
+        "directory": false,
+        "size": 23575,
+        "compressed_size": 6390,
+        "method": 8,
+        "crc32": "8029ca6b",
+        "encrypted": false,
+        "offset": 14405
+      },
+      "member_payload_ranges": [
+        [
+          14405,
+          14434
+        ],
+        [
+          14435,
+          14467
+        ],
+        [
+          14468,
+          20857
+        ]
+      ],
+      "sha256": "2113f0c4ade3acfd66708d788d3024bbc1cc3e5e4e85878865d8cfa76a3a300b",
+      "crc_verified": true,
+      "lines": 555
+    },
+    "pinned_tree_zip_indexes": {
+      "Ages/Prefab_Characters/Prefab_Hero/hero.zip": {
+        "archive_bytes": 8286795,
+        "ranges": [
+          [
+            8286773,
+            8286794
+          ],
+          [
+            8266724,
+            8286772
+          ]
+        ],
+        "file_count": 137,
+        "directory_record_count": 3,
+        "encrypted_member_count": 0,
+        "suffix_counts": {
+          ".bytes": 137
+        }
+      },
+      "Prefab_Hero/Prefab_Hero.zip": {
+        "archive_bytes": 334487,
+        "ranges": [
+          [
+            334465,
+            334486
+          ],
+          [
+            317835,
+            334464
+          ]
+        ],
+        "file_count": 139,
+        "directory_record_count": 1,
+        "encrypted_member_count": 0,
+        "suffix_counts": {
+          ".bytes": 139
+        }
+      },
+      "commonresource/CommonActions.zip": {
+        "archive_bytes": 601982,
+        "ranges": [
+          [
+            601960,
+            601981
+          ],
+          [
+            516085,
+            601959
+          ]
+        ],
+        "file_count": 785,
+        "directory_record_count": 8,
+        "encrypted_member_count": 0,
+        "suffix_counts": {
+          ".xml": 785
+        }
+      },
+      "main/Databin.zip": {
+        "archive_bytes": 225937,
+        "ranges": [
+          [
+            225915,
+            225936
+          ],
+          [
+            224115,
+            225914
+          ]
+        ],
+        "file_count": 10,
+        "directory_record_count": 6,
+        "encrypted_member_count": 0,
+        "suffix_counts": {
+          ".bytes": 10
+        }
+      },
+      "main/tool-skin-lqvip.zip": {
+        "archive_bytes": 44838,
+        "ranges": [
+          [
+            44816,
+            44837
+          ],
+          [
+            44383,
+            44815
+          ]
+        ],
+        "file_count": 3,
+        "directory_record_count": 1,
+        "encrypted_member_count": 0,
+        "suffix_counts": {
+          ".bin": 1,
+          ".py": 1,
+          ".txt": 1
+        }
+      }
+    },
+    "official_attachment_index": {
+      "url": "https://github.com/user-attachments/files/36578460/modskinlq_V1.5.zip",
+      "ranges": [
+        [
+          9375660,
+          9375681
+        ],
+        [
+          9373558,
+          9375659
+        ]
+      ],
+      "head_status": 200,
+      "archive_bytes": 9375682,
+      "files": [
+        {
+          "name": "modskinlq-main/Ages/Prefab_Characters/Prefab_Hero/hero.zip",
+          "bytes": 8286795,
+          "method": 8,
+          "encrypted": false,
+          "crc32": "83814af3"
+        },
+        {
+          "name": "modskinlq-main/Appearance/aov_skins.json",
+          "bytes": 48773,
+          "method": 8,
+          "encrypted": false,
+          "crc32": "ec934d98"
+        },
+        {
+          "name": "modskinlq-main/Prefab_Hero/Prefab_Hero.zip",
+          "bytes": 334487,
+          "method": 8,
+          "encrypted": false,
+          "crc32": "cea789b9"
+        },
+        {
+          "name": "modskinlq-main/commonresource/CommonActions.zip",
+          "bytes": 601982,
+          "method": 8,
+          "encrypted": false,
+          "crc32": "a1452c02"
+        },
+        {
+          "name": "modskinlq-main/main/Databin.zip",
+          "bytes": 225937,
+          "method": 8,
+          "encrypted": false,
+          "crc32": "d5512228"
+        },
+        {
+          "name": "modskinlq-main/main/tool_modskinlq.py",
+          "bytes": 23575,
+          "method": 8,
+          "encrypted": false,
+          "crc32": "8029ca6b"
+        },
+        {
+          "name": "modskinlq-main/main/zstd_dict.bin",
+          "bytes": 112640,
+          "method": 8,
+          "encrypted": false,
+          "crc32": "6a45dc98"
+        },
+        {
+          "name": "modskinlq-main/tool-enc-dec/giaima_mahoa.py",
+          "bytes": 3367,
+          "method": 8,
+          "encrypted": false,
+          "crc32": "faf398af"
+        },
+        {
+          "name": "modskinlq-main/tool-enc-dec/zstd_dict.bin",
+          "bytes": 112640,
+          "method": 8,
+          "encrypted": false,
+          "crc32": "6a45dc98"
+        }
+      ]
+    },
+    "controlled_run": {
+      "source_sha256": "2113f0c4ade3acfd66708d788d3024bbc1cc3e5e4e85878865d8cfa76a3a300b",
+      "scope": "unmodified run_tool and patch functions, synthetic inputs and injected fetch/path/dictionary",
+      "pyzstd_version": "0.19.1",
+      "outputs": {
+        "Ages/Prefab_Characters/Prefab_Hero/Actor_150_Actions.pkg.bytes": {
+          "members": {
+            "actions/Action.xml": {
+              "sha256": "4320b4b2b873069604df03e9e2d0015bc1d123f98334e41adcc461e1f5baf5ac",
+              "bytes": 111,
+              "method": 0
+            },
+            "actions/Keep.xml": {
+              "sha256": "aa9e841c42ded4893c20c906ea36456fd576627e6f2359a657cc04e76ab467e9",
+              "bytes": 42,
+              "method": 0
+            }
+          },
+          "sha256": "de9b7ece6c3bfbe69fe162f7b031a7b0cd3c7aefafcc079363490c78ef908ca2"
+        },
+        "Ages/Prefab_Characters/Prefab_Hero/CommonActions.pkg.bytes": {
+          "members": {
+            "common/Back.xml": {
+              "sha256": "bac40c69acb52bd65ff0bdb4323526c2c9cf34680dc9db6d87432fce330cb83e",
+              "bytes": 101,
+              "method": 0
+            },
+            "common/Keep.xml": {
+              "sha256": "aa9e841c42ded4893c20c906ea36456fd576627e6f2359a657cc04e76ab467e9",
+              "bytes": 42,
+              "method": 0
+            }
+          },
+          "sha256": "29cebdcb6e9c88802436369199c0cbb43fceb51974f90604693ac3ce64f22267"
+        },
+        "Prefab_Characters/Actor_150_Infos.pkg.bytes": {
+          "members": {
+            "actor/150_test_actorinfo.bytes": {
+              "sha256": "51fe88135a4122fcd088be5d29ea5d769caaf719b386d50d042b177b0aa8ee59",
+              "bytes": 74,
+              "method": 8
+            },
+            "actor/note.txt": {
+              "sha256": "6ca7ea2feefc88ecb5ed6356ed963f47dc9137f82526fdd25d618ea626d0803f",
+              "bytes": 4,
+              "method": 8
+            }
+          },
+          "sha256": "840c8222e1bb97c112957b777aab0a56d255e4e2ba7c3368c60f00b80cedbe13"
+        }
+      },
+      "container_count": 3,
+      "transforms": {
+        "actorinfo": {
+          "changed": true,
+          "unrelated_matching_literal_also_changed": true
+        },
+        "actions": {
+          "effect_paths_changed": 1,
+          "event_strings_changed": 1,
+          "changed_member_has_zstd_wrapper": true
+        },
+        "common_actions": {
+          "recall_path_changed": true,
+          "changed_member_is_plain_xml": true
+        },
+        "unchanged_members": 3
+      },
+      "top_level_skin_zip": false
+    },
+    "published_configuration_input_probe": {
+      "source_url": "https://raw.githubusercontent.com/AnorinTool/modskinlq/7b71644b9d7bfb8d480f9e333fd32f5d8c025b41/commonresource/CommonActions.zip",
+      "archive_path": "commonresource/CommonActions.zip",
+      "member": {
+        "path": "commonresource/Back.xml",
+        "directory": false,
+        "size": 6136,
+        "compressed_size": 6136,
+        "method": 0,
+        "crc32": "eac57020",
+        "encrypted": false,
+        "offset": 284949
+      },
+      "ranges": [
+        [
+          284949,
+          284978
+        ],
+        [
+          284979,
+          285001
+        ],
+        [
+          285002,
+          291137
+        ]
+      ],
+      "member_sha256": "e18752879052b0529c9322a73a788597c03a7d919b267427d4b3a264ef75421a",
+      "member_crc_verified": true,
+      "scope": "upstream generator input archive, not published Skin Pack output",
+      "format": "ZSTD_WRAPPED",
+      "zstd_dictionary_id": 188962279,
+      "xml_status": "VERIFIED",
+      "xml_nodes": 1075,
+      "fixture_target_scope": "fictional hero folder; no runtime",
+      "edited_xml_sha256": "8f7f93a2cc2f57db9d3d8929b3638af4d06a7a3e07dc0e2d9c0a1014ab6fc89c",
+      "changed_attribute_count": 3,
+      "changed_text_node_count": 0,
+      "payload_changed": true
+    }
+  },
+  "skins_diffusion_previous_evidence": {
+    "version": "0.1.0a3",
+    "starter_commit": "3a34aee52cda76ed5d98d2aa0f9886b4ddfd5e19",
+    "package": "https://pypi.org/project/skins-diffusion/0.1.0a3/",
+    "research_revision": "779115dd4ad16e5515cd22336740b640fa5eeba7",
+    "lab_log": "LunarMod-Lab/research/skins-diffusion-0.1.0a3/EXPERIMENT_LOG.md",
+    "nakroth_local_trial_sha256": "ad0808369c9ba823697f6fa8a6bfa0f28e65344fd3c1c55c820d2a43ec36582e",
+    "nakroth_trial_resources": "native Skins Diffusion modify() output on Kiana resource input, ZIP assembled by Lab",
+    "case_nakroth_semantic_changes": {
+      "assetref": 71,
+      "actorinfo": 66
+    },
+    "databin_limit": "Prior Lab case on Aplex heroSkin: identical records and order after serialization for both IDs, no demonstrated retarget of rows."
+  },
+  "community_author_camera_body": {
+    "scope": "public author camera variants, both actual output packages, no game baseline or skin claim",
+    "observed": {
+      "7": {
+        "source": "https://github.com/lilknighthood/AOV-Mod-Releases/releases/download/v2026.05.05.1645/Cam_xa_Mo_Lem_7.zip",
+        "ranges": [
+          [
+            501498,
+            501519
+          ],
+          [
+            500881,
+            501497
+          ],
+          [
+            291,
+            320
+          ],
+          [
+            400,
+            72836
+          ],
+          [
+            72837,
+            72866
+          ],
+          [
+            72942,
+            500880
+          ]
+        ],
+        "containers": {
+          "Actor_530_Actions.pkg.bytes": {
+            "archive_path": "Resources/1.62.1/Ages/Prefab_Characters/Prefab_Hero/Actor_530_Actions.pkg.bytes",
+            "sha256": "d8fb68f6e2095b03c7fbe508fe19e62cc8d3d21cff6676ee8f88942fd014cda5",
+            "verified_crc32": "f65676bb",
+            "nested_file_count": 83,
+            "nested_extensions": {
+              ".xml": 83
+            },
+            "nested_xml_paths_read_and_crc_verified": 83,
+            "nested_xml_wrappers": {
+              "ZSTD_WRAPPED": 75,
+              "PROTECTED_LIKELY": 8
+            }
+          },
+          "CommonActions.pkg.bytes": {
+            "archive_path": "Resources/1.62.1/Ages/Prefab_Characters/Prefab_Hero/CommonActions.pkg.bytes",
+            "sha256": "aa5f9c443a5f00988ca873854839d3408270bea5e8551d023fddcbacfad2b224",
+            "verified_crc32": "9ca734ff",
+            "nested_file_count": 725,
+            "nested_extensions": {
+              ".xml": 725
+            },
+            "nested_xml_paths_read_and_crc_verified": 725,
+            "nested_xml_wrappers": {
+              "ZSTD_WRAPPED": 626,
+              "PROTECTED_LIKELY": 99
+            }
+          }
+        }
+      },
+      "10": {
+        "source": "https://github.com/lilknighthood/AOV-Mod-Releases/releases/download/v2026.05.05.1645/Cam_xa_Mo_Lem_10.zip",
+        "ranges": [
+          [
+            501403,
+            501424
+          ],
+          [
+            500786,
+            501402
+          ],
+          [
+            291,
+            320
+          ],
+          [
+            400,
+            72837
+          ],
+          [
+            72838,
+            72867
+          ],
+          [
+            72943,
+            500785
+          ]
+        ],
+        "containers": {
+          "Actor_530_Actions.pkg.bytes": {
+            "archive_path": "Resources/1.62.1/Ages/Prefab_Characters/Prefab_Hero/Actor_530_Actions.pkg.bytes",
+            "sha256": "0da7f8d21903f06229c64aa2365968eec798753daead0da3294edea932bcf260",
+            "verified_crc32": "5a72dae4",
+            "nested_file_count": 83,
+            "nested_extensions": {
+              ".xml": 83
+            },
+            "nested_xml_paths_read_and_crc_verified": 83,
+            "nested_xml_wrappers": {
+              "ZSTD_WRAPPED": 75,
+              "PROTECTED_LIKELY": 8
+            }
+          },
+          "CommonActions.pkg.bytes": {
+            "archive_path": "Resources/1.62.1/Ages/Prefab_Characters/Prefab_Hero/CommonActions.pkg.bytes",
+            "sha256": "9d6fc36c840bfb55e4e7cbe04693ab7b6ce4d96feeb0257f00f9e5b7269fd1b8",
+            "verified_crc32": "ae4290a3",
+            "nested_file_count": 725,
+            "nested_extensions": {
+              ".xml": 725
+            },
+            "nested_xml_paths_read_and_crc_verified": 725,
+            "nested_xml_wrappers": {
+              "ZSTD_WRAPPED": 626,
+              "PROTECTED_LIKELY": 99
+            }
+          }
+        }
+      }
+    },
+    "camera_7_to_camera_10": {
+      "Actor_530_Actions.pkg.bytes": {
+        "added_paths": [],
+        "removed_paths": [],
+        "xml_named_equal": 82,
+        "xml_named_changed": 1,
+        "changed": [
+          {
+            "path": "530_Dirak/skill/P2E1.xml",
+            "before_sha256": "525a09a2814fcfee9e23b9920f9725ec2da1b6ebcb95ef2059bb173bed66e18d",
+            "after_sha256": "88658962e5a3722573b63d446a27c7b24083596d5cbb6fd8c4440541a2cf453a",
+            "before_body_format": "ZSTD_WRAPPED",
+            "after_body_format": "ZSTD_WRAPPED",
+            "before_decode": {
+              "status": "DECODED",
+              "dictionary_id": 188962279,
+              "decoded_bytes": 1212,
+              "decoded_sha256": "31770e6e9ff03d8fa1cb71c2bb55ea9f2ac0ab1ba4518a721aba46fdea611ee9"
+            },
+            "after_decode": {
+              "status": "DECODED",
+              "dictionary_id": 188962279,
+              "decoded_bytes": 1211,
+              "decoded_sha256": "99990fbf7cef45632a0099a9734cd5e512c6bf0684939f9089c7881308f7f041"
+            },
+            "xml_diff": {
+              "tree_shape_same": true,
+              "before_nodes": 13,
+              "changed_tags": {
+                "float": 1
+              },
+              "changed_attribute_names": {
+                "value": 1
+              },
+              "changed_text_nodes": 0,
+              "nearby_field_name_hints": {
+                "height": 2
+              }
+            }
+          }
+        ]
+      },
+      "CommonActions.pkg.bytes": {
+        "added_paths": [],
+        "removed_paths": [],
+        "xml_named_equal": 719,
+        "xml_named_changed": 6,
+        "changed": [
+          {
+            "path": "PassiveResource/junglemark.xml",
+            "before_sha256": "120a6763713dc9faaaeba6ff0b23719ead1c241df6366062925c20bc6bb61dd8",
+            "after_sha256": "6a8cee1dc802834ebb5dfd1ea478f6c30ee12406eb75bd980ca0aa418a886a3b",
+            "before_body_format": "ZSTD_WRAPPED",
+            "after_body_format": "ZSTD_WRAPPED",
+            "before_decode": {
+              "status": "ZSTD_ERROR",
+              "dictionary_id": 188962279,
+              "message": "Unable to decompress Zstandard data: Unknown frame descriptor"
+            },
+            "after_decode": {
+              "status": "ZSTD_ERROR",
+              "dictionary_id": 188962279,
+              "message": "Unable to decompress Zstandard data: Unknown frame descriptor"
+            }
+          },
+          {
+            "path": "commonresource/Back.xml",
+            "before_sha256": "84364d2b6eb148e3a449e2a87a55d567bdb49f2573b101018e9ff0be28886a98",
+            "after_sha256": "21739112b1954c7f1689b338e427d28ee455537ca2b1db133df5fdfe480c2fb1",
+            "before_body_format": "ZSTD_WRAPPED",
+            "after_body_format": "ZSTD_WRAPPED",
+            "before_decode": {
+              "status": "ZSTD_ERROR",
+              "dictionary_id": 188962279,
+              "message": "Unable to decompress Zstandard data: Unknown frame descriptor"
+            },
+            "after_decode": {
+              "status": "ZSTD_ERROR",
+              "dictionary_id": 188962279,
+              "message": "Unable to decompress Zstandard data: Unknown frame descriptor"
+            }
+          },
+          {
+            "path": "commonresource/Born.xml",
+            "before_sha256": "028310413db67cf9b705a02aec81f67279d04de06c934ac096afc27c565f95e9",
+            "after_sha256": "6ae7e9fbbcec3b11834961b66c2d4be988e05cc7f89e3fbb94844ac5b8cb0224",
+            "before_body_format": "ZSTD_WRAPPED",
+            "after_body_format": "ZSTD_WRAPPED",
+            "before_decode": {
+              "status": "ZSTD_ERROR",
+              "dictionary_id": 188962279,
+              "message": "Unable to decompress Zstandard data: Unknown frame descriptor"
+            },
+            "after_decode": {
+              "status": "ZSTD_ERROR",
+              "dictionary_id": 188962279,
+              "message": "Unable to decompress Zstandard data: Unknown frame descriptor"
+            }
+          },
+          {
+            "path": "commonresource/Dance.xml",
+            "before_sha256": "3bceec6063ba8292faad9a356255a9ca6cf8829b8eb934615f563afbf492be95",
+            "after_sha256": "c38b53ce5f9c7eae3211893130b0835987a877dfe69ff16521bc8e8fdbd6220e",
+            "before_body_format": "ZSTD_WRAPPED",
+            "after_body_format": "ZSTD_WRAPPED",
+            "before_decode": {
+              "status": "ZSTD_ERROR",
+              "dictionary_id": 188962279,
+              "message": "Unable to decompress Zstandard data: Unknown frame descriptor"
+            },
+            "after_decode": {
+              "status": "ZSTD_ERROR",
+              "dictionary_id": 188962279,
+              "message": "Unable to decompress Zstandard data: Unknown frame descriptor"
+            }
+          },
+          {
+            "path": "commonresource/HasteE1.xml",
+            "before_sha256": "7423e58ec9d7a270459af1da00efa13ae0653f9fceb70db15aa3628462e0c746",
+            "after_sha256": "aa00fab9ffad9f7f9375b681346ae1aa500e9c91ff4aec33aec5bd224fb6bee7",
+            "before_body_format": "ZSTD_WRAPPED",
+            "after_body_format": "ZSTD_WRAPPED",
+            "before_decode": {
+              "status": "ZSTD_ERROR",
+              "dictionary_id": 188962279,
+              "message": "Unable to decompress Zstandard data: Unknown frame descriptor"
+            },
+            "after_decode": {
+              "status": "ZSTD_ERROR",
+              "dictionary_id": 188962279,
+              "message": "Unable to decompress Zstandard data: Unknown frame descriptor"
+            }
+          },
+          {
+            "path": "commonresource/HasteE1_leave.xml",
+            "before_sha256": "939f4be3aa59b7250631c748d362645b2bbe53e7568ecf9ff8126cd9913b72f4",
+            "after_sha256": "2bdd60e4001f84907221bcb21373c1667213592b8d368a352aeb3c454305f5f7",
+            "before_body_format": "ZSTD_WRAPPED",
+            "after_body_format": "ZSTD_WRAPPED",
+            "before_decode": {
+              "status": "ZSTD_ERROR",
+              "dictionary_id": 188962279,
+              "message": "Unable to decompress Zstandard data: Unknown frame descriptor"
+            },
+            "after_decode": {
+              "status": "ZSTD_ERROR",
+              "dictionary_id": 188962279,
+              "message": "Unable to decompress Zstandard data: Unknown frame descriptor"
+            }
+          }
+        ]
+      }
+    },
+    "zstd_dictionary_sha256": "31b20cd87696711187434c53ba140fc2595083a0714c4037d5021db106aae483",
+    "local_dictionary_id": 188962279
+  },
+  "additional_source_checks": [
+    {
+      "url": "https://github.com/paxni12345-web/rov-skin-mod-maker/releases",
+      "result": "0 releases"
+    },
+    {
+      "url": "https://github.com/AnorinTool/modskinlq/releases/tag/lq",
+      "result": "linked attachment contains source and generator inputs, no skin output path in central directory"
+    },
+    {
+      "url": "https://github.com/duydat1412/mod-installer-ipa/releases",
+      "result": "14 releases checked, IPA assets only; no Skin Pack"
+    },
+    {
+      "url": "https://github.com/khanglovemod-maker/MOD-skin-aov",
+      "result": "README only in main tree, 0 releases"
+    },
+    {
+      "url": "https://github.com/dhagm/AOV-Mods/releases",
+      "result": "0 releases; source index/catalog is not a published pack"
+    },
+    {
+      "url": "https://github.com/lesang206-lgtm/kianamodaov/releases",
+      "result": "0 releases; Kiana Resources.zip from prior investigation is generator input"
+    },
+    {
+      "url": "https://www.mediafire.com/download/5lknkimgpxqpq1s",
+      "result": "previous Airi output index validated, members WinZip AES; no new body test"
+    }
+  ],
+  "gates": {
+    "source_verified": true,
+    "controlled_generator_runs_verified": true,
+    "community_camera_output_body_verified": true,
+    "independent_author_skin_pack_body_verified": false,
+    "aov_or_rov_runtime_verified": false
+  }
+}
